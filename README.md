@@ -1,18 +1,57 @@
-# diagram-design-cn
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="diagram-design-cn：面向编码智能体的中文图表技能">
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-1a4dd9.svg)](LICENSE)
-[![types](https://img.shields.io/badge/types-54-217e7b.svg)](#画廊)
-[![version](https://img.shields.io/badge/version-2.6.185--cn.1-29314f.svg)](CHANGELOG.md)
-[![gallery](https://img.shields.io/badge/gallery-online-bf4520.svg)](https://inupedia.github.io/diagram-design-cn/)
-[![CI](https://github.com/Inupedia/diagram-design-cn/actions/workflows/ci.yml/badge.svg)](https://github.com/Inupedia/diagram-design-cn/actions/workflows/ci.yml)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1d4ed8.svg" alt="MIT License"></a>
+  <a href="#成品画廊"><img src="https://img.shields.io/badge/types-54-0f766e.svg" alt="54 diagram types"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.6.185--cn.2-1c2436.svg" alt="version 2.6.185-cn.2"></a>
+  <a href="https://inupedia.github.io/diagram-design-cn/"><img src="https://img.shields.io/badge/gallery-online-1d4ed8.svg" alt="online gallery"></a>
+  <a href="https://github.com/Inupedia/diagram-design-cn/actions/workflows/ci.yml"><img src="https://github.com/Inupedia/diagram-design-cn/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+</p>
 
-面向编码智能体的**中文图表技能**：在上游 [diagram-design](https://github.com/cathrynlavery/diagram-design) 全部能力之上，加上中文排版、随包字体、统一质量门和可持续的上游同步。
+用中文描述系统、流程或数据，编码智能体按规范产出**单文件 HTML 图表**（内联 SVG）：中文排版、字体内嵌、断网可开。覆盖架构、流程、时序、状态、ER / schema、旅程、甘特、Wardley、柱线散点等 **54** 种类型；每种含标准 / 深色 / 讲解三档。
 
-当前版本 **`2.6.185-cn.1`**（上游 2.6.185 + 中文修订 1）。**54** 种图表类型，每种提供标准 / 深色 / 讲解三变体。
+```bash
+npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-design-cn
+```
 
-## 画廊
+然后直接让智能体画图，例如：「画一张我们应用的生产架构图」。
 
-54 种类型各一张成品示例。点图进入[在线画廊](https://inupedia.github.io/diagram-design-cn/)的对应位置——可切换浅色 / 深色 / 讲解三档、按名称搜索，另有变体与动效示例。下方为浅色标准档静态导出。
+<p align="center">
+  <a href="https://inupedia.github.io/diagram-design-cn/"><strong>打开在线画廊 →</strong></a>
+</p>
+
+---
+
+<p align="center">
+  <img src="./assets/readme/section-gallery.svg" width="100%" alt="成品画廊">
+</p>
+
+精选浅色标准档导出（点图进入[在线画廊](https://inupedia.github.io/diagram-design-cn/)对应条目）。完整 54 张见下方折叠区。
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://inupedia.github.io/diagram-design-cn/#architecture"><img src="screenshots/architecture.png" alt="AI 客服平台 · 生产架构" width="100%"></a></td>
+    <td width="33%"><a href="https://inupedia.github.io/diagram-design-cn/#flowchart"><img src="screenshots/flowchart.png" alt="线上告警怎么处置？" width="100%"></a></td>
+    <td width="33%"><a href="https://inupedia.github.io/diagram-design-cn/#sequence"><img src="screenshots/sequence.png" alt="扫码点单链路 · 从提单到取餐码" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td><a href="https://inupedia.github.io/diagram-design-cn/#mindmap"><img src="screenshots/mindmap.png" alt="短视频账号运营" width="100%"></a></td>
+    <td><a href="https://inupedia.github.io/diagram-design-cn/#bar"><img src="screenshots/bar.png" alt="2026 H1 各渠道新增用户" width="100%"></a></td>
+    <td><a href="https://inupedia.github.io/diagram-design-cn/#exploded"><img src="screenshots/exploded.png" alt="应用三层结构：一个产品的拆解" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td><a href="https://inupedia.github.io/diagram-design-cn/#state"><img src="screenshots/state.png" alt="文章生命周期 · 从草稿到归档" width="100%"></a></td>
+    <td><a href="https://inupedia.github.io/diagram-design-cn/#journey"><img src="screenshots/journey.png" alt="协作工具试用转付费 · 第一周" width="100%"></a></td>
+    <td><a href="https://inupedia.github.io/diagram-design-cn/#high-level"><img src="screenshots/high-level.png" alt="K8s 数据栈全景" width="100%"></a></td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>展开全部 54 种类型缩略图</strong></summary>
+
+<br>
 
 <table>
   <tr>
@@ -107,34 +146,40 @@
   </tr>
 </table>
 
-本地打开画廊（无需部署）：
+</details>
+
+本地打开画廊：
 
 ```bash
 open skills/diagram-design-cn/assets/index.html
 # 或：python3 -m http.server -d skills/diagram-design-cn/assets 8765
 ```
 
-更新缩略图：`python3 tools/screenshots.py`（按内容哈希跳过未变示例）。
-
 ---
+
+<p align="center">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="从描述到成稿的四步流程">
+</p>
+
+## 它做什么
+
+在上游 [diagram-design](https://github.com/cathrynlavery/diagram-design) 全部能力之上，加上中文层：
+
+- **中文排版与字体**：Noto Sans / Serif SC + Geist Mono；交付时按用字子集化内嵌
+- **统一质量门**：结构、几何、中文阅读检查一次跑完
+- **可持续同步**：`upstream/` 只读镜像，改动进 `overlay/`，版本形如 `2.6.185-cn.2`
+
+也可重绘 draw.io / Mermaid / Excalidraw / PlantUML，并导出 SVG / PNG / PDF。
 
 ## 安装
 
-技能目录是仓库内已构建的 `skills/diagram-design-cn/`（可直接给 Codex / Claude Code / Cursor 使用）。
+技能目录是仓库内已构建的 `skills/diagram-design-cn/`。
 
-### Codex / skills CLI
-
-```bash
-npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-design-cn
-```
-
-### Claude Code
-
-把本仓库加为插件，或将 `skills/diagram-design-cn` 拷进项目的技能目录。根目录 `.claude-plugin/plugin.json` 已写好清单。
-
-### Cursor
-
-在项目里启用本技能目录，或用 Agent Skills 指向 `skills/diagram-design-cn`。根目录 `.codex-plugin/plugin.json` 同样可用。
+| 环境 | 方式 |
+|---|---|
+| Codex / skills CLI | `npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-design-cn` |
+| Claude Code | 加为插件，或把 `skills/diagram-design-cn` 拷进项目技能目录（见 `.claude-plugin/plugin.json`） |
+| Cursor | 启用本技能目录，或指向 `skills/diagram-design-cn` |
 
 ### MCP（可选）
 
@@ -149,9 +194,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
 }
 ```
 
-提供 `check` / `render` / `export` 三个工具；`check` 已包含中文规则提示。
-
----
+提供 `check` / `render` / `export`；`check` 含中文规则提示。
 
 ## 一分钟上手
 
@@ -162,46 +205,38 @@ python3 skills/diagram-design-cn/scripts/check.py skills/diagram-design-cn/asset
 # 成稿内嵌中文字体子集（离线可打开）
 python3 skills/diagram-design-cn/scripts/embed_fonts.py 图.html
 
-# 导出 SVG / PNG / PDF（自动补字体、先过质量门）
+# 导出 SVG / PNG / PDF
 python3 skills/diagram-design-cn/scripts/export.py 图.html --format png -o 图.png --scale 2
 ```
 
-类型路由与写作规范见 [`skills/diagram-design-cn/SKILL.md`](skills/diagram-design-cn/SKILL.md)。成品效果见上方[画廊](#画廊)与 [在线预览](https://inupedia.github.io/diagram-design-cn/)。
+类型路由与写作规范：[`skills/diagram-design-cn/SKILL.md`](skills/diagram-design-cn/SKILL.md)。
 
----
-
-## 与上游、中文参考版的关系
+## 与上游的关系
 
 | | 说明 |
 |---|---|
-| 上游 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) — 类型、导入、几何、MCP、动效的功能基线 |
-| 中文参考 | [patrick-xin/diagram-design-zh](https://github.com/patrick-xin/diagram-design-zh) — 中文排版、字体、皮肤、阅读检查的实践来源 |
-| 本仓库 | 上游能力全量保留 + 中文层可独立演进；`upstream/` 只读镜像，改动一律进 `overlay/` |
+| 上游 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) — 类型、导入、几何、MCP、动效基线 |
+| 中文参考 | [patrick-xin/diagram-design-zh](https://github.com/patrick-xin/diagram-design-zh) — 中文排版、字体、皮肤、阅读检查实践 |
+| 本仓库 | 上游能力全量保留；中文层可独立演进 |
 
-架构与维护流程见 [`docs/maintaining.md`](docs/maintaining.md) 与 [`docs/localization-guide.md`](docs/localization-guide.md)。
-
----
+维护说明：[`docs/maintaining.md`](docs/maintaining.md) · 本地化规范：[`docs/localization-guide.md`](docs/localization-guide.md)
 
 ## 仓库布局
 
 ```
-upstream/                 # 上游只读镜像（sync_upstream.py）
+upstream/                 # 上游只读镜像
 overlay/                  # 中文覆盖层：add / replace / patches / strings
 skills/diagram-design-cn/ # 构建产物（已提交，安装即用）
-tools/                    # sync / build / gallery / e2e / CI 辅助
-tests/                    # 单元与集成测试
-e2e/                      # 端到端用例与输出
-docs/                     # 维护文档与 ADR
+tools/                    # sync / build / gallery / e2e / CI
+tests/  e2e/  docs/
 ```
 
-日常改中文内容只动 `overlay/`，然后：
+改中文内容只动 `overlay/`，然后：
 
 ```bash
 python3 tools/build_skill.py
-python3 tools/build_skill.py --check   # CI 同款可复现校验
+python3 tools/build_skill.py --check
 ```
-
----
 
 ## 开发环境
 
@@ -215,8 +250,6 @@ python tools/e2e_render.py
 
 检查与导入、SVG 导出只需标准库；字体内嵌需要 `fonttools` + `brotli`；PNG / PDF / 阅读检查需要 Playwright。
 
----
+## 许可
 
-## 许可与署名
-
-MIT。版权归属见 [`LICENSE`](LICENSE) 与 [`NOTICE`](NOTICE)。第三方图标与字体许可见 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)。
+MIT。见 [`LICENSE`](LICENSE)、[`NOTICE`](NOTICE)、[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)。

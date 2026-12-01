@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="title desc">
+  <title id="title">从描述到成稿</title>
+  <desc id="desc">四步流程：描述意图、生成单文件 HTML、质量门与字体内嵌、导出 SVG / PNG / PDF。</desc>
+  <defs>
+    <marker id="flow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#5a6478"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="220" rx="24" fill="#ffffff"/>
+  <rect x="1" y="1" width="1198" height="218" rx="23" fill="none" stroke="rgba(28,36,54,0.10)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="48" fill="#5a6478" font-size="16" font-weight="500" letter-spacing="1">WORKFLOW</text>
+    <text x="48" y="84" fill="#1c2436" font-size="28" font-weight="700">描述一次，得到可交付图表</text>
+
+    <!-- steps -->
+    <g transform="translate(48 118)">
+      <rect width="240" height="64" rx="14" fill="#eef1f6"/>
+      <text x="20" y="28" fill="#1d4ed8" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">01</text>
+      <text x="56" y="28" fill="#1c2436" font-size="18" font-weight="650">描述意图</text>
+      <text x="56" y="48" fill="#5a6478" font-size="14">系统 / 流程 / 数据</text>
+    </g>
+
+    <line x1="300" y1="150" x2="336" y2="150" stroke="#5a6478" stroke-width="1.4" marker-end="url(#flow-arrow)"/>
+
+    <g transform="translate(348 118)">
+      <rect width="240" height="64" rx="14" fill="#eef1f6"/>
+      <text x="20" y="28" fill="#1d4ed8" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">02</text>
+      <text x="56" y="28" fill="#1c2436" font-size="18" font-weight="650">生成 HTML</text>
+      <text x="56" y="48" fill="#5a6478" font-size="14">内联 SVG · 单文件</text>
+    </g>
+
+    <line x1="600" y1="150" x2="636" y2="150" stroke="#5a6478" stroke-width="1.4" marker-end="url(#flow-arrow)"/>
+
+    <g transform="translate(648 118)">
+      <rect width="240" height="64" rx="14" fill="rgba(29,78,216,0.08)" stroke="#1d4ed8" stroke-width="1.4"/>
+      <text x="20" y="28" fill="#1d4ed8" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">03</text>
+      <text x="56" y="28" fill="#1c2436" font-size="18" font-weight="650">质量门 + 字体</text>
+      <text x="56" y="48" fill="#5a6478" font-size="14">几何 · 中文排版 · 子集</text>
+    </g>
+
+    <line x1="900" y1="150" x2="936" y2="150" stroke="#5a6478" stroke-width="1.4" marker-end="url(#flow-arrow)"/>
+
+    <g transform="translate(948 118)">
+      <rect width="204" height="64" rx="14" fill="#eef1f6"/>
+      <text x="18" y="28" fill="#1d4ed8" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">04</text>
+      <text x="52" y="28" fill="#1c2436" font-size="18" font-weight="650">导出</text>
+      <text x="52" y="48" fill="#5a6478" font-size="14">SVG · PNG · PDF</text>
+    </g>
+  </g>
+</svg>
