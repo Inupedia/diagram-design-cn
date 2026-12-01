@@ -7,7 +7,7 @@
   <a href="#成品画廊"><img src="https://img.shields.io/badge/types-54-0f766e.svg" alt="54 diagram types"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.6.185--cn.2-1c2436.svg" alt="version 2.6.185-cn.2"></a>
   <a href="https://inupedia.github.io/diagram-design-cn/"><img src="https://img.shields.io/badge/gallery-online-1d4ed8.svg" alt="online gallery"></a>
-  <a href="https://github.com/Inupedia/diagram-design-cn/actions/workflows/ci.yml"><img src="https://github.com/Inupedia/diagram-design-cn/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Inupedia/diagram-design-cn/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/Inupedia/diagram-design-cn/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
 </p>
 
 用中文描述系统、流程或数据，编码智能体按规范产出**单文件 HTML 图表**（内联 SVG）：中文排版、字体内嵌、断网可开。覆盖架构、流程、时序、状态、ER / schema、旅程、甘特、Wardley、柱线散点等 **54** 种类型；每种含标准 / 深色 / 讲解三档。
