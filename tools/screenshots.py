@@ -1,73 +1,80 @@
-"""按源内容哈希更新公开截图；默认跳过未变示例，支持 --only 与 --force。"""
+"""按源内容哈希更新公开截图；默认跳过未变示例，支持 --only 与 --force。
+
+导出的是图本身（SVG 节点）的 PNG，用于 README 画廊缩略图；与在线画廊的整页预览不同。
+"""
+
+from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 PUBLIC = Path(__file__).resolve().parent.parent
 SKILL = PUBLIC / "skills/diagram-design-cn"
 
 
-def fingerprint(path):
+def fingerprint(path: Path) -> str:
     digest = hashlib.sha256(path.read_bytes())
-    for helper in ("export.py", "html_tools.py"):
+    for helper in ("export.py", "export_png.py", "cn_hooks.py", "embed_fonts.py"):
         digest.update((SKILL / "scripts" / helper).read_bytes())
-    digest.update(b"whole-page-scale-1")
+    digest.update(b"diagram-png-scale-1-v1")
     return digest.hexdigest()
 
 
-def export(only=None, force=False, browser=None):
-    catalog = json.loads((SKILL / "references/catalog.json").read_text())
+def export(only=None, force=False):
+    catalog = json.loads((SKILL / "references/catalog.json").read_text(encoding="utf-8"))
     available = {item["id"] for item in catalog["types"]}
     if only and not set(only) <= available:
         raise ValueError("未知类型：" + str(sorted(set(only) - available)))
     directory = PUBLIC / "screenshots"
     directory.mkdir(exist_ok=True)
     manifest = directory / "source-hashes.json"
-    cache = json.loads(manifest.read_text()) if manifest.exists() else {}
+    cache = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
     for item in catalog["types"]:
         name = item["id"]
         if only and name not in only:
             continue
         source = SKILL / item["example"]
+        if not source.is_file():
+            raise FileNotFoundError(f"缺少示例 {source}")
         target = directory / (name + ".png")
         key = fingerprint(source)
         if not force and target.exists() and cache.get(name) == key:
             print("跳过未变示例 " + name)
             continue
-        args = [
-            sys.executable,
-            str(SKILL / "scripts/export.py"),
-            str(source),
-            "--format",
-            "png",
-            "--page",
-            "--scale",
-            "1",
-            "-o",
-            str(target),
-        ]
-        if browser:
-            args += ["--browser-executable", browser]
-        subprocess.run(args, check=True)
+        subprocess.run(
+            [
+                sys.executable,
+                str(SKILL / "scripts/export.py"),
+                str(source),
+                "--format",
+                "png",
+                "--scale",
+                "1",
+                "--no-check",
+                "-o",
+                str(target),
+            ],
+            check=True,
+        )
         cache[name] = key
         temporary = manifest.with_suffix(".json.tmp")
-        temporary.write_text(json.dumps(cache, indent=2) + "\n")
+        temporary.write_text(json.dumps(cache, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         temporary.replace(manifest)
+        print("已导出 " + name)
     return cache
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--only", nargs="+")
-    p.add_argument("--force", action="store_true")
-    p.add_argument("--browser-executable")
-    a = p.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", nargs="+")
+    parser.add_argument("--force", action="store_true")
+    args = parser.parse_args()
     try:
-        export(a.only, a.force, a.browser_executable)
+        export(args.only, args.force)
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         print("FAIL：" + str(exc))
         sys.exit(1)

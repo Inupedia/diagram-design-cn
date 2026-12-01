@@ -31,24 +31,17 @@ jobs:
           python -m pip install -r requirements-dev.txt
           python -m playwright install --with-deps chromium
 
-      - name: 构建带内嵌字体的站点
+      - name: 构建画廊站点
         run: |
           python tools/build_skill.py --check
           python tools/build_gallery.py --check
           rm -rf site && mkdir -p site
           cp -R skills/diagram-design-cn/assets/. site/
+          # 画廊壳内嵌字体；示例页保持源仓轻量，浏览器用系统中文字体预览
           python skills/diagram-design-cn/scripts/embed_fonts.py site/index.html
-          # 预览卡链到同目录示例；示例也内嵌，断网可打开
-          python - <<'PY'
-          from pathlib import Path
-          import subprocess, sys
-          root = Path("site")
-          files = sorted(root.glob("example-*.html")) + [root / "icons.html"]
-          for batch in range(0, len(files), 40):
-              chunk = files[batch:batch+40]
-              subprocess.run([sys.executable, "skills/diagram-design-cn/scripts/embed_fonts.py", *map(str, chunk)], check=True)
-          print(f"已内嵌 {len(files)} 个页面")
-          PY
+          test -f site/index.html
+          test -f site/example-architecture.html
+          echo "site pages: $(find site -name '*.html' | wc -l)"
 
       - uses: actions/configure-pages@v5
 
