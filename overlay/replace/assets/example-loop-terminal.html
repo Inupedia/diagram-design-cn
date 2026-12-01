@@ -146,13 +146,13 @@
         <path d="M 256.715 360 A 240 240 0 0 1 256.278 185.118" fill="none" stroke="#9a9a9a" stroke-width="1.2" marker-end="url(#arrow)"/>
         <path d="M 294.269 120 A 240 240 0 0 1 398.87 46.129" fill="none" stroke="#9a9a9a" stroke-width="1.2" marker-end="url(#arrow)"/>
 
-        <!-- 虚线写回辐条：站点内缘 → hub 描边外 6px -->
-        <line x1="480" y1="64" x2="480" y2="214" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
-        <line x1="632.574" y1="184" x2="575.263" y2="217" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
-        <line x1="632.574" y1="360" x2="575.263" y2="327" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
-        <line x1="480" y1="480" x2="480" y2="330" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
-        <line x1="327.426" y1="360" x2="384.737" y2="327" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
-        <line x1="327.426" y1="184" x2="384.737" y2="217" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
+        <!-- 虚线写回辐条：站点内缘 → hub 描边外 6px；径向斜线是飞轮允许的画法，标 class="spoke" 让几何检查豁免 -->
+        <line class="spoke" x1="480" y1="64" x2="480" y2="214" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
+        <line class="spoke" x1="632.574" y1="184" x2="575.263" y2="217" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
+        <line class="spoke" x1="632.574" y1="360" x2="575.263" y2="327" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
+        <line class="spoke" x1="480" y1="480" x2="480" y2="330" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
+        <line class="spoke" x1="327.426" y1="360" x2="384.737" y2="327" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
+        <line class="spoke" x1="327.426" y1="184" x2="384.737" y2="217" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
 
         <!-- 辐条标签（少而精）：遮罩 + 净空 -->
         <rect x="462" y="126" width="36" height="12" rx="2" fill="#141414"/>

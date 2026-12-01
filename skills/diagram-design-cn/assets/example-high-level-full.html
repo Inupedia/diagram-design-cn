@@ -126,7 +126,7 @@
       <text x="900" y="18" fill="#ffffff" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">可视化</text>
 
       <!-- 源区（虚线 = 集群外）与集群边界（实线） -->
-      <rect x="4"   y="36" width="192" height="336" rx="6" fill="rgba(41,49,79,0.02)" stroke="rgba(41,49,79,0.20)" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <rect x="4"   y="36" width="176" height="336" rx="6" fill="rgba(41,49,79,0.02)" stroke="rgba(41,49,79,0.20)" stroke-width="0.8" stroke-dasharray="4,3"/>
       <rect x="204" y="36" width="796" height="336" rx="8" fill="rgba(41,49,79,0.02)" stroke="rgba(41,49,79,0.20)" stroke-width="1.2"/>
       <text x="220" y="352" fill="#565e7e" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Kubernetes 集群</text>
 
@@ -136,11 +136,11 @@
       <text x="500" y="417" fill="#565e7e" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">Keycloak · LDAP · OIDC</text>
 
       <!-- 连接线（先于一切节点 rect；端点一律压盒缘） -->
-      <!-- 四源扇入 NiFi：入边以 NiFi 中线对称 16px 等距错开，干线贴集群左边框 -->
-      <path d="M 184,84 H 196 Q 204,84 204,92 V 124 Q 204,132 224,132" fill="none" stroke="#565e7e" stroke-width="1" marker-end="url(#arrow)"/>
-      <path d="M 184,164 H 196 Q 204,164 204,156 Q 204,148 224,148" fill="none" stroke="#565e7e" stroke-width="1" marker-end="url(#arrow)"/>
-      <path d="M 184,244 H 196 Q 204,244 204,236 V 172 Q 204,164 224,164" fill="none" stroke="#565e7e" stroke-width="1" marker-end="url(#arrow)"/>
-      <path d="M 184,324 H 196 Q 204,324 204,316 V 188 Q 204,180 224,180" fill="none" stroke="#565e7e" stroke-width="1" marker-end="url(#arrow)"/>
+      <!-- 四源扇入 NiFi：三条入左边（y=144/164/184，等距 20px），遗留系统从底边进入；干线走两区之间的 24px 走廊，不贴任何边框 -->
+      <path d="M 168,84 H 184 Q 192,84 192,92 V 136 Q 192,144 200,144 H 224" fill="none" stroke="#565e7e" stroke-width="1" marker-end="url(#arrow)"/>
+      <path d="M 168,164 H 224" fill="none" stroke="#565e7e" stroke-width="1" marker-end="url(#arrow)"/>
+      <path d="M 168,244 H 184 Q 192,244 192,236 V 192 Q 192,184 200,184 H 224" fill="none" stroke="#565e7e" stroke-width="1" marker-end="url(#arrow)"/>
+      <path d="M 168,324 H 244 Q 252,324 252,316 V 196" fill="none" stroke="#565e7e" stroke-width="1" marker-end="url(#arrow)"/>
 
       <!-- 主链：NiFi → MinIO → Notebook（primary）；Notebook → Superset（secondary） -->
       <line x1="376" y1="156" x2="424" y2="156" stroke="#1a4dd9" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
@@ -161,32 +161,32 @@
 
       <!-- 外部源节点（虚线区内四周 ≥12px；EXT 角标） -->
       <g>
-        <rect x="16" y="52" width="168" height="64" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+        <rect x="16" y="52" width="152" height="64" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
         <rect x="24" y="58" width="32" height="12" rx="2" fill="none" stroke="rgba(41,49,79,0.30)" stroke-width="0.8"/>
         <text x="40" y="67" fill="#565e7e" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">EXT</text>
-        <text x="100" y="86" fill="#29314f" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">业务库</text>
-        <text x="100" y="104" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">MySQL · 每日全量</text>
+        <text x="92" y="86" fill="#29314f" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">业务库</text>
+        <text x="92" y="104" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">MySQL · 每日全量</text>
       </g>
       <g>
-        <rect x="16" y="132" width="168" height="64" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+        <rect x="16" y="132" width="152" height="64" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
         <rect x="24" y="138" width="32" height="12" rx="2" fill="none" stroke="rgba(41,49,79,0.30)" stroke-width="0.8"/>
         <text x="40" y="147" fill="#565e7e" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">EXT</text>
-        <text x="100" y="166" fill="#29314f" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">SFTP 落盘</text>
-        <text x="100" y="184" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">定时拉取</text>
+        <text x="92" y="166" fill="#29314f" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">SFTP 落盘</text>
+        <text x="92" y="184" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">定时拉取</text>
       </g>
       <g>
-        <rect x="16" y="212" width="168" height="64" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+        <rect x="16" y="212" width="152" height="64" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
         <rect x="24" y="218" width="32" height="12" rx="2" fill="none" stroke="rgba(41,49,79,0.30)" stroke-width="0.8"/>
         <text x="40" y="227" fill="#565e7e" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">EXT</text>
-        <text x="100" y="246" fill="#29314f" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">网页表单</text>
-        <text x="100" y="264" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">活动报名</text>
+        <text x="92" y="246" fill="#29314f" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">网页表单</text>
+        <text x="92" y="264" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">活动报名</text>
       </g>
       <g>
-        <rect x="16" y="292" width="168" height="64" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+        <rect x="16" y="292" width="152" height="64" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
         <rect x="24" y="298" width="32" height="12" rx="2" fill="none" stroke="rgba(41,49,79,0.30)" stroke-width="0.8"/>
         <text x="40" y="307" fill="#565e7e" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">EXT</text>
-        <text x="100" y="326" fill="#29314f" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">遗留系统</text>
-        <text x="100" y="344" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">DBF 导出</text>
+        <text x="92" y="326" fill="#29314f" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">遗留系统</text>
+        <text x="92" y="344" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">DBF 导出</text>
       </g>
 
       <!-- 调度条（集群顶部横贯；下扎触发线为虚线） -->

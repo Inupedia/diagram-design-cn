@@ -1,70 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Imported from Excalidraw — Lead intake</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Excalidraw 导入 · 线索采集与 CRM 入库</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --paper:#f5f5f5; --ink:#2d3142; --muted:#4f5d75; --soft:#5a6580; --accent:#bf4520; }
-    body { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:48px 32px; background:var(--paper); color:var(--ink); font-family:'Geist',system-ui,sans-serif; }
-    .frame { width:100%; max-width:1200px; min-width:0; }
-    .diagram-container { width:100%; overflow-x:auto; }
-    .eyebrow { margin-bottom:8px; color:var(--muted); font:500 8px 'Geist Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
-    h1 { margin-bottom:24px; font:400 28px/1.15 'Instrument Serif',serif; }
-    svg { display:block; width:100%; min-width:900px; }
+    :root {
+      --color-paper:   #ffffff;
+      --color-ink:     #29314f;
+      --color-muted:   #565e7e;
+      --color-soft:    #8f94ab;
+      --color-accent:  #1a4dd9;
+      --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 3rem;
+    }
+
+    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
   </style>
 </head>
 <body>
-  <main class="frame">
-    <p class="eyebrow">Flowchart · Imported from Excalidraw · doc-inline · balanced</p>
-    <h1>Lead capture and CRM intake</h1>
-    <div class="diagram-container">
-    <svg viewBox="0 0 960 600" role="img" aria-labelledby="import-excalidraw-title import-excalidraw-desc" xmlns="http://www.w3.org/2000/svg">
-      <title id="import-excalidraw-title">Lead intake flow</title>
-      <desc id="import-excalidraw-desc">Web form and CSV leads enter an intake API, pass a validity decision, and reach a CRM sync service and the CRM database.</desc>
+  <div class="frame">
+    <p class="eyebrow">流程图 · Excalidraw 导入</p>
+    <h1>线索采集与 CRM 入库</h1>
+
+    <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-import-excalidraw-title example-import-excalidraw-desc">
+      <title id="example-import-excalidraw-title">线索接收流程</title>
+      <desc id="example-import-excalidraw-desc">网页表单与 CSV 导入的线索进入接收 API，经「记录有效？」判断：有效则交给 CRM 同步服务去重后写入 CRM 库，无效则退回接收 API 修正。</desc>
       <defs>
-        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4f5d75"/></marker>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#565e7e"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1a4dd9"/></marker>
       </defs>
-      <rect width="960" height="600" fill="#f5f5f5"/>
 
-      <rect x="40" y="80" width="200" height="376" rx="8" fill="none" stroke="rgba(45,49,66,0.12)"/>
-      <text x="56" y="104" fill="#5a6580" font-size="8" font-family="'Geist Mono',monospace" letter-spacing=".14em">CAPTURE</text>
-      <rect x="288" y="80" width="632" height="376" rx="8" fill="none" stroke="rgba(45,49,66,0.12)"/>
-      <text x="304" y="104" fill="#5a6580" font-size="8" font-family="'Geist Mono',monospace" letter-spacing=".14em">PIPELINE</text>
+      <rect width="100%" height="100%" fill="#ffffff"/>
 
-      <!-- Connectors precede nodes. -->
-      <path d="M208,168 H328" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <path d="M208,296 H264 A8,8 0 0 0 272,288 V200 A8,8 0 0 1 280,192 H328" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <path d="M488,192 H568" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <path d="M696,192 H744 A8,8 0 0 1 752,200 V272" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <path d="M632,256 V336 A8,8 0 0 1 624,344 H488 A8,8 0 0 1 480,336 V232" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
-      <path d="M752,336 V352 A8,8 0 0 1 744,360 H696 A8,8 0 0 0 688,368 V384" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- 分区：源里的两个 frame（先画分区，再画线，最后画盒） -->
+      <rect id="z-capture" x="0" y="0" width="200" height="272" rx="8" fill="none" stroke="rgba(41,49,79,0.10)" stroke-width="1"/>
+      <text x="16" y="24" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.3em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">线索采集</text>
+      <rect id="z-pipeline" x="320" y="0" width="640" height="440" rx="8" fill="none" stroke="rgba(41,49,79,0.10)" stroke-width="1"/>
+      <text x="336" y="24" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.3em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">处理管道</text>
 
-      <rect x="240" y="148" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="268" y="156" fill="#5a6580" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">SUBMIT</text>
-      <rect x="220" y="276" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="248" y="284" fill="#5a6580" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">ROWS</text>
-      <rect x="504" y="172" width="48" height="12" rx="2" fill="#f5f5f5"/><text x="528" y="180" fill="#5a6580" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">CHECK</text>
-      <rect x="708" y="172" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="724" y="180" fill="#5a6580" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">YES</text>
-      <rect x="532" y="324" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="560" y="332" fill="#5a6580" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">NO · FIX</text>
-      <rect x="696" y="340" width="48" height="12" rx="2" fill="#f5f5f5"/><text x="720" y="348" fill="#5a6580" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">WRITE</text>
+      <!-- 连接线（画在盒子下层）；退回修正 = 虚线 4,3 -->
+      <path id="e-web-api" data-source="n-web" data-target="n-api" d="M 180,96 H 360" fill="none" stroke="#565e7e" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path id="e-csv-api" data-source="n-csv" data-target="n-api" d="M 180,224 H 336 Q 344,224 344,216 V 136 Q 344,128 352,128 H 360" fill="none" stroke="#565e7e" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path id="e-api-valid" data-source="n-api" data-target="n-valid" d="M 520,112 H 592" fill="none" stroke="#1a4dd9" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+      <path id="e-valid-sync" data-source="n-valid" data-target="n-sync" d="M 736,112 H 832 Q 840,112 840,128 V 240" fill="none" stroke="#565e7e" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path id="e-valid-api" data-source="n-valid" data-target="n-api" d="M 664,180 V 216 Q 664,224 656,224 H 448 Q 440,224 440,216 V 144" fill="none" stroke="rgba(86,94,126,0.60)" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <path id="e-sync-db" data-source="n-sync" data-target="n-db" d="M 840,304 V 320 Q 840,328 832,328 H 728 Q 720,328 720,336 V 368" fill="none" stroke="#565e7e" stroke-width="1.2" marker-end="url(#arrow)"/>
 
-      <rect x="64" y="140" width="144" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580"/><text x="136" y="172" fill="#2d3142" font-size="12" font-family="'Geist',sans-serif" font-weight="600" text-anchor="middle">Web Form</text>
-      <rect x="64" y="268" width="144" height="56" rx="8" fill="rgba(79,93,117,0.10)" stroke="#5a6580"/><text x="136" y="300" fill="#2d3142" font-size="12" font-family="'Geist',sans-serif" font-weight="600" text-anchor="middle">CSV Import</text>
-      <rect x="328" y="160" width="160" height="64" rx="8" fill="rgba(191,69,32,0.08)" stroke="#bf4520"/><text x="408" y="188" fill="#2d3142" font-size="12" font-family="'Geist',sans-serif" font-weight="600" text-anchor="middle">Intake API</text><text x="408" y="204" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">lead intake</text>
-      <polygon points="632,128 696,192 632,256 568,192" fill="#ffffff" stroke="#2d3142"/><text x="632" y="188" fill="#2d3142" font-size="12" font-family="'Geist',sans-serif" font-weight="600" text-anchor="middle">Valid</text><text x="632" y="204" fill="#2d3142" font-size="12" font-family="'Geist',sans-serif" font-weight="600" text-anchor="middle">record?</text>
-      <rect x="744" y="272" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142"/><text x="824" y="300" fill="#2d3142" font-size="12" font-family="'Geist',sans-serif" font-weight="600" text-anchor="middle">CRM Sync</text><text x="824" y="316" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">dedupe + upsert</text>
-      <rect x="608" y="384" width="160" height="56" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75"/><text x="688" y="408" fill="#2d3142" font-size="12" font-family="'Geist',sans-serif" font-weight="600" text-anchor="middle">CRM DB</text><text x="688" y="424" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">leads</text>
+      <!-- 连接线标签：中文 sans 10px · 500 · 0.12em，白底遮罩骑线 -->
+      <rect x="240" y="88" width="44" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-web-api" x="262" y="100" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">提交</text>
+      <rect x="240" y="216" width="44" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-csv-api" x="262" y="228" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">逐行</text>
+      <rect x="534" y="104" width="44" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-api-valid" x="556" y="116" fill="#1a4dd9" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">校验</text>
+      <rect x="824" y="168" width="32" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-valid-sync" x="840" y="180" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">是</text>
+      <rect x="520" y="216" width="68" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-valid-api" x="554" y="228" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">否 · 修正</text>
+      <rect x="760" y="320" width="40" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-sync-db" x="780" y="332" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">写入</text>
 
-      <line x1="40" y1="504" x2="920" y2="504" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
-      <text x="40" y="528" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" letter-spacing=".14em">LEGEND</text>
-      <rect x="128" y="516" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520"/><text x="152" y="528" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">FOCAL</text>
-      <polygon points="248,516 256,522 248,528 240,522" fill="#ffffff" stroke="#2d3142"/><text x="268" y="528" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">DECISION</text>
-      <rect x="376" y="516" width="16" height="12" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75"/><text x="400" y="528" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">STORE</text>
-      <rect x="472" y="516" width="16" height="12" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580"/><text x="496" y="528" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">INPUT</text>
-      <rect x="568" y="516" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142"/><text x="592" y="528" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">SERVICE</text>
+      <!-- 节点（6 个 = 8 可画 − 2 个框架；便签、logo 图片、手绘笔迹已进保真台账） -->
+      <rect id="n-web" x="20" y="68" width="160" height="56" rx="6" fill="rgba(86,94,126,0.08)" stroke="#8f94ab" stroke-width="1"/>
+      <text x="100" y="101" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">网页表单</text>
+
+      <rect id="n-csv" x="20" y="196" width="160" height="56" rx="6" fill="rgba(86,94,126,0.08)" stroke="#8f94ab" stroke-width="1"/>
+      <text x="100" y="229" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">CSV 导入</text>
+
+      <rect id="n-api" x="360" y="80" width="160" height="64" rx="6" fill="rgba(26,77,217,0.08)" stroke="#1a4dd9" stroke-width="1"/>
+      <text x="440" y="108" fill="#1a4dd9" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">接收 API</text>
+      <text x="440" y="126" fill="#565e7e" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">线索统一入口</text>
+
+      <polygon id="n-valid" points="664,44 736,112 664,180 592,112" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+      <text x="664" y="116" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">记录有效？</text>
+
+      <rect id="n-sync" x="760" y="240" width="160" height="64" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+      <text x="840" y="268" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">CRM 同步</text>
+      <text x="840" y="286" fill="#565e7e" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">去重 · 写回</text>
+
+      <rect id="n-db" x="640" y="368" width="160" height="56" rx="6" fill="rgba(41,49,79,0.05)" stroke="rgba(86,94,126,0.60)" stroke-width="1"/>
+      <text x="720" y="394" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">CRM 库</text>
+      <text x="720" y="410" fill="#565e7e" font-size="9" letter-spacing="0.04em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">leads</text>
+
+      <!-- 图例横条 -->
+      <line x1="0" y1="496" x2="1000" y2="496" stroke="rgba(41,49,79,0.10)" stroke-width="0.8"/>
+      <text x="0" y="514" fill="#565e7e" font-size="10" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">图例</text>
+
+      <rect x="72" y="504" width="16" height="12" rx="2" fill="rgba(26,77,217,0.08)" stroke="#1a4dd9" stroke-width="1"/>
+      <text x="96" y="514" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">焦点</text>
+
+      <polygon points="160,504 168,510 160,516 152,510" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+      <text x="176" y="514" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">判断</text>
+
+      <rect x="232" y="504" width="16" height="12" rx="2" fill="rgba(41,49,79,0.05)" stroke="rgba(86,94,126,0.60)" stroke-width="1"/>
+      <text x="256" y="514" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">存储</text>
+
+      <rect x="312" y="504" width="16" height="12" rx="2" fill="rgba(86,94,126,0.08)" stroke="#8f94ab" stroke-width="1"/>
+      <text x="336" y="514" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">输入</text>
+
+      <rect x="392" y="504" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+      <text x="416" y="514" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">服务</text>
+
+      <line x1="472" y1="510" x2="500" y2="510" stroke="rgba(86,94,126,0.60)" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <text x="508" y="514" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">退回</text>
     </svg>
-    </div>
-  </main>
+  </div>
 </body>
 </html>

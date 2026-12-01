@@ -1,43 +1,43 @@
-# Polar Chart
+# 极坐标图（Polar Chart）
 
-**Best for:** one quantitative series across 4–8 categories whose clockwise order is meaningful.
+**最适合**：**一个**定量序列落在 4–8 个类目上，且类目的**顺时针次序本身有意义**（时辰、星期、月份——绕一圈回得到起点的类目）。
 
-## Input contract
+## 输入契约
 
 ```yaml
-title: "Request demand by UTC window"
-unit: "% of daily peak"
+title: "在线课堂并发负载（分时段）"
+unit: "占日峰值 %"
 scale:
   min: 0
   max: 100
 categories:
-  - { label: "00–03", value: 32 }
-  - { label: "03–06", value: 18 }
+  - { label: "00–03", value: 12 }
+  - { label: "03–06", value: 8 }
   - { label: "06–09", value: 24 }
-  - { label: "09–12", value: 58 }
-  - { label: "12–15", value: 100, focal: true }
-  - { label: "15–18", value: 82 }
-  - { label: "18–21", value: 76 }
-  - { label: "21–24", value: 45 }
+  - { label: "09–12", value: 46 }
+  - { label: "12–15", value: 52 }
+  - { label: "15–18", value: 74 }
+  - { label: "18–21", value: 100, focal: true }
+  - { label: "21–24", value: 88 }
 start_angle: -90
 clockwise: true
-source_note: "Illustrative normalized workload profile"
+source_note: "示意用归一化负载曲线"
 ```
 
-Validation rules:
+校验规则：
 
-1. `scale.min` is exactly `0`; truncated radial scales are invalid.
-2. `scale.max` is finite and greater than `0`.
-3. Every value is finite and satisfies `0 <= value <= scale.max`.
-4. Category labels are unique after trimming and category count is 4–8.
-5. At most one category is focal.
-6. Categories retain input order; sorting by value would destroy circular meaning.
+1. `scale.min` 恰为 `0`；截断的径向刻度无效。
+2. `scale.max` 为有限值且大于 `0`。
+3. 每个值都是有限值，且满足 `0 <= value <= scale.max`。
+4. 类目标签去空白后唯一，数量 4–8。
+5. 焦点类目至多一个。
+6. 类目保持输入次序；按值排序会毁掉环形含义。
 
-Missing values are out of scope for the first version. The agent must stop and ask whether to omit the category or supply a value; it must not coerce missing data to zero.
+缺值不在第一版范围内。Agent 必须停下来问用户是删掉该类目还是补值；不得把缺值强制当成 0。
 
-## Quantitative encoding
+## 量化编码
 
-For category `i` of `N`, value `v`, center `(cx, cy)`, and outer radius `R`:
+类目 `i`（共 `N` 个）、值 `v`、圆心 `(cx, cy)`、外半径 `R`：
 
 ```text
 theta_i = start_angle + clockwise_sign * 2π * i / N
@@ -46,91 +46,92 @@ x_i = cx + radius_i * cos(theta_i)
 y_i = cy + radius_i * sin(theta_i)
 ```
 
-Angles are expressed in radians for calculation; `start_angle` is supplied in degrees and defaults to `-90`, placing the first category at twelve o'clock. `clockwise_sign` is `+1` for the default clockwise order and `-1` otherwise.
+计算时角度用弧度；`start_angle` 以度给出，默认 `-90`，即第一个类目在 12 点方向。`clockwise_sign` 默认顺时针为 `+1`，否则为 `-1`。
 
-The value ray is the line segment from `(cx, cy)` to `(x_i, y_i)`. Its visible length is exactly proportional to `v`. Endpoint circles have constant radius and encode no additional quantity. No filled sector may sit behind or beneath a value ray, because its area would compete with the declared radius encoding.
+数值射线是从 `(cx, cy)` 到 `(x_i, y_i)` 的线段，可见长度与 `v` 严格成正比。端点圆半径恒定，不承载额外的量。任何数值射线的背后或下方都不许放填充扇形——它的面积会与声明的半径编码抢话。
 
-The element carrying `data-polar-chart` must be the chart's root `<svg>`. Its descendants are limited to `<g>`, `<line>`, `<circle>`, `<rect>`, `<text>`, `<title>`, and `<desc>`; nested SVGs, paths, polygons, external references, images, and every other element are rejected. Duplicate attributes, mismatched markup, URL-valued SVG references, transforms, CSS loading through `@import`/`url()`, and geometry-affecting CSS are forbidden. Chart elements carry neither `class` nor inline `style`; document styles may not use selectors capable of matching the chart, except the canonical root `svg` layout rule. The only external stylesheet allowed is Google Fonts. Every line carries exactly one of `data-polar-spoke`, `data-polar-ray`, or `data-polar-rule` and uses the role's declared stroke width; spoke and ray geometry is verified within `min(0.75 px, 5% of R)`. The five grid circles carry `data-polar-ring`, use `fill="none"`, a 0.8 px stroke, the chart center, and the 20% through 100% radius intervals exactly once. Every endpoint circle carries `data-polar-marker` and uses the declared 4 px radius, or 5 px for the focal category, with a 1.2 px stroke. The optional full-canvas background is the only rectangle and carries `data-polar-background`. This fail-closed allowlist prevents contributors from bypassing the radius-only encoding with an unannotated or falsely annotated filled shape.
+带 `data-polar-chart` 的元素必须是图表的根 `<svg>`。其后代仅限 `<g>`、`<line>`、`<circle>`、`<rect>`、`<text>`、`<title>`、`<desc>`；嵌套 SVG、path、polygon、外部引用、图片及其他任何元素都会被拒绝。禁止重复属性、标签不匹配、URL 形式的 SVG 引用、transform、通过 `@import` / `url()` 加载 CSS，以及影响几何的 CSS。图表元素既不带 `class` 也不带内联 `style`；文档样式不得使用能匹配到图表的选择器，规范的根 `svg` 布局规则除外。上游唯一允许的外部样式表是 Google Fonts；中文版示例不引用任何远程资源，字体由 `embed_fonts.py` 内嵌。每条 line 恰带 `data-polar-spoke`、`data-polar-ray`、`data-polar-rule` 之一，并使用该角色声明的描边宽度；辐线与射线几何在 `min(0.75 px, R 的 5%)` 容差内校验。五个网格圆带 `data-polar-ring`，`fill="none"`、0.8 px 描边、以图表圆心为心，半径恰好各出现一次 20% 到 100% 的档位。每个端点圆带 `data-polar-marker`，半径为声明的 4 px（焦点类目 5 px），描边 1.2 px。可选的整画布背景是唯一的矩形，带 `data-polar-background`。这份失败即关闭的白名单，防止贡献者用未标注或错误标注的填充形状绕过「只用半径编码」。（上游仓库的 `scripts/verify-polar.py` 按此校验，属开发用工具，不随技能分发。）
 
-### Zero
+### 零值
 
-For `v = 0`, `radius_i = 0`. Render no value ray and no endpoint marker. Keep the faint full-radius category spoke, and render the category's numeric label as `0`. A single scale label at the center also marks the shared zero baseline. Do not add a minimum hub, minimum ray length, displaced marker, or other visible magnitude.
+`v = 0` 时 `radius_i = 0`。不画数值射线，也不画端点标记。保留该类目整半径的淡辐线，数值标签写 `0`。圆心处一枚刻度标签同时标出共享的零基线。不加最小 hub、最短射线、位移的端点或任何其他可见量级。
 
-## Layout conventions
+## 布局惯例
 
-Version 1 supports:
+第一版支持：
 
-- one quantitative series;
-- 4–8 equally spaced categories in a meaningful clockwise order;
-- a shared linear scale with `min = 0` and `max > 0`;
-- five circular grid rings at 20%, 40%, 60%, 80%, and 100%;
-- one optional focal category rendered with the accent token;
-- minimal light, minimal dark, and full-editorial examples;
-- horizontal, upright category labels outside the outer ring;
-- one numeric value label per category.
+- 一个定量序列；
+- 4–8 个等分类目，顺时针次序有意义；
+- 共享线性刻度，`min = 0`、`max > 0`；
+- 五条网格环，位于 20%、40%、60%、80%、100%；
+- 一个可选的焦点类目，用 accent 令牌渲染；
+- 标准版、深色版与讲解版示例；
+- 外环外侧水平、正立的类目标签；
+- 每个类目一个数值标签。
 
-Version 1 excludes:
+第一版不含：
 
-- DISC, personality, competency, and role-profile wheels whose sectors are qualitative;
-- arbitrary point placement within sectors;
-- filled quantitative wedges, gradient bands, or donut hubs;
-- multiple series, negative values, logarithmic scales, unequal sector angles, and more than eight categories;
-- animation or interaction.
+- DISC、性格、胜任力、角色画像轮盘——这些扇区是定性的；
+- 扇区内任意放点；
+- 填充的定量楔形、渐变带或环形 hub；
+- 多序列、负值、对数刻度、不等扇区角，以及超过 8 个类目；
+- 动效或交互。
 
-Use Radar for multiple entities scored across common criteria, Line for more than eight ordered time buckets, and Bar when circular order adds no meaning.
+多个实体按共同标准打分用 [雷达图](type-radar.md)；超过 8 个有序时段用 [折线图](type-line.md)；环形次序不增加含义时用 [柱状图](type-bar.md)。
 
-## Geometry
+## 几何
 
-All three examples use `viewBox="0 0 1000 520"`, center `(500, 230)`, and `R = 160`.
+三个示例都用 `viewBox="0 0 1000 520"`，圆心 `(500, 230)`，`R = 160`。
 
-- Grid rings: `r = 32, 64, 96, 128, 160`.
-- Category spokes: center to `R`, 0.8 px rule stroke, no arrowhead.
-- Non-focal value rays: 2 px muted stroke; endpoint marker radius 4.
-- Focal value ray: 2.4 px accent stroke; endpoint marker radius 5.
-- Ring labels: `0.2 × max` through `1.0 × max` on the first axis only, `arrow-label` role 8 px; the example therefore shows `20, 40, 60, 80, 100`.
-- Category labels: at `R + 28`, `node-name` role 11 px semibold, horizontal and upright.
-- Numeric labels: at `R + 44`, `arrow-label` role 8 px, including the unit in the chart subtitle rather than repeating it eight times.
-- Label anchor: `middle` within 15 degrees of vertical, `start` on the right half, and `end` on the left half.
-- Drawing order: background, rings, spokes, scale labels, non-focal rays, focal ray, endpoint markers, category labels, numeric labels, legend/source note.
+- 网格环：`r = 32, 64, 96, 128, 160`。
+- 类目辐线：圆心到 `R`，0.8 px rule 描边，无箭头。
+- 非焦点数值射线：2 px `muted` 描边；端点标记半径 4。
+- 焦点数值射线：2.4 px accent 描边；端点标记半径 5。
+- 环刻度标签：只在首轴标 `0.2 × max` 到 `1.0 × max`，`arrow-label` 角色（mono 8–9 px）；示例因此显示 `20, 40, 60, 80, 100`。
+- 类目标签：位于 `R + 28`，`node-name` 角色半粗（上游拉丁 11 px，中文 sans 12 px · 600），水平正立。
+- 数值标签：位于 `R + 44`，`arrow-label` 角色（mono 8–9 px）；单位写在图副标题 / 口径注里，不重复八遍。
+- 标签锚点：距竖直 15° 以内用 `middle`，右半用 `start`，左半用 `end`；正水平类目的数值标签可 `dy=16` 挪到类目名下方。
+- 绘制顺序：背景、环、辐线、刻度标签、非焦点射线、焦点射线、端点标记、类目标签、数值标签、图例 / 口径注。
 
-The minimal examples use the full 1000×520 canvas. The full-editorial example places the same chart in the existing editorial frame and adds summary cards without changing chart geometry.
+标准版占满 1000×520 画布。讲解版把同一张图放进现有的讲解框架并加说明卡，不改变图内几何。
 
-## Visual treatment
+## 视觉处理
 
-- One accent category maximum. All other value rays use the muted token.
-- Circular rings and spokes are structural grid marks, never category colors.
-- Endpoint markers are constant-size lollipop heads, not bubbles.
-- Category labels remain horizontal; tangent rotation is intentionally excluded because it lowers scanability and belongs to the rejected qualitative wheel direction.
-- The chart must remain understandable in grayscale: position and numeric labels carry the data; accent only directs attention.
-- The SVG accessible description names the peak category, the scale, and the clockwise category order without narrating geometry.
+- accent 类目至多一个。其余数值射线全用 `muted` 令牌。
+- 环与辐线是结构网格，永远不染类目色。中文示例：内环 `rule @ 0.08`，外环（满刻度边界）与辐线提到 `@ 0.20`。
+- 端点标记是恒定尺寸的棒棒糖头（纸色填充 + 射线同色描边），不是气泡。
+- 类目标签保持水平；刻意不做切向旋转——它降低可扫读性，属于被否掉的定性轮盘方向。
+- 图在灰度下必须仍可读：位置与数值标签承载数据；accent 只负责指路。
+- SVG 无障碍描述写出峰值类目、刻度与顺时针类目次序，不复述几何。
+- 单序列无需图例条：底部一条口径线 + 口径注（含单位与数据口径）即可。
 
-## Complexity budget
+## 复杂度预算
 
-- 4–8 categories.
-- Exactly one quantitative series.
-- At most one focal category.
-- Five grid rings and one numeric value label per category. Numeric labels must be visible through their ancestors: ancestor `display="none"` and zero opacity suppress descendants, while an explicit child `visibility="visible"` can restore inherited hidden visibility.
-- Static output only; split or change type rather than adding interaction or another encoding.
+- 类目 4–8 个。
+- 恰好一个定量序列。
+- 焦点类目至多一个。
+- 五条网格环，每个类目一个数值标签。数值标签必须穿过祖先仍可见：祖先的 `display="none"` 与零透明度会压掉后代，而子元素显式的 `visibility="visible"` 可以恢复继承来的隐藏。
+- 只做静态输出；要加交互或另一种编码就拆图或换类型。
 
-## When not to use
+## 何时不用
 
-- Multiple series → use Radar.
-- Non-cyclic categories → use Bar.
-- More than eight ordered time buckets → use Line.
-- Qualitative profiles, arbitrary sector placement, negative values, or logarithmic scales → choose a truthful non-polar representation.
+- 多序列 → 用雷达图。
+- 非循环类目 → 用柱状图。
+- 超过 8 个有序时段 → 用折线图。
+- 定性画像、扇区内任意放点、负值或对数刻度 → 选一种诚实的非极坐标表达。
 
-## Anti-patterns
+## 反模式
 
-- Donut hubs or any non-zero inner baseline.
-- Filled wedges, sectors, or gradient bands that imply area encodes magnitude.
-- Tangent or rotated category labels.
-- Multiple series on the same polar chart.
-- Truncated scales whose minimum is not zero.
-- Categories sorted by value instead of retaining their meaningful circular order.
-- Treating a missing value as zero.
+- 环形 hub 或任何非零内基线——圆心就是 0。
+- 暗示面积编码量级的填充楔形、扇区或渐变带。
+- 切向或旋转的类目标签。
+- 一张极坐标叠多个序列。
+- 最小值不为零的截断刻度。
+- 按值排序类目，而不是保留有意义的环形次序。
+- 把缺值当成 0。
 
-## Examples
+## 示例
 
-- `assets/example-polar.html` — minimal light.
-- `assets/example-polar-dark.html` — minimal dark with the same dataset and geometry.
-- `assets/example-polar-full.html` — full editorial with three unequal summary cards and unchanged chart geometry.
+- [`assets/example-polar.html`](../assets/example-polar.html) — 标准版：在线课堂分时段并发负载，18–21 点为 100% 峰值（数据同上方输入契约）。
+- [`assets/example-polar-dark.html`](../assets/example-polar-dark.html) — 深色版，同一份数据与几何。
+- [`assets/example-polar-full.html`](../assets/example-polar-full.html) — 讲解版：三张宽度不等的说明卡，图内几何不变。

@@ -1,137 +1,144 @@
-# Treemap
+# 矩形树图（Treemap）
 
-**Best for:** part-of-whole where the *relative sizes are the story* — disk and bundle usage, budget or spend breakdowns, market share, population, time allocation. Use when a single total decomposes into parts and the reader's question is "what dominates, and by how much?"
+**最适合**：部分与整体，且**相对大小就是故事**——磁盘与依赖包占用、预算或支出拆分、市场份额、人口、时间分配。一个总量分解成数块、读者的问题是「谁占大头、大多少」时用。
 
-Not for: ranked lists where exact values matter more than proportion (use a **bar chart**), containment or scope relationships with no quantity (use **nested**), or a hierarchy you need to trace parent-to-child (use a **tree**).
+不用它：排名清单且精确值比占比重要（用**柱状图**）；表达包含 / 作用域但没有数量（用**嵌套图**）；需要逐层追父子路径（用**树形图**）。
 
-## Layout conventions
+## 布局惯例
 
-- **Plot area:** `x` 40 → 956, `y` 40 → 420 inside a `0 0 1000 500` viewBox — the same vertical rhythm as bar, line and scatter, so the legend block sits where a reader of those types already expects it (rule at `y=462`, `LEGEND` at `478`, keys at `488`).
-- **Squarified layout** (Bruls et al., 2000): sort descending, lay each row against the *shorter* side of the remaining rectangle. Aspect ratios stay near 1, which is what makes two areas comparable by eye. Never lay cells out in simple stripes — long thin cells cannot be compared.
-- **Cell count:** 4–8. Past 8, the tail becomes unlabelable slivers — group the tail into a single explicit "Other" cell and name what it contains in the source line.
-- **4px grid:** cell edges snap to the grid like everything else, with a 4px gutter between cells. Snapping and gutters both move area, so check the result — and check it as **relative** error (`(drawn − true) ÷ true`), not percentage points. A 0.1pp slip is nothing on a 59% cell and a quarter of a 0.5% cell; absolute error hides exactly the mistake you need to catch. Keep every cell within a few percent of its true share — the shipped example is within 2.7%, its worst case being the sliver, where the grid cannot do better — and state the encoding in the source line (`AREA = POPULATION`). `scripts/verify-treemap.py` gates this.
-- **Fill:** a rank-ordered `ink` opacity ramp (e.g. `0.16 → 0.04`), so the non-focal order survives greyscale printing and colour-blind readers. One accent cell only — the editorially focal one, not automatically the largest. Note what this does *not* buy you: the focal cell is painted off-ramp, so in greyscale it lands wherever its tint happens to fall, not at its rank. Identify it by the accent stroke, and never let tone carry meaning the area doesn't already carry. `ink` is a role, not a colour: it resolves near-black on light paper and near-white on dark, so one ramp of opacities composites *darker* as it strengthens in the light skin and *lighter* in the dark one. The opacities are identical in both; only their lightness flips.
-- **Stroke:** 1px `ink @ 0.30` hairline on every cell; the focal cell takes a 1.5px `accent` stroke.
-- **Labels sit inside the cell**, top-left, 16px in from the edge: name in the `node-name` role 12–14px 600, value in the `sublabel` role 9px on the next line. Three tiers by cell size:
-  - large — name + value + share (`4.78B · 59% of world`)
-  - medium — name + value
-  - small — a 3-letter mono abbreviation, if one reads honestly
-  - sliver — **no text.** When the cell is at least 12×12px, use a filled `ink` disc, `r=5`, centred in the cell, carrying a paper-coloured `i`, with the cell's name and share spelled out in the legend. Below 12px on either axis, omit the in-cell mark and identify the sliver by position in the legend; a fixed-size disc must never cross the cell boundary. `scripts/verify-treemap.py` checks marker containment. Resist rotating a label to make it fit: a single sideways word among five upright ones reads as a mistake before it reads as data, and its centring is a trap — `text-anchor="middle"` centres along the *baseline*, which a quarter-turn maps to the cell's long axis, leaving nothing centring the cap-height band across the narrow one.
-  - Never shrink a cell to fit its label. The cell size is the data; the label is commentary.
-- **Contrast:** compute the ceiling against the token you actually ship. The 9px value line is `muted`, not `ink`, and `muted` needs a lighter cell than `ink` does: measured against the composited fill, the top of the ramp can go to **0.16 on light paper and 0.14 on dark** before it drops under 4.5:1. (`ink` would tolerate 0.20 — which is exactly the number you will write down if you check the wrong token.) A mid-tone fill — solid accent, or 50% ink — fails against both light and dark text; use the tint-plus-stroke pattern instead. The source line takes `muted` too: `soft` measures 3.48:1 on paper and never reaches AA anywhere on this ramp.
-- **Legend:** the house block (rule, `LEGEND`, keys), naming the focal cell, the direction of the ink ramp, and any cell carrying an info mark. **Name that direction by contrast against the paper — `stronger contrast is larger` — never by lightness.** `darker is larger` is true only on light paper; ship it in the dark variant and the legend states the opposite of what the reader sees, because the ramp's lightness inverts with the skin while its opacity does not. Named by contrast, one sentence serves all three variants and cannot rot apart. `scripts/verify-skin-polarity.py` gates this, checking every directional tone claim against the ramp composited on that file's own paper. HTML comments are not visible legend copy, including comments between text fragments; contradictory or unverifiable visible wording still fails. Explicit `fill-opacity` and `opacity` presentation attributes multiply the fill color's alpha before that comparison; CSS rules and inherited/group opacity are not resolved by this source checker. Ranked cells with zero effective opacity remain in the comparison at paper contrast. The source line rides the same row as `LEGEND`, right-aligned in mono 8px, stating what area encodes plus the dataset and its date. Archived closing tags inside an inline comment cannot truncate the surrounding visible claim.
+- **绘图区**：上游为 `0 0 1000 500` viewBox 内 x 40→956、y 40→420，与柱状图、折线图、散点图同一纵向节奏，图例块落在读者预期的位置（分隔线 y=462、`LEGEND` 478、条目 488）。中文示例按无轴图型铺满容器：格子区 x 0→1000、y 0→380，viewBox `0 0 1000 480`——左缘贴标题线、右缘贴画布边；图例分隔线 = 格子底 380 + 56 = 436，条目基线 454，数据源行右锚 x=1000。
+- **Squarified 布局**（Bruls 等，2000）：降序排列，每行贴剩余矩形的**短边**排。长宽比保持接近 1，两块面积才能用眼睛比。**绝不排成简单条带**——细长条没法比。
+- **格子数**：4–8。超过 8，尾部变成没法标注的细条——把尾部并进一个明确的「其他」格，并在数据源行写明含什么。
+- **4px 网格**：格边像一切元素一样贴网格，格间 4px 泳道。贴格与泳道都会挪面积，所以要核——按**相对误差**核（`(绘制 − 真实) ÷ 真实`），不看百分点。59% 的格差 0.1pp 无所谓，0.5% 的格差 0.1pp 就是四分之一；绝对误差恰好藏起你最需要抓的错。每格控制在真实占比的几个百分点内（示例最差 2.7%，正是那条细格——网格做不到更好），并把编码写进数据源行（`面积 = 存储量`）。上游由 `scripts/verify-treemap.py` 把关。
+- **填充**：按名次排的 `ink` 透明度梯（如 `0.16 → 0.04`；中文版取 style-guide α 梯子的图表特例 `{0.16, 0.13, 0.11, 0.09, 0.07, 0.04}` 整组使用，不单抽、不发明组外档），让非焦点的次序在灰度打印和色弱读者下都活着。accent 格只有一个——编辑上最值得看的那块，不自动等于最大的。注意它**买不到**什么：焦点格被摘出了色梯，灰度下落在哪算哪，不在它的名次上。靠 accent 描边识别它，绝不让色阶承载面积以外的含义。`ink` 是角色不是颜色：浅色纸面上近黑、深色纸面上近白，所以同一组透明度在浅色皮肤里越强越**深**、在深色皮肤里越强越**亮**。两档透明度相同，只是明度翻转。
+- **描边**：每格 1px `ink @ 0.30` 发丝线；焦点格 accent 描边（上游 1.5px，中文示例 1.4px，属焦点描边族）。
+- **标签放格内**，左上角、离边 16px：格名走 `node-name` 角色 12–14px 600（中文 sans，窄格 12px），下一行数值走 `sublabel` 角色 9px。按格大小分档：
+  - 大格——名 + 值 + 占比（`4.78 TB · 59%`）
+  - 中格——名 + 值
+  - 小格——一个诚实的短缩写（拉丁可用 3 字母 mono 缩写）
+  - 细条——**不放字。** 格子至少 12×12px 时，格心放一个实心 `ink` 圆点 `r=5`、内嵌 paper 色 `i`，格名与占比写进图例；任一边不足 12px 就省掉格内标记，靠图例里的位置说明。定尺寸的圆点绝不许越过格边（上游 `verify-treemap.py` 检查标记是否被格子包含）。**不要为塞下标签旋转文字**：五个正字里躺一个侧字，读者先看到失误再看到数据；而且居中是个陷阱——`text-anchor="middle"` 沿**基线**居中，转 90° 后基线映到格子长轴，窄轴方向没有任何东西在居中。
+  - 绝不为标签缩格。格的大小是数据，标签是注解。
+- **对比度**：按实际交付的令牌算天花板。9px 数值行是 `muted` 不是 `ink`，而 `muted` 需要比 `ink` 更浅的格底：对着合成后的填充实测，色梯顶部在浅色纸面到 **0.16**、深色到 **0.14** 就跌破 4.5:1（`ink` 能忍到 0.20——查错令牌恰好会写下这个数）。中间调填充（实心 accent 或 50% ink）对深浅文字都不达标；用「淡染 + 描边」套路。数据源行同样用 `muted`：`soft` 在纸上只有约 3.5:1，在这条色梯上任何位置都到不了 AA。
+- **图例**：标准块（发丝线、`图例` / `LEGEND`、条目），点名焦点格、色梯方向、带信息圆点的格。**色梯方向用「相对纸面的对比度」命名——「对比越强越大」——绝不用明度。**「越深越大」只在浅色纸面成立；放进深色版，图例就会说出与读者所见相反的话，因为色梯的明度随皮肤翻转而透明度不变。用对比度命名，一句话三个变体通用，不会各自腐烂。上游 `scripts/verify-skin-polarity.py` 把关：每条方向性色调描述都对着该文件自己的纸面合成色梯核对。HTML 注释不算可见图例文字（包括夹在文字片段之间的注释），矛盾或无法核验的可见措辞仍判失败。显式的 `fill-opacity` 与 `opacity` 展示属性会先乘进填充色的 alpha 再比较；CSS 规则与继承 / 组透明度不在这个源码检查器的解析范围内。有效透明度为零的名次格按纸面对比度留在比较里。数据源行与 `图例` 同行右对齐（mono 8–9px），写清面积编码的是什么，加数据集与日期。行内注释里存档的闭合标签不能截断周围的可见描述。
 
-Commented-out SVG geometry does not contribute to verified cell area or annotation containment.
+被注释掉的 SVG 几何不计入已核验的格面积，也不计入标注包含检查。
 
-Both matching SVG attribute quote delimiters are supported by the geometry verifier.
+几何校验器支持两种成对的 SVG 属性引号。
 
-Parseable numeric label positions and font sizes must be finite, and font sizes must be positive, so invalid annotations cannot bypass containment comparisons. Unsupported SVG length formats retain the existing conservative skip; they are not certified by this source checker.
+可解析的标签位置与字号必须是有限值，字号必须为正，无效标注不能借此绕过包含比较。不支持的 SVG 长度格式沿用原有的保守跳过，这个源码检查器不为其背书。
 
-### Declaring the share
+### 声明占比
 
-Printed percentages are read as complete signed numbers, including leading decimals and scientific notation; `5.9e1%` means 59%, while `-59%` contradicts a positive share. Non-finite percentage claims are findings.
+印出的百分比按完整的带符号数读取，包括前导小数与科学计数法；`5.9e1%` 即 59%，而 `-59%` 与正占比矛盾。非有限的百分比声明算作发现。
 
-**Every cell carries `data-share` — including cells too small to label.** It is the cell's percentage of the whole, and it is what makes the area checkable:
+**每个格都带 `data-share`——包括小到没法标注的格。** 它是该格占整体的百分比，是让面积可核验的依据：
 
 ```svg
 <rect x="X" y="Y" width="W" height="H" rx="2" data-share="18.29" fill="…" stroke="…"/>
 ```
 
-Without it, a verifier has to infer the intended share from the text inside the cell, which quietly exempts the one cell that has no text — and that is the sliver, the cell the 4px grid distorts most. A shipped treemap once had its smallest cell drawn 50% oversized with every gate green for exactly this reason. `scripts/verify-treemap.py` now fails closed on any cell without it, and cross-checks `data-share` against the percentage the label prints, because a label and the metadata are two statements of one fact.
+没有它，校验器只能从格内文字推断预期占比，这会悄悄豁免那个没有文字的格——偏偏是细条，被 4px 网格扭得最狠的那一格。曾有一张交付的树图最小格画大了 50%，所有检查却全绿，原因正是这个。上游 `scripts/verify-treemap.py` 现在对任何缺 `data-share` 的格失败即关闭，并把 `data-share` 与标签印出的百分比交叉核对——标签与元数据是同一事实的两种陈述。
 
-### Cell element pattern
-
-```svg
-<!-- Opaque paper mask prevents the dot pattern showing through the tint -->
-<rect x="X" y="Y" width="W" height="H" rx="2" fill="{paper}"/>
-<!-- Cell body -->
-<rect x="X" y="Y" width="W" height="H" rx="2" data-share="18.29" fill="{ink @ 0.16}" stroke="{ink @ 0.30}" stroke-width="1"/>
-<text x="X+16" y="Y+28" fill="{ink}" font-size="13" font-weight="600" font-family="{node-name}">NAME</text>
-<text x="X+16" y="Y+46" fill="{muted}" font-size="9" font-family="{sublabel}">VALUE · SHARE</text>
-```
-
-Focal cell: replace the fill with `accent @ 0.16` and the stroke with `accent` at 1.5px.
-
-## Honest-data rule
-
-**Area is the only encoding.** Never clip, floor, or log-scale a cell to make it visible, and never drop a cell because it is small — a treemap claims to show a whole, so an omitted part makes the picture a lie. A part too small to label gets a legend entry and, only when the cell can contain it, an info mark; parts too small to draw get merged into one honest, named "Other". If several cells are invisible at the target size, the data wants a bar chart.
-
-Watch the smallest cell hardest: it is the one that grid snapping and gutters distort most, and the one nobody checks. Beware, too, the rounding you *display*: six values each rounded up can sum past the total you printed underneath them. Either carry enough precision that the parts reconcile, or say plainly in the source line that they don't (`PARTS ROUNDED, MAY NOT SUM`).
-
-## Anti-patterns
-
-- More than 8 cells without an "Other" bucket (unlabelable slivers).
-- A stated total the cells contradict by more than display rounding — or rounding that is never disclosed. Rounded parts that miss the total by a hair are honest once the source line says so; silently printing figures that don't reconcile is not.
-- Stripe layout instead of squarified — defeats area comparison.
-- Rainbow fills: one hue per cell destroys the rank reading and the one-accent rule.
-- Nesting more than two levels deep in a static diagram; a second level needs a heavier border and its own label tier, and a third is unreadable without interaction.
-- 3-D or shadowed cells — area is already the message.
-
-## Variants
-
-- **Marimekko:** the same area encoding on a grid — column width is the category's share, segment height is the series' share within it, so area is the joint share. Full spec below.
-
-### Marimekko
-
-**Best for:** a **two-way part-of-whole** where both splits matter and the reader's question is "which cell of the cross-tab dominates?" — CI minutes by pipeline × runner OS, bundle bytes by package × chunk, spend by team × vendor, incidents by service × severity. The treemap above answers one question (what dominates the whole); a marimekko answers three at once: read across for the category mix, down for the series mix within a category, and by area for the joint share. A stacked bar with equal-width bars shows the within-category mix and throws the category sizes away; a treemap shows the joint sizes and throws the grid away.
-
-Not for: a one-way split (that is the parent treemap, and a marimekko with one series is a bar chart); more than ~5 series or ~8 categories, past which the small cells become unlabelable slivers in *both* directions; series measured in different units, which cannot share one column; or a comparison of the series' totals across categories, which the height encoding deliberately hides — if that is the reading, the data wants a grouped bar.
-
-#### Layout conventions
-
-- **Plot area:** the treemap's — `x` 40 → 956, `y` 40 → 420 inside a `0 0 1000 500` viewBox, legend block at `y=462`/`478`/`488`. Column captions sit under the plot at `y=438`, `sublabel` role 9px, centred on their column. The shipped example spends 900px of column width across five columns with four 4px gutters.
-- **Column width is category share** of the whole, over the sum of column widths. Column edges snap to the 4px grid, so the gutters do; keep the gutter constant — a widened gap reads as a narrower column.
-- **Every column is the full plot height**, and its segments tile it top to bottom with no gaps and no gutters, separated by the hairline stroke alone. **Segment height is the series' share within its column**, so the same height means the same within-category share whatever the column's width. Segment boundaries are data and land on whole pixels, exempt from the 4px grid as the waterfall's bar tops are.
-- **One series order, top to bottom, in every column** — the order of the series' overall totals, largest at the top. A series absent from a category is omitted from that column, never drawn at zero height; the rows do not align across columns and are not meant to, which is why every segment prints its own share.
-- **Column and series budgets:** 3–8 columns, 2–5 series. Widths under ~24px cannot hold a label in either direction and take the treemap's information mark instead.
-- **Labels sit inside the segment**, top-left, 16px in, in the treemap's tiers by height: 56px and above takes the name in the `node-name` role 12px 600 with the amount and within-column share in the `sublabel` role 9px on the next line (`2,140 min · 68%`); 32–55px takes the same pair at 11px/9px on a tighter pitch; below that, the mark or nothing. The focal segment may add what its share is *of* (`83% of mobile`) because that is the one number a reader is most likely to misread as a share of the whole. Never shrink or widen a segment to fit a label.
-- **Column captions** print the column's name and its share of the whole (`web · 31%`), so the width can be read as a number without a ruler.
-- **Hold the 760px canvas on narrow screens.** The SVG keeps `min-width: 760px` so its 9px labels stay readable, and sits inside a local `overflow-x: auto` wrapper (`.diagram-container`) so a phone scrolls the chart, not the page. `scripts/lint-render.py --all` renders every marimekko at 390px and fails on page-level overflow, a shrunken canvas, or a missing local scroller.
-
-#### Colour
-
-The treemap's colour section holds here with one change: the ramp runs **per series, not per cell**. Every segment of one series takes one `ink` opacity — strongest on the series with the largest overall total (`0.16 → 0.10 → 0.05` on light paper, `0.14 → 0.09 → 0.04` on dark) — so a row reads as one thing across the figure and the legend needs one key per series, not a direction word. One accent segment, marked by its `accent` stroke at 1.5px and the accent tint, on the editorially focal cell. Labels stay `ink` (names) and `muted` (amounts) everywhere, and the top of the ramp stays at the treemap's contrast ceiling for the same reason.
-
-#### Honest-data rule
-
-**Width, height and area are three statements of one table, and every one of them is checked.** A column widened to fit its label lies about the category; a segment padded for headroom lies about the series; either lies about the joint share, which is the reading the type exists to give. `scripts/verify-marimekko.py` recomputes all three from the amount every segment declares, as relative error, so the narrow column and the thin segment are held to the same standard as the giants.
-
-- **Never drop a category or a series to tidy the grid.** A marimekko claims to show a whole; a missing column makes every other width a lie, and a missing segment makes every other height in its column one. Merge the tail into a named "Other" column or series instead.
-- **A series absent from a category is omitted, not drawn at zero.** A zero-height rect is a cell that claims to exist; an omitted one is a gap the legend can explain.
-- **Say what the amounts are** in the source line — the unit, the period, the total — and say when they are illustrative. The checker verifies internal consistency only; a figure wrong by the same factor everywhere is self-consistent.
-
-#### Declaring the values
-
-Every segment is one `<rect>` (over its paper mask, as in the parent) carrying the category, the series and the amount. Every visible string is bound to what it describes.
+### 格元素范式
 
 ```svg
-<rect x="580" y="106" width="216" height="314" rx="2" data-column="mobile" data-segment="macOS" data-amount="1980" fill="{accent @ 0.16}" stroke="{accent}" stroke-width="1.5"/>
-<text data-column="mobile" data-segment="macOS" data-role="label" x="596" y="152" fill="{muted}" font-size="9" font-family="{sublabel}">1,980 min · 83% of mobile</text>
-<text data-column="mobile" data-role="caption" x="688" y="438" fill="{muted}" font-size="9" font-family="{sublabel}" text-anchor="middle">mobile · 24%</text>
-<!-- Key: the node-name family at regular weight; swap in the active skin's sans stack -->
-<text data-segment="macOS" data-role="key" x="344" y="497" fill="{muted}" font-size="8.5" font-family="'Geist', sans-serif">macOS</text>
+<!-- 不透明 paper 遮罩，防止底纹透过淡染（中文默认纯白纸面可省） -->
+<rect x="X" y="Y" width="W" height="H" rx="2" fill="#ffffff"/>
+<!-- 格体（浅色档） -->
+<rect x="X" y="Y" width="W" height="H" rx="2" data-share="18.29"
+      fill="rgba(41,49,79,0.16)" stroke="rgba(41,49,79,0.30)" stroke-width="1"/>
+<text x="X+16" y="Y+28" fill="#29314f" font-size="14" font-weight="600"
+      font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">格名</text>
+<text x="X+16" y="Y+46" fill="#565e7e" font-size="9"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">1.52 TB · 18%</text>
 ```
 
-`data-amount` is the basis of every geometric check, and `data-segment` on a `<rect>` is this contract's scope key: the parent binds `data-share` on a `<rect>` and reads only files named for it, slopegraph binds `data-series` on a `<line>`, bump `data-ranks` and ridgeline `data-bins` on a `<path>`, bubble `data-size` and beeswarm `data-value` on a `<circle>`. No two gates read one attribute, so no two gates claim one file. A label prints the segment's amount and its within-column share and nothing else numeric; a caption prints its column's name and share of the whole; a key names its series. `scripts/verify-marimekko.py` covers the shared plot, the constant gutter, the width, height and area shares, the tiling, the series order, the accent count, every binding and the marker fit; `scripts/test-verify-marimekko.py` proves each check in both polarities and pins the scope treaty with the parent and the sibling gates.
+焦点格：填充换 `accent @ 0.15–0.16`，描边换 accent（1.4–1.5px）。数值行含汉字（如「万」）时改用 sans 10px。
 
-**No `transform` on any of it**, by any carrier — the `transform` attribute, an inline `style`, or a `<style>` rule — on a segment, a bound label, or an ancestor `<g>`. The checker reads raw coordinates, and a transform moves the rendered mark away from the number that was verified.
+## 诚实数据规则
 
-#### Anti-patterns
+**面积是唯一编码。** 不裁切、不设下限、不取对数来让格子可见；也不因为格子小就删格——树图声称展示一个整体，少一块图就在撒谎。小到没法标注的部分给图例条目，只有格子装得下时才给信息圆点；小到画不出的部分并成一个诚实的、有名字的「其他」。好几块在目标尺寸下都看不见，说明这份数据想要的是柱状图。
 
-- Equal-width columns — that is a 100% stacked bar, and the category sizes are gone.
-- Columns of different heights, or a gutter between segments — height stops being a share of anything.
-- A series in a different order in one column, or one drawn at zero height where it is absent.
-- One hue per series instead of the ink ramp plus a single accent; a legend that names the ramp by tone instead of by series.
-- A column widened, or a segment padded, to fit its label.
-- A category or series silently dropped from the grid.
-- More than 5 series or 8 categories without an "Other".
-- A stated total the segments contradict by more than display rounding.
+最小格盯最紧：贴格与泳道对它扭得最狠，也最没人核。展示的**舍入**同样要防：六个值各自进位，加起来可能超过你印在下面的总量。要么保留足够精度让各部分对得上账，要么在数据源行直说（`数值经舍入，合计可能有出入`）。
 
-## Examples
+## 反模式
 
-- `assets/example-treemap.html` — minimal light
-- `assets/example-treemap-dark.html` — minimal dark
-- `assets/example-treemap-full.html` — full editorial
-- `assets/example-marimekko.html` — marimekko, minimal light
-- `assets/example-marimekko-dark.html` — marimekko, minimal dark
-- `assets/example-marimekko-full.html` — marimekko, full editorial
+- 超过 8 格没有「其他」桶（细条没法标注）。
+- 各格与声明总量的出入超过展示舍入——或舍入从不交代。舍入后差一点点，只要数据源行说明就是诚实的；悄悄印出对不上账的数字不是。
+- 条带布局而非 squarified——面积对比失效。
+- 彩虹填充：一格一色毁掉名次阅读和唯一焦点规则。
+- 静态图里嵌套超过两层；第二层需要更重的边框和自己的标签档，第三层没有交互就读不了。
+- 3D 或带阴影的格——面积已经是全部信息了。
+
+## 变体
+
+- **马赛克图（Marimekko）**：同一面积编码放到网格上——列宽 = 类目份额，段高 = 系列在列内的份额，因此面积 = 联合份额。完整规格见下。
+
+### 马赛克图（Marimekko）
+
+**最适合**：**双向的部分与整体**——两个拆分都重要、读者的问题是「交叉表里哪一格主导」：流水线分钟按流水线 × 运行器系统、包体积按包 × 分块、支出按团队 × 供应商、事故按服务 × 严重级。上面的树图回答一个问题（谁占整体大头）；马赛克图一次回答三个：横向读类目构成、纵向读列内的系列构成、按面积读联合份额。等宽的百分比堆叠柱保留列内构成但丢掉类目大小；树图保留联合大小但丢掉网格。
+
+不适合：单向拆分（那是树图本身；单系列的马赛克图就是柱状图）；超过约 5 个系列或约 8 个类目（两个方向都变成没法标注的细条）；单位不同的系列（没法共用一列）；比较各类目间的系列总量（高度编码故意隐藏了它——要这个读法，数据想要的是分组柱状图）。
+
+#### 布局惯例
+
+- **绘图区**：同树图。上游为 `0 0 1000 500` 内 x 40→956、y 40→420，图例块 y=462 / 478 / 488，列 caption 在绘图区下方 y=438，`sublabel` 角色 9px，列心居中；上游示例五列共 900px 列宽、四条 4px 泳道。中文示例铺满画布：格子区 x 0→1000、每列全高 y 0→380，列宽预算 984 = 1000 − 4×4px；caption 用 mono 10px、基线 y=402；图例分隔线 y=464，画布高 520。
+- **列宽 = 类目占整体的份额**（相对全部列宽之和）。列边贴 4px 网格，泳道随之贴格；泳道保持恒定——变宽的缝会被读成变窄的列。
+- **每列都是绘图区全高**，段自上而下铺满、无间隙无泳道，只靠发丝描边分隔。**段高 = 系列在本列内的份额**，所以同一高度就是同一列内份额，无论列多宽。段边界是数据，落在整像素上，与瀑布图的柱顶一样豁免 4px 网格（中文示例把段高也贴了 4px 网格，并把最差相对误差写进口径，示例 4.2%）。
+- **全图一个系列次序，每列自上而下相同**——按系列总量降序，最大的在上。某类目里缺席的系列在该列省略，**绝不画零高**；各列的行因此不对齐、也不该对齐，这正是每段都印自己份额的原因。缺席可在该列 caption 点名（`· 无存储段`），语义（未采购、未部署）写进口径或图例。
+- **列与系列预算**：3–8 列，2–5 个系列。宽度不足约 24px 的列两个方向都放不下标签，改用树图的信息圆点（至少 12px 宽），列名与数值进图例。
+- **标签放段内**，左上角离边 16px，按段高沿用树图分档：≥ 56px 写名称（`node-name` 角色 12px 600）+ 下一行数量与列内份额（`sublabel` 角色 9px，如 `2,140 分钟 · 68%`；含「万」「分钟」等汉字时中文版用 sans 10px）；32–55px 同样两项，字号收到 11px / 9–10px、行距更紧；更矮只放圆点或不放。焦点段可补一句它的份额是**谁的**（`占移动端 83%`）——这是读者最容易误读成整体份额的那个数。绝不为标签缩放或加宽段，绝不竖排文字。
+- **列 caption** 印列名与它占整体的份额（`Web · 31%`），宽度不用尺子就能读成数字；中文示例窄列（< 40px）不印 caption，并进图例条目。
+- **窄屏保住 760px 画布。** SVG 保持 `min-width: 760px` 让 9px 标签仍可读，并放进局部 `overflow-x: auto` 容器（`.diagram-container`），手机上滚动的是图不是整页。上游 `scripts/lint-render.py --all` 以 390px 渲染每张马赛克图，出现整页溢出、画布被压缩或缺少局部滚动容器即失败。
+
+#### 颜色
+
+树图的颜色规则在这里仍然成立，只改一处：色梯**按系列、不按格**。同一系列的所有段取同一个 `ink` 透明度——总量最大的系列最强（浅色 `0.16 → 0.10 → 0.05`，深色 `0.14 → 0.09 → 0.04`；中文示例深色版换基、α 不动）——一行读作一个东西，图例一键一系列、不写方向词。accent 段只有一个，落在编辑焦点格上：accent 描边（1.4–1.5px）+ accent 淡染。文字处处是 `ink`（名称）与 `muted`（数量），色梯顶部同样守在树图的对比度天花板上。
+
+#### 诚实数据规则
+
+**宽、高、面积是同一张表的三种陈述，每一种都要核。** 为塞标签加宽一列是在类目上撒谎；为留空垫高一段是在系列上撒谎；任何一个都在联合份额上撒谎，而联合份额正是这个类型存在的理由。上游 `scripts/verify-marimekko.py` 从每段声明的数量重算三者，按相对误差核，窄列与细段与大块同一标准。
+
+- **绝不为整齐删类目或删系列。** 马赛克图声称展示一个整体；少一列，其余每个宽度都是谎言；少一段，该列其余每个高度都是谎言。把尾部并进有名字的「其他」列或系列。
+- **某类目里缺席的系列省略，不画成零。** 零高矩形是一格声称存在的数据；省略是一段图例能解释的空白。
+- **在数据源行说清数量是什么**——单位、周期、总量——示意数据要直说。校验器只核内部一致性；处处错同一倍数的数字是自洽的。
+
+#### 声明数值
+
+每段是一个 `<rect>`（像父类型一样压在 paper 遮罩上），携带类目、系列与数量。每条可见字符串都绑定它所描述的对象。
+
+```svg
+<rect x="580" y="106" width="216" height="314" rx="2" data-column="移动端" data-segment="存储快照" data-amount="1980"
+      fill="rgba(26,77,217,0.15)" stroke="#1a4dd9" stroke-width="1.4"/>
+<text data-column="移动端" data-segment="存储快照" data-role="label" x="596" y="152" fill="#565e7e" font-size="10"
+      font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">1,980 · 占移动端 83%</text>
+<text data-column="移动端" data-role="caption" x="688" y="438" fill="#565e7e" font-size="10" text-anchor="middle"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">移动端 · 24%</text>
+<!-- 图例键：node-name 字族常规字重，换成当前皮肤的 sans 栈 -->
+<text data-segment="存储快照" data-role="key" x="344" y="497" fill="#565e7e" font-size="10"
+      font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">存储快照</text>
+```
+
+`data-amount` 是所有几何检查的依据，而 `<rect>` 上的 `data-segment` 是这份契约的作用域键：父类型在 `<rect>` 上绑定 `data-share`，且只读取以它命名的文件；斜率图在 `<line>` 上绑定 `data-series`，凹凸图在 `<path>` 上绑定 `data-ranks`、山脊图绑定 `data-bins`，气泡图在 `<circle>` 上绑定 `data-size`、蜂群图绑定 `data-value`。没有两个校验门读同一个属性，也就没有两个门争同一个文件。标签只印该段的数量与列内份额，不印其他数字；caption 印列名与整体份额；图例键写系列名。上游 `scripts/verify-marimekko.py` 覆盖共享绘图区、恒定泳道、宽 / 高 / 面积份额、铺满、系列次序、accent 计数、每一处绑定与圆点适配；`scripts/test-verify-marimekko.py` 对每项检查做正反两向验证，并锁定与父类型及兄弟校验门的作用域约定。
+
+**这些元素上一律不用 `transform`**，无论载体——`transform` 属性、内联 `style` 还是 `<style>` 规则——段、绑定的标签与祖先 `<g>` 都不行。校验器读原始坐标，transform 会把渲染出的标记挪离被核验的数字。
+
+#### 反模式
+
+- 等宽列——那是 100% 堆叠柱，类目大小没了。
+- 列高不一，或段间留泳道——高度不再是任何东西的份额。
+- 某一列里系列次序不同，或缺席的系列画成零高。
+- 一个系列一种色相，而不是 ink 色梯 + 唯一 accent；图例用色调而不是系列来命名色梯。
+- 为塞标签加宽一列或垫高一段。
+- 网格里悄悄删掉某个类目或系列。
+- 超过 5 个系列或 8 个类目却没有「其他」。
+- 各段与声明总量的出入超过展示舍入。
+
+## 示例
+
+- [`assets/example-treemap.html`](../assets/example-treemap.html) — 标准版：对象存储占用分布（面积 = 存储量，焦点 = 增长最快的业务线）
+- [`assets/example-treemap-dark.html`](../assets/example-treemap-dark.html) — 深色版（对称换基 α 不动，名次梯随 ink 基换色；信息圆点反转深字）
+- [`assets/example-treemap-full.html`](../assets/example-treemap-full.html) — 讲解版（副题 + 三张说明卡 + 页脚）
+- [`assets/example-marimekko.html`](../assets/example-marimekko.html) — 马赛克图，标准版：季度云账单按产品线 × 资源（宽 = 产品线份额、高 = 列内份额、面积 = 联合份额；焦点 = 移动端未清理的存储快照，占全体 19.8%）
+- [`assets/example-marimekko-dark.html`](../assets/example-marimekko-dark.html) — 马赛克图，深色版
+- [`assets/example-marimekko-full.html`](../assets/example-marimekko-full.html) — 马赛克图，讲解版

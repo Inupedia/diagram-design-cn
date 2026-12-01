@@ -1,75 +1,79 @@
-# Sankey / Flow-Quantity
+# 桑基图 / 流量分配图（Sankey / Flow-Quantity）
 
-**Best for:** showing where a *quantity* goes as it splits and merges across a small number of stages — CI compute budgets, funnel-adjacent volume flows, cost or headcount allocation. This is the one type where band **thickness carries data**; if the reader doesn't need to compare magnitudes, use process or pyramid instead.
+**最适合**：一个**数量**在少量阶段间拆分与汇合的去向——流水线算力预算、漏斗邻接的量流、成本或人力分配。这是唯一一种**带的厚度本身承载数据**的类型；读者不需要比较量大小时，用 [流程](type-process.md) 或 [金字塔 / 漏斗](type-pyramid.md)。
 
-Printed node quantities preserve their complete numeric token, including finite decimal or scientific notation before the unit suffix. A quantity must be positive for a visible node bar; signs and exponents must not be discarded while checking its scale.
-The resulting pixels-per-unit scale and relative comparisons must also be finite; a quantity outside that arithmetic range is rejected rather than certified.
+印出的节点数量保留完整的数字记号，包括单位后缀之前的有限小数或科学计数法。可见节点条对应的数量必须为正；核对比例时不得丢弃符号与指数。
+由此得到的「像素 / 单位」比例与相对比较也必须是有限值；超出这个算术范围的数量会被拒绝，而不是被判为通过（`content_check.py` 按此核对条高与印出数字）。
 
-## Layout conventions
+## 布局惯例
 
-- **Exactly 3 stage columns**, left → right. No more, no less — above 3 stages, split into two linked diagrams.
-- **Nodes are vertical bars**, `width=12`, solid `ink` fill, no stroke. Height is proportional to the quantity passing through, rounded to the nearest 4px so it stays on-grid — the rounding is a rendering step, not a data change; the true value still prints in the quantity sublabel.
-- **Flows are filled ribbons**, not stroked lines: a single closed `<path>` per flow. Top edge is a cubic Bézier from the source node's top-offset to the target node's top-offset; bottom edge is the same curve run in reverse from target-bottom back to source-bottom. **Both** control points sit at the horizontal midpoint between the two columns, each at the y of the end it belongs to: `C midX,y0 midX,y1 targetX,y1`. That is what makes the band leave and arrive **horizontally**, so it plugs into each bar square-on. Putting the second control on the target's x instead (`C midX,y0 targetX,y1 targetX,y1`) collapses it onto the endpoint, the arrival tangent degenerates, and every ribbon meets its bar at a visible slant — it looks like the band is not attached.
-- **No arrowheads, ever.** Direction is implied by the left-to-right column order. This is a deliberate, explicit exemption from SKILL.md §6's orthogonal-elbow-and-arrowhead rule: ribbons are area encodings, not connectors, and a marker on a filled band reads as clutter, not information.
-- **Ribbon fill:** `muted` at `0.18` opacity for ordinary flows. The one editorial focal path (see below) uses `accent` at `0.28` opacity. A focal path may span more than one ribbon segment (e.g. two flows that both feed the same downstream node as halves of one story) — accenting every ribbon that belongs to that single path still counts as **one** focal element, not one per ribbon. Never per-flow rainbow coloring — color is reserved for the one path that deserves attention.
-- **Node ordering minimizes crossings.** Order nodes within each column so that flows converging on (or diverging from) the same node stay in a consistent top-to-bottom sequence across columns. If two ribbons still cross more than once, reorder the nodes — don't let them tangle.
-- **Labels:** node name in the `node-name` role 12px 600, quantity directly under it in the `sublabel` role 9px `muted`. Placement is column-specific: column 1 sits outside the bar, `text-anchor="end"`; column 2 sits in the gutter above its bar, `text-anchor="middle"`, **vertically centred in that gutter** rather than flush to the top, or the cap line grazes the bar above; column 3 sits outside the bar, `text-anchor="start"`.
+- **恰好 3 个阶段列**，左 → 右，不多不少——超 3 列拆成两张连环图。
+- **节点 = 竖条**：宽 12、实色 `ink` 填充、无描边。高 ∝ 通过量，取整到 4px 网格——取整是渲染步骤不是改数据，真实数值仍印在数量子标签里。
+- **流 = 填充带**，不是描边线：每条流一条闭合 `<path>`。上缘是从源节点顶偏移到目标节点顶偏移的三次贝塞尔，下缘是同一条曲线从目标底反向回到源底。**两个控制点都落在两列的中点 x 上**、各在自己那一端的 y：`C midX,y0 midX,y1 targetX,y1`——这样带才能**水平**离开与抵达，与竖条方正对接。第二个控制点放到目标 x 上（`C midX,y0 targetX,y1 targetX,y1`）会把它压塌到端点上，抵达切线退化，每条带都以可见的斜角撞条——像没接上。
+- **永远不画箭头。** 方向由左→右列序隐含。这是对 SKILL.md §6「正交肘线 + 箭头」规则的**显式豁免**：带是面积编码不是连线，填充带上的 marker 读作噪声不是信息。
+- **带填充**：普通流 `muted @ 0.18`。唯一焦点路径用 accent——上游取 `accent @ 0.28`，中文版按 α 梯子取 `accent @ 0.20`（深色版 α 不动）。一条焦点路径可以跨多段带（例如两段流作为同一个故事的两半共同汇入下游同一节点）——同属这条路径的带全部 accent，合算**一处**焦点，不是一带一处。永不逐流彩虹——颜色只留给唯一值得注意的那条路径。
+- **节点排序最小化交叉**：每列内排序，使汇入（或分出）同一节点的流在各列保持一致的上下次序。两条带仍交叉不止一次就重排节点，不许打结。
+- **标签**：节点名走 `node-name` 角色 12px · 600，数量紧贴其下走 `sublabel` 角色 9px `muted`。中文版数量写**纯数字**，单位只在口径注里写一次（9px 汉字低于 10px 下限）。摆位按列：列 1 在条外侧，`text-anchor="end"`；列 2 在条上方的沟槽里，`text-anchor="middle"`，**在沟槽内垂直居中**而不是贴顶，否则大写线擦到上方的条；列 3 在条外侧，`text-anchor="start"`。
 
-  Centring the column-2 label in its gutter is what makes it legible: the gutter is the gap the bands themselves leave between two nodes, so a centred label sits on clean paper and needs no backing at all. Don't reach for a mask rect here — over a filled band it reads as a hole punched in the diagram, and if the label already sits on paper it is solving nothing. If a label genuinely has nowhere clear to sit, the column is over budget: drop a node or split the diagram.
-- **Column headers:** `eyebrow` role 8px, uppercase, tracked, centered above each column — "CI COMPUTE BUDGET / TEST STAGE / OUTCOME" style eyebrows, not full sentences.
-- **Drawing order:** background → column headers → ordinary ribbons → the accent path's ribbon(s) (painted last among ribbons so they read on top) → node bars → node labels → legend.
-- **Legend:** horizontal strip at the bottom per the global rule, viewBox extended ~60–100px to fit it (a Sankey's ribbons need more bottom clearance than a typical diagram because node stacks run tall). Swatches are 16×8 rectangles matching each ribbon treatment, plus an optional italic aside stating the editorial read.
+  列 2 标签居中进沟槽才清楚：沟槽是两节点之间带自己留出的空隙，居中的标签落在干净纸面上，不需要任何衬底。这里别加遮罩矩形——填充带上的遮罩读作图上凿了个洞；标签本就落在纸面上时，遮罩什么也没解决。标签确实无处可放，说明这一列超预算了：删节点或拆图。
+- **列头**：走 `eyebrow` 角色居中于各列上方——中文用 `eyebrow-text`（sans 12px · 500 · 0.3em），「预算 / 测试阶段 / 结果」式短语；拉丁用 mono 8px 大写（`CI COMPUTE BUDGET / TEST STAGE / OUTCOME`），不写整句。
+- **绘制顺序**：背景 → 列头 → 普通带 → 焦点路径的带（在所有带中最后画，压在上面）→ 节点竖条 → 节点标签 → 图例。
+- **图例**：底部横条按通用规格，viewBox 加高约 60–100px 容纳它（桑基的节点堆叠高，带需要比一般图更多的底部净空）。样块是与各带处理一致的 16×8 矩形，可加一条 `callout` 旁注写编辑解读；中文版口径注写单位与「总入 = 总出」口径。
 
-## Scale rule
+## 比例尺规则
 
-Pick **one px-per-unit constant `k`** for the whole diagram and apply it to every node and ribbon thickness — never a different scale per column. Round each resulting thickness to the nearest 4px (grid compliance) and reconcile the rounding at the node level, not the flow level, so a node's outgoing ribbons still sum exactly to its (rounded) height.
+全图选**一个** px/单位常数 `k`，所有节点与带厚共用——绝不每列各一套。每个厚度取整到 4px（网格合规），**在节点层面对账**而不是在流层面：一个节点的出流之和恰等于它（取整后的）条高。
 
-**When you control the numbers, choose ones that land on the grid.** At `k`, a 4px step is `4/k` units; pick quantities that are whole multiples of it and the drawn area is then exactly the printed number. Rounding is the fallback for real data you cannot choose, and it is a real cost: at `k = 0.02` a 4px step is 200 minutes, so a rounded bar can misstate its own label by up to 100. In a chart whose entire premise is that area encodes quantity, a bar that disagrees with the number printed beside it spends credibility to buy grid compliance. Never let the rounding exceed one 4px step, and never round a flow so far that a node's ribbons no longer sum to its bar.
+**数字由你定时，选落在网格上的。** 在 `k` 下一步 4px = `4/k` 单位；数量取其整倍数，画出的面积就正好等于印出的数。取整是真实数据无法挑选时的兜底，而且有真实代价：`k = 0.02` 时一步 4px 是 200 分钟，取整后的条最多可能与自己的标签差 100。在一张整个前提就是「面积编码数量」的图里，条高与旁边的数字对不上，是拿可信度换网格合规。取整永不超过一步 4px，也永不取整到节点的带不再等于它的条高。
 
-**Minimum rendered ribbon thickness: 4px.** Anything that would round to less gets folded into an "other" band rather than drawn as an invisible hairline — a Sankey ribbon the reader can't see isn't communicating anything.
+**带最薄 4px。** 取整后不足的并入「其他」带，而不是画一条看不见的细线——读者看不见的桑基带什么也没说。
 
-### Worked reference (k = 0.02 px/unit, budget = 12,000 CI minutes)
+### 参考算例（k = 0.02 px/分钟，月度预算 12,000 流水线分钟）
 
-| Node | Quantity | Height (px) |
+| 节点 | 数量 | 高（px） |
 |---|---|---|
-| CI minutes (col 1) | 12,000 | 240 |
-| Unit tests | 5,200 | 104 |
-| E2E | 4,000 | 80 |
-| Build | 2,000 | 40 |
-| Lint | 800 | 16 |
-| Passed | 9,400 | 188 |
-| Failed | 1,600 | 32 |
-| Flaked | 1,000 | 20 |
+| 流水线分钟（列 1） | 12,000 | 240 |
+| 单元测试 | 5,200 | 104 |
+| 端到端 | 4,000 | 80 |
+| 构建 | 2,000 | 40 |
+| 静态检查 | 800 | 16 |
+| 通过 | 9,400 | 188 |
+| 失败 | 1,600 | 32 |
+| 抖动重跑 | 1,000 | 20 |
 
-Each column's node heights sum to the same 240px total — that invariant (total-in equals total-out) is what makes the diagram trustworthy at a glance. If your columns don't sum to the same total, the data has a leak or the layout has a bug.
+每列节点高之和同为 240px——**总入 = 总出**这个恒等式让图一眼可信。两列总和不等，是数据漏了或布局有 bug。
 
-## Complexity budget
+## 复杂度预算
 
-| Limit | Rule |
+| 上限 | 规则 |
 |---|---|
-| Max stage columns | 3 |
-| Max nodes | 8 |
-| Max flows (ribbons) | 12 |
-| Max accent elements | 2 (a focal path's ribbons count as one, regardless of how many segments it spans) |
+| 阶段列 | 3 |
+| 节点 | 8 |
+| 流（带） | 12 |
+| accent 元素 | 2（一条焦点路径不论跨几段带，合算一处） |
 
-Over budget → split into two linked Sankeys (e.g. an overview stage-1→stage-2 diagram plus a detail stage-2→stage-3 diagram) rather than cramming a fourth column or a ninth node into one canvas.
+超预算 → 拆成两张连环桑基（如总览 列 1→列 2 + 细节 列 2→列 3），不往一张画布里硬塞第四列或第九个节点。
 
-## Anti-patterns
+## 反模式
 
-- **Ribbons that meet the bar at a slant.** The single most common way to get this type wrong, and it is a control-point mistake, not a layout one: both controls belong on the midpoint x. A band arriving at an angle reads as detached from its node, which undermines the one thing the diagram is asserting — that this quantity flows into that node.
-- **An opaque mask rect behind a column-2 label.** Over a filled band it reads as a hole punched in the diagram, and it erases any bar it overlaps. Centre the label in the gutter instead, where it sits on clean paper and needs nothing behind it.
-- **Column-2 labels flush to the top of their gutter.** Centre them, or the cap line touches the bar above and the label looks like it belongs to the wrong node.
-- **A bar whose height disagrees with the number printed beside it.** See the scale rule: choose grid-friendly quantities when the data is yours to choose.
-- **Ribbons crossing more than once.** Reorder the nodes in the offending column; a Sankey with a tangle in the middle is unreadable.
-- **Ribbons thinner than 4px.** Merge them into an "other" band instead of drawing a sliver no one can see.
-- **Per-flow rainbow coloring.** One `muted` treatment for ordinary flows, one `accent` treatment for the flow that carries the editorial point — never a distinct hue per ribbon.
-- **Using Sankey for a simple funnel.** A single narrowing quantity with no splits or merges is a pyramid/funnel, not a Sankey.
-- **Using Sankey for a plain step sequence.** If nothing splits, merges, or varies in thickness, it's a process diagram — the whole point of Sankey is quantity that branches.
-- **Stacking two flows at the same node-edge offset.** Every flow gets its own offset range within the node's height, in a consistent top-to-bottom order — never two ribbons overlapping at the same attach point.
-- **Percentages or quantities that don't sum to the source total.** Every node's outgoing (or incoming) flows must sum to that node's own height. A Sankey that doesn't balance reads as an error, not a design choice.
+- **带以斜角撞条。** 本类型最常见的错法，是控制点错误不是布局错误：两个控制点都归中点 x。斜着抵达的带读作与节点脱开——动摇这张图唯一的断言：这个量流进了那个节点。
+- **列 2 标签垫不透明遮罩。** 填充带上的遮罩读作凿洞，还会盖掉压到的条。把标签居中进沟槽，落在干净纸面上，背后什么都不需要。
+- **列 2 标签贴沟槽顶。** 居中放，否则大写线碰到上方的条，标签像挂错了节点。
+- **条高与旁边数字对不上。** 见比例尺规则：数据由你定时选网格友好的数。
+- **带交叉不止一次。** 重排出错列的节点；中间打结的桑基没法读。
+- **比 4px 还薄的带。** 并进「其他」带，别画没人看得见的细线。
+- **逐流彩虹。** 普通流一个 `muted` 处理、承载编辑论点的流一个 accent 处理，绝不一带一色。
+- **单一收窄量用桑基。** 不拆不合、只有一个越走越窄的量——那是金字塔 / 漏斗，不是桑基。
+- **纯步骤链用桑基。** 不拆分、不汇合、厚度不变就是流程图——桑基的存在理由是会分叉的数量。
+- **两条流叠在同一节点偏移。** 每条流在节点高内有自己的偏移区间，上下次序一致——绝不两条带共用一个附着点。
+- **百分比 / 数量对不上源总量。** 每个节点的出（入）流之和必须等于它自己的高。不平衡的桑基读作错误，不是设计选择。
 
-## Examples
+## 示例
 
-- `assets/example-sankey.html` — minimal light. A month of CI compute (12,000 minutes) splitting into test/build/lint stages, merging into passed/failed/flaked outcomes; the flaky-rerun path is the one accent flow.
-- `assets/example-sankey-dark.html` — minimal dark, same data.
-- `assets/example-sankey-full.html` — full editorial: container framing + 3 summary cards of varied widths + footer.
+- [`assets/example-sankey.html`](../assets/example-sankey.html) — 标准版：一个月 12,000 流水线分钟拆进单元测试 / 端到端 / 构建 / 静态检查，汇入通过 / 失败 / 抖动重跑；抖动重跑路径是唯一焦点流。
+- [`assets/example-sankey-dark.html`](../assets/example-sankey-dark.html) — 深色版，同一份数据。
+- [`assets/example-sankey-full.html`](../assets/example-sankey-full.html) — 讲解版：容器框架 + 3 张宽度错落的说明卡 + 页脚。
+
+## 中文补充：示例几何
+
+三档同构 `viewBox 0 0 1000 520`：列条 x = 120 / 500 / 880（宽 12），列头基线 y=28，首节点 y=72，节点底 408；图例分隔线 = 408 + 56 = 464、基线 482，画布高 520。控制点 x：列 1→2 用 316，列 2→3 用 696（两列中点）。

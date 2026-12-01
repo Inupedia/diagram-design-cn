@@ -1,146 +1,105 @@
-# Schedule network
+# 进度网络图（Schedule Network）
 
-**Best for:** which precedence chain determines completion, and where the slack is.
-Use activity-on-node boxes when task durations and finish-to-start dependencies
-are supplied. Use [Gantt](type-gantt.md) for dates and calendar overlap, or
-[Dependency graph](type-dependency.md) for undated package/service dependencies
-and cycles. A schedule network's box grid carries computed timings, not fan-in.
+**最适合**：哪条前后依赖链决定了完工时间、时差（slack）在哪里。给出了任务工期和「完成—开始」（finish-to-start）依赖时，用单代号网络（activity-on-node）方框来画。日期与日历上的重叠用[甘特图](type-gantt.md)；不带日期的包 / 服务依赖和环用[依赖图](type-dependency.md)。进度网络图的方框网格承载的是计算出来的时间参数，不是扇入。
 
-## Input and calculation
+## 输入与计算
 
-The initial contract is a connected DAG of 2–8 tasks, at most 12 directed links
-and five precedence ranks. Durations are positive decimals, with at most nine
-integer digits and six fractional digits; one lowercase unit of 1–8 letters is
-explicit. No calendars, resource constraints, deadlines, lag/lead, probabilistic
-PERT estimates or zero-duration milestones. Reject these rather than guessing.
-A task's name has at most 18 ASCII letters/digits/spaces/hyphens; split a dense
-view rather than abbreviate evidence silently.
+初始契约是一个连通的有向无环图（DAG）：2–8 个任务、至多 12 条有向连线、至多五个前后层级（rank）。工期是正的十进制数，整数部分至多九位、小数部分至多六位；必须显式给出一个由 1–8 个小写字母组成的单位（如 `days`）。不支持日历、资源约束、截止日期、搭接 / 提前量（lag/lead）、PERT 概率估算或零工期里程碑——遇到这些就拒绝，不要猜。任务名至多 18 个 ASCII 字母 / 数字 / 空格 / 连字符（中文版的放宽见文末「中文补充」）；视图太密就拆分，不要悄悄缩写证据。
 
-Time starts at zero. For every task:
+时间从零开始。对每个任务：
 
-- `ES = max(predecessors' EF)`, or 0 at a start; `EF = ES + duration`.
-- Project finish is the maximum terminal EF.
-- `LF = min(successors' LS)`, or project finish at an end; `LS = LF − duration`.
-- Total float `TF = LS − ES`. All and only zero-float tasks are critical.
-- An edge is critical only if both endpoints are critical and
-  `EF(source) = ES(target)`. A shortcut between critical tasks is not necessarily
-  a critical edge. Preserve every tied critical branch, not just one path.
+- `ES = max(各紧前任务的 EF)`，起点任务为 0；`EF = ES + 工期`。
+- 项目完工时间是各终点任务 EF 的最大值。
+- `LF = min(各紧后任务的 LS)`，终点任务为项目完工时间；`LS = LF − 工期`。
+- 总时差 `TF = LS − ES`。总时差为零的任务全部是关键任务，且只有它们是。
+- 一条连线是关键连线，当且仅当两端都是关键任务且 `EF(源) = ES(目标)`。两个关键任务之间的捷径不一定是关键连线。保留每一条并列的关键支路，不要只画其中一条。
 
-`scripts/verify-schedule-network.py` recomputes these with exact decimal
-arithmetic. This checks consistency of the supplied graph, not whether durations
-are credible, dependencies complete or a real project feasible.
+其中 ES = 最早开始（earliest start）、EF = 最早完成（earliest finish）、LS = 最晚开始（latest start）、LF = 最晚完成（latest finish）、TF = 总时差（total float）。
 
-## Layout grammar
+`scripts/verify-schedule-network.py` 用精确十进制算术重算这些值。它检查的是所给图的自洽性，而不是工期是否可信、依赖是否齐全或真实项目是否可行。
 
-Use an accessible SVG with `viewBox="0 0 1200 H"`, H between 368 and 1248, using
-the shared static page shell shown by the examples. Tasks of one precedence rank
-share x; rank is the longest predecessor chain, increasing left to right. Rank
-spacing is at least box width plus 40px. Multiple starts/ends are valid.
+## 布局语法
 
-Task and precedence groups must be direct children of the root SVG. Every task
-has one paper rectangle, first in its group: width 192–240px (equal
-across the view), height 176px, `rx="4"`. Text uses explicit house ink and
-`Geist Mono, monospace`. The repeated labelled schedule grid is:
+用无障碍 SVG，`viewBox="0 0 1200 H"`，H 介于 368 与 1248 之间，沿用示例展示的共享静态页面外壳。同一前后层级的任务共用 x；层级是最长紧前链的长度，从左到右递增。层级间距至少为方框宽度加 40px。允许多个起点 / 终点。
 
-| Field | Text | Position relative to task origin | Size |
+任务组和依赖组必须是根 SVG 的直接子元素。每个任务有且只有一个纸色矩形，且是组内第一个元素：宽 192–240px（全图一致）、高 176px、`rx="4"`。文字显式使用 ink 色和等宽字体（上游为 `Geist Mono, monospace`；中文版用 `'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace`，汉字回落到 Noto Sans SC）。每个任务重复同一套带标签的进度网格：
+
+| 字段 | 文字（中文版） | 相对任务原点的位置 | 字号 |
 |---|---|---|---|
-| name | `A: Scope` | 16,24 | 12 |
-| duration | `DUR 2 days` | 16,48 | 12 |
-| es / ef | `ES 0` / `EF 2` | 16,76 / width÷2+8,76 | 12 |
-| ls / lf | `LS 0` / `LF 2` | 16,104 / width÷2+8,104 | 12 |
-| tf | `TF 0` | 16,132 | 12 |
-| status | `CRITICAL` or `FLOAT` | 16,156 | 12 |
+| name | `A：需求评审` | 16,24 | 12 |
+| duration | `工期 2 天` | 16,48 | 12 |
+| es / ef | `最早开始 0` / `最早完成 2` | 16,76 / 宽÷2+8,76 | 12 |
+| ls / lf | `最晚开始 0` / `最晚完成 2` | 16,104 / 宽÷2+8,104 | 12 |
+| tf | `总时差 0` | 16,132 | 12 |
+| status | `关键工序` 或 `非关键工序` | 16,156 | 12 |
 
-Do not add sub-elements to a bound text node. Values must fit the bounded cell;
-no shrinking or rounding to make a claim fit. Critical boxes use 2px ink borders;
-others 1px ink. Critical arrows use 2px ink, others 1px muted. This identifies the
-whole critical set without spending an accent on each task. Keep the normal
-accent budget for page hierarchy; colour is not the sole encoding.
+不要给绑定的文字节点加子元素。数值必须放得进它的格子；不得为了放下而缩小字号或四舍五入。关键任务方框用 2px ink 边框，其余用 1px ink。关键箭头用 2px ink，其余用 1px muted。这样无需给每个任务花一个 accent 就能标出整个关键集合。正常的 accent 预算留给页面层级；颜色不是唯一的编码。
 
-Links attach to the source's right edge and target's left edge, at least 16px
-from corners. Fan ports at least 12px apart. Use explicit absolute M/H/V/L paths,
-with Q for perpendicular 8px rounded elbows, and avoid task interiors. A shaft
-ends 12px before the target. Its open arrowhead has points `(tipX−8,tipY−6)`,
-`(tipX,tipY)`, `(tipX−8,tipY+6)`; the tip lands on the target border. The Schedule network checker
-verifies this geometry locally, including perpendicular departure/arrival, port
-spacing and no border runs, crossings or stacked shafts. The common geometry
-gate remains required for its other layout checks; its marker-based arrow
-scanner does not claim these open-head groups.
+连线从源任务的右边出发、到目标任务的左边，离角至少 16px。同一边的多个端口至少相隔 12px。用显式的绝对 M/H/V/L 路径，拐角用 Q 画 8px 的垂直圆角肘，避开任务内部。箭杆在目标前 12px 结束。开口箭头的三点为 `(tipX−8,tipY−6)`、`(tipX,tipY)`、`(tipX−8,tipY+6)`，箭尖落在目标边框上。进度网络图检查器在本地验证这套几何，包括垂直离开 / 垂直到达、端口间距、不沿边框走线、不交叉、箭杆不叠放。通用几何门仍然要跑，负责其他布局检查；它基于 marker 的箭头扫描不认领这种开口箭头组。
 
-## Machine-readable and printed bindings
+## 机器可读绑定与印出的文字
 
 ```svg
 <svg viewBox="0 0 1200 720" role="img" aria-labelledby="schedule-title schedule-desc"
      data-diagram-type="schedule-network" data-time-unit="days"
-     data-project-duration="9" data-schedule-origin="0">
-  <!-- Resolving title/desc and full-paper backdrop precede the marks. -->
-  <g data-task-id="A" data-task-name="Scope" data-duration="2"
+     data-project-duration="11" data-schedule-origin="0">
+  <!-- 可解析的 title/desc 与整幅纸色背景位于所有标记之前。 -->
+  <g data-task-id="A" data-task-name="需求评审" data-duration="2"
      data-critical="true" data-rank="0" data-diagram-role="task">
-    <!-- One paper rectangle, then eight individually bound text nodes. -->
-    <text data-schedule-field="es" x="64" y="316" fill="#2d3142"
-          font-size="12" font-family="Geist Mono, monospace">ES 0</text>
+    <!-- 一个纸色矩形，然后是八个各自绑定的文字节点。 -->
+    <text data-schedule-field="es" x="64" y="316" fill="#29314f"
+          font-size="12" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">最早开始 0</text>
   </g>
 </svg>
 ```
 
-The fragment illustrates bindings, not a complete valid page. All eight fields
-above are required once per task, with `data-schedule-field` equal to the field
-name. IDs are unique uppercase identifiers of 1–6 letters/digits/hyphens, starting
-with a letter. Each link is a `g` with `data-schedule-link="finish-to-start"`,
-`data-from`, `data-to`, recomputed `data-critical="true|false"` and
-`data-diagram-role="precedence"`, containing exactly the shaft and open head.
+这段片段只说明绑定方式，不是一个完整有效的页面。上表八个字段每个任务各需要一次，`data-schedule-field` 等于字段名。ID 是唯一的大写标识，1–6 个字母 / 数字 / 连字符，以字母开头。每条连线是一个 `g`，带 `data-schedule-link="finish-to-start"`、`data-from`、`data-to`、重算得出的 `data-critical="true|false"` 和 `data-diagram-role="precedence"`，组内恰好是箭杆和开口箭头两条路径。
 
-Three visible root-level text bindings are required:
+根层级需要三条可见的绑定文字：
 
-- `data-schedule-summary="finish"`: `PROJECT FINISH 9 days`.
-- `data-schedule-summary="assumptions"`:
-  `ILLUSTRATIVE SCHEDULE · days · ORIGIN 0 · FINISH-TO-START · ZERO LAG`.
-- `data-schedule-summary="scale"`:
-  `Task widths and spacing are not proportional to time.`
+- `data-schedule-summary="finish"`：`项目总工期 11 天`（上游：`PROJECT FINISH 9 days`）。
+- `data-schedule-summary="assumptions"`：
+  `示意排期 · 单位：天 · 起点 0 · 完成—开始（FS）· 零搭接`（上游：`ILLUSTRATIVE SCHEDULE · days · ORIGIN 0 · FINISH-TO-START · ZERO LAG`）。
+- `data-schedule-summary="scale"`：
+  `任务框的宽度与间距不按时间比例绘制。`（上游：`Task widths and spacing are not proportional to time.`）
 
-The finish summary sits at 48,48 in 16px mono; assumptions at 48,660 and scale
-at 48,688 in 12px mono. Keep all three start-anchored, in explicit house ink,
-clear of every task box and within the viewport. Other unbound SVG text is
-refused. Project finish allows ten integer digits to accommodate sums of
-individual task durations.
+完工摘要放在 48,48，16px 等宽；前提说明放在 48,660、比例说明放在 48,688，均为 12px 等宽。三条都左对齐（start 锚点），显式使用 ink 色，避开所有任务方框并留在视口内。其他未绑定的 SVG 文字一律拒绝。项目完工时间允许十位整数，以容纳各任务工期之和。
 
-Substitute the supplied unit and recomputed finish. Task width and spacing never
-encode elapsed time; there is no time axis. A task's TF is total float, not free
-float. The example's durations are illustrative, not a measured project plan.
+用所给的单位和重算出的完工时间替换上述数值。任务宽度和间距永远不编码经过的时间；图里没有时间轴。任务的 TF 是总时差，不是自由时差。示例的工期是示意数据，不是实测的项目计划。
 
-## Verification boundary
+## 验证边界
 
-Run `python3 scripts/verify-schedule-network.py --all` and
-`python3 scripts/test-verify-schedule-network.py`. The common skin, accessibility,
-render and geometry gates still apply. The new checker only claims Schedule
-network files; sibling visual types retain their own checks.
+运行 `python3 scripts/verify-schedule-network.py --all` 和 `python3 scripts/test-verify-schedule-network.py`。通用的皮肤、无障碍、渲染和几何门仍然适用。新检查器只认领进度网络图文件；同类的其他视觉类型保留各自的检查。
 
-Task border strokes must remain visible, including their effective stroke
-opacity. The Schedule network subset has no standalone `<line>` marks; use
-only the two explicitly typed arrow paths per precedence link. Extra lines
-cannot be used to paint over a summary or task.
+任务边框描边必须保持可见，包括其实际的描边不透明度。进度网络图子集里没有独立的 `<line>` 标记；每条依赖只用两条显式类型的箭头路径。不能用额外的线去覆盖摘要或任务。
 
-The bounded static subset refuses duplicate attributes, SVG CSS/class/inline-style
-overrides, transforms, hidden/faint content, clips, masks, animation, nested SVGs
-and namespace-prefixed tags
-and unsupported scheduling metadata. Use the existing example page shell; this
-is intentionally not a general browser CSS evaluator. Rounded shafts are checked
-independently, then their orthogonal control hulls are used by the unchanged
-shared visibility checker. Displayed text, project finish, critical status and
-named arrow endpoints must match recomputed values. Arbitrary HTML prose outside
-these bound SVG fields and the truth of input estimates are not certified.
+这个有界的静态子集拒绝重复属性、SVG 内的 CSS / class / 内联 style 覆盖、变换、隐藏 / 过淡的内容、裁剪、遮罩、动画、嵌套 SVG、带命名空间前缀的标签，以及不受支持的排期元数据。沿用现有示例的页面外壳；它有意不做通用的浏览器 CSS 求值。圆角箭杆先单独检查，再把它们的正交控制外框交给不变的共享可见性检查器。显示的文字、项目完工时间、关键状态和箭头两端的命名都必须与重算值一致。这些绑定 SVG 字段以外的任意 HTML 文字，以及输入估算本身是否真实，都不在认证范围内。
 
-## Anti-patterns
+上面两个脚本是上游仓库的维护者工具，不随本技能分发；而且它们把英文字面量（`DUR`、`CRITICAL`、`PROJECT FINISH` 等）、ASCII 任务名和上游默认皮肤的色值写死了，不能直接检查中文版示例。安装版用 `python3 <技能目录>/scripts/check.py 图.html` 跑通用质量门，排期数值按下文「中文补充」的方法自行重算核对。
 
-- A generic dependency graph called a critical path without duration/float cells.
-- Correct hidden values next to incorrect visible labels.
-- Treating every edge between critical tasks as critical, or hiding tied paths.
-- Calendar dates derived from elapsed durations without actual calendar rules.
-- A pseudo-time axis, proportional task-box widths or more data than the budget.
-- Confusing total float with free float or a positive-duration task with a milestone.
+## 反模式
 
-## Examples
+- 把一张普通依赖图叫作关键路径图，却没有工期 / 时差格子。
+- 隐藏的数值正确，旁边可见的标签却是错的。
+- 把关键任务之间的每条连线都当成关键连线，或者把并列的关键路径藏掉。
+- 没有真实的日历规则，就从经过的工期推算出日历日期。
+- 伪时间轴、按时间比例的任务框宽度，或超出预算的数据量。
+- 把总时差与自由时差混为一谈，或把有正工期的任务当成里程碑。
 
-- `assets/example-schedule-network.html` — minimal light; finish 9 days, C float 1.
-- `assets/example-schedule-network-dark.html` — the same task graph on dark paper.
-- `assets/example-schedule-network-full.html` — the same graph with reading notes.
+## 示例
+
+- `assets/example-schedule-network.html` —— 精简浅色版；App 版本发布，总工期 11 天，服务端接口（C）总时差 2 天。
+- `assets/example-schedule-network-dark.html` —— 同一张任务图的深色版。
+- `assets/example-schedule-network-full.html` —— 同一张图加读图说明卡片。
+
+---
+
+## 中文补充
+
+- **印出的文字格式。** 中文版的八个字段与三条摘要按上方表格与列表的格式印出，冒号用全角「：」，数字与汉字之间加空格。`data-time-unit` 仍写小写英文单位（`days`、`hours`），可见文字写对应中文（天、小时），两者必须是同一个单位。
+- **任务名。** `data-task-name` 写可见的中文工序名，与 name 字段冒号后的文字逐字一致；上游限 18 个 ASCII 字符，中文版限 **6 个汉字**（12px 下约 72px，加上 `A：` 约 91px）。更长的工序名先改写成动宾短语（「服务端接口开发」→「服务端接口」），仍放不下就拆图，不要换行——每个字段只有一行格子。
+- **格子宽度预算。** 以 240px 方框为例：左栏从 x+16 到 x+120（约 104px），右栏从 x+128 到 x+232（约 104px，右侧留 8px）。`最早开始 10` 在 12px 等宽栈下约 70px，三位数约 77px，都放得下；方框收窄到 192px 时右栏只剩约 80px，三位数会贴边，先量：`python3 <技能目录>/scripts/cjk_metrics.py "最早完成 100" --role mono --size 12 --box 96`。
+- **关键 / 非关键的写法。** status 字段只写「关键工序」或「非关键工序」，具体可推迟几天由 tf 字段给出，不要把时差数值再写进 status。
+- **总时差不是自由时差。** 讲解卡片里描述时差时写「开工最多可推后 N 天而不拖累总工期」，不要写「可以延误 N 天而不影响紧后工序」——后者是自由时差的定义，两者通常只在紧后工序都没有时差时才相等。时间点从 0 起算，`最早开始 2` 指第 2 天结束时，写成「第 2 天开工」会被读成差一天，讲解里直接引用参数名和数值。
+- **自行核对数值。** 落笔前先用一小段脚本做一次前推（ES/EF）和一次逆推（LS/LF），再按 `TF = LS − ES` 和关键连线定义标出 `data-critical`；示例里的数值就是这样生成的。改动任何工期或依赖后，九个数（ES、EF、LS、LF、TF、status、两端的 `data-critical`、完工摘要）全部重算，不要只改一处。
+- **中文场景。** 常见的有装修工序（拆旧 → 水电 / 定制柜下单 → 泥瓦 → 木作 → 安装）、App 版本发布（需求评审 → 客户端 / 服务端并行 → 联调 → 灰度）、展会筹备等。工期写工作日还是自然日要在 assumptions 摘要里说清，图本身不换算日历日期。

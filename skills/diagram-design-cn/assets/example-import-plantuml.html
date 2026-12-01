@@ -1,107 +1,157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Imported from PlantUML — Token refresh</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>PlantUML 导入 · 令牌过期后的刷新与重试</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --paper:#f5f5f5; --ink:#2d3142; --muted:#4f5d75; --soft:#5a6580; --accent:#bf4520; }
-    body { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:48px 32px; background:var(--paper); color:var(--ink); font-family:'Geist',system-ui,sans-serif; }
-    .frame { width:100%; max-width:1200px; min-width:0; }
-    .diagram-container { width:100%; overflow-x:auto; }
-    .eyebrow { margin-bottom:8px; color:var(--muted); font:500 8px 'Geist Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
-    h1 { margin-bottom:24px; font:400 28px/1.15 'Instrument Serif',serif; }
-    svg { display:block; width:100%; min-width:960px; }
+    :root {
+      --color-paper:   #ffffff;
+      --color-ink:     #29314f;
+      --color-muted:   #565e7e;
+      --color-soft:    #8f94ab;
+      --color-accent:  #1a4dd9;
+      --color-link:    #217e7b;
+      --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 3rem;
+    }
+
+    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
   </style>
 </head>
 <body>
-  <main class="frame">
-    <p class="eyebrow">Sequence · Imported from PlantUML · doc-inline · balanced</p>
-    <h1>Token refresh on a bearer call</h1>
-    <div class="diagram-container">
-    <svg viewBox="0 0 960 600" role="img" aria-labelledby="import-plantuml-title import-plantuml-desc" xmlns="http://www.w3.org/2000/svg">
-      <title id="import-plantuml-title">Token refresh on a bearer call</title>
-      <desc id="import-plantuml-desc">Client calls a resource API, then an alt fragment shows either a valid body or a 401 path that refreshes via Auth and retries. A note on the API says to keep the cache cold.</desc>
+  <div class="frame">
+    <p class="eyebrow">时序图 · PlantUML 导入</p>
+    <h1>令牌过期后的刷新与重试</h1>
+
+    <svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-import-plantuml-title example-import-plantuml-desc">
+      <title id="example-import-plantuml-title">令牌刷新时序</title>
+      <desc id="example-import-plantuml-desc">客户端调用资源 API 取订单；alt 片段分两支：令牌过期时 API 返回 401，客户端向认证服务换取新令牌后重试并成功；令牌有效时直接返回订单数据。API 旁的备注提示保持缓存冷启动。</desc>
       <defs>
-        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4f5d75"/></marker>
-        <marker id="arrow-accent" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#bf4520"/></marker>
-        <marker id="arrow-link" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2e5aa8"/></marker>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#565e7e"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#217e7b"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1a4dd9"/></marker>
       </defs>
-      <rect width="960" height="600" fill="#f5f5f5"/>
 
-      <line x1="160" y1="112" x2="160" y2="508" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-      <line x1="480" y1="112" x2="480" y2="508" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-      <line x1="800" y1="112" x2="800" y2="508" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+      <rect width="100%" height="100%" fill="#ffffff"/>
 
-      <rect x="476" y="140" width="8" height="48" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
-      <rect x="796" y="276" width="8" height="48" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
-      <rect x="476" y="348" width="8" height="48" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+      <!-- 生命线（最底层） -->
+      <line x1="160" y1="64" x2="160" y2="500" stroke="rgba(41,49,79,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="500" y1="64" x2="500" y2="500" stroke="rgba(41,49,79,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="840" y1="64" x2="840" y2="500" stroke="rgba(41,49,79,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
 
-      <line x1="160" y1="136" x2="476" y2="136" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-      <line x1="476" y1="172" x2="168" y2="172" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <!-- alt 片段：守卫来自源的 alt / else；源里的「== 令牌过期 ==」分隔线与守卫同义，已并入 -->
+      <rect x="96" y="176" width="808" height="276" rx="4" fill="none" stroke="rgba(41,49,79,0.20)" stroke-width="1"/>
+      <rect x="96" y="176" width="40" height="16" rx="2" fill="#ffffff" stroke="rgba(41,49,79,0.20)" stroke-width="1"/>
+      <text x="116" y="188" fill="#565e7e" font-size="9" letter-spacing="0.08em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">alt</text>
+      <text x="148" y="188" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">[令牌过期]</text>
+      <line x1="96" y1="396" x2="904" y2="396" stroke="rgba(41,49,79,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="108" y="412" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">[else · 令牌有效]</text>
 
-      <rect x="88" y="200" width="784" height="276" rx="4" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)"/>
-      <rect x="88" y="200" width="40" height="16" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.22)"/>
-      <text x="108" y="212" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".12em">ALT</text>
-      <text x="140" y="232" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">[token expired]</text>
+      <!-- 激活条：源里的 activate / deactivate -->
+      <rect x="496" y="104" width="8" height="48" fill="#ffffff" stroke="#565e7e" stroke-width="0.8"/>
+      <rect x="836" y="256" width="8" height="48" fill="#ffffff" stroke="#565e7e" stroke-width="0.8"/>
+      <rect x="496" y="328" width="8" height="48" fill="#ffffff" stroke="#565e7e" stroke-width="0.8"/>
 
-      <line x1="476" y1="252" x2="168" y2="252" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-      <line x1="160" y1="288" x2="796" y2="288" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-      <line x1="796" y1="324" x2="168" y2="324" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-      <line x1="160" y1="360" x2="476" y2="360" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-      <line x1="476" y1="396" x2="168" y2="396" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <!-- 消息：调用 = link 实线，返回 = muted 虚线，重试成功 = accent -->
+      <line id="m1" data-source="p-client" data-target="p-api" x1="160" y1="112" x2="496" y2="112" stroke="#217e7b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <line id="m2" data-source="p-api" data-target="p-client" x1="496" y1="148" x2="164" y2="148" stroke="#565e7e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <line id="m3" data-source="p-api" data-target="p-client" x1="500" y1="228" x2="164" y2="228" stroke="#565e7e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <line id="m4" data-source="p-client" data-target="p-auth" x1="160" y1="264" x2="836" y2="264" stroke="#217e7b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <line id="m5" data-source="p-auth" data-target="p-client" x1="836" y1="300" x2="164" y2="300" stroke="#565e7e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <line id="m6" data-source="p-client" data-target="p-api" x1="160" y1="336" x2="496" y2="336" stroke="#217e7b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <line id="m7" data-source="p-api" data-target="p-client" x1="496" y1="372" x2="164" y2="372" stroke="#1a4dd9" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <line id="m8" data-source="p-api" data-target="p-client" x1="500" y1="432" x2="164" y2="432" stroke="#565e7e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
 
-      <line x1="96" y1="420" x2="864" y2="420" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-      <text x="140" y="440" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">[else · token valid]</text>
-      <line x1="476" y1="456" x2="168" y2="456" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <!-- 消息标签：协议与路径用 mono，含中文的用 sans；白底遮罩 -->
+      <rect x="288" y="94" width="84" height="14" rx="2" fill="#ffffff"/>
+      <text id="t1" x="330" y="105" fill="#217e7b" font-size="10" letter-spacing="0.04em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">GET /orders</text>
+      <rect x="288" y="130" width="84" height="14" rx="2" fill="#ffffff"/>
+      <text id="t2" x="330" y="141" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 订单数据</text>
+      <rect x="308" y="210" width="44" height="14" rx="2" fill="#ffffff"/>
+      <text id="t3" x="330" y="221" fill="#565e7e" font-size="10" letter-spacing="0.04em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">401</text>
+      <rect x="628" y="246" width="84" height="14" rx="2" fill="#ffffff"/>
+      <text id="t4" x="670" y="257" fill="#217e7b" font-size="10" letter-spacing="0.04em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">POST /token</text>
+      <rect x="628" y="282" width="84" height="14" rx="2" fill="#ffffff"/>
+      <text id="t5" x="670" y="293" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 新令牌</text>
+      <rect x="280" y="318" width="100" height="14" rx="2" fill="#ffffff"/>
+      <text id="t6" x="330" y="329" fill="#217e7b" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">GET /orders 重试</text>
+      <rect x="288" y="354" width="84" height="14" rx="2" fill="#ffffff"/>
+      <text id="t7" x="330" y="365" fill="#1a4dd9" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 订单数据</text>
+      <rect x="288" y="414" width="84" height="14" rx="2" fill="#ffffff"/>
+      <text id="t8" x="330" y="425" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 订单数据</text>
 
-      <rect x="496" y="482" width="128" height="18" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.22)"/>
-      <text x="560" y="494" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">keep the cache cold</text>
+      <!-- 备注：note right of api（跟在第 8 条消息后），Creole 已剥成纯文本 -->
+      <rect x="516" y="464" width="120" height="24" rx="2" fill="#ffffff" stroke="rgba(41,49,79,0.20)" stroke-width="1"/>
+      <text x="576" y="480" fill="#565e7e" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">保持缓存冷启动</text>
 
-      <rect x="248" y="120" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="304" y="130" fill="#2e5aa8" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".08em">GET /ORDERS</text>
-      <rect x="264" y="156" width="80" height="12" rx="2" fill="#f5f5f5"/><text x="304" y="166" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".08em">200 · BODY</text>
-      <rect x="276" y="236" width="40" height="12" rx="2" fill="#f5f5f5"/><text x="296" y="246" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".08em">401</text>
-      <rect x="408" y="272" width="96" height="12" rx="2" fill="#f5f5f5"/><text x="456" y="282" fill="#2e5aa8" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".08em">POST /TOKEN</text>
-      <rect x="408" y="308" width="96" height="12" rx="2" fill="#f5f5f5"/><text x="456" y="318" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".08em">200 · ACCESS</text>
-      <rect x="240" y="344" width="128" height="12" rx="2" fill="#f5f5f5"/><text x="304" y="354" fill="#2e5aa8" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".08em">GET /ORDERS · RETRY</text>
-      <rect x="248" y="380" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="304" y="390" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".08em">200 · BODY</text>
-      <rect x="264" y="440" width="80" height="12" rx="2" fill="#f5f5f5"/><text x="304" y="450" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".08em">200 · BODY</text>
+      <!-- 参与者头（最上层） -->
+      <rect id="p-client" x="80" y="8" width="160" height="56" rx="6" fill="rgba(86,94,126,0.08)" stroke="#8f94ab" stroke-width="1"/>
+      <text x="160" y="32" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">客户端</text>
+      <text x="160" y="50" fill="#565e7e" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">单页应用 · SDK</text>
 
-      <rect x="88" y="48" width="144" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580"/>
-      <rect x="96" y="56" width="32" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)"/>
-      <text x="112" y="65" fill="#5a6580" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".08em">APP</text>
-      <text x="160" y="80" fill="#2d3142" font-size="12" font-family="'Geist',sans-serif" font-weight="600" text-anchor="middle">Client</text>
-      <text x="160" y="94" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">SPA · SDK</text>
+      <rect id="p-api" x="420" y="8" width="160" height="56" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+      <text x="500" y="32" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">资源 API</text>
+      <text x="500" y="50" fill="#565e7e" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Bearer 令牌校验</text>
 
-      <rect x="408" y="48" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142"/>
-      <rect x="416" y="56" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.30)"/>
-      <text x="432" y="65" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".08em">API</text>
-      <text x="480" y="80" fill="#2d3142" font-size="12" font-family="'Geist',sans-serif" font-weight="600" text-anchor="middle">Resource API</text>
-      <text x="480" y="94" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">Bearer gate</text>
+      <rect id="p-auth" x="760" y="8" width="160" height="56" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+      <text x="840" y="32" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">认证服务</text>
+      <text x="840" y="50" fill="#565e7e" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">签发 · 刷新令牌</text>
 
-      <rect x="728" y="48" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142"/>
-      <rect x="736" y="56" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.30)"/>
-      <text x="754" y="65" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing=".08em">AUTH</text>
-      <text x="800" y="80" fill="#2d3142" font-size="12" font-family="'Geist',sans-serif" font-weight="600" text-anchor="middle">Auth Service</text>
-      <text x="800" y="94" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">token · refresh</text>
+      <!-- 图例横条 -->
+      <line x1="0" y1="520" x2="1000" y2="520" stroke="rgba(41,49,79,0.10)" stroke-width="0.8"/>
+      <text x="0" y="544" fill="#565e7e" font-size="10" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">图例</text>
 
-      <line x1="56" y1="520" x2="904" y2="520" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
-      <text x="56" y="540" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" letter-spacing=".14em">LEGEND</text>
-      <rect x="128" y="548" width="28" height="16" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)"/>
-      <text x="142" y="559" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle">ALT</text>
-      <text x="164" y="560" fill="#4f5d75" font-size="8" font-family="'Geist',sans-serif">Fragment</text>
-      <rect x="248" y="552" width="4" height="16" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
-      <text x="260" y="564" fill="#4f5d75" font-size="8" font-family="'Geist',sans-serif">Activation</text>
-      <line x1="360" y1="560" x2="388" y2="560" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-      <text x="396" y="564" fill="#4f5d75" font-size="8" font-family="'Geist',sans-serif">HTTP call</text>
-      <line x1="492" y1="560" x2="520" y2="560" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-      <text x="528" y="564" fill="#4f5d75" font-size="8" font-family="'Geist',sans-serif">Return</text>
-      <line x1="608" y1="560" x2="636" y2="560" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
-      <text x="644" y="564" fill="#4f5d75" font-size="8" font-family="'Geist',sans-serif">Retry success</text>
+      <rect x="72" y="532" width="28" height="16" rx="2" fill="none" stroke="rgba(41,49,79,0.20)" stroke-width="1"/>
+      <text x="86" y="543" fill="#565e7e" font-size="8" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">alt</text>
+      <text x="108" y="544" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">片段</text>
+
+      <rect x="164" y="532" width="8" height="16" fill="#ffffff" stroke="#565e7e" stroke-width="0.8"/>
+      <text x="180" y="544" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">激活</text>
+
+      <line x1="236" y1="540" x2="264" y2="540" stroke="#217e7b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <text x="272" y="544" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">HTTP 调用</text>
+
+      <line x1="348" y1="540" x2="376" y2="540" stroke="#565e7e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <text x="384" y="544" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">返回</text>
+
+      <line x1="436" y1="540" x2="464" y2="540" stroke="#1a4dd9" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <text x="472" y="544" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">重试成功</text>
     </svg>
-    </div>
-  </main>
+  </div>
 </body>
 </html>

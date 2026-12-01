@@ -1,96 +1,96 @@
-# Architecture delta
+# 架构变更对比（Architecture delta）
 
-**Best for:** explaining a system migration, service extraction, infrastructure redesign, or integration change through two synchronized topology snapshots. Show which components and relationships survive, appear, disappear, change their properties, move, or reconnect.
+**最适合**：用两张同步的拓扑快照讲清一次系统迁移、服务拆分、基础设施重构或集成变更。展示哪些组件和关系保留、新增、消失、属性变化、移位或改接。
 
-**Not this type:**
+**不是这个类型：**
 
-- One system snapshot → **Architecture** (`type-architecture.md`).
-- Attribute-only differences without a topology story → a **comparison table**. Two versions of a configuration do not need two node maps.
-- Requests over time → **Sequence** (`type-sequence.md`); deployment phases → **Timeline** (`type-timeline.md`). A delta has exactly two states and does not establish migration order, downtime, or causality.
-- Host/container placement in one environment → **Deployment** (`type-deployment.md`).
+- 只有一张系统快照 → **架构图**（`type-architecture.md`）。
+- 只有属性差异、没有拓扑故事 → **对比表格**。配置的两个版本不需要画两张节点图。
+- 随时间发生的请求 → **时序图**（`type-sequence.md`）；部署阶段 → **时间线**（`type-timeline.md`）。变更对比只有两个状态，不表达迁移顺序、停机时间或因果。
+- 单一环境中的主机 / 容器摆放 → **部署图**（`type-deployment.md`）。
 
-## Layout conventions
+## 布局约定
 
-- **Three panels, one reading order: Before · Changes · After.** Both topology panels use the same width, height, and internal grid pitch. The center panel is a short change ledger, not a third topology. Name the two snapshots with meaningful versions or dates.
-- **Keep the mental map stable.** Start by copying the Before coordinates into After. Move a retained component only when its movement is part of the story and receives a `MOVED` entry. Do not independently run a layout algorithm on each panel.
-- **Panel positions are not component positions.** Put each snapshot in one SVG `<g transform="translate(x y)">`; write component bounds and relationship paths in local coordinates. The Before and After origins share one y-coordinate, with the ledger occupying the horizontal gap.
-- **Shared grid:** use a 4px pitch by default. Every component's local x, y, width, and height is a multiple of that pitch. The shipped example uses two `336 480 4` grids; scale the overall SVG responsively without changing their local geometry.
-- **Budget:** at most **8 unique components**, **10 unique relationships**, and **8 ledger entries** across the complete comparison. A retained ID counts once, not once per snapshot. A component that is both changed and moved consumes two ledger entries. Split larger migrations into named subsystems or phases; never drop edges to fit.
-- **Connectors:** use Architecture's rounded orthogonal routing and port rules. In this type, even straight connectors are `<path>` elements so relationship identity and endpoints have one grammar. Draw paths before components. A stable relationship may take a different route to meet a moved component without becoming `REWIRED`.
-- **Nodes:** print the same stable ID in both states along with the human-readable name. Treat names, responsibilities, implementation versions, and protocols as semantic attributes; identities survive a rename when the underlying object survives.
-- **Ledger:** one brief entry per `(object ID, change)` pair. Begin with the uppercase change word, name the object, and state the actual difference. Do not describe unchanged objects in the ledger. Keep a readable text measure, with wrapped `<tspan>` lines when needed.
-- **Responsive presentation:** preserve the three-panel comparison on small screens with an accessible horizontal scroll region and a visible scroll hint. Do not compress labels until they become illegible or stack snapshots into independently scaled pictures. Print and export keep the whole comparison.
+- **三栏，一种阅读顺序：改造前 · 变更 · 改造后。** 两个拓扑栏宽、高和内部网格间距相同。中栏是简短的变更台账，不是第三张拓扑。两张快照用有意义的版本号或日期命名。
+- **保持心智地图稳定。** 先把「改造前」的坐标原样复制到「改造后」。只有当移动本身是故事的一部分、并且有一条 `MOVED` 台账时，才移动保留的组件。不要对每一栏各自跑一遍布局算法。
+- **栏位置不是组件位置。** 每张快照放在一个 SVG `<g transform="translate(x y)">` 里；组件边界和关系路径写局部坐标。前后两栏原点共用同一个 y 坐标，台账占据中间的水平间隙。
+- **共享网格**：默认 4px 间距。每个组件的局部 x、y、width、height 都是间距的整数倍。随附示例用两个 `336 480 4` 网格；整张 SVG 响应式缩放，不改变内部的局部几何。
+- **预算**：整个对比中最多 **8 个唯一组件**、**10 条唯一关系**、**8 条台账**。保留的 ID 只计一次，不是每张快照各计一次。既变更又移位的组件占两条台账。更大的迁移按具名子系统或阶段拆开；绝不为塞下而删边。
+- **连线**：沿用架构图的圆角正交路由和端口规则。在本类型中，即使是直线连接也写成 `<path>`，让关系身份和端点只有一种语法。先画路径再画组件。稳定的关系为了接上移位的组件可以换条路线，但不因此变成 `REWIRED`。
+- **节点**：两种状态都印出同一个稳定 ID，再加人类可读的名称。名称、职责、实现版本、协议都是语义属性；只要底层对象仍在，改名不改变身份。
+- **台账**：每个 `(对象 ID, 变更)` 对一条简短条目。以大写变更词开头，点名对象，说清实际差异。不在台账里描述未变的对象。保持易读的行宽，需要时用 `<tspan>` 换行。
+- **响应式呈现**：小屏上保留三栏对比，用可访问的横向滚动区域并给出可见的滚动提示。不要把标签压到读不清，也不要把快照堆叠成各自缩放的图片。打印和导出保留完整对比。
 
-## Change vocabulary and redundant encoding
+## 变更词汇与冗余编码
 
-Color is secondary. Every change is readable from text plus a shape or line treatment; unchanged objects remain quiet context. Use the existing skin tokens and reserve the accent for the editorial focus, rather than assigning five status colors.
+颜色是次要的。每种变更都能从文字加形状或线型读出；未变对象保持安静，作为语境。使用现有皮肤令牌，accent 焦点色留给编辑焦点，不要给五种状态各配一种颜色。
 
-| State | Meaning | Non-color treatment |
+| 状态 | 含义 | 非颜色处理 |
 |---|---|---|
-| `unchanged` | Same identity, semantics, position, and endpoints | Plain solid outline; no ledger entry |
-| `added` / **ADDED** | Present only in After | `+` badge or plus-shaped marker; solid outline |
-| `removed` / **REMOVED** | Present only in Before | `−` badge and dashed outline/path |
-| `changed` / **CHANGED** | Retained object whose semantic signature differs | `Δ` badge or inset rule, plus an explicit old → new ledger description |
-| `moved` / **MOVED** | Retained component whose local x or y differs | Direction/position marker and a ledger entry naming the relocation |
-| `rewired` / **REWIRED** | Retained relationship whose ordered source/target IDs differ | Distinct dash treatment or endpoint marker, with old → new endpoints written in the ledger |
+| `unchanged` | 身份、语义、位置、端点都相同 | 普通实线轮廓；无台账条目 |
+| `added` / **ADDED** | 只出现在「改造后」 | `+` 角标或加号形标记；实线轮廓 |
+| `removed` / **REMOVED** | 只出现在「改造前」 | `−` 角标，虚线轮廓 / 路径 |
+| `changed` / **CHANGED** | 保留对象，语义签名不同 | `Δ` 角标或内嵌细框，加一条明确的「旧 → 新」台账描述 |
+| `moved` / **MOVED** | 保留组件，局部 x 或 y 不同 | 方向 / 位置标记，加一条写明位移的台账 |
+| `rewired` / **REWIRED** | 保留关系，有序的源 / 目标 ID 不同 | 独特的虚线样式或端点标记，台账写出「旧 → 新」端点 |
 
-Do not use a missing After node to stand for a removal without a `REMOVED` entry. Do not substitute an `ADDED` edge for a `REWIRED` edge just to avoid explaining endpoint identity. A replacement component gets a new stable ID and separate removal/addition entries; its location alone cannot establish continuity.
+不要只让「改造后」少一个节点来表示移除而不写 `REMOVED` 条目。不要为了躲开解释端点身份，用一条 `ADDED` 边替代 `REWIRED` 边。替换上来的组件拿新的稳定 ID，分别写移除和新增条目；单凭位置相同不能证明连续性。
 
-## Public HTML metadata contract
+## 公开 HTML 元数据契约
 
-This is the authoring and validation surface, not a serialization inferred from visible labels. All attributes below are required where applicable; empty, boolean, duplicate, or malformed declarations are findings. IDs are case-sensitive and match `[A-Za-z][A-Za-z0-9_.:-]*`; they contain no whitespace.
+这是编写与校验的接口，不是从可见标签推断出来的序列化。下列属性在适用处都是必需的；空值、布尔值、重复或格式错误的声明都算问题。ID 区分大小写，匹配 `[A-Za-z][A-Za-z0-9_.:-]*`，不含空白。
 
-### Diagram and snapshots
+### 图与快照
 
-The file has exactly one `<svg data-diagram="architecture-delta">`. Keep the standard accessible SVG title/description contract. Two direct child `<g>` elements declare `data-snapshot="before"` and `data-snapshot="after"`. Each has:
+文件里恰好有一个 `<svg data-diagram="architecture-delta">`。保留标准的可访问 SVG title / description 契约。两个直接子 `<g>` 分别声明 `data-snapshot="before"` 和 `data-snapshot="after"`。每个都有：
 
-- `data-grid="<width> <height> <pitch>"`: the same three positive finite numbers in both panels. Width and height are multiples of pitch.
-- `transform="translate(<x> <y>)"`: exactly one finite two-number translation, solely for the panel origin. Comma-separated translations are also accepted.
+- `data-grid="<宽> <高> <间距>"`：两栏相同的三个正有限数。宽和高是间距的整数倍。
+- `transform="translate(<x> <y>)"`：恰好一个有限的双数平移，只用于栏原点。逗号分隔的写法也接受。
 
-Snapshot membership is inherited from the enclosing group. An object cannot be outside both snapshots, in nested snapshots, or nested inside another object. Other geometry transforms, nested SVG viewports, SVG animation, `<use>`, and foreign objects are outside this static grammar. Do not put objects or ledger entries in `<defs>`, `<symbol>`, templates, or other nonrendering containers.
+快照归属从外层分组继承。对象不能位于两张快照之外、嵌套快照之中，或嵌套在另一个对象里。其他几何变换、嵌套 SVG 视口、SVG 动画、`<use>`、foreignObject 都不属于这套静态语法。不要把对象或台账条目放进 `<defs>`、`<symbol>`、模板或其他不渲染的容器。
 
-### Components
+### 组件
 
-Each component is a `<g>` declaring:
+每个组件是一个 `<g>`，声明：
 
-| Attribute | Contract |
+| 属性 | 约定 |
 |---|---|
-| `data-kind="component"` | Identifies a component group |
-| `data-object-id` | Stable object identity, unique within each snapshot |
-| `data-status` | One lowercase state or the space-separated combination `changed moved` |
-| `data-signature` | Nonempty semantic signature; see the signature rules below |
+| `data-kind="component"` | 标识组件分组 |
+| `data-object-id` | 稳定的对象身份，在每张快照内唯一 |
+| `data-status` | 一个小写状态，或空格分隔的组合 `changed moved` |
+| `data-signature` | 非空的语义签名；见下文签名规则 |
 
-The group contains exactly one **direct** `<rect data-role="bounds">` with explicit finite numeric `x`, `y`, `width`, and `height`. Position is nonnegative, size is positive, and the rectangle stays inside its local grid. All four values align with grid pitch. These are the actual drawn node bounds, not a hidden proxy rectangle.
+分组内恰好有一个**直接子元素** `<rect data-role="bounds">`，带显式有限数值的 `x`、`y`、`width`、`height`。位置非负、尺寸为正，矩形不越出局部网格。四个值都对齐网格间距。这就是实际画出来的节点边界，不是隐藏的代理矩形。
 
-### Relationships
+### 关系
 
-Each relationship is a `<path>` with `data-kind="relationship"`, `data-object-id`, `data-status`, `data-signature`, and `data-from` / `data-to`. Its stable ID is separate from component IDs. Both endpoints resolve to component IDs in the **same snapshot**. Endpoint order is directional: swapping source and target is a rewire.
+每条关系是一个 `<path>`，带 `data-kind="relationship"`、`data-object-id`、`data-status`、`data-signature`，以及 `data-from` / `data-to`。它的稳定 ID 与组件 ID 分开。两个端点都解析为**同一快照**中的组件 ID。端点顺序有方向：交换源和目标就是改接。
 
-Every path inside a snapshot and outside a component is a relationship and must carry the complete metadata. Decorative paths belong inside their component, or outside the snapshot for panel rules and ledger separators. Deleting all metadata from a connector must not make it disappear from validation.
+快照内、组件外的每条路径都是关系，必须带完整元数据。装饰性路径放进所属组件内部，或放到快照之外（栏分隔线、台账分隔线）。删掉连线的全部元数据不能让它从校验中消失。
 
-Relationship statuses are `unchanged`, `added`, `removed`, `changed`, `rewired`, or the combination `changed rewired`. `moved` applies to components only; `rewired` applies to relationships only. `unchanged`, `added`, and `removed` cannot be combined with any other token.
+关系状态取 `unchanged`、`added`、`removed`、`changed`、`rewired`，或组合 `changed rewired`。`moved` 只用于组件；`rewired` 只用于关系。`unchanged`、`added`、`removed` 不能与任何其他词组合。
 
-The `d` attribute is one absolute `M` followed by absolute `L`, `H`, `V`, `Q`, or `C` segments. Implicit repeated coordinate groups are accepted. Relative commands, additional subpaths, closed paths, arcs, missing coordinates, and non-finite coordinates fail closed. Use orthogonal lines and quadratic corners for the standard layout; cubic segments are available for a small crossing bridge. Endpoints and control points remain inside the local grid. The path's start meets the source rectangle's perimeter and its end meets the target's perimeter, within 2px for stroke/arrow-cap rounding.
+`d` 属性是一个绝对 `M`，后接绝对 `L`、`H`、`V`、`Q` 或 `C` 段。接受隐式重复的坐标组。相对命令、额外子路径、闭合路径、弧、缺失坐标、非有限坐标一律判失败。标准布局用正交直线和二次贝塞尔弯角；三次段可用于小的交叉跳线。端点和控制点留在局部网格内。路径起点落在源矩形的边上、终点落在目标矩形的边上，考虑描边 / 箭头帽的取整，误差 2px 以内。
 
-### Status and signature rules
+### 状态与签名规则
 
-- An ID present only in Before is exactly `removed`; an ID present only in After is exactly `added`.
-- A retained ID keeps its kind and the same status set in both snapshots. Never recycle a component ID for a relationship or vice versa.
-- A signature differs **if and only if** the retained object is `changed`. Construct it deterministically from the semantic attributes you want to compare, such as `orders-api:v2;mode=enqueue` or `protocol=https;operation=create-order`. Include a changed display name if renaming is part of the story. Preserve attribute order and spelling when values are unchanged.
-- Signatures exclude the object ID, snapshot, status, coordinates, visual styles, and relationship endpoints. These have their own checks. A movement or rewire alone must not change the signature.
-- A retained component's local `(x,y)` differs **if and only if** it is `moved`. A width/height change additionally requires `changed` and a changed signature. A changed signature alone does not require different bounds.
-- A retained relationship's ordered `(data-from,data-to)` pair differs **if and only if** it is `rewired`. Its path may reroute while that pair stays the same, for example when an endpoint component moves.
-- Numeric declarations are finite and have absolute values no larger than 10,000,000; unit suffixes, percentages, and CSS calculations are not coordinate declarations.
+- 只出现在「改造前」的 ID 必须恰好是 `removed`；只出现在「改造后」的 ID 必须恰好是 `added`。
+- 保留的 ID 在两张快照中种类相同、状态集合相同。绝不把组件 ID 回收给关系，反之亦然。
+- 签名不同**当且仅当**保留对象是 `changed`。从你想比较的语义属性确定性地构造签名，例如 `orders-api:v2;mode=enqueue` 或 `protocol=https;operation=create-order`。如果改名是故事的一部分，就把显示名写进签名。值不变时保持属性的顺序和拼写不变。
+- 签名不包含对象 ID、快照、状态、坐标、视觉样式和关系端点，这些各有自己的检查。只移位或只改接不得改变签名。
+- 保留组件的局部 `(x,y)` 不同**当且仅当**它是 `moved`。宽 / 高变化另外要求 `changed` 并改变签名。只有签名变化并不要求边界不同。
+- 保留关系的有序 `(data-from,data-to)` 对不同**当且仅当**它是 `rewired`。端点对不变时路径可以改道，例如端点组件移位时。
+- 数值声明必须是有限数，绝对值不超过 10,000,000；带单位后缀、百分比、CSS 计算式都不算坐标声明。
 
-### Ledger
+### 台账
 
-Each entry is a visible SVG `<text>` outside both snapshots, with `data-change="ADDED|REMOVED|CHANGED|MOVED|REWIRED"` and `data-target="<one object ID>"`. Its rendered text begins with the same uppercase word and continues with an explanation. Descendant `<tspan>` text is included when checking the wording; put the metadata on the outer `<text>` only.
+每条条目是两张快照之外一个可见的 SVG `<text>`，带 `data-change="ADDED|REMOVED|CHANGED|MOVED|REWIRED"` 和 `data-target="<一个对象 ID>"`。渲染出的文字以同一个大写词开头，后面接说明。检查措辞时会包含子孙 `<tspan>` 的文字；元数据只放在外层 `<text>` 上。
 
-The ledger is an exact set of `(target, change)` pairs implied by object statuses. There are no missing entries, duplicate pairs, unknown targets, or entries for unchanged objects. The same target can have two entries only when it declares two changes. Every diagram contains at least one ledger entry, at least one component in each snapshot, and at least one relationship overall.
+台账是由对象状态推出的 `(目标, 变更)` 对的精确集合。不缺条目、不重复、无未知目标、不为未变对象写条目。同一目标只有在声明了两种变更时才可以有两条。每张图至少有一条台账、每张快照至少一个组件、全图至少一条关系。
 
-### Worked metadata pattern
+### 元数据示例
 
-This excerpt shows one changed component; a complete diagram also needs its other components, relationships, and accessible SVG title/description.
+下面的片段展示一个已变更的组件；完整的图还需要其余组件、关系，以及可访问的 SVG title / description。
 
 ```svg
 <svg data-diagram="architecture-delta" viewBox="0 0 1000 400">
@@ -98,46 +98,57 @@ This excerpt shows one changed component; a complete diagram also needs its othe
     <g data-kind="component" data-object-id="orders" data-status="changed"
        data-signature="orders-api:v1;mode=dispatch">
       <rect data-role="bounds" x="80" y="96" width="144" height="64"/>
-      <text x="96" y="120">orders · direct dispatch</text>
+      <text x="96" y="120"
+            font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">订单服务 · 直接派单</text>
     </g>
   </g>
   <g data-snapshot="after" data-grid="320 320 4" transform="translate(656 64)">
     <g data-kind="component" data-object-id="orders" data-status="changed"
        data-signature="orders-api:v2;mode=enqueue">
       <rect data-role="bounds" x="80" y="96" width="144" height="64"/>
-      <text x="96" y="120">orders · enqueue</text>
+      <text x="96" y="120"
+            font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">订单服务 · 入队</text>
     </g>
   </g>
-  <text data-change="CHANGED" data-target="orders" x="376" y="176">
+  <text data-change="CHANGED" data-target="orders" x="376" y="176"
+        font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
     <tspan>CHANGED orders</tspan>
-    <tspan x="376" dy="20">Direct dispatch → enqueue</tspan>
+    <tspan x="376" dy="20">直接派单 → 入队</tspan>
   </text>
 </svg>
 ```
 
-## Verification and its boundaries
+## 校验及其边界
 
-Run `python3 scripts/verify-architecture-delta.py --all` (or pass explicit HTML paths) and `python3 scripts/test-verify-architecture-delta.py`. No arguments also checks shipped examples. The stdlib HTML parser reads real attributes, including unquoted values and entities, ignores comments, and rejects malformed SVG nesting. Synthetic fixtures prove both legal cases and adversarial changes independently of the shipped coordinates; the light, dark, and full variants are checked too.
+在上游仓库中运行 `python3 scripts/verify-architecture-delta.py --all`（或传入明确的 HTML 路径）和 `python3 scripts/test-verify-architecture-delta.py`。不带参数时也会检查随附示例。它用标准库 HTML 解析器读取真实属性（包括无引号的值和实体），忽略注释，拒绝格式错误的 SVG 嵌套。合成用例独立于随附示例的坐标，分别证明合法情形和对抗性改动；浅色、深色、讲解版都会检查。这两个脚本是上游维护者工具，不随本技能分发；安装版用 `scripts/check.py` 跑通用质量门，元数据契约按上文逐条核对。
 
-The verifier enforces the declared structure, differential semantics, grid/bounds geometry, drawn relationship endpoints, budgets, and exact ledger coverage. It rejects CSS transforms/position overrides, CSS sizing that could change bounds, escaped CSS declarations, explicit hidden objects/ledger, and common CSS hiding rules. Ordinary responsive sizing of the outer SVG remains legal.
+校验器强制检查：声明的结构、差分语义、网格 / 边界几何、画出的关系端点、预算，以及台账的精确覆盖。它拒绝 CSS transform / 定位覆盖、可能改变边界的 CSS 尺寸、转义的 CSS 声明、显式隐藏的对象 / 台账，以及常见的 CSS 隐藏规则。外层 SVG 的普通响应式尺寸仍然合法。
 
-It is **not** a browser renderer or a proof of the source system. Authors remain responsible for honest signatures, labels matching those signatures, readable shape/dash treatments, and an accurate migration story. Exotic CSS cascade/variable effects, clipping and occlusion, connector crossings, intermediate segment clearance, ledger placement, and screen-reader quality still require the normal skin, accessibility, geometry, and rendered-layout gates plus desktop/mobile visual review. Keep semantic geometry in the SVG attributes instead of making CSS part of the data model.
+它**不是**浏览器渲染器，也不能证明源系统真实如此。签名是否诚实、标签与签名是否一致、形状 / 虚线处理是否易读、迁移故事是否准确，仍由作者负责。少见的 CSS 层叠 / 变量效果、裁剪与遮挡、连线交叉、中间段的避让、台账摆位和读屏质量，仍需走常规的皮肤、无障碍、几何与渲染版式质量门，外加桌面 / 移动端目视检查。把语义几何留在 SVG 属性里，不要让 CSS 成为数据模型的一部分。
 
-## Anti-patterns
+## 反模式
 
-- Two independently arranged snapshots that manufacture apparent movement.
-- A center ledger that says only “updated” without naming the object and difference.
-- Color-only statuses or a separate bright color for every kind of change.
-- Unchanged node positions drifting to make room, with no `MOVED` entry.
-- Semantic edits hidden behind an unchanged signature, or all signatures regenerated just because the snapshot changed.
-- Redrawing an edge to a different component while keeping its endpoint metadata unchanged.
-- Counting retained objects twice to justify dropping other objects from the comparison.
-- Treating this comparison as an executable migration plan. Ordering, rollback, availability, and data consistency need their own explanation.
+- 两张快照各自排版，凭空制造出「移动」。
+- 中栏台账只写「已更新」，不点名对象和差异。
+- 只靠颜色表达状态，或每种变更各配一种亮色。
+- 未变节点为了腾位置悄悄挪动，却没有 `MOVED` 条目。
+- 语义改动藏在不变的签名后面，或因为换了快照就把所有签名重新生成。
+- 把一条边重画到另一个组件上，端点元数据却不改。
+- 把保留对象算两次，好为删掉其他对象找理由。
+- 把这张对比图当成可执行的迁移计划。顺序、回滚、可用性、数据一致性需要另行说明。
 
-## Examples
+## 示例
 
-- `assets/example-architecture-delta.html` — minimal light order-fulfilment migration; all five change kinds.
-- `assets/example-architecture-delta-dark.html` — minimal dark, identical IDs, signatures, topology, and coordinates.
-- `assets/example-architecture-delta-full.html` — full editorial treatment of the same migration.
+- [`assets/example-architecture-delta.html`](../assets/example-architecture-delta.html) — 标准浅色：订单履约迁移，覆盖全部五种变更。
+- [`assets/example-architecture-delta-dark.html`](../assets/example-architecture-delta-dark.html) — 深色版，ID、签名、拓扑、坐标与浅色完全一致。
+- [`assets/example-architecture-delta-full.html`](../assets/example-architecture-delta-full.html) — 同一次迁移的讲解版。
 
-The example retains the storefront and order store, changes the order API to enqueue work, removes the legacy dispatcher, adds a durable order queue, moves the fulfilment worker, and rewires order submission. Stable relationships follow the worker's new location while preserving their IDs and endpoint semantics.
+示例保留用户端（storefront）和订单库，把订单服务改为入队处理，移除老派单器，新增持久化订单队列，移动履约 worker，并改接下单关系。稳定关系跟随 worker 的新位置改道，同时保留它们的 ID 和端点语义。
+
+## 中文补充
+
+- **台账措辞**：条目以大写英文变更词开头（校验器按这个词核对），后面接中文说明，例如首行 `CHANGED api`，次行「订单服务 v1 → v2」。可以在首行英文词后追加中文状态名（`CHANGED api · 变更`），但不要用中文词替换英文词。
+- **角标字号**：组件角标行印「记号 + ID + 状态词」；含汉字时 ≥10px，纯拉丁的 `+ queue` 这类角标才可用 mono 7–8px。组件名 sans 12px / 600，台账说明 sans 12px，编号与类型 mono 9–10px。
+- **「保持不变」小节**：台账下方可以点名未动的对象（如「用户端小程序 · 订单库 · r1 · r5」），帮读者分清「没画」和「没变」。这一小节是普通说明文字，不带 `data-change`。
+- **计数要对账**：页面上的汇总（如「6 组件 · 5 关系 · 7 处变更」）必须与台账条数和状态一致；示意架构要直说是示意。
+- **画布**：三栏加中栏台账在中文排版下通常需要约 1200px 宽的 viewBox；窄屏靠 `diagram-container` 横向滚动（给 SVG 设 `min-width`），不要缩字号。

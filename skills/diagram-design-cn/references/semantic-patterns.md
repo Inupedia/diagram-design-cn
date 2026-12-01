@@ -1,154 +1,139 @@
-# Semantic patterns
+# 语义模式
 
-Semantic patterns describe **what a system does**; the 52 visual types describe **how information is arranged**. Choose a pattern first when behavior, state, enforcement, or risk is load-bearing, then use its nearest visual type as the layout grammar. If no pattern matches, choose a visual type directly.
+语义模式描述系统**做什么**；52 种视觉类型描述信息**怎么排**。当行为、状态、执行、风险承载含义时，先选语义模式，再用它最近的视觉类型当布局语法。没有匹配的模式就直接选视觉类型。
 
-Use one primary pattern per figure. A second pattern may supply at most one supporting primitive; if both need full treatment, split overview and detail. Labels and outcomes must remain complete in a static frame.
+每张图只用一个主模式。第二个模式至多贡献一个辅助基元；两个都要完整表达就拆成总览 + 细节两张图。静态画面里标签与结果必须完整。
 
-## Routing table
+**类型映射说明**：下表「最近类型」从 SKILL.md §3 路由表所列类型中选取。模式与类型正交：模式提供语义基元与更紧的预算，类型提供布局语法。
 
-| The reader must understand… | Semantic pattern | Nearest visual type |
+## 路由表
+
+| 读者要理解… | 语义模式 | 最近视觉类型 |
 |---|---|---|
-| Many arrivals competing for finite service capacity | **Fan-in queue / bottleneck** | Data flow |
-| Repeated questions, inputs, controls, and outputs across stages | **Stage framework with semantic slots** | Process |
-| A loose conversation becoming a durable structured record | **Unstructured input → structured artifact** | Data flow |
-| Why two policy decisions differ and where they first diverge | **Paired policy-evaluation traces** | Flowchart |
-| Which routes cross a trust boundary and which routes are blocked | **Secure paved road** | Architecture |
-| Which controls apply at each enforcement surface | **Governance / control catalog** | Layer stack |
-| How defenses reduce risk and what risk remains | **Compensating security layers** | Layer stack |
-| Which sub-elements a system decomposes into, each independently citable and traced to its implementation | **Traceable block decomposition** | Tree |
-| How one subject progresses through phases, waits, retries, cancellation, and terminal outcomes | **Lifecycle phase map** | State Machine |
+| 多路来量争抢有限的服务能力 | **汇聚排队 / 瓶颈** | 数据流 |
+| 同一组问题/输入/管控/输出在各阶段重复出现 | **带语义槽位的阶段框架** | 泳道（阶段做轴）；生命周期叙事用时间线 |
+| 松散对话沉淀为结构化记录 | **非结构化输入 → 结构化产物** | 数据流 |
+| 两次策略判定为何不同、在哪一步分叉 | **成对策略评估追踪** | 流程图；消息时序也载荷重时用时序图 |
+| 哪些路线跨过信任边界、哪些被挡住 | **安全铺路** | 架构图 |
+| 每个执行面上分别落了哪些管控 | **治理 / 管控清单** | layers（执行面成带） |
+| 纵深防御如何逐层削减风险、剩多少 | **补偿式安全分层** | layers（威胁自上而下） |
+| 单一主体走过命名相位，等待/重试/取消/终态与主路径同重 | **生命周期相位图** | 状态机 |
 
-## 1. Fan-in queue / bottleneck
+## 1. 汇聚排队 / 瓶颈
 
-**Selection triggers:** Several producers converge on one reviewer, service, gate, or constrained resource; the story depends on arrival rate, queue depth, wait, capacity, or backpressure.
+**何时选**：多个生产方汇聚到同一个评审人、服务、网关或受限资源上；故事取决于到达率、队列深度、等待、容量或背压。
 
-**Required primitives:** Distinct sources; fanned ingress; an ordered queue with visible slots and count; a capacity/service-rate label; one constrained service point; admitted and deferred/rejected outcomes. Label units (`8/hour`, `3 slots`), not just “high.”
+**必备基元**：各自独立来源；扇形入口；带可见槽位与计数的有序队列；容量/服务速率标签；唯一受限服务点；接纳与延迟/拒绝两条出路。标签带单位（`8/小时`、`3 槽位`），不许只写"高"。
 
-**Complexity budget:** ≤5 sources, ≤5 queue slots, one bottleneck, two outcomes, and ≤9 primary nodes. Aggregate excess sources as a named cohort.
+**复杂度预算**：≤5 来源、≤5 队列槽、1 瓶颈、2 结果、主节点 ≤9。更多来源按真实群体聚合或拆细节，不能静默丢弃。
 
-**Anti-patterns:** Equal-width pipeline that hides contention; arrows merged before they can be traced; capacity implied only by box size; decorative pile-up; animation that changes item order; red alone meaning overloaded.
+**反模式**：等宽流水线掩盖争抢；箭头过早合并到无法追溯；容量只用盒子大小暗示；装饰性的堆积；动效改变条目顺序；只用红色表示过载。
 
-**Static fallback:** Show the representative final queue, numeric count/capacity, bottleneck label, and both outcome paths. A still must reveal why work waits.
+**静态回退**：展示代表性的最终队列、数字计数/容量、瓶颈标签、两条出路。静止画面必须能看出"工作为什么在等"。
 
-**Nearest visual type:** **Data flow** by default; use **Process** when service stages, rather than sources, dominate.
+**最近类型**：数据流（来源分区 → 队列 → 服务点 → 出路，正交肘线）；服务阶段（而非来源）主导时考虑泳道。动效示例：[`assets/example-queue-animated.html`](../assets/example-queue-animated.html)。
 
-## 2. Stage framework with semantic slots
+## 2. 带语义槽位的阶段框架
 
-**Selection triggers:** A lifecycle or operating model repeats the same semantic questions across stages, commonly Question, Input, Governance, and Output. Cross-stage comparability matters more than message timing.
+**何时选**：一个生命周期或运营模型在多个阶段重复同一组语义问题（常见为：问题、输入、管控、输出）。跨阶段可比性比消息时序更重要。
 
-**Required primitives:** Ordered stage headers; a consistent slot grid; explicit empty/not-applicable slots; stage-to-stage handoff; stable slot labels; one primary output per stage. Preserve slot order in every stage.
+**必备基元**：有序阶段头；一致的槽位网格；显式的空槽/不适用槽；阶段间接力；稳定的槽位标签；每阶段一个主产出。每个阶段内槽位顺序一致。
 
-**Complexity budget:** 3–6 stages, 3–4 slot kinds, ≤20 populated cells, ≤2 lines per cell. Split detail when a cell needs prose.
+**复杂度预算**：3–6 阶段、3–4 种槽位、≤20 个有内容格子、每格 ≤2 行。某格需要成段文字就拆细节图。
 
-**Anti-patterns:** Each stage invents a different internal layout; slot meaning encoded by position with no labels; fake precision from dozens of cells; confusing stage order with ownership lanes; shrinking text to keep one canvas.
+**反模式**：每个阶段自造一套内部布局；槽位含义只靠位置不给标签；几十个格子堆假精度；把阶段顺序和职责泳道混为一谈；为塞下一块画布缩小文字。
 
-**Static fallback:** Render the full stage × slot matrix with handoffs and explicit `—` or `Not applicable` entries. Do not depend on staged reveal to teach the schema.
+**静态回退**：完整渲染阶段 × 槽位矩阵，接力与显式 `—`（不适用）条目都在。不许依赖分步揭示来教读者看懂框架。
 
-**Nearest visual type:** **Process**; use **Swimlane** only when the repeated rows represent owners rather than semantic slots.
+**最近类型**：泳道（阶段为相位轴、槽位为行）；仅当重复的行代表负责人而非语义槽位时更该用泳道；纯生命周期叙事可用时间线。
 
-## 3. Unstructured input → structured artifact
+## 3. 非结构化输入 → 结构化产物
 
-**Selection triggers:** Dialogue, notes, prompts, or a rambling request are elicited, normalized, and written into a durable brief, ticket, record, schema, or other structured artifact.
+**何时选**：对话、笔记、提示词或一段啰嗦的需求被引导、归一化，写进持久的简报、工单、记录、schema 等结构化产物。
 
-**Required primitives:** Source utterance(s); clarifying questions; extracted field/value pairs; a named transformation; the durable artifact boundary; provenance links from representative statements to fields; missing/unknown state.
+**必备基元**：源语句；澄清式提问；抽取出的字段/值对；命名的转换步骤；产物边界；从代表性语句到字段的溯源连线；缺失/未知状态。
 
-**Complexity budget:** ≤4 exchanges, ≤6 artifact fields, one transformation, and ≤3 provenance links. Show representative content, not a transcript.
+**复杂度预算**：≤4 轮对话、≤6 个产物字段、1 次转换、≤3 条溯源线。展示代表性内容，不贴完整转录。
 
-**Anti-patterns:** “AI magic” sparkle between two boxes; artifact shown as another chat bubble; fields appearing without sources; inventing certainty for missing facts; typing animation as the only readable copy.
+**反模式**：两个盒子中间放"AI 魔法"星光；产物画成又一个聊天气泡；字段凭空出现没有来源；给缺失的事实编造确定性；打字动画成了唯一可读的文案。
 
-**Static fallback:** Show a short source excerpt beside the completed labeled artifact, with at least one provenance mapping and any unknown fields visible.
+**静态回退**：一段源摘录旁放着已填好的带标签产物，至少一条溯源映射可见，未知字段可见。
 
-**Nearest visual type:** **Data flow**; use **Process** when elicitation has several ordered gates.
+**最近类型**：数据流；引导过程有多个有序关卡时考虑泳道。
 
-## 4. Paired policy-evaluation traces
+## 4. 成对策略评估追踪
 
-**Selection triggers:** Two otherwise similar requests reach different outcomes; the reader needs rule-by-rule `PASS`, `FAIL`, `SKIPPED`, or `NOT REACHED` state and the first divergence.
+**何时选**：两个原本相似的请求走到不同结果；读者需要逐规则的 `通过 / 失败 / 跳过 / 未到达` 状态和首个分歧点。
 
-**Required primitives:** The same ordered rules on both traces; explicit status text plus symbol/shape; inputs that differ; final outcomes; a labeled first-divergence marker; a distinction between `SKIPPED` (applicable flow intentionally bypassed) and `NOT REACHED` (evaluation stopped earlier).
+**必备基元**：两条追踪用同一套有序规则；状态用文字 + 符号/形状双通道；不同的输入项；最终结果；带标签的首个分歧标记；区分**跳过**（该流程被有意绕过）与**未到达**（评估更早停止）。
 
-**Complexity budget:** Exactly 2 traces, 3–6 rules, one first divergence, ≤12 status cells, and one outcome per trace. Move rule prose to notes if labels exceed one line.
+**复杂度预算**：恰好 2 条追踪、3–6 条规则、1 个首分歧、≤12 个状态格、每条追踪 1 个结果。规则文字超一行就移到注释。
 
-**Anti-patterns:** Comparing two independently ordered flows; green/red dots without words; treating skipped and not-reached as synonyms; highlighting every difference; continuing a denied trace as if downstream rules ran.
+**反模式**：两条各自排序的流程硬凑对比；只有红绿点没有文字；把"跳过"和"未到达"当同义词；高亮每一个差异；被拒的追踪继续跑下游规则。
 
-**Static fallback:** Show all rule states and both outcomes at once; use a persistent bracket/line and label for the first divergence.
+**静态回退**：一次展示全部规则状态与两个结果；首个分歧用常驻的括线/标记 + 标签。
 
-**Nearest visual type:** **Flowchart** for ordered decision logic; use **Sequence** only when messages between actors and time are also load-bearing.
+**最近类型**：流程图（有序判定逻辑）；只有当参与者之间的消息和时间也载荷重时才用时序图。动效示例：[`assets/example-policy-trace-animated.html`](../assets/example-policy-trace-animated.html)。
 
-## 5. Secure paved road
+## 5. 安全铺路
 
-**Selection triggers:** A supported architecture creates a bounded route from intake/build to deployment; trust boundaries, privileged moments, permitted ingress, forbidden ingress, and approved versus blocked deploy paths are the point.
+**何时选**：一套受支持的架构形成从接入/构建到部署的有界路线；信任边界、特权时刻、许可入口、禁止入口、批准与被挡的部署路径本身就是主题。
 
-**Required primitives:** Labeled trust boundaries; actors and identities; permitted ingress with a positive text label; forbidden ingress terminating at the boundary; approved deployment path; blocked bypass path; privileged gate; isolated runtime; audit destination. Use different line styles and stop symbols in addition to color.
+**必备基元**：带标签的信任边界；参与者与身份；许可入口配正面文字标签；禁止入口终止在边界上；批准的部署路径；被挡的旁路；特权关卡；隔离运行时；审计去向。线型与停止符号要在颜色之外独立可辨。
 
-**Complexity budget:** ≤3 trust zones, ≤8 components, ≤10 paths, ≤2 forbidden paths, and one privileged gate. Split control detail into a catalog figure.
+**复杂度预算**：≤3 信任区、≤8 组件、≤10 条路径、≤2 条禁止路径、1 个特权关卡。管控细节拆成清单图。
 
-**Anti-patterns:** Dashed box called “security” with no route semantics; forbidden arrow crossing into the protected zone; secrets or identity implied but unlabeled; every component styled as trusted; a bypass path that visually rejoins the approved route.
+**反模式**：虚线框写个"安全"却没有任何路线语义；禁止箭头穿过保护区的边界；秘密或身份暗示了却没标；所有组件都画成受信样式；旁路视觉上又汇回批准路线。
 
-**Static fallback:** Render every boundary and both permitted/forbidden routes. Blocked paths must visibly stop before entry or deployment.
+**静态回退**：全部边界与许可/禁止路线都渲染。被挡路径必须 visibly 停在入口或部署之前。
 
-**Nearest visual type:** **Architecture**.
+**最近类型**：架构图。动效示例：[`assets/example-paved-road-animated.html`](../assets/example-paved-road-animated.html)。
 
-## 6. Governance / control catalog
+## 6. 治理 / 管控清单
 
-**Selection triggers:** A control inventory must be understood by where it is enforced: authoring, workspace, merge/CI, deploy/runtime, or another named surface. A single checklist would hide those enforcement points.
+**何时选**：一组管控 inventory 要按"在哪执行"来理解：创作、工作区、合并/CI、部署/运行时或其他命名面。一张平铺清单会藏掉这些执行点。
 
-**Required primitives:** Enforcement-surface groups; named controls; enforcement actor (`code`, `platform`, `human`); timing (`write`, `merge`, `deploy`, `run`); bypassability or exception route; coverage/gap notation.
+**必备基元**：按执行面分组；命名的管控项；执行者（`代码` / `平台` / `人`）；时机（`编写` / `合并` / `部署` / `运行`）；可绕过性或例外路径；覆盖/缺口标注。
 
-**Complexity budget:** 3–5 surfaces, 3–7 controls per surface, ≤24 controls total, and ≤3 attributes per control. Summarize counts only when the item list exists elsewhere.
+**复杂度预算**：3–5 个执行面、每面 3–7 项、总计 ≤24 项、每项 ≤3 个属性。只有当明细另有清单时才汇总计数。
 
-**Anti-patterns:** 35 tiny pills; grouping by vague themes instead of enforcement point; mixing aspirations with enforced controls; icons without control names; claiming defense-in-depth without showing surface coverage.
+**反模式**：35 颗小药丸；按模糊主题而非执行点分组；把愿景和已执行的管控混在一起；只有图标没有管控名；没展示面覆盖就宣称纵深防御。
 
-**Static fallback:** Show the complete grouped catalog with surface headers and text labels for actor and enforcement timing; preserve gaps and exceptions.
+**静态回退**：完整分组清单 + 面头 + 执行者与时机的文字标签；缺口与例外保留。
 
-**Nearest visual type:** **Layer stack**; use **DP security matrix** when role permissions, not enforcement surfaces, are the dominant comparison.
+**最近类型**：layers（执行面自上而下成带）；角色权限而非执行面占主导时，用矩阵思路（参照 quadrant 的网格纪律）。
 
-## 7. Compensating security layers
+## 7. 补偿式安全分层
 
-**Selection triggers:** No layer is perfect; each defense covers a failure left by the previous layer, and residual risk must visibly narrow, transfer, or remain through the stack.
+**何时选**：没有一层是完美的；每层防御覆盖上一层漏掉的失败，残余风险要在栈里可见地收窄、转移或存续。
 
-**Required primitives:** Ordered threat/risk input; named defensive layers; each layer's mitigation; explicit limitation or escape; residual-risk carrier between layers; final residual risk and consequence/response. Use labels or decreasing measures, never area alone.
+**必备基元**：有序的威胁/风险输入；命名的防御层；每层的缓解措施；显式的局限或逃逸；层间传递的残余风险载体；最终残余风险与后果/响应。用标签或递减度量，绝不只用面积。
 
-**Complexity budget:** 3–5 layers, one primary risk thread, ≤2 mitigations per layer, and one final residual-risk statement. Split multiple unrelated threats into separate figures.
+**复杂度预算**：3–5 层、1 条主风险线、每层 ≤2 项缓解、1 句最终残余风险陈述。多条不相关的威胁拆成多张图。
 
-**Anti-patterns:** Implying the final layer makes risk zero; equal opaque slabs with no propagation; treating audit as prevention; shrinking shapes without numeric or verbal meaning; reversing prevention/detection/recovery order without explanation.
+**反模式**：暗示最后一层之后风险归零；等大的不透明板砖之间没有传递；把审计当预防；形状缩小却没有数字或文字含义；预防/检测/恢复的顺序倒挂且不解释。
 
-**Static fallback:** Show the complete propagation chain: initial risk → mitigation → escaped risk at every layer → final residual risk and response.
+**静态回退**：完整传播链：初始风险 → 缓解 → 每层的逃逸风险 → 最终残余风险与响应。
 
-**Nearest visual type:** **Layer stack**; use **Nested** when containment boundaries, rather than ordered compensation, carry the meaning.
+**最近类型**：layers；当含义在包含边界而非有序补偿时，改用嵌套图（[type-nested.md](type-nested.md)）。
 
-## 8. Traceable block decomposition
+## 9. 生命周期相位图
 
-**Selection triggers:** A system or product must decompose into addressable, individually citable sub-elements — each with a stable identifier a reader (or a compliance, audit, or IP record) can point at directly, not a name alone. The reader needs to trace a specific block to its parent, to what it consumes and produces, and to the code that implements it. This describes *structure* (what the system is made of), not a process — for a sequence of actions, choose a pattern that routes to Flowchart or Swimlane instead.
+**何时选**：单一主体按一组命名相位推进，而等待、重试、取消、恢复与终态和主路径同样重要时。用于主体自身的生命周期，不是参与者之间的消息交换。
 
-**Required primitives:** A stable dotted ID per block (e.g. `PAY-001-02`), shown as a compact badge using the existing node-box type-tag chip (SKILL.md §6; markup in [primitives-core.md](primitives-core.md#node-box--full-pattern)) — never as a separate connector-adjacent label. A noun-phrase block name — the structural element itself ("Fraud Screening"), not an action performed on it — in the node's existing name slot. Parent-child structure is Tree's own elbow connector; this pattern adds no new connector semantics or connector labels. At most one short inbound and one short outbound flow-port label per block, in the existing `sublabel` slot, shown only when both fit without crowding the name — omit by default. Every block's full record — inputs, outputs, constraints, assumptions, and an implementation path — lives in `data-block-*` attributes on the node (`data-block-id`, `data-block-parent`, `data-block-name`, and terse `data-block-input` / `-output` / `-constraint` / `-assumption` / `-impl` values) and, for anything longer than a short phrase, in the sidecar registry (see `export-registry.md`) — never as additional visible diagram text.
+**必备基元**：左到右的主相位轨；4–5 个有序相位态；独立的等待/恢复带放中断与重试；独立的终态带；每条转移带标签；取消与失败都可能出现时给各自独立的终态盒。带标签的终态盒就是足够的终态表达；可选的起点/终点伪状态遵循状态机规范并计入转移预算。
 
-**Complexity budget:** Tree's own root+3-tier / 5-per-level caps and the global 9-node ceiling apply as-is — this pattern does not raise them. A hierarchy that needs more splits into a linked set of diagrams, one per subsystem, each independently traceable; the sidecar registry is the layer that reassembles the full graph across files. At most one in/out port-label pair per block when shown at all; constraints and assumptions are never rendered as visible text, only carried in metadata.
+**复杂度预算**：4–5 主相位、≤2 支撑等待/恢复态、≤2 终态、≤9 状态、≤10 转移。任一触顶就把生命周期总览与密集守卫逻辑拆成两张图。
 
-**Anti-patterns:** Four-sided ICOM boxes with Input/Control/Output/Mechanism arrows on every side — that is IDEF0's grammar, not this pattern's, and it does not fit Tree's connector rules. Drawing input/output arrows between siblings or cousins — that is a dependency graph's job; route to that type instead if cross-block flow must be drawn. Verb-phrase block names — name the structural element, not an action; if a block is genuinely an activity, it likely belongs in a companion Flowchart or Swimlane diagram, not this tree. An ID badge with no matching `data-block-id`, or a rename not mirrored in the registry. Treating the visible diagram as the complete record — it is a bounded view; the registry is the source of truth for anything not drawn. Labeling the tree connector itself with an ID or name — Tree has no connector-label convention today and this pattern must not invent one.
+**反模式**：把参与者的生命线或消息箭头伪装成相位；请求/响应交换（那是时序图）；底层实现的每个守卫与事件都画出来；中断态放在主轨上；取消与失败合并成一个只靠颜色区分的态；重试循环没有带标签的回流点。
 
-**Static fallback:** This pattern has no animated form — it is always static; bespoke interaction (click-to-expand, filter-by-ID) is out of this skill's scope entirely (see ADR 0001). Every ID badge, block name, and any shown port label must be legible in the single rendered frame.
+**静态回退**：一帧展示完整主轨、每个支撑态、两个终态与全部带标签转移。带位置与线型必须让「推进 / 中断恢复 / 终止」在不用颜色时可分辨。
 
-**Nearest visual type:** **Tree** — Nested's single-chain containment cannot show two children of one parent; Dependency graph permits multi-parent nodes and cycles this pattern must forbid; Architecture's zones are flat, capped at 3, and explicitly route overflow to Swimlane, not to nested grouping.
+**最近类型**：状态机。参与者消息或请求时序承载故事时用时序图；密集转移逻辑与守卫比单主体推进更重要时用不带本模式的普通状态机。动效是呈现层，可选非必需。示例：[`assets/example-state-lifecycle.html`](../assets/example-state-lifecycle.html)（深色/full 同名三档）。
 
-**A note on provenance, not a claim of compliance:** "block," noun-phrase naming, and "flow port" are SysML Block Definition Diagram vocabulary, used because this pattern documents structure, the thing SysML's naming convention is for (IDEF0's verb-phrase convention documents *functions* instead — the wrong fit here). This is SysML-*informed* vocabulary applied to Tree's existing layout grammar, not a claim of SysML compliance: no OCL constraints, no XMI interchange, no tool-certified conformance, and no IDEF0 compliance either.
+## 组合规则
 
-## 9. Lifecycle phase map
-
-**Selection triggers:** One subject advances through a small set of named phases, while waits, retries, cancellation, recovery, and terminal outcomes are as important as the happy path. Use this for the subject's lifecycle, not for messages exchanged between actors.
-
-**Required primitives:** A left-to-right primary phase rail; 4–5 ordered phase states; a separate interruption/recovery band for waits or retries; a separate terminal-outcome band; labeled transitions; distinct terminal state boxes for cancellation and failure when both can occur. Those labeled boxes are sufficient terminal outcomes; optional start/end pseudo-state markers follow the State Machine reference and count toward the transition budget.
-
-**Complexity budget:** 4–5 primary phases, ≤2 supporting wait/recovery states, ≤2 terminal states, ≤9 states, and ≤10 transitions. Split lifecycle overview from dense guard logic once either ceiling is reached.
-
-**Anti-patterns:** Actor lifelines or message arrows disguised as phases; a request/response exchange that belongs in Sequence; every guard and event from the underlying implementation; interruption states placed on the primary rail; cancellation and failure collapsed into one color-only state; a retry loop with no labeled re-entry point.
-
-**Static fallback:** Show the complete primary rail, every supporting state, both terminal outcomes, and all labeled transitions in one frame. Position and band labels must distinguish progress, interruption/recovery, and termination without relying on color.
-
-**Nearest visual type:** **State Machine**. Use **Sequence** when actor messages or request timing carry the story; use ordinary **State Machine** without this pattern when dense transition logic and guards matter more than one subject's progress.
-
-## Composition rules
-
-- The semantic pattern may specialize status, boundary, queue, or propagation primitives; the selected type still owns page axis, connector grammar, spacing, and type-specific limits.
-- Apply the stricter of the pattern budget and visual-type budget. Semantic cells/statuses are not permission to exceed the nine-node overview target.
-- Use stable text for states and outcomes. Color, motion, and position reinforce meaning but never carry it alone.
-- Optional animation is a presentation layer, not another pattern. Load [`animation.md`](animation.md) only when motion is requested or materially clarifies ordered change.
+- 语义模式可以特化状态、边界、队列、传播类基元；选定的视觉类型仍然拥有页面轴向、连线语法、间距与类型级限额。
+- 模式与类型的数量预算用于评估默认总览密度；用户完整请求优先保留事实，再选择扩展/拆图。模式的语义必备基元与真实来源、顺序、结果必须保留。
+- 状态与结果用稳定文字。颜色、动效、位置只强化含义，绝不单独承载含义。
+- 可选动效是呈现层，不是又一种模式。只在用户点名动效或动效确实讲清有序变化时载入 [`animation.md`](animation.md)。

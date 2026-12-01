@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "cases": [
+    {"id": "architecture", "file": "assets/example-architecture.html", "kind": "system"},
+    {"id": "flowchart", "file": "assets/example-flowchart.html", "kind": "flow"},
+    {"id": "sequence", "file": "assets/example-sequence.html", "kind": "flow"},
+    {"id": "bar", "file": "assets/example-bar.html", "kind": "data"},
+    {"id": "sankey", "file": "assets/example-sankey.html", "kind": "data"},
+    {"id": "swimlane", "file": "assets/example-swimlane.html", "kind": "flow"},
+    {"id": "git-graph", "file": "assets/example-git-graph.html", "kind": "system"},
+    {"id": "service-blueprint", "file": "assets/example-service-blueprint.html", "kind": "flow"},
+    {"id": "event-modeling", "file": "assets/example-event-modeling.html", "kind": "system"},
+    {"id": "mindmap", "file": "assets/example-mindmap.html", "kind": "system"}
+  ],
+  "viewports": [360, 1280, 1920],
+  "exports": ["svg", "png", "pdf"]
+}

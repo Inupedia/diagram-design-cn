@@ -1,232 +1,342 @@
-# Style Guide
+# 样式指南
 
-**The single source of truth for colors, typography, and tokens.** Every diagram draws from this — not from hex values inlined in other reference files. If you want to change the visual skin of Diagram Design, change this file.
+色板、字体、字距、描边、间距的唯一事实来源，产出时色值以此为准。各类型文档（`type-*.md`）与 SKILL.md 一律按**语义角色**称呼颜色（写 `accent`，不写具体十六进制值）。想换整套视觉皮肤，改这里，或者跑 [`onboarding.md`](onboarding.md)，之后新出的图都会继承新皮肤，不必动任何类型逻辑。
 
-Default skin is a cool editorial palette — white-smoke paper, jet-black ink, burnt-tangerine accent, blue-slate muted. It's designed to look good out of the box; swap these values (or run [`onboarding.md`](onboarding.md)) and every new diagram inherits the new skin without touching any type-specific logic.
-
-To generate your own from a website URL, see [`onboarding.md`](onboarding.md).
+排版层为中文优先：字体栈、字号下限、字距、混排规则全部按 CJK 设计。
 
 ---
 
-## Tokens
+值数据见 [default.json](../styles/default.json)；下列表格是默认数据的可读说明，两者必须一致（`style_config.py` 读取本文「色板（语义角色）」与「排版角色表」两节）。品牌档案只覆盖数据，不覆盖本文的通用规则。
 
-### Semantic roles
+## 字体栈
 
-Every token is referred to by **semantic role**, not by its hex value. Type references (`type-*.md`) and SKILL.md say `accent`, not `#bf4520`.
-
-| Role | Purpose | Default (light) | Default (dark) |
-|---|---|---|---|
-| `paper` | Page background, default node fill | `#f5f5f5` (white-smoke) | `#2d3142` (jet-black) |
-| `paper-2` | Diagram container bg, secondary fill | `#ececec` | `#393e53` |
-| `ink` | Primary text, primary stroke | `#2d3142` (jet-black) | `#f5f5f5` (white-smoke) |
-| `ink-strong` | High-contrast text on warm accent fills | `#111111` | `#111111` |
-| `muted` | Secondary text, default arrow stroke | `#4f5d75` (blue-slate) | `#bfc0c0` (silver) |
-| `soft` | Sublabels, boundary labels | `#5a6580` | `#949eb2` |
-| `rule` | Hairline borders | `rgba(45,49,66,0.12)` | `rgba(245,245,245,0.12)` |
-| `rule-solid` | Stronger borders, baselines | `#bfc0c0` (silver) | `rgba(191,192,192,0.25)` |
-| `accent` | Focal / 1–2 max per diagram | `#bf4520` (burnt-tangerine) | `#f08a59` |
-| `accent-tint` | Fill for accent-bordered boxes | `rgba(191,69,32,0.08)` | `rgba(240,138,89,0.10)` |
-| `link` | HTTP/API calls, external arrows | `#2e5aa8` | `#739fdf` |
-
-> **Brand palette source:** this skin maps to a five-color brand palette: `jet-black #2d3142`, `silver #bfc0c0`, `white-smoke #f5f5f5`, `atomic-tangerine`, `blue-slate #4f5d75`. The light `accent` is not the raw brand tangerine. Raw atomic-tangerine reads 2.86:1 on `paper`, too faint for an arrow or a label, so the skin uses `#bf4520`, the same hue darkened until it clears 4.5:1 as text. The `soft`, `rule`, and `link` tokens are derived (a darker slate, ink at opacity, and a saturated variant in the blue-slate hue family) to cover roles the brand palette doesn't name directly. Every derived value is held to the contrast contract below.
-
-### Contrast contract
-
-Every token must clear the threshold for each role it plays, against the background it actually sits on, in both skins. `scripts/verify-contrast.py` computes the WCAG 2.x ratio for every row above against the `paper` of its skin (`ink-strong` against the 0.85 `accent` fill it labels) and fails CI when one falls short.
-
-| Use | Minimum vs. its actual background |
-|---|---|
-| Regular text, including any `soft`, `link`, or `accent` used as text | 4.5:1 |
-| Large text (24px+, or 18.7px+ at weight 600+) | 3:1 |
-| Essential non-text marks: lines, arrows, borders, focus outlines, data points | 3:1 against the adjacent color |
-| Decorative rules and translucent tints (`rule`, `rule-solid`, `paper-2`, `accent-tint`, fills at opacity) | No minimum, but never the only carrier of meaning |
-
-- **A token used in several roles must pass each one.** `accent` is a stroke in one place and a label in another, so it is held to 4.5:1, not the 3:1 its strokes alone would need. Don't assume a token is non-text because it usually is.
-- **Translucent colors are composited first.** An `rgba()` fill or stroke is blended over `paper` before its ratio is measured. A value that clears the bar at full strength can fail at 0.5 opacity.
-- **Surfaces other than `paper` cost contrast.** Inside an `accent-tint` box or on `paper-2` every ratio drops. Measure text placed there against that surface, not against `paper`.
-- **Current defaults:** light `accent` 4.71:1, `soft` 5.34:1, `link` 6.13:1, `muted` 6.11:1 on `#f5f5f5`; dark `accent` 5.21:1, `soft` 4.78:1, `link` 4.76:1 on `#2d3142`.
-
-### Inversion rule (light → dark)
-
-Any `rgba(45,49,66, X)` in light becomes `rgba(245,245,245, X)` in dark. Same opacities, RGB flipped. The accent gets a slight hue-shift brighter to read on dark paper.
-
-### Series palette (multi-series chart types only)
-
-A small set of desaturated, editorial-tone colors for chart types that genuinely need to distinguish multiple overlapping entities (currently: **radar**). The "1-focal" rule still holds — `accent` is reserved for the focal series; the palette below covers the rest.
-
-| Token | Light | Dark | Notes |
-|---|---|---|---|
-| `series-1` | `#7c8f6f` (sage) | `#9caf8f` | Non-focal series |
-| `series-2` | `#5e7a9b` (dusty-blue) | `#82a0c0` | Non-focal series |
-| `series-3` | `#b8915a` (mustard) | `#d3ad7a` | Non-focal series |
-| `series-4` | `#9c6b50` (rust-brown) | `#b88670` | Non-focal series |
-| `series-5` | `#6e6479` (slate) | `#8d8298` | Non-focal series |
-
-Fills sit at `0.18` opacity light, `0.22` dark; strokes use the full color. **Don't backfill these tokens to non-chart types** — architecture, swimlane, etc. continue to use muted-ink variants. The series palette is opt-in for diagrams where overlapping shapes demand distinguishable color, not a license to add color elsewhere.
-
-### Terminal skin (opt-in alternate)
-
-A self-contained palette for the terminal-window primitive (see [primitive-terminal.md](primitive-terminal.md)) — a CLI-chrome register for dev-tool posts and technical social cards. It does not replace the default skin above and isn't affected by onboarding; it's a second, fixed skin you opt into per-diagram.
-
-| Token | Hex | Purpose |
-|---|---|---|
-| `terminal-page` | `#0a0a0a` | Page background behind the window |
-| `terminal-paper` | `#141414` | Window body, node fill |
-| `terminal-bar` | `#1b1b1b` | Titlebar strip |
-| `terminal-border` | `#2b2b2b` | Window border, hairlines |
-| `terminal-ink` | `#f5f5f5` | Primary text, primary stroke (same white-smoke as default `ink`) |
-| `terminal-muted` | `#9a9a9a` | Secondary text, sublabels, ring stroke |
-| `terminal-soft` | `#5c5c5c` | Tertiary — inactive dots, spokes |
-| `terminal-accent` | `#ff5a36` | The one accent — focal station, prompt sign, active dot |
-| `terminal-accent-tint` | `rgba(255,90,54,0.12)` | Fill for accent-bordered boxes |
-
-**1-accent rule still holds.** Everything that isn't `terminal-ink` or `terminal-muted`/`terminal-soft` should be `terminal-accent` — never introduce a second hue.
-
----
-
-## Typography
-
-| Role | Family | Size | Weight | Usage |
-|---|---|---|---|---|
-| `title` | Instrument Serif | 1.75rem | 400 | Page H1 |
-| `node-name` | Geist (sans) | 12px | 600 | Human-readable labels |
-| `sublabel` | Geist Mono | 9px | 400 | Port, protocol, URL, field type |
-| `eyebrow` | Geist Mono | 7–8px | 500, tracked 0.18em, uppercase | Type tags, axis labels |
-| `arrow-label` | Geist Mono | 8px | 400, tracked 0.06em | Arrow annotations |
-| `callout` | Instrument Serif *italic* | 14px | 400 | Editorial asides only |
-
-### Font stack
+```css
+:root {
+  --font-sans:  'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-mono:  'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+```
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+<!-- 不外链字体。成稿内嵌用字子集，并同步 SVG 字面字体栈：
+     python3 <技能目录>/scripts/embed_fonts.py 产出.html -->
 ```
 
-### Font source
+**默认字体选型**：
 
-The font source decides whether a diagram makes any network request. It is a skin setting, so a saved profile carries it too.
-
-Font source: `web`
-
-| Value | What ships | Network |
+| 栈 | 首选（随包分发） | 缺字体时 |
 |---|---|---|
-| `web` (default) | The Google Fonts `<link>` above; text renders in Instrument Serif, Geist, and Geist Mono | One stylesheet request to `fonts.googleapis.com`, plus the font files |
-| `system` | No font `<link>`; every family stack falls through to the platform's own serif, sans, and monospace faces | None |
+| serif（标题、旁注） | Noto Serif SC / 思源宋体 | 宋体（Songti SC / SimSun）兜底 |
+| sans（节点、正文） | Noto Sans SC / 思源黑体 | 苹方 / 冬青黑体 / 微软雅黑 / system-ui |
+| mono（技术标签） | Geist Mono（只含拉丁字形） | 汉字回落 Noto Sans SC，再退系统等宽 |
 
-Use `system` when the user asks for offline output, system fonts, or no Google Fonts, or when this line says `system`. In `system` mode:
+三栈首选字体都随包分发在 `fonts/`（Noto Sans SC 400/500/600、Noto Serif SC 400/600、Geist Mono 400/500/600 的 woff2 子集），均为 SIL OFL，可免费商用，许可证见 `fonts/OFL-NotoSC.txt` 与 `fonts/OFL-GeistMono.txt`。栈首都是随包字体，所以不指定自定义字体时，任何机器上的内嵌与渲染结果一致。
 
-- Omit the font `<link>` (and the export `@import`) entirely. Keep every `font-family` stack as written: each one already ends in a generic family (`serif`, `system-ui, sans-serif`, `ui-monospace, monospace`), so a viewer who has Geist installed still gets it and everyone else gets their system face.
-- Fallback faces have different metrics from Geist, so keep the 8px label padding intact rather than trimming boxes to the Geist measurement.
-- Export with `python3 scripts/export_svg.py <file> --system-fonts`, and verify with `python3 scripts/self_check.py --offline <file>`, which fails if the Google Fonts link is still present.
+- **不外链 Google Fonts，也不加载任何远程字体**——外链破坏单文件契约，离线打开就变字形。字体由三栈渲染（**兜底项不许删**）；**成稿交付前跑 `embed_fonts.py`**，按实际用到的字内嵌子集并同步 SVG 字面栈；文案或字体变化后重跑，只改颜色不必重建。内嵌覆盖的字形随文件分发；系统回退、缺字和渲染器差异不承诺跨机逐像素一致。
+- **等宽栈首是 Geist Mono（拉丁）**：它没有汉字字形。端口、协议、URL、字段类型这类纯拉丁技术串走 Geist Mono；技术标签里一旦出现汉字，这些字回落到第二位的 Noto Sans SC——这是有意的，中文出现在技术位时退回黑体，可读性优先。所以含汉字的标签不要套 mono 角色的 9px / 大写 / 0.18em 字距，改用下表的 `*-text` 行。
+- 用户换字体先换目标栈首位（流程见 `onboarding.md`「字体接入」一节），再跑 `embed_fonts.py` 补足包内回退并同步 SVG 字面栈；支持 sans / serif / mono 三栈。字体文件在手就用 `--font 字体文件` 直接子集化内嵌（ttf/otf/woff/woff2/ttc/otc，按文件内部 family 与字重匹配），不必安装到系统；`--inspect-font` 只读出字体的 family、字重与合集索引。包内思源回退始终保留；解析不到、系统字体或缺字时脚本打印 ⚠ 说明回退。产出文件不得引用本地路径字体（单文件契约，质量门拦截本地 `url()`）。
+- `embed_fonts.py --strip` 只移除内嵌块（零依赖）；内嵌本身需要 `fonttools` 与 `brotli`。
 
-The render linter's default run (`lint-render.py` with network blocked) measures exactly this fallback rendering, so every shipped template and example is already checked in system-font mode.
+HTML 引用三栈变量；SVG 内写对应角色的完整字面栈（`font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"`），不用 `var()`，内嵌脚本负责同步。用户字体（含拉丁品牌字体）可以放栈首，CJK 与系统回退不得删除。
 
-To keep the editorial faces with no network at all, install Instrument Serif, Geist, and Geist Mono locally (all three are SIL Open Font License) and use `system`: the stacks resolve to the installed faces first.
+### 字体来源
 
-### Korean labels
+上游用「字体来源」开关（`web` 加载 Google Fonts / `system` 不联网）决定图表是否发网络请求。中文版只有一种来源：**本地 + 内嵌**。
 
-Geist and Instrument Serif carry no Hangul. A Korean `<text>` element extends its own family — never swap the skin:
+| 状态 | 随文件分发什么 | 网络 |
+|---|---|---|
+| 源文件（默认） | 不含字体；三栈按顺序解析到本机已装字体，最后落到系统兜底 | 无 |
+| 内嵌后（`embed_fonts.py`） | `/*fonts:begin*/ … /*fonts:end*/` 块内的 woff2 子集（只含实际用到的字） | 无 |
 
-```svg
-<text font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">결제 서비스</text>
+- 不写字体 `<link>`，导出 SVG 也不注入 `@import`（本项目已给上游 `export_svg.py` 打补丁，不再插入 Google Fonts 导入）。
+- `export.py` 导出时若源图含汉字却未内嵌字体，会在临时副本里自动内嵌，源文件不变；`--system-fonts` 让 SVG 不携带内嵌字体、只用系统字体栈。
+- 质量门（`check.py`）对 Google Fonts 外链残留报错，对「含汉字但未内嵌字体」给警告（示例源文件按规范不内嵌，此警告预期内）。
+
+## 排版角色表
+
+| 角色 | 字体栈 | 字号 | 字重 | 字距 | 用途 |
+|---|---|---|---|---|---|
+| `title` | serif | 1.75rem | 400 | 0 | 页面 H1 |
+| `node-name` | sans | 14px | 600 | 0 | 节点名（含汉字与混排） |
+| `sublabel-tech` | mono | 9px | 400 | 0.04em | 纯拉丁技术串：协议、端口、URL |
+| `sublabel-text` | sans | 12px | 400 | 0 | 中文子标签 |
+| `eyebrow-tech` | mono | 7–8px | 500 | 0.18em + uppercase | 拉丁眉题（PROD、API） |
+| `eyebrow-text` | sans | 12px | 500 | 0.3em | 中文眉题（生产环境、核心区） |
+| `arrow-label-tech` | mono | 8px | 400 | 0.06em | 拉丁箭头标签 |
+| `arrow-label-text` | sans | 12px；短嵌线标签 10px | 500 | 0.12em | 中文箭头标签 |
+| `callout` | serif | 16px | 400 | 0 | 旁注（少用；中文无斜体，不伪斜） |
+| `legend` | sans | 10px | 400 | 0 | 图例项文字 |
+| `legend-label` | mono | 10px | 400 | 0.1em | 图例标签（「图例」、图例行类目） |
+
+字重梯子即上表三档（400 正文 / 500 标签与眉题 / 600 节点名）+ 一个类型级档：**700 仅用于数据类型芯片码字**（LS/DB/TB/FL/WB，mono 7px 反白压色块，见 [type-data-flow.md](type-data-flow.md) §8）与终端皮肤页面标题（mono 加粗）。别处不用 700。
+
+**含汉字 → 用 `*-text` 行；纯 ASCII → 用 `*-tech` 行。** `letter-spacing` 的原理：0.18em 是给大写拉丁字母的视觉节奏；汉字方块字形自带密度，要么 0（正文），要么放大到 0.3em 制造疏朗的眉题感，中间值最难看。
+
+**承重规则**：mono 只给*技术*内容（端口、命令、URL、字段类型）。名字用 sans，页面标题用 serif。不要把 JetBrains Mono 之类当成通用「开发者字体」铺满全图。
+
+## 字号下限（硬规则）
+
+- **含汉字的文本 ≥ 10px**（质量门强制的下限）。9px 汉字笔画糊，8.5px 更不行。10px 不是设计默认——默认按上面角色表（节点名 14px、中文小字 12px 起），只有空间极限才压到 10–11px。
+- 9px 只允许纯拉丁技术串。
+- 标题下限 1.5rem；节点名下限 12px、默认 14px。
+- 名字放不下就换行（两行 `<tspan>`）、加宽盒子或精简措辞，不压字号。
+
+### 宽度预算（先量再定框）
+
+**逐字计宽，不按文字种类计**：每个 Unicode 宽字符 / 全角字符（汉字、全角标点 `（）「」，。：`）计 1em；其余字符按所用字体的拉丁字宽计；非间距组合符号计 0。把整串加总乘以字号得到文字宽，再加左右内边距（各 ≥ 12px），最后向上取整到 4 的倍数。
+
+按文字种类计数是陷阱：`订单 v2.1` 是 2 个全角字加 5 个窄字符；只统计「汉字 + 拉丁字母 + 空格」的公式会悄悄漏掉 `2`、`.`、`1`，按 7 个字符里的 4 个定框。每个渲染出来的字符都占宽度。
+
+落笔前用 `cjk_metrics.py` 量：它读 `fonts/metrics.json`（三款随包字体 hmtx 表的真实字宽），汉字与全角标点按 1em，拉丁字母、数字逐字取真实宽度，`--tracking` 以 em 计入字距。
+
+```bash
+python3 <技能目录>/scripts/cjk_metrics.py "订单服务 Order API" --size 14 --weight 600
+python3 <技能目录>/scripts/cjk_metrics.py "支付网关" --size 14 --weight 600 --box 120 --padding 12
+python3 <技能目录>/scripts/cjk_metrics.py "build #4821" --role mono --size 11 --tracking 0.08
 ```
 
-Both Noto faces ship in the font link above, so the web font resolves before any locally installed one and the same file renders identically on macOS, Windows, and a reviewer's browser. The local families follow it for offline viewing. Page titles need the serif equivalent — `'Instrument Serif', 'Noto Serif KR', serif` — or a mixed Latin/Korean title resolves Hangul through the platform's generic serif and the two halves disagree. Google's `css2` endpoint slices Korean by unicode-range, so a diagram with a handful of Korean labels downloads only the slices it touches. The four templates carry both faces because a new diagram may contain Hangul; the shipped Latin-only examples keep the shorter link, since a file with no Hangul has nothing to resolve.
+- `--box` 给出容器宽度时，直接判断加上单侧 `--padding`（默认 12）后放不放得下；`--role` 取 `sans` / `serif` / `mono`。
+- 渲染器的字距调整与回退字体不在估算内，所以必须留 padding，最终以浏览器渲染为准。
+- 质量门（`check.py` 内跑的上游 `self_check.py`）对任意类型里**可见盒子内**的文字套用同一宽度预算（含 letter-spacing），超出盒边 0.3em 以上即报错，并给出需要的盒宽。padding、取整，以及压在纸色标签遮罩上的箭头标签不在检查范围内，这些仍靠你自己把关。
 
-**Width budget.** Measure per character, not per script: **every Unicode wide or full-width character costs 1em, every other character costs its face's Latin advance** (0.60em sans, 0.62em mono), and nonspacing/enclosing marks cost nothing. Sum over the string and multiply by the font size for the text width, then add padding and round the box up to the next multiple of 4. `verify-treemap.py` enforces exactly this text width for treemap cell labels. The skill's `scripts/self_check.py` applies the same width, plus any letter-spacing, to text inside a visible box of any type, and fails a label that runs more than 0.3em past the box edge. Padding, rounding, and labels on paper-coloured arrow-label masks are not checked, so those stay yours to hold.
+### 其他文字
 
-Counting by script is the trap. `주문 v2.1` is two full-width syllables and five narrow characters; a formula that tallies Hangul, Latin letters, and spaces silently drops `2`, `.`, and `1` and sizes the box for four of its seven characters. Every rendered character costs something — measure per character, never per script.
+上游为韩文（Hangul）、繁体中文、西里尔文写了各自的字体扩展栈。中文版的规则同样适用于这些文字：宽字符 1em 的逐字预算不变；韩文、繁体在 sans 栈里于 `'Noto Sans SC'` 之后补本文字的系统字体（如 `'Apple SD Gothic Neo'`、`'Malgun Gothic'`，或 `'PingFang TC'`、`'Microsoft JhengHei'`），汉字类文字同守 ≥ 10px 下限与 `*-text` 换档；西里尔文在 Geist Mono 中有字形，可沿用 `*-tech` 行。读者要对照实物核对的标签（机柜号、端口图）保留原样印刷字符串，不音译、不改大小写。
 
-Three rules follow from Hangul metrics:
+## 图例条（底部横条）
 
-- **Sublabels stay Latin.** Ports, protocols, field types, and URLs are Latin anyway — keep `Geist Mono` there and don't translate them. Hangul in a 9px mono sublabel is unreadable and has no mono face to fall back to.
-- **Floor of 12px.** Hangul goes muddy below 12px. If a Korean name doesn't fit at 12px, cut the name — don't shrink the type.
-- **Arrow labels, eyebrows, and legend text switch register.** Those slots are 7–8px Geist Mono, uppercase and tracked, which Hangul has neither a face nor legibility for. A Korean label in one of those slots becomes 12px sans at weight 500 with no tracking and no uppercase transform, and its mask rect grows to match (16px tall, width from the budget above, still rounded to a multiple of 4). Latin labels in the same diagram keep the mono treatment.
+- 标签「图例」：`legend-label` 角色，与图例项**同一基线**；标签 → 首个元素 72px。
+- 图例项：`legend` 角色；色块 16×12（块底 = 基线 +2，即 y = 基线 −10）；块 → 文字 8px；线样长 28、y = 基线 −4，带对应箭头 marker。样块填充与线宽**与图内实物一致**（复刻芯片按芯片实际尺寸）。
+- 顶部分隔线：`rule @0.10`、宽 0.8，位于基线上方 18px。
+- **整条锚位**：图例分隔线距图内最下内容元素的底 **56 单位**——量内容底，不量轴线 / 网格（见「容器对齐与画布基线」）。默认取精确 56；±4 容差只在与其他几何协调时使用。
+- **图例条内部坐标豁免 4px 网格**：基线 −18 / 块 −10 / 线样 −4 的偏移组合数学上不可能同时为 4 的倍数——分隔线与色块 y 落 4 的倍数，基线与线样允许 ≡ 2 (mod 4)。
+- 多行图例：行距 30，行类目标签用 `legend-label` 角色，行内首元素同一列对齐。
 
-**Load-bearing rule:** Mono is for *technical* content (ports, commands, URLs, field types). Names go in Geist sans. Page title is Instrument Serif. Italic Instrument Serif is reserved for annotation callouts (see [primitive-annotation.md](primitive-annotation.md)). **Never JetBrains Mono** as a blanket "dev" font.
+## 参数与含义约束
 
-### Traditional Chinese labels
+类型文档里的常见节点数、阶段数、深度与盒尺寸，描述的是默认文档布局的清晰度目标；目标尺寸、内容规模和标签长度改变时重新布局，不静默删数据、关系、状态或分支。分区只表达真实归属；没有真实分组时不能为凑数字预算发明容器。轴、面积、顺序、端点、守卫、基数和源身份属于含义约束，不能为布局方便改变。动效条目与步数上限来自锁定的控制器，是硬限额。
 
-Geist and Instrument Serif carry no Han. A Traditional Chinese `<text>` element extends its own family — never swap the skin:
+源码字号是 SVG 单位；实际阅读大小须在目标窗口测量，见 [quality-workflow.md](quality-workflow.md)。保留图表尺度的窄屏版本采用图区域滚动，不靠全页溢出；包装变更不改变 SVG 内容坐标。
 
-```svg
-<text font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">請求項比對</text>
-```
+## 容器对齐与画布基线
 
-Both Noto TC faces ship in the font link above, so the web font resolves before any locally installed one and the same file renders identically on macOS, Windows, and a reviewer's browser. The local families follow it for offline viewing. Page titles need the serif equivalent — `'Instrument Serif', 'Noto Serif TC', serif` — or a mixed Latin/Han title resolves Han through the platform's generic serif and the two halves disagree. Google's `css2` endpoint slices Chinese by unicode-range, so a diagram with a handful of Chinese labels downloads only the slices it touches.
+**容器四件套**——标题与图表同线，画图零对齐计算：
 
-**Width budget.** The per-character contract above is unchanged: every Unicode wide or full-width character costs 1em, every other character costs its face's Latin advance, and nonspacing marks cost nothing. Full-width punctuation — `（）「」，。：` — is wide and costs 1em as well, which is the part most often dropped.
+1. `.frame { max-width: 1200px; width: 100%; padding-left: 4% }`——容器统一缩进 = 标题线；
+2. `svg { width: 100% }`——画布铺满容器内容区，左缘即标题线；
+3. **SVG 内容 x=0 起排**——眉题 / h1 不写任何 margin-left，三层一线（标题、图内容、图例区）由容器保证；
+4. `svg { overflow: visible }`——描边贴边不被裁。
 
-Counting by script is the trap. `請求項 v2.1` is three full-width characters and five narrow ones; a formula that tallies Han and Latin letters silently drops `2`, `.`, and `1` and sizes the box for six of its nine characters.
+**画布基线**：
 
-Three rules follow from Han metrics, mirroring the Hangul ones:
+- **默认文档图宽 = 1000**：同家族默认渲染字号的锚点。固定平台 / 幻灯 / 打印尺寸按 [output-spec.md](output-spec.md) 预设重排，目标 viewBox 与安全区覆盖本节默认；架构变更对比等明确的类型变体按其已定义画布。
+- **默认文档图内容四贴**：x 左贴 0、y 顶贴 0（顶部留白归 HTML margin 管）。绘图区按类型家族惯例：bar 系 80..960（左轴列填满 0..80——竖排轴题 + 刻度）；散点左三列式（竖排轴题基线 x=12 → 刻度数字右对齐 x=32 → 轴线 x=40）；**单横值轴、无左轴列的图表（蜂群图等）值轴自 x=0 铺满 0→1000——左缘即标题线，不留空轴边距，首尾刻度用 start/end 锚防溢出**；无轴图型（矩形树图等）格区直接铺满 0→1000。
+- **默认文档图高 = 内容底向上取整到 40 的倍数**，行 / 区块节奏 40。「内容底」含图例条自身（色块底）——带图例条的图，40 步进优先于「底部余量约 10」（余量约 10 是无图例条的收底参考；两者冲突时步进让画布到 40 倍数，余量自然落在约 4–36）。
+- **宽高比是读数，不是门**：默认文档档高度由上一条公式决定，固定目标尺寸另按预设，比值随内容多寡自然落位——同一类型不同规模会横跨区间（三阶段甘特 2.27、五阶段 1.47）。1.5–2.2 只是多数图的健康带，供复查参考；出带不触发画布动作，也不为入带反调间距。要判断「该拆 / 该换类型」时看**内容结构**（密度、行数、任务数），按各类型文档的复杂度预算执行。
+- **内容多寡由间距消化**：加宽 / 收窄只动列距与间隙，节点尺寸与字号永不缩放；布局锚点与间距落 4px 网格；数据编码位置与投影细节按对应类型公式，不为网格改数据。
+- **连线端点贴盒边**：line / path 的起终点落在目标盒（或容器、菱形顶点）的边线上，不埋进盒内、不悬在半空——箭头体（`refX=7`）留在盒外才可见（质量门端点审计强制；hub-and-spoke 辐条压在 hub 底下属设计豁免）。
+- **内容不越出画布**：元素与连线端点的有效坐标（含 `<g transform>` 平移）保持在 viewBox 内——右 / 下溢出即报错（质量门越界检查）。
+- **图例横线贯通 0→1000**：图例线 = 图块边界，绘图区右缘按图型家族惯例。架构 / 流程类（泳道列布局）内容右缘由列距与间隙消化、不必顶到 1000，图例线仍贯通——底边满宽先于内容右缘。
 
-- **Sublabels stay Latin.** Ports, protocols, field types, and URLs are Latin anyway — keep `Geist Mono` there and don't translate them. Han in a 9px mono sublabel is unreadable and has no mono face to fall back to. A sublabel that is prose rather than a value may be Chinese, but it then switches register by the third rule below.
-- **Floor of 12px.** Han packs more strokes than Hangul into the same em box, so the 12px floor binds at least as hard here. If a Chinese name doesn't fit at 12px, cut the name — don't shrink the type.
-- **Arrow labels, eyebrows, and legend text switch register.** Those slots are 7–8px Geist Mono, uppercase and tracked, which Han has neither a face nor legibility for. A Chinese label in one of those slots becomes 12px sans at weight 500 with no tracking and no uppercase transform, and its mask rect grows to match (16px tall, width from the budget above, still rounded to a multiple of 4). Latin labels in the same diagram keep the mono treatment.
+**标准页内间距**：
 
-Simplified Chinese takes the same three rules with the Simplified stack (`'Noto Sans SC'`, `'PingFang SC'`, `'Microsoft YaHei'`). That face does not ship in the link, so Simplified labels still resolve through whatever the viewer has locally.
+- h1 → 图表 **3rem**；带可见副题时沿用讲解版同款（h1 → 副题 1.5rem、副题 → 图 4rem），不另立档。
+- **图表 → 图例横条 = 图内最下内容元素的底 + 56**：分区图量分区底，带轴图表量轴下刻度标签底——轴线与发丝网格是框架装饰、不算内容；画布底部余量可收到约 10 单位。
+- 图例口径注右锚 x=1000（`text-anchor="end"`）。
 
-### Cyrillic labels
+**讲解版（full）页面级版式**（三层结构 = 标题组 → 图表 → 卡片区 → 页脚；画布紧、页面松，允许滚动，不强制一屏）：
 
-Geist and Geist Mono ship Cyrillic (`cyrillic` and `cyrillic-ext` on Google Fonts), so names, sublabels, arrow labels, eyebrows, and legend text in Bulgarian, Russian, Ukrainian, or Serbian keep the Latin treatment: same faces, sizes, tracking, and uppercase. There is no register switch: Hangul and Han switch register because Geist Mono has no face for them, and Geist Mono does cover Cyrillic.
+- 层间：副题 → 图表 4rem；图表 → 卡片区 2rem；卡片区 → 页脚 1rem + padding-top 1.5rem。组内：h1 → 副题 1.5rem；卡内 padding 1.25rem、卡距 1rem；页面四周 3rem / 2rem。
+- 讲解版的 `.frame` **无 padding-left**（页面四周 3rem / 2rem 已承担缩进），svg width 100% / 内容 x=0 / overflow visible 三件同标准版。
+- 无图框：`.diagram-container { overflow-x: auto; padding: 2px 0; }`——**padding 2px 必须有**：overflow-x:auto 会把容器变成纵向裁剪上下文，吃掉 svg overflow:visible 的贴边描边。
+- 三张卡片写图内真实数据 + 绘制要点——**卡片是对 Agent 的重复强调**：讲解版是带讲解的完整页，焦点 / 读法 / 口径三卡把这张图的绘制决策在成品里再讲一遍，与类型文档同一套话。
+- 页脚只放图题，不带落款年月（次月即过时）；图题内的数据期间（如「2026 H1」）是口径，保留。`:root` 九角色令牌。
 
-Instrument Serif carries no Cyrillic. A page title extends its family — `'Instrument Serif', 'Noto Serif', serif` — or a mixed Latin/Cyrillic title resolves Cyrillic through whatever face comes next and the two halves disagree. Noto Serif ships in the font link above, upright and italic, so an italic callout in Cyrillic takes the same stack.
+**眉题 → h1 下距 0.5rem**（标准版与卡内眉题同值）。
 
-**Noto Serif goes ahead of the CJK serifs.** When a stack also lists `'Noto Serif KR'` or `'Noto Serif TC'`, put `'Noto Serif'` ahead of them. Google Fonts slices Cyrillic into those faces as well, so a stack that reaches a CJK face first draws its Cyrillic from it. That is why the templates put `'Noto Serif'` between `'Instrument Serif'` and `'Noto Serif KR'`; Noto Serif has no Hangul or Han, so Korean and Chinese titles pass straight through it.
+**三档同构**：同一图的标准版 / 深色版 / 讲解版三档几何（viewBox、元素坐标、尺寸）逐元素一致，只有颜色按深色换档、文本各随其档——改任何一档的坐标必须同步其余两档。
 
-**Width budget.** The per-character contract above is unchanged: every character costs its face's Latin advance (0.60em sans, 0.62em mono). It fits Geist Mono exactly and Geist sans only on average. Geist Mono is monospaced: a Cyrillic glyph advances exactly as far as a Latin one, so sublabels, arrow labels, eyebrows, legend text, and their mask rects are sized as for Latin. Geist sans is not. Its wide Cyrillic letters, capitals and lowercase alike (such as `Ж Ш Щ Ю Ы`, `ж ш щ ы ю`), run well past the 0.60em average: `Шкаф ODF-2` at 12px is budgeted at 72px and draws at about 76. Rounding the box up to a multiple of 4 recovers at most 3px, so it is not the remedy. Leave the overshoot in the box padding and measure a Cyrillic sans name in the browser — `verify-treemap.py` holds the budget, not the drawn width, so it will not catch the overshoot.
+**竖排轴标题基线补偿要连带整片右移**：rotate(-90) 标题基线 x = 容器线 + 字号，同时标签列 / 轴线 / 数据区同步右移同量——只补标题会把间距吃掉。
 
-Counting by script is still the trap. `Шкаф ODF-2` is four Cyrillic letters, a space, three Latin letters, a hyphen, and a digit; a formula that tallies Cyrillic letters, Latin letters, and spaces silently drops `-` and `2` and sizes the box for eight of its ten characters.
+**内容居中型布局**（主干居中的流程图、环形图）：内容几何保持居中，容器线只约束标题与图例区。
 
-**Preserve printed labels.** A label the reader matches against a physical thing — a cabinet, a splice closure, a port map — carries the exact printed string. Don't transliterate it and don't re-case it; if one has to sit in an uppercase slot such as an eyebrow, drop the transform for that label rather than re-case the printed string. `Шкаф ODF-2` stays `Шкаф ODF-2`, not `Shkaf ODF-2`.
+**居中画带 + 两侧标签槽**（斜率图 / 凹凸图 / 山脊图）：竖排轴题基线 x=12（字身上沿留在画布内），画带与标签槽整体居中；轴题与标签槽之间的空隙是标签槽布局的呼吸，不按左缘空白清账。
 
----
+**竖排轴题基线 x=12 是全家族下限**：汉字字身上沿高约 0.88 × 字号（12px 字约 10.6），基线低于 12 时墨迹伸出 viewBox 左缘——标准版被 frame 的 padding-left 接住看不见，讲解版的 `.diagram-container { overflow-x: auto }` 在容器层把它剪掉（左向溢出无法滚动到达）。基线 = 字号（bar 公式「容器线 + 字号」在本列即 0+12）；4px 网格同守。
 
-## Stroke, radius, spacing
+## 混排与标点
 
-| Token | Value | Use |
+- 汉字与拉丁 / 数字之间加空格：`对话 Agent`、`5 分钟`、`Q3 路线图`、`Redis 缓存`。
+- 并列用间隔号 `·`（技术串内半角两侧空格，中文语境两侧不留空格亦可，全图统一）。
+- 中文语句标点全角；技术串内部半角。行首不出标点。
+- `text-transform: uppercase` 只写在使用拉丁眉题的元素上。
+
+## 色板（语义角色）
+
+| 角色 | 用途 | 默认值（浅色） | 深色档 |
+|---|---|---|---|
+| `paper` | 页面背景、节点底 | `#ffffff` | `#0a0d1b` |
+| `paper-2` | 容器底（少用）；深色下与纸面同色 | `#f3f2ff` | `#0a0d1b` |
+| `ink` | 主文本、主描边 | `#29314f` | `#e0e4ff` |
+| `muted` | 次文本、默认箭头 | `#565e7e` | `#a2a9ce` |
+| `soft` | 子标签、边界标签 | `#8f94ab` | `#787fa2` |
+| `rule` | 发丝线 | `rgba(41,49,79,0.10)` | `rgba(224,228,255,0.12)` |
+| `accent` | 焦点，≤ 2 处 | `#1a4dd9` | `#7d98ff` |
+| `accent-tint` | 焦点底色 | `rgba(26,77,217,0.08)` | `rgba(125,152,255,0.10)` |
+| `link` | HTTP/API 调用、对外消费线 | `#217e7b`（青） | `#55b8b4` |
+
+上表与 [default.json](../styles/default.json) 的 `colors` 一一对应：深色档列依次是 `dark-bg`、`paper-2-dark`、`paper-dark`、`muted-dark`、`soft-dark`、`rule-dark`、`accent-dark`、`accent-tint-dark`、`link-dark`。上游默认皮肤里的 `ink-strong`、`rule-solid` 两个角色中文版不设：焦点底上的文字用 `ink`，强分隔线用 `ink` 的 α 梯子档。
+
+### 对比度契约
+
+每个令牌都要在它实际所处的背景上、在浅深两档里，达到它承担的**每一种**角色的门槛。
+
+| 用途 | 对实际背景的最低对比度 |
+|---|---|
+| 普通文字（含用作文字的 `soft`、`link`、`accent`） | 4.5:1 |
+| 大字（24px 以上，或 600 字重下 18.7px 以上） | 3:1 |
+| 必要的非文字标记：线、箭头、边框、焦点轮廓、数据点 | 3:1（对相邻颜色） |
+| 装饰性发丝线与半透明底色（`rule`、`paper-2`、`accent-tint`、各 α 档填充） | 无下限，但不得作为含义的唯一载体 |
+
+- **一个令牌承担多种角色，就要逐一过门。** `accent` 在一处是描边、在另一处是标签文字，那就按 4.5:1 要求，而不是只按描边的 3:1。不要因为某个令牌「通常不是文字」就默认它不是。
+- **半透明色先合成再量。** `rgba()` 的填充或描边先叠到 `paper` 上再计算对比度；满色能过的值，到 0.5 透明度可能不过。
+- **`paper` 以外的表面会吃掉对比度。** 在 `accent-tint` 盒内或 `paper-2` 上，所有比值都会下降；放在那里的文字按那个表面量，不按 `paper` 量。
+- **当前默认值**（对 `#ffffff`）：`ink` 12.75:1、`muted` 6.37:1、`accent` 6.76:1、`link` 4.84:1、`soft` 3.0:1；深色档（对 `#0a0d1b`）：`ink` 15.38:1、`muted` 8.38:1、`accent` 7.19:1、`link` 8.19:1、`soft` 4.93:1。
+- **浅色 `soft` 只有 3.0:1，达不到普通文字门槛**：只用于大字、非文字标记或确实可以不读的辅助信息；承载信息的小字用 `muted`。
+- 机器检查范围：`style_config.py` 加载样式时要求 `ink`、`muted` 对纸面 ≥ 4.5:1，`accent` 对纸面 ≥ 3:1 且不与文本角色撞色；`reskin.py` 的皮肤门要求 `ink` 对 `paper` ≥ 4.5:1。其余角色和整图对比度需要你自己按上表评估。
+
+### 深色换档规则（浅 → 深）
+
+浅色 **ink 基**的 `rgba(41,49,79, X)` → 深色 `rgba(224,228,255, X)`，**α 不动**；`muted` / `soft` / `accent` 换上表深色档值；深色纸面 `#0a0d1b`，backend 节点填充与纸面同色（描边成型，不再用 paper-2 垫底）；箭头标签遮罩、掩膜 rect 跟随纸面换档；焦点 tint 提一档（0.08 → 0.10）。深色档锚点：[`assets/example-architecture-dark.html`](../assets/example-architecture-dark.html) 等 `-dark` 示例（architecture / bar / data-flow / dp-integration）。
+
+**深色是可选变体**：用户点名深色 / 暗色 / 夜间模式，或投放目标本身是深色站点 / 深色幻灯时启用，模板用 [`assets/template-dark.html`](../assets/template-dark.html)。默认仍是浅色。对比度契约两档同守。
+
+### 系列色板（多系列图表专用）
+
+取国内图表工具（ECharts / Excel / 商业 BI）读者最熟悉的色相——翠绿、暖橙、绛红、靛蓝、紫棠，饱和度压到与纯白纸面、ink 文字协调的中等档：一眼认得出「是什么颜色」，又不抢焦点 accent。只给真正需要区分多个重叠实体的图表类型用（折线 / 雷达 / 分组柱状）。「一个焦点」规则仍然生效——`accent` 留给焦点系列，下表只覆盖其余系列，按序取用不跳档。
+
+| 令牌 | 浅色 | 深色 | 备注 |
+|---|---|---|---|
+| `series-1` | `#3ba272`（翠绿） | `#5fbf93` | 非焦点系列 |
+| `series-2` | `#ed7d31`（暖橙） | `#f2a267` | 非焦点系列 |
+| `series-3` | `#d9605b`（绛红） | `#e78c88` | 非焦点系列 |
+| `series-4` | `#5470c6`（靛蓝） | `#8498dc` | 与 accent 同为蓝系；用作第 4 档时靠焦点自身的粗线 + 圆点 + 面积区分 |
+| `series-5` | `#9a6fb8`（紫棠） | `#b795cf` | 非焦点系列 |
+
+系列多边形 / 面积的填充用 0.18 透明度（深色档 α 不动）；折线描边用全色。**不许回填到非图表类型**——架构图、泳道图等继续用 ink / muted 变体。**唯一例外：分类芯片编码**——data-flow / process 的载荷芯片（WB/DB/TB/FL/LS）与系列色同职能（以图例为准的分类编码），映射见 [type-data-flow.md](type-data-flow.md) §8，两类型共用。系列色板是「重叠形状确实需要可区分颜色」时的选项，不是到处加色的许可证。
+
+### 语义色族（领域角色专用）
+
+跨类型**恒定语义**的五个实色，浅深两档、色相恒定（`default.json` 的 `pinned`）。与系列色板的分工：系列色编码「分类」——映射任意、以图例为准、跨皮肤写死；语义色编码「含义」——铁锈红在任何图里都读作安全。用于 dp-integration / it-state / data-flow 告警 / medallion staging 这类带领域角色的元素；普通装饰填充轮不到它们（那是令牌 / α 梯子的事）。
+
+| 令牌 | 浅色 | 深色档 | 语义 | 典型位置 |
+|---|---|---|---|---|
+| `sem-security` | `#b85450`（铁锈红） | `#bf6561` | 安全 / 身份 / 权限 / 审计 | dp 矩阵安全行、data-flow 告警芯片、统一身份底栏 |
+| `sem-observability` | `#5a7d9a`（岩蓝） | `#5e83a1` | 可观测 / 质量 / 监控 | 集中日志、校验层、监控闸 |
+| `sem-governance` | `#7a8c47`（橄榄绿） | `#7a8c47` | 治理 / 血缘 / 发布 | 治理条、血缘图、数据产品层 |
+| `sem-backup` | `#8c6d3f`（暖棕） | `#9b7946` | 备份 / 归档 / 冷存 | 备份通道、冷层 |
+| `sem-workspace` | `#c9a23a`（金） | `#c9a23a` | 分析 / 工作区 / 沙盒 | medallion staging 层 |
+
+α 派生与令牌同规则（填充 @0.06、描边 @0.45，深色档 α 不动）。**语义色不吃换肤**——皮肤换气质（令牌 / α），语义五色与系列五色跨皮肤恒定；这是「语义化」的底线：换皮不换义。
+
+### α 梯子标准档（透明度闭集）
+
+令牌 / 系列色 / 语义色的一切透明度派生**只取以下档位**——这是换肤值替换闭集的组成部分（reskin 映射整档搬移，不出现表外透明度）：
+
+| 档 | 角色 |
+|---|---|
+| `@0.02` | 道底 / optional 填充 / 嵌套最外层底 |
+| `@0.03` | external 填充 / 嵌套第二层底 / 角色行容器 |
+| `@0.05` | store 填充 / security(accent) 填充 / 外部源卡 / backend 编号水印 |
+| `@0.06` | 语义族填充（sem-* 专用） |
+| `@0.08` | accent-tint / input 填充 / 装饰水印 |
+| `@0.10` | 分区发丝 / 点阵 / 深色 tint |
+| `@0.12` | 角色 / 步骤芯片 / 按下态 / 焦点头带 |
+| `@0.15` | 柱体 / 甘特条体（muted） |
+| `@0.18` | 系列面积 / 层头带 / 告警芯片 |
+| `@0.20` | optional 描边（虚线）/ 分隔线 / 散点点阵（muted）/ **焦点步骤芯片**（accent 基，字用 accent 实色——深色档 5.9:1） |
+| `@0.30` | external 描边 / **图表轴线与网格** |
+| `@0.40` | backend 描边 / 嵌套第二层描边 |
+| `@0.45` | 语义族描边（sem-* 专用） |
+| `@0.50` | security 描边 / 今日线 / 嵌套最内层描边 |
+| `@0.60` | store 描边 |
+
+**按类型登记的透明度特例**：轴测平面 / 爆炸图的受光左面覆盖 = ink@0.07；生命周期相位图的非焦点相位带 = ink@0.04（只作布局底，不承担文字对比度）。这两项不开放给其他元素。
+
+**枚举闭合的图表特例**：treemap 深度坡道 = ink@`{0.04, 0.07, 0.09, 0.11, 0.13, 0.16}` 六档整组使用（值编码面积深度，不许单抽一档）；三级文字 = ink/paper `@0.72`（按纸面或反色实心表面选择，须量实际背景）；轴测平面 / 爆炸图的焦点件细节描边另允许 accent `@0.72`，不用于一般线条或文字。heatmap 值坡道 = ink@`{0.06, 0.12, 0.15, 0.20, 0.30, 0.40, 0.45, 0.50, 0.60}` 九档整组使用（值 1..9 逐档编码，单调不降；≥ 0.50 档格内数值换纸色）。streamgraph 层坡道 = ink@`{0.60, 0.45, 0.30, 0.15}` 四档整组（按层总量降序取档、最重最深；焦点层用 accent@0.20——「焦点步骤芯片」档上大色域）。marimekko 系列坡道 = ink@`{0.16, 0.10, 0.05}` 三档整组（按系列总量降序取档、一行一档跨全图；焦点段 accent@0.15 + accent 描边 1.4px，树图焦点格同款、摘出坡道外）。深色档各基色沿用同一套档位，按深色换档规则换基。
+
+**禁令**：不许发明表外透明度；不许为「再轻一点 / 再重一点」在相邻档间微调——要么换档，要么换角色。
+
+使用类型特例时，产出 SVG 根标 `data-diagram-type="<类型或变体>"`，例如 `treemap`、`exploded`、`state-lifecycle`；质量门按类型和基色检查特例；文字 0.72 与轴测焦点细节描边按上述用途分开处理。检查器验证值与声明范围，不证明面积映射和实际背景的可读性。
+
+## 终端皮肤（可选第二皮肤）
+
+终端窗口外壳的九令牌固定色板（见 [primitive-terminal.md](primitive-terminal.md)），用于开发工具文章、技术社交卡片这类命令行气质的场合。它**不**替代上面的默认皮肤，**不**参与浅 / 深反转，也**不**受 onboarding 品牌化影响——逐图选用，每张终端图都用同一套：
+
+| 令牌 | 值 | 用途 |
 |---|---|---|
-| `stroke-thin` | `0.8` | Tag-box outlines, leaf nodes |
-| `stroke-default` | `1` | Most strokes |
-| `stroke-strong` | `1.2` | Emphasis strokes |
-| `radius-sm` | `4` | Small tags |
-| `radius-md` | `6` | Node boxes |
-| `radius-lg` | `8` | Containers, rings |
-| `grid` | `4` | Every coord, size, and gap is divisible by 4 (hard rule) |
+| `terminal-page` | `#0a0a0a` | 窗外页面底 |
+| `terminal-paper` | `#141414` | 窗体、节点底 |
+| `terminal-bar` | `#1b1b1b` | 标题栏条 |
+| `terminal-border` | `#2b2b2b` | 窗框、发丝线 |
+| `terminal-ink` | `#f5f5f5` | 主文本、主描边 |
+| `terminal-muted` | `#9a9a9a` | 次文本、子标签、环描边 |
+| `terminal-soft` | `#5c5c5c` | 三级——非活动圆点、辐条 |
+| `terminal-accent` | `#7d98ff` | 唯一 accent——焦点站、提示符、活动圆点（即默认 `accent-dark`，对 `#141414` 6.85:1） |
+| `terminal-accent-tint` | `rgba(125,152,255,0.12)` | accent 边框盒的填充 |
 
----
+七个灰阶即 `default.json` 的 `terminal_neutrals`，不吃换肤；非终端文件出现这些灰阶会被质量门拦下。
 
-## Node type → treatment
+**「一个焦点」规则同样生效**：除 `terminal-ink` / `terminal-muted` / `terminal-soft` 之外的一切都应是 `terminal-accent`——绝不引入第二色相。
 
-Semantic role combinations — reference these by name in type specs.
+**可选皮肤「新中式」**（宣纸 / 玄墨 / 朱砂 / 黛蓝 + 钤印 / 题签 / 朱批）：见 [skin-xinzhongshi.md](skin-xinzhongshi.md)。令牌整体替换，排版纪律不变。新中式结构皮肤默认浅色；另有漆器暗色变体，见皮肤文档。默认深色换档规则不能替代该皮肤自己的色板。**「中国红」**纯值替换皮肤见 [skin-zhongguohong.md](skin-zhongguohong.md)。
 
-| Type | Fill | Stroke |
+## 描边 / 圆角 / 间距
+
+| 令牌 | 值 | 用途 |
 |---|---|---|
-| `focal` (1–2 max) | `accent-tint` | `accent` |
-| `backend` | `#ffffff` (white) | `ink` |
-| `store` | `ink @ 0.05` | `muted` |
+| `stroke-thin` | 0.8 | 眉题框、叶子节点 |
+| `stroke-default` | 1 | 大多数描边 |
+| `stroke-strong` | 1.2 | 强调描边 |
+| `radius-sm` | 4 | 小标签 |
+| `radius-md` | 6 | 节点盒 |
+| `radius-lg` | 8 | 容器、分区、肘线圆角 |
+| `grid` | 4 | 布局锚点、盒尺寸、间距的默认网格；字号、描边、圆角、图例内部偏移、投影与数据坐标按各自规则 |
+
+## 节点类型 → 视觉处理
+
+语义角色组合——类型文档按名称引用。
+
+| 类型 | 填充 | 描边 |
+|---|---|---|
+| `focal`（≤ 2） | `accent-tint` | `accent` |
+| `backend` | `#ffffff`（纸色） | `ink @ 0.40` |
+| `store` | `ink @ 0.05` | `muted @ 0.60` |
 | `external` | `ink @ 0.03` | `ink @ 0.30` |
-| `input` | `muted @ 0.10` | `soft` |
-| `optional` | `ink @ 0.02` | `ink @ 0.20` dashed `4,3` |
-| `security` | `accent @ 0.05` | `accent @ 0.50` dashed `4,4` |
+| `input` | `muted @ 0.08` | `soft` |
+| `optional` | `ink @ 0.02` | `ink @ 0.20` 虚线 `4,3` |
+| `security` | `accent @ 0.05` | `accent @ 0.50` 虚线 `4,4` |
 
----
+## 自定义皮肤
 
-## Customizing the skin
+四种做法：
 
-Four options:
+1. **跑 onboarding**——见 [`onboarding.md`](onboarding.md)。给一个网址，技能提取色板与字体，生成品牌档案。
+2. **手工改**——改上面表格里的值（同时改 `styles/default.json` 或写进品牌档案），之后跑质量门，确认 accent 在新纸色上仍读作「焦点」。
+3. **品牌交接**——把已有的设计令牌 JSON 映射到上面的语义角色，存为品牌档案。
+4. **品牌档案**——保存、切换命名皮肤，或绑定到项目，见 [`profiles.md`](profiles.md)。成品图换皮用 `reskin.py --skin <名>`。
 
-1. **Run onboarding** — see [`onboarding.md`](onboarding.md). Drop a URL; the skill extracts the palette + fonts and rewrites this file.
-2. **Edit by hand** — change the hex values in the tables above. Run the pre-output taste gate afterward to verify the accent still reads as "focal" against the new paper color.
-3. **Brand handoff** — paste your existing design-token JSON into a new section here and map its tokens to the semantic roles above.
-4. **Client profiles** — save and switch named skins, or bind one to a project, using [`profiles.md`](profiles.md).
+### 约束（不要破坏）
 
-### Constraints (don't break these)
+1. **对比度**：所有文字令牌（`ink`、`muted`、`link`、`accent`，以及用作信息文字的 `soft`）在两档里对 `paper` 达 4.5:1，见上文「对比度契约」。
+2. **一个 accent**：换肤时 accent 只有一个。两个 accent 会抹掉焦点信号。
+3. **无彩虹**：品牌给 8 色也只取 paper / ink / accent 三色，其余降为 muted 变体。
+4. **三栈纪律**：换字体只能换栈内的字体名（如 Noto Sans SC → HarmonyOS Sans SC），不能破坏 serif / sans / mono 三栈结构，不能删 CJK 与系统兜底。即便品牌字体全是无衬线，标题与旁注也保留 serif——这层对比是承重的。
+5. **默认纯白、容器靠描边**：默认页面背景 `#ffffff`；backend 节点同纸色，靠 `ink @ 0.40` 描边成型（store 用 `muted @ 0.60`）——层级来自描边深浅与梯子填充，不靠底色对比。分区不上底色：遮罩才能统一纸色；若某皮肤给容器上底色，遮罩色必须跟随垫底色。
+6. **点状纹理可选、非默认**：22×22 点阵（ink @ 10%）是可选项，默认无纹理。
+7. **容器默认无框**：图直接放在页面纸上，不加二级容器底色或边框。带框变体（`paper-2` 底 + `rule` 边 + 8px 圆角 + 内边距）只在卡片密集的版式里选用。
 
-- **Contrast**: every text token (`ink`, `muted`, `soft`, `link`, and `accent`) must clear 4.5:1 on `paper`, in both skins. See the [contrast contract](#contrast-contract); `scripts/verify-contrast.py` checks it.
-- **One accent**: pick one color for `accent`. Two accents erases the focal signal.
-- **No rainbow palette**: if your brand ships 8 colors, pick 3 (paper, ink, accent). The rest become `muted` variants.
-- **Serif + sans + mono**: three families, not more. If brand typography is all sans, keep Instrument Serif for `title` and `callout` anyway — the contrast is load-bearing.
-- **Paper is warm-neutral, not pure white**: pure white turns the design sterile. Pick a cream, bone, or light grey with a hint of warmth.
-- **Dot pattern is optional, not default**: the 22×22 dot pattern is an opt-in "dotted paper" variant (good for long-form editorial hero diagrams). The default background is a clean `paper` fill, no pattern. When the pattern is enabled, it should sit at ~10% opacity of `ink` on `paper` — visible but quiet.
-- **Container is clean by default**: the diagram sits directly on the page paper, no secondary container background or border. A framed variant (`paper-2` bg + `rule` border + 8px radius + padding) is available as an opt-in for card-heavy layouts, but don't reach for it by default — the extra chrome fights the figure.
+### 对比度验证范围
+
+普通信息文字按实际背景评估，要求 4.5:1；关键图形要求 3:1。`soft` 在浅色纸面上约 3:1，不能因为「辅助」或「三级」就把信息文字当作 AA 豁免。ink / muted 的令牌合同与质量门绿灯不等于整图 WCAG 合规；既有 soft 信息标签需逐类评估，未评估前不作整图合规承诺。

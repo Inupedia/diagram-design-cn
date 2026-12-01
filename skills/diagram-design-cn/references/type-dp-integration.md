@@ -1,407 +1,348 @@
-# DP integration
+# 数据平台集成图（DP integration）
 
-**Best for:** the integration topology of a data platform — which source systems plug in, which consumer surfaces plug out, and which protocol each one speaks. Hub-and-spoke layout wrapped in an explicit **Data platform** layer; no time/phase axis.
+**最适合**：数据平台的集成拓扑——哪些源系统接入、哪些消费面接出、各自走什么协议。中心辐射布局包在一个明确的**数据平台**层里；没有时间 / 阶段轴。
 
-Use when the question is *"what surfaces does this platform expose, and over what wire?"* rather than *"how does data move through phases?"*.
+问题是「**这个平台暴露哪些面、走什么线**」而不是「数据怎么流过阶段」时用。
 
-This type is **parametric** — like `type-high-level.md`, every coord is derived from a small inputs schema. Two generations from the same inputs must produce visually identical SVG.
+本类型是**参数化**的——同 type-high-level.md，每个坐标都由一个小输入 schema 推导。同一输入两次生成必须产出视觉一致的 SVG。
 
 ---
 
-## 1. Inputs — the parameter contract
+**颜色覆盖范围**：`color` 的 hex 必须对应生效样式指南或已登记语义角色；推荐色板不是允许任意新值的许可。浅/深按对应角色列取值，换肤不改语义；语义角色的浅深填充/描边 α 保持相同；C 用于普通信息文字须对实际背景达到 4.5:1，不足则文字用 ink/muted、颜色保留在边框/芯片，不手调派生值。
+
+## 1. 输入——参数契约
 
 ```yaml
-sources:                            # left column, 0..6 nodes
-  - { name: "Databases",  type: "db",        subtitle: "SQL · MariaDB",
-      connects_to: [{to: "NiFi", label: "JDBC"},
-                    {to: "Trino", label: "FEDERATE", style: "federated"}] }
-  - { name: "SFTP drops", type: "sftp",      subtitle: "scheduled pulls",
-      connects_to: [{to: "NiFi", label: "SFTP"}] }
-  - { name: "Email",      type: "mail",      subtitle: "IMAP attachments",
-      connects_to: [{to: "NiFi", label: "IMAP"}] }
-  - { name: "IBM legacy", type: "mainframe", subtitle: "file export",
-      connects_to: [{to: "NiFi", label: "FILE"}] }
+sources:                            # 左列，0..6 个节点
+  - { name: "业务数据库", type: "db",   subtitle: "客户主数据",
+      connects_to: [{to: "对象存储", label: "JDBC"}] }
+  - { name: "POS 导出",  type: "sftp",  subtitle: "每日 CSV 批次",
+      connects_to: [{to: "对象存储", label: "CSV"}] }
+  - { name: "事件流",    type: "stream", subtitle: "近实时事件",
+      connects_to: [{to: "对象存储", label: "EVENTS"}] }
 
 platform:
-  name: "DATA PLATFORM"             # zone label (paper-masked top border)
-  rows:                             # ordered top→bottom; each is bar or row
-    - { kind: bar, name: "Trino",   icon: trino,   subtitle: "federated query · push-down",
-        role: "SQL", focal: true }
+  name: "数据平台"                   # 分区标签（顶部边框断口上的 paper 遮罩）
+  rows:                             # 从上到下；bar 或 row
+    - { kind: bar, name: "调度器", subtitle: "调度 · 重试 · 血缘", role: "DAG" }
     - { kind: row, nodes: [
-        { name: "Apache NiFi",  icon: nifi,    role: "INGEST",   subtitle: "flow-based ETL" },
-        { name: "MinIO",        icon: minio,   role: "STORE",    subtitle: "S3 object store · medallion", focal: true },
-        { name: "JupyterLab",   icon: jupyter, role: "NOTEBOOK", subtitle: "Python · R · pandas" }
+        { name: "对象存储", role: "STORE", subtitle: "版本化数据对象", focal: true },
+        { name: "查询引擎", role: "SQL",   subtitle: "联邦 SQL 访问",  focal: true }
       ]}
-    - { kind: bar, name: "Apache Airflow", icon: airflow,
-        subtitle: "scheduler · DAG triggers · backfill", role: "DAG" }
 
-consumers:                          # right column, 0..6 nodes
-  - { name: "Desktop apps",   type: "monitor", subtitle: "SPSS · SAS · Stata",
-      connects_from: [{from: "Trino", label: "ODBC"}] }
-  - { name: "BI & reports",   type: "chart",   subtitle: "Tableau · Power BI",
-      connects_from: [{from: "Trino", label: "JDBC"}] }
-  - { name: "Public website", type: "globe",   subtitle: "NatStat portal",
-      connects_from: [{from: "Trino", label: "HTTPS"}] }
-  - { name: "API gateway",    type: "api",     subtitle: "3rd-party / OAuth2",
-      connects_from: [{from: "Trino", label: "REST"}] }
+consumers:                          # 右列，0..6 个节点
+  - { name: "BI 工具",   type: "chart",   subtitle: "看板 · 报表",
+      connects_from: [{from: "查询引擎", label: "JDBC"}] }
+  - { name: "笔记本",    type: "notebook", subtitle: "Python · 探索",
+      connects_from: [{from: "查询引擎", label: "KERNEL"}] }
+  - { name: "合作方 API", type: "api",    subtitle: "受控数据产品",
+      connects_from: [{from: "查询引擎", label: "HTTPS"}] }
 
-footer:                             # 0..N cross-cutting bars stacked below zone (full-canvas width)
-  - { name: "Active Directory", icon: key,        subtitle: "LDAP · SSO · group RBAC",
-      color: "#b85450" }            # tinted red to flag the security concern
-  # additional footer nodes (Observability, Backup, …) stack below this one
+footer:                             # 0..N 条横切条，垫在分区下方（全宽）
+  - { name: "统一身份", subtitle: "SSO · 服务身份 · 策略组",
+      color: "#b85450" }            # 铁锈红——安全关切
+  - { name: "集中日志", subtitle: "平台事件 · 审计追踪 · 留存",
+      color: "#5a7d9a" }            # 岩蓝——可观测关切
 
-internal_connections:               # explicit platform-component edges
-  - { from: "NiFi",        to: "MinIO",      style: "primary",   label: "WRITE" }
-  - { from: "MinIO",       to: "JupyterLab", style: "secondary", label: "READ"  }
-  - { from: "MinIO",       to: "Trino",      style: "secondary" }
-  - { from: "JupyterLab",  to: "Trino",      style: "secondary", dashed: true }
-  - { from: "Airflow",     to: ["Apache NiFi", "MinIO", "JupyterLab"], style: "trigger" }
+internal_connections:               # 平台组件间的显式边
+  - { from: "对象存储", to: "查询引擎", style: "primary", label: "READ" }
+  - { from: "调度器",   to: ["对象存储", "查询引擎"], style: "trigger" }
 
-focal_accent: accent                # one color for all focal components; the `accent` role by default,
-                                    # or an explicit "#hex" to override it
+focal_accent: accent                # 所有焦点组件共用一种颜色；默认取 `accent` 角色，
+                                    # 也可写显式 "#hex" 覆盖
 dark: false
 ```
 
-**Reserved `kind` values for `platform.rows`:**
-- `bar` — full-zone-width strip. Default height 44 px (focal bars get 56 px). Required fields: `name`, `icon`. Optional: `subtitle`, `role`, `color`, `focal`.
-- `row` — N nodes evenly spaced across zone width. Required: `nodes` list. Each node has `name`, `icon`, optional `role`, `subtitle`, `color`, `focal`.
+**`platform.rows` 的 `kind` 值：**
 
-**Source/consumer `type` values** → icon mapping (extends `references/primitive-icons.md`):
-- `db` → cylinder, `sftp` → folder-with-arrow, `mail` → envelope, `mainframe` → server-with-vents
-- `monitor` → desktop screen, `chart` → bar-chart, `globe` → globe, `api` → curly braces
-- `key` → key + ring (identity / IDP)
-- Any explicit icon name in `primitive-icons.md` is also accepted.
+- `bar`——整分区宽的横条。默认高 44px（焦点条 56px）。必填 `name`；可选 `subtitle` / `role` / `color` / `focal`。
+- `row`——N 个节点沿分区宽均布。必填 `nodes` 列表；每个节点有 `name`，可选 `role` / `subtitle` / `color` / `focal`。
 
-**Per-component `color: "#hex"`** is optional on any node, bar, or footer entry. See §4.
+**源 / 消费 `type` → 图标映射**（延伸自 primitive-icons.md，点名才上图标）：`db` 圆柱、`sftp` 折角文件夹、`stream` 波形线、`mail` 信封、`mainframe` 通风机柜、`monitor` 显示器、`notebook` 笔记本、`chart` 柱形、`globe` 地球、`api` 花括号、`key` 钥匙。也接受 primitive-icons.md 里的显式图标名。底条图标见 §8。
+
+**逐组件 `color: "#hex"`** 可选，加在任何节点 / 横条 / 底条上，见 §4。
 
 ---
 
-## 2. Layout formulas — deterministic geometry
+## 2. 布局公式——确定性几何
 
 ```
-# Canvas
-viewBox_w        = 1200
-n_sources        = len(sources)
-n_consumers      = len(consumers)
-n_footer         = len(footer)
+# 画布（默认文档档宽 1000；容器四件套与标题对齐见 style-guide「容器对齐与画布基线」）
+viewBox_w        = 1000
+n_sources / n_consumers / n_footer
 
-# Side columns (sources left, consumers right)
-col_top          = 92
+# 两侧列（源在左、消费在右；内容 x=0 起排）
+col_top          = 28
 col_node_h       = 64
-col_gap          = 24                    # stride = col_node_h + col_gap = 88
-col_h_min        = 336                   # default fits 4 sources (4 * 88 - 24)
-col_h            = max(col_h_min, max(n_sources, n_consumers) * 88 - 24)
-left_x           = 40
-left_w           = 160
-right_x          = 1000
-right_w          = 160
+col_gap          = 24                    # 步长 = 64 + 24 = 88
+left_x / left_w  = 0 / 160
+right_x / right_w = 800 / 160
 col_node_y(k)    = col_top + k * 88
-col_node_cy(k)   = col_node_y(k) + col_node_h/2     # 124, 212, 300, 388 by default
+col_node_cy(k)   = col_node_y(k) + 32    # 60, 148, 236
+col_bottom       = col_node_y(n−1) + 64  # 3 节点 → 268
 
-# Platform zone
-zone_x           = 260
-zone_w           = 696
-zone_y           = 72
-zone_h           = col_h                            # zone always matches column height
-zone_cx          = zone_x + zone_w/2                # 608
-zone_pad_x       = 16                               # inside left/right padding for bars
-zone_label_y     = zone_y + 3                       # paper-masked label across top border
+# 平台分区
+zone_x / zone_w  = 220 / 536
+zone_y           = 8
+zone_h           = max(336, col_bottom + 8 − zone_y)
+zone_cx          = 488
+zone_pad_x       = 16                    # 横条在分区内的左右内缩
+zone_label_y     = zone_y + 3            # 标签骑在顶边框上、居中于 zone_cx、paper 遮罩垫底
 
-# Footer bars (below zone — each cross-cutting concern is a full-width bar)
-footer_top       = zone_y + zone_h + 52             # 52-px gap below zone
+# 底条（分区下方——每条横切关切一行全宽条）
+footer_top       = zone_y + zone_h + 52  # 分区下方 52px（标准 → 396）
 footer_bar_h     = 56
-footer_bar_x     = 40                               # aligned with source column left edge
-footer_bar_w     = viewBox_w - 80                   # = 1120 — spans from source col left to consumer col right
+footer_bar_x     = 0                     # 与源列左缘对齐
+footer_bar_w     = 960                   # 与消费列右缘对齐
 footer_gap       = 8
-footer_y(k)      = footer_top + k * (footer_bar_h + footer_gap)
-footer_bottom    = footer_top + n_footer * (footer_bar_h + footer_gap) - footer_gap
 
-viewBox_h        = max(600, footer_bottom + 84)     # 84 reserved for legend
+# 图例条（style-guide「图例条」规格）
+content_bottom   = N_footer > 0 ? footer_bottom : zone_y + zone_h
+legend_line_y    = content_bottom + 56   # 标准 → 516 + 56 = 572；线贯通 0→1000
+legend_baseline  = legend_line_y + 18    # 590
+viewBox_h        = ceil40(legend_baseline + 10)   # 600
 
-# Platform.rows allocation inside zone
+# platform.rows 在分区内的高度
 bar_h_focal      = 56
 bar_h_default    = 44
 row_h            = 72
 row_gap          = 16
 ```
 
-### 2.1 Row placement (cursor algorithm)
+### 2.1 行摆放（游标算法）
 
-Allocate each `platform.rows` entry top-to-bottom. The single `row` (or first row when N>1) anchors to side-column row 2 so its connectors stay horizontal:
+`platform.rows` 自上而下分配。唯一 `row`（或首个 row）锚到侧列第 2 行、连线保持水平：
 
 ```
-primary_row_idx  = index of first kind=row in platform.rows
-primary_row_top  = col_node_y(1) - (row_h - col_node_h)/2     # 176 by default
-                                                              # 4-px nudge so cy aligns with side row 2
+primary_row_idx  = 首个 kind=row 的下标
+primary_row_top  = zone_y + 104          # 112——与侧列第 2 行（cy=148）连线水平
 
-# Place rows above primary
-y = primary_row_top
-for entry in platform.rows[:primary_row_idx] reversed:
-    y -= row_gap
-    entry.h     = bar_h_focal if (entry.kind == bar and entry.focal) else bar_h_default
-    y          -= entry.h
-    entry.y_top = y                                            # Trino bar lands at y=104
-
-# Place primary row
-platform.rows[primary_row_idx].y_top = primary_row_top         # NiFi/MinIO/Jupyter at y=176
-platform.rows[primary_row_idx].h     = row_h
-
-# Place rows below primary
-y = primary_row_top + row_h
-for entry in platform.rows[primary_row_idx+1:]:
-    y          += row_gap
-    entry.y_top = y
-    entry.h     = bar_h_focal if (entry.kind == bar and entry.focal) else bar_h_default
-    y          += entry.h
-
-# Constraint: y <= zone_y + zone_h
+# 主行上方：倒序上堆
+# 主行下方：依次下堆
+# 约束：y <= zone_y + zone_h
 ```
 
-This produces the canonical layout for the standard shape (top bar / 3-node row / bottom bar): Trino at `y=104 h=56`, primary row at `y=176 h=72`, Airflow at `y=324 h=44`. Bottom anchor of Airflow at y=368 (40-px clear from zone bottom at y=408). **Note**: with the canonical layout there's a 76-px gap between the primary row's bottom (y=248) and Airflow's top (y=324). That gap is intentional — Airflow visually sits at the same y-band as source/consumer row 4 (cy=388), so it reads as a sibling of the bottom side-column row.
+标准形状（上条 / 双节点主行，即 shipped 示例）产出：调度器条 y=52 h=44（非焦点）、主行 y=112 h=72（两个焦点节点）。若再声明底部横条，按同一游标继续下堆；底部横条垫在分区下方（§2 footer 公式），与侧列末行同读一个 y 带，视觉上是侧列末行的兄弟。
 
-### 2.2 Node placement inside a `row` entry
+### 2.2 `row` 内的节点摆放
 
 ```
 N            = len(row.nodes)
-node_w       = (zone_w - 2*zone_pad_x - (N-1) * 16) / N
-node_x(j)    = zone_x + zone_pad_x + j * (node_w + 16)
-node_cx(j)   = node_x(j) + node_w/2
+node_w       = 160
+node_x(j)    = zone_cx − (N·160 + (N−1)·16)/2 + j·176    # N=2 → 320, 496
 ```
 
-For the canonical 3-node row: `node_w = (696 - 32 - 32) / 3 = 210.67`. The shipped example uses fixed `node_w=160` with custom x positions (`288, 480, 672`) chosen so each node's `cx` aligns to the column for connector convenience: 368, 560, 752. **Both layouts are valid**; the formula above is the default for new diagrams. Document any deviation in the rendered SVG with a comment.
+节点 cx（400 / 576）沿分区中线对称，trigger 下扎线从条底落在 `node_cx(target)`。均布公式与固定 x 定制列位（连线走廊方便为准）**两种都合法**；公式是新图默认。偏差在渲染的 SVG 里加注释说明。
 
-### 2.3 Bar (full-zone-width) placement
-
-```
-bar_x      = zone_x + zone_pad_x         # 276
-bar_w      = zone_w - 2*zone_pad_x       # 664
-bar_cx     = zone_cx                     # 608
-```
-
-Bars span the full zone width minus 16-px padding on each side. Bars marked `focal: true` use `bar_h_focal=56` and accent styling (fill `rgba(focal_accent, 0.08)`, stroke `focal_accent`). Non-focal bars use `bar_h_default=44` with muted styling (fill `ink @ 0.05`, stroke `ink @ 0.32`).
-
-### 2.4 Source / consumer placement (side columns)
+### 2.3 横条（整分区宽）
 
 ```
-source_y(k)       = col_top + k * 88            # 92, 180, 268, 356, …
-source_cy(k)      = source_y(k) + col_node_h/2  # 124, 212, 300, 388, …
-consumer_y(k)     = source_y(k)                 # mirrored
-consumer_cy(k)    = source_cy(k)
+bar_x = zone_x + zone_pad_x      # 236
+bar_w = zone_w - 2*zone_pad_x    # 504
 ```
 
-All side-column nodes use fixed `w=160 h=64`. Same fill / stroke pattern: fill `muted @ 0.06`, stroke `soft`, stroke-width 1.
+`focal: true` 的条用 `bar_h_focal=56` + 焦点样式（填充 `focal_accent@0.08`、描边 `focal_accent`；默认即 accent）。非焦点条 `bar_h_default=44` + 中性样式（填充 `ink@0.05`、描边 `ink@0.30`）。
+
+### 2.4 源 / 消费摆放（侧列）
+
+固定 `w=160 h=64`，步长 88。填充 `muted@0.05`、描边 `soft` 1px。
+
+### 2.5 图例条与页面标题
+
+图例按 style-guide「图例条（底部横条）」规格：分隔线 `y = 最下内容底 + 56`（标准 516+56=572）、`x` 贯通 0→1000；「图例」标签 `legend-label` 角色（mono 10px · 0.1em）、fill muted、`x=0`——与源列左缘同一对齐轨、基线 = 线 +18；标签 → 首个元素 72px；图例项 `legend` 角色（sans 10px）与标签同基线，色块 16×12（`y = 基线−10`）、线样长 28（`y = 基线−4`）、带对应箭头 marker；色样填充 α 与图内实物一致。
+
+页面层：eyebrow 格式「图内容语境 · 图类型」（如 数据平台 · 集成图），不带技能名；标题—图—图例标签的三层一线由容器四件套承担（`.frame padding-left 4%`、SVG 内容 x=0 起排、overflow visible，见 style-guide「容器对齐与画布基线」）。
 
 ---
 
-## 3. Connector rules (mandatory)
+## 3. 连线规则（强制）
 
-Five styles, bound to topology. Don't let user override style on focal-touching, bar-originating, or Trino → consumer edges — those are fixed by rule.
+五种样式，绑定拓扑。焦点触及、横条发出、Trino → 消费这三类边的样式**不许**用户覆写——规则定死。
 
-| `style` | Stroke | Width | Dash | Marker | When required |
+| `style` | 描边 | 宽 | 虚线 | 箭头 | 何时必须 |
 |---|---|---|---|---|---|
-| `primary` | `focal_accent` (default `accent`) | 1.4 | — | `arrow-focal` | Every edge whose endpoint is a `focal: true` component. Also every Trino → consumer edge (serve-flow rule). |
-| `secondary` | `muted` | 1.2 | — | `arrow` | Default for internal platform-component edges and source → platform edges that don't touch focal. |
-| `federated` | `link` | 1.0 | `4,3` | `arrow-link` | Federation queries (e.g., source DB → Trino). |
-| `trigger` | `muted` | 1.0 | `4,3` | `arrow` | Every edge originating from a `kind: bar` component (Airflow drops). Unlabelled. |
-| `auth` | `accent` | 1.2 | `5,4` | `arrow-accent` | Every edge from a footer node up to the zone bottom edge. **Never to a specific component.** |
+| `primary` | `focal_accent`（默认 `accent`） | 1.4 | — | `arrow-focal`（`focal_accent` 为默认 accent 时直接用 `arrow-accent`） | 任一端是 `focal: true` 组件的边。**外加**每条 Trino → 消费边（服务流规则）。 |
+| `secondary` | `muted` | 1.2 | — | `arrow` | 平台内部组件间、不触焦点的源 → 平台边的默认。 |
+| `federated` | `link` | 1.0 | `4,3` | `arrow-link` | 联邦查询（如源库 → Trino）。 |
+| `trigger` | `muted` | 1.0 | `4,3` | `arrow-sm` | 每条从 `kind: bar` 组件发出的边（Airflow 下扎）。**无标签。** |
+| `auth` | `accent` | 1.2 | `5,4` | `arrow-accent` | 每条从底条上行到分区下缘的边。**绝不指向具体组件。** |
 
-**Defs block** (required, six markers — exactly):
+**defs 块**（三支常备；用到 `federated` 样式时补 `arrow-link`——几何同 `arrow`、fill 为 `link`；`focal_accent` 被覆盖为非 accent 色时补 `arrow-focal`——几何同 `arrow`、fill 为 `focal_accent`；不预定义未用的箭头。上游完整清单共六支：`arrow`、`arrow-accent`、`arrow-focal`、`arrow-link`、`arrow-sm`、`arrow-dim`）：
 
 ```svg
 <defs>
-  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="{muted}"/></marker>
-  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="{accent}"/></marker>
-  <marker id="arrow-focal"  markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="{focal_accent}"/></marker>
-  <marker id="arrow-link"   markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="{link}"/></marker>
-  <marker id="arrow-sm"     markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="{muted}"/></marker>
-  <marker id="arrow-dim"    markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="{ink @ 0.45}"/></marker>
+  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#565e7e"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1a4dd9"/></marker>
+  <marker id="arrow-sm"     markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#565e7e"/></marker>
 </defs>
 ```
 
-### 3.1 Exit / entry sides (non-negotiable)
+### 3.1 出 / 入边（不可谈判）
 
-| Edge kind | Exit side of source | Entry side of target |
+| 边类 | 源出边 | 目标入边 |
 |---|---|---|
-| Source → platform component | **right** of source | **left** of target |
-| Platform → platform (same row) | **right** | **left** |
-| Bar → row node (vertical drop) | **bottom** of bar at `node_cx(target)` | **top** of target |
-| Platform → consumer | **right** of source platform component | **left** of consumer |
-| Footer → zone | **top** of footer (at `footer_auth_x(k)`) | zone bottom edge `y = zone_y + zone_h` |
-| Footer → component (any specific one) | **forbidden** |
+| 源 → 平台组件 | 源**右** | 目标**左** |
+| 平台 → 平台（同行） | **右** | **左** |
+| 横条 → 行节点（竖直下扎） | 条**底**、在 `node_cx(target)` | 目标**顶** |
+| 平台 → 消费 | 平台组件**右** | 消费**左** |
+| 底条 → 分区 | 底条**顶**（`footer_auth_x(k)`） | 分区下缘 `y = zone_y + zone_h` |
+| 底条 → 具体组件 | **禁止** | |
 
-### 3.2 Routing
+### 3.2 路由
 
-- Orthogonal elbows with at most two bends; Q-bezier `r=8` at every corner.
-- **Fan-out staggering:** when one node fans out to N targets on the same side, stagger the exit y by ±4 px per index so arrows don't overlap (e.g., Trino → 4 consumers exits at y=124, 132, 140, 148). The vertical segments run in the corridor between the zone edge and the consumer column, also y-staggered.
-- **Z-order:** all connectors drawn **before** any rect (so node fills mask the line ends).
-- **Markers:** exactly one `marker-end` per `<line>` / `<path>`. Never `marker-start`.
-- **Labels:** every `primary`, `secondary`, `federated`, `auth` edge gets a protocol label (the `arrow-label` role at 8 px, paper-filled rect mask with 6–10 px clear gap above the stroke). `trigger` edges are unlabelled.
+- 正交肘线、每路径至多两弯；每个弯 Q 贝塞尔 r=8。
+- **扇出错开**：一个节点向同侧 N 个目标扇出时，出边 y 沿节点边缘高均布错开（如查询引擎 → 3 个消费从 y=124, 148, 172 出）；竖直段走在分区缘与消费列之间的走廊（740..800）里，同样错 y。
+- **z 序**：所有连线先于任何 rect（节点填充掩蔽线端）。分区框也在连线**之前**——线压过分区边框走，不被边框切断。
+- **半透明节点垫纸色 mask**：淡染样式框掩不住线——每个可能被线经过的盒子（调度条、底条、横条）先输出同几何的 `paper` 色不透明矩形，再叠淡染框，线才真正「藏在框后」。穿越不为终点（如 AUTH 虚线穿过身份条）也靠这层 mask 隐去；跨盒穿越的 mask 要**延伸盖住盒间缝隙**，否则缝里露出的残段会读成一根不存在的假连线。
+- **标签**：`primary` / `secondary` / `federated` / `auth` 每条都要协议标签（拉丁 mono 9px 或中文 sans 12px，paper 色遮罩、线上方 6–10px 净空）。源侧标签贴**源端**同一列（出源盒 12px），mask 不越过分区边框、不贴后画盒子的角。`trigger` 边无标签。
 
-### 3.3 Footer → zone trunk
+### 3.3 底条 → 分区干线
 
-When N=1 footer: single vertical line at `x = zone_cx` from `footer_y(0)` to `zone_y + zone_h`.
+N=1 条底：单根竖线 `x = zone_cx`，从 `footer_y(0)` 到 `zone_y + zone_h`。
 
-When N≥2 footers: stagger AUTH lines so they don't overlap stacked footers. For footer index `k`:
+N≥2 条：AUTH 线错开免叠。底条 k：
 
 ```
-footer_auth_x(k) = zone_cx + (k - (N-1)/2) * 32     # 32-px stride per footer
+footer_auth_x(k) = zone_cx + (k - (N-1)/2) * 32     # 每条 32px 步长
 ```
 
-Examples:
-- N=1 → 560
-- N=2 → 544, 576
-- N=3 → 528, 560, 592
+例：N=1 → 488；N=2 → 472, 504；N=3 → 456, 488, 520。每根 AUTH 线从 `(footer_auth_x(k), footer_y(k))` 上行到 `(footer_auth_x(k), zone_y + zone_h)`。AUTH 标签贴在箭头头上方、分区下缘处。
 
-Each AUTH line goes from `(footer_auth_x(k), footer_y(k))` up to `(footer_auth_x(k), zone_y + zone_h)`. AUTH labels sit just above the arrowhead at the zone bottom edge.
+### 3.4 交越
 
-### 3.4 Crossings
-
-Avoid. Re-route via the corridor x positions before accepting a crossing. If unavoidable, the path drawn second carries a 6-px arc hop over the first.
+避免。先试走廊 x 重路由再接受交越。实在免不了，后画的线加 6px 弧跳。
 
 ---
 
-## 4. Component color override (mirrors `type-high-level.md` §3.4)
+## 4. 组件颜色覆盖（对齐 type-high-level.md §4）
 
-Any source, consumer, platform component (node or bar), or footer node accepts an optional `color: "#hex"`. Mirrors high-level so the rule reads identically across types.
+任何源、消费、平台组件（节点或条）、底条都可带可选 `color: "#hex"`。
 
-**Where the color is applied** (`C = color`):
-
-| Element | Light | Dark |
+| 元素 | 浅色 | 深色 |
 |---|---|---|
-| Container fill (`rect` body) | `rgba(C, 0.06)` | `rgba(C_light, 0.10)` |
-| Container stroke | `rgba(C, 0.35)` (`stroke-width=1` for nodes, `0.8` for bars) | `rgba(C_light, 0.45)` |
-| Role badge stroke | `rgba(C, 0.40)` | `rgba(C_light, 0.55)` |
-| Role badge text | `rgba(C, 0.85)` | `rgba(C_light, 1.0)` |
-| Icon stroke / fill | `C` | `C_light` |
-| Name text | `C` | `C_light` |
-| Subtitle text | **unchanged** (muted) | **unchanged** (muted) |
-| Connectors touching this component | **unchanged** — topology-driven | **unchanged** |
+| 容器填充 | `C@0.06` | `C 的深色对应值@0.06` |
+| 容器描边 | `C@0.45`（节点宽 1、条 0.8） | `C 的深色对应值@0.45` |
+| 角标芯片描边 / 文字 | `C@0.40` / `C` | `C 的深色对应值@0.40` / `C 的深色对应值` |
+| 名字文本 | `C` | `C 的深色对应值` |
+| 副标文本 | **不变**（muted） | **不变**（muted） |
+| 触达该组件的连线 | **不变**——拓扑驱动 | **不变** |
 
-`C_light` = the same hex lightened ~15% for dark-mode contrast (e.g., `#b85450` → `#d97a78`).
+`C` 只取已登记角色值；深色对应值查 style-guide 相应角色深色列，不手调明度。
 
-**Rules:**
+**规则：**
 
-- **Never on focal components.** `focal_accent` always wins — a `color` on a focal component is ignored.
-- **Never on connectors.** If you want a colored edge, pick a different `style` from §3, not a color override.
-- **Cap at 2 custom-colored components** per diagram (in addition to the focal pair).
+- **焦点组件上禁用。** accent 恒赢——焦点上的 `color` 被忽略。
+- **连接线上禁用。** 想要彩边去挑 §3 的 `style`，不是颜色覆盖。
+- 自定义色组件每图 **≤ 2**（焦点对之外）。
 
-**Semantic palette** (use these unless brand demands otherwise):
-- `#b85450` rust-red — Security / Identity (AD, Keycloak, Vault)
-- `#5a7d9a` slate-blue — Observability (Prometheus, Datadog, OpenTelemetry)
-- `#7a8c47` olive-green — Governance / Lineage (OpenMetadata, DataHub)
-- `#8c6d3f` warm-brown — Backup / DR (Velero, Restic)
+**语义色板**：`sem-security` 铁锈红（安全 / 身份）、`sem-observability` 岩蓝（可观测）、`sem-governance` 橄榄绿（治理 / 血缘）、`sem-backup` 暖棕（备份 / 灾备）。
 
 ---
 
-## 5. Focal rule
+## 5. 焦点规则
 
-**Exactly two focal components.** Default: the storage hub (MinIO / S3 / similar) and the federation engine (Trino / Dremio / similar). These two surfaces distinguish a "platform" from a pile of tools. Everything else (NiFi, Jupyter, Airflow, AD, all sources, all consumers) stays ink / muted.
+**恰好两个焦点组件。** 缺省：存储枢纽（MinIO / S3 之流）与联邦引擎（Trino / Dremio 之流）。这两个面把「平台」和「一堆工具」区分开。其余一切（NiFi、Jupyter、Airflow、AD、全部源、全部消费）保持 ink / muted。
 
-- Mark with `focal: true` on the component entry.
-- A focal `kind: bar` uses `bar_h_focal=56` (taller) and accent styling.
-- A focal `kind: row` node keeps `row_h=72` but uses accent styling.
-- The **Trino → all consumers** edges are always `primary` (accent), regardless of focal flag on each consumer — this is the serve-flow rule.
-- If fewer than 2 or more than 2 components are marked `focal: true`, halt and ask the user.
-
----
-
-## 6. Dark mode
-
-`paper`, `ink`, `muted`, `soft`, `accent`, and `link` invert with the skin: take their values from the dark column in [`style-guide.md`](style-guide.md). A **role at an opacity** needs no dark-mode handling, since `ink @ 0.32` resolves against whichever ink is active.
-
-Only these differ between modes:
-
-| Element | Light | Dark | Why it differs |
-|---|---|---|---|
-| Side-column fill | `muted @ 0.06` | `ink @ 0.06` | The slate tint reads as mud on dark paper; plain ink stays neutral |
-| Side-column stroke | `soft` | `ink @ 0.30` | ditto |
-| Zone fill | `ink @ 0.025` | `ink @ 0.04` | A wash needs slightly more presence on dark paper |
-| Non-focal bar fill | `ink @ 0.05` | `ink @ 0.06` | ditto |
-| Focal fill | `accent @ 0.08` | `accent @ 0.12` | ditto |
-
-Unchanged across modes: zone stroke `ink @ 0.32`, focal stroke `accent`, and custom component colors (`C` light → `C_light`, lightened ~15%).
+- 组件条目标 `focal: true`。
+- 焦点 `kind: bar` 用 `bar_h_focal=56`（更高）+ accent 样式。
+- 焦点 `kind: row` 节点保持 `row_h=72` 但上 accent 样式。
+- **Trino → 全部消费**的边恒为 `primary`（accent），不看各消费的焦点标记——这是服务流规则。
+- `focal: true` 组件少于 / 多于 2 个 → 停下来问用户。
 
 ---
 
-## 7. Reproducibility checklist (taste gate)
+## 6. 深色档
 
-Before emitting SVG, verify **every** item:
+`paper`、`ink`、`muted`、`soft`、`accent`、`link` 随皮肤反转：取 [`style-guide.md`](style-guide.md) 深色列的值。**带透明度的角色**不需要单独处理深色——`ink@0.30` 会按当前生效的 ink 解析。现值可对照 [`assets/example-dp-integration-dark.html`](../assets/example-dp-integration-dark.html)：对称换基、α 不动——
 
-1. `viewBox = "0 0 1200 {viewBox_h}"` where `viewBox_h = max(600, footer_bottom + 84)`.
-2. Platform zone at `x=260 y=72 w=696 h=col_h`. Zone label paper-masked across top border at `y=zone_y+3`.
-3. Left column at `x=40..200`, right column at `x=1000..1160` — both 160 wide.
-4. Source / consumer rows top at `y=92`, stride 88 px.
-5. `platform.rows` entries stack inside zone via the §2.1 cursor algorithm; total y-span ≤ `zone_h`.
-6. Inside each `kind: row`, node x-centers are evenly spaced across zone width (§2.2).
-7. **Exactly 2** focal components (`focal: true`).
-8. Every edge originating from a `kind: bar` component uses `style: trigger` (dashed, unlabelled).
-9. Every Trino → consumer edge uses `style: primary` (the serve-flow rule).
-10. Footer nodes connect only to the zone bottom edge via `auth` style. **No** edge from a footer to a specific component.
-11. Custom component colors ≤ 2 (in addition to the focal pair). Connectors never recolored by component `color`.
-12. All connectors emitted before any node rect (z-order rule).
-
----
-
-## 8. Sources and consumers — icon library
-
-Define each icon as `<g id="ico-…">` in `<defs>`, drawn at translate(cx, cy) with `stroke="currentColor"` so it inherits the surrounding text color. Common icons:
-
-- `ico-db` (cylinder) — relational sources
-- `ico-sftp` (folder with down arrow) — file drops
-- `ico-mail` (envelope) — email pulls
-- `ico-mainframe` (server with vents) — legacy systems
-- `ico-monitor` — desktop analytics tools
-- `ico-chart` (bars) — BI / report tools
-- `ico-globe` — public websites
-- `ico-api` (brackets `{}`) — gateways and 3rd-party clients
-- `ico-key` — identity / IDP
-- `ico-monitoring` (chart-line) — observability stack
-
-If you need more icons, browse `assets/icons.html` and define matching `<symbol>` blocks.
+| Token | 浅色 | 深色 |
+|---|---|---|
+| 纸面 / 墨色 | `paper` / `ink` | `ink` / `paper`（深色档） |
+| muted / accent / link | 同名 token | 同名 token（深色列） |
+| 侧列填充 | `muted@0.05` | `ink` 深基 @0.05 |
+| 侧列描边 | `soft` | `ink` 深基 @0.30 |
+| 分区填充 | `ink@0.02` | `ink` 深基 @0.05 |
+| 分区描边 | `ink@0.30` | `ink` 深基 @0.30 |
+| 非焦点条填充 | `ink@0.05` | `ink` 深基 @0.05 |
+| 焦点填充 / 描边 | `accent@0.08` / `accent` | `accent` 深基 @0.10（提档）/ `accent` 深色档 |
+| 自定义色 | `C` | `C 的深色对应值`（style-guide 对应角色深色列） |
 
 ---
 
-## 9. Identity, common services → connect to the layer, not to components
+## 7. 复现清单（质量门）
 
-**Active Directory** (or Keycloak, IAM, OPA, any cross-cutting identity / policy / secrets store) authenticates *every* component in the platform. Wiring it to one specific tool would understate the trust scope. Connect it instead with a single arrow to the bottom edge of the platform zone, labeled `AUTH` (§3.3).
+出 SVG 前逐项核：
 
-The same rule applies to any other layer-wide service: centralized logging, secrets vault, observability stack, audit sink, mTLS root. Each goes in the `footer` list, each gets its own row, each gets its own AUTH line up to the zone bottom edge (staggered by index per §3.3). The visual reading is "the platform layer delegates to all of these," which is the architectural truth.
-
----
-
-## 10. Budget — this type exceeds the default
-
-This is the one type where the default 9-node / 12-arrow budget is intentionally exceeded. A realistic platform integration shows:
-
-- 4–6 source nodes
-- 5 platform components
-- 4–6 consumer nodes
-- 1–3 footer nodes (identity, observability, backup, …)
-
-That's **14–20 nodes**. The complexity is the point — the diagram is making a claim about the *number of distinct integration surfaces*. Compressing them collapses the claim.
-
-When this gets unwieldy:
-- Combine clearly-identical source rows (e.g., four MariaDB databases → one `Databases` node with sublabel `4 × MariaDB`)
-- Split into two diagrams (one per integration plane: data vs. identity vs. observability)
+1. `viewBox = "0 0 1000 {viewBox_h}"`，`viewBox_h = ceil40(图例基线 + 10)`（标准 600）。
+2. 平台分区 `x=220 y=8 w=536 h=zone_h`；标签骑顶边框、居中于 `zone_cx=488`、paper 遮罩。
+3. 左列 `x=0..160`、右列 `x=800..960`——都 160 宽。
+4. 源 / 消费行顶 y=28、步长 88px。
+5. `platform.rows` 经 §2.1 游标算法在分区内堆叠；总跨 ≤ `zone_h`。
+6. 每个 `kind: row` 内节点 cx 沿分区宽均布（§2.2）。
+7. **恰好 2** 个焦点组件（`focal: true`）。
+8. 每条从 `kind: bar` 发出的边用 `style: trigger`（虚线、无标签）。
+9. 每条 Trino → 消费边用 `style: primary`（服务流规则）。
+10. 底条只经 `auth` 样式连到分区下缘。**没有**底条到具体组件的边。
+11. 自定义色组件 ≤ 2（焦点对之外）。组件 `color` 绝不改连线色。
+12. 所有连线先于任何节点 rect 输出（z 序）。
+13. 图例条按 §2.5 规格；可选图标按 §8 挂点。
 
 ---
 
-## 11. Anti-patterns
+## 8. 图标——词表与挂点
 
-- **Sources or consumers as a single collapsed node** when ≥3 distinct items exist — defeats the whole point of this type. Use Architecture or High-level if you want collapsing.
-- **One bus arrow from "sources" to "the platform"** — every wire is labeled with its protocol; this is how integration teams read the diagram.
-- **Per-tool color coding** (teal-NiFi, magenta-MinIO, yellow-Jupyter) inside the zone — collapses hierarchy; only the two focal accents earn coral, plus up to 2 custom colors on cross-cutting components (§4 cap).
-- **More than 2 focal components** — focal exists to distinguish "platform" from "pile of tools"; >2 erases the signal (same rule as SKILL.md §1).
-- **`color` override on a focal component** — ignored. Focal_accent always wins.
-- **Footer wired to one specific tool** (e.g., AD → Airflow only) — wrong unless that service truly only protects one tool. The default is the layer-wide connection.
-- **Footer or identity inside the zone** — identity gates the layer from outside. Drawing it inside misrepresents the trust model.
-- **Phase chevrons across the top** — those belong on `high-level`.
-- **Custom-colored connectors** — connectors are topology-driven. Style picks the color; `color` on a component never spreads to its edges.
+每个图标在 `<defs>` 里定义为 `<g id="ico-…">`：`fill="none" stroke="currentColor" stroke-width="1.2"`，引用走 `<use href="#ico-…" transform="translate(…)" style="color:…">`。常用：`ico-db`（圆柱）、`ico-sftp`（折角文件夹）、`ico-stream`（波形线）、`ico-mail`（信封）、`ico-mainframe`（机柜）、`ico-monitor`（显示器）、`ico-notebook`（笔记本）、`ico-chart`（柱形）、`ico-globe`（地球）、`ico-api`（花括号）、`ico-key`（钥匙）、`ico-log`（折线，日志 / 监控）。要更多就翻 `assets/icons.html` 对应 `<symbol>`。图标是可选项——默认无图标、名字占满。
+
+**挂点（由本类型几何推导，不另行取位）**：
+
+- 侧列（源 / 消费）：图标中心 `(node_x + 24, node_cy)`——左内缘 24px、垂直居中；色 muted；文字仍居中不动。
+- 底条：图标中心 `(footer_bar_x + 32, 条中心线)`——落在文字左轨上；色 = 底条自己的语义色；名字 / 副标左缘 `footer_bar_x + 56`（图标右缘净空 12）。
+- 平台分区（调度条、焦点节点）**不上图标**——DAG / STORE / SQL 角色芯片已承担身份。
 
 ---
 
-## 12. Examples
+## 9. 身份与公共服务 → 连到层，不连到组件
 
-- `assets/example-dp-integration.html` — minimal light (1 footer = AD). Gallery default.
-- `assets/example-dp-integration-dark.html` — same, dark skin.
-- `assets/example-dp-integration-full.html` — same, editorial-card frame.
+**统一身份**（AD、Keycloak、IAM、OPA、任何横切的身份 / 策略 / 密钥库）认证平台里的**每一个**组件。把它接到某一个工具上是低估了信任范围。正确画法：单箭头连到平台分区的**下缘**，标签 `AUTH`（§3.3）。
+
+同一条规则适用于所有层内服务：集中日志、密钥库、可观测栈、审计汇、mTLS 根。各自进 `footer` 列表、各占一行、各出各的 AUTH 线上行到分区下缘（按 §3.3 错开）。视觉读法是「平台层委托给所有这些」——这才是架构事实。
+
+---
+
+## 10. 预算——本类型有意超默认
+
+这是唯一一个**有意**超出默认 9 节点 / 12 箭头预算的类型。一个真实的平台集成要展示：
+
+- 4–6 个源节点
+- 5 个平台组件
+- 4–6 个消费节点
+- 1–3 个底条节点（身份、可观测、备份……）
+
+合计 **14–20 节点**。复杂度就是论点——这张图主张的是**集成面的数量**。压缩它们等于推翻主张。
+
+失控时的收缩手段：
+
+- 合并明显同质的源行（四个 MySQL → 一个「业务数据库」节点 + 副标 `4 × MySQL`）
+- 拆两张（按集成面：数据 vs 身份 vs 可观测）
+
+---
+
+## 11. 反模式
+
+- **≥3 个不同条目却塌缩成一个源 / 消费节点**——推翻本类型的存在意义。想塌缩用架构图或全景图。
+- **「源」到「平台」一根总线箭头**——每根线都要标协议；集成团队就是这么读图的。
+- **分区内逐工具上色**（青 NiFi、洋红 MinIO、黄 Jupyter）——层级崩塌；只有两个焦点配 accent，横切组件至多再 2 个自定义色（§4 上限）。
+- **超过 2 个焦点组件**——焦点用来区分「平台」和「工具堆」；>2 信号清零。
+- **焦点组件上的 `color`**——被忽略，accent 恒赢。
+- **底条接到某一个工具**（如 AD → 只连 Airflow）——除非该服务真的只保护那一个工具，否则错。默认连层。
+- **底条或身份画进分区里**——身份从外面看住这一层。画进去就是歪曲信任模型。
+- **顶部画阶段 chevron**——那是数据栈全景图的事。
+- **自定义色连线**——连线拓扑驱动。样式选色；组件 `color` 不扩散到边。
+
+---
+
+## 12. 示例
+
+- [`assets/example-dp-integration.html`](../assets/example-dp-integration.html) — 浅色标准版（两条底条：统一身份 + 集中日志）
+- [`assets/example-dp-integration-dark.html`](../assets/example-dp-integration-dark.html) — 深色版
+- [`assets/example-dp-integration-full.html`](../assets/example-dp-integration-full.html) — full 页面级

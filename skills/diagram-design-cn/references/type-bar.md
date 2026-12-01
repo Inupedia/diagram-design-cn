@@ -1,54 +1,55 @@
-# Bar / Column Chart
+# 柱状图（Bar / Column）
 
-**Best for:** comparing discrete quantities across categories or time intervals — sprint velocity, monthly revenue, feature adoption, cohort counts. Use when each category has a single numeric value and the comparison between bars is the primary message — or, in the dumbbell variant below, exactly two values whose difference is the message.
+**最适合**：跨类目或时间段比较离散数量——迭代速度、月度营收、功能采用率、批次计数。每个类目只有一个数值、且柱与柱之间的比较就是主要信息时用；或者用下文的哑铃图变体，每个类目恰好两个数值、两者之差就是主要信息。
 
-## Layout conventions
+## 布局约定
 
-- **Orientation:** Vertical bars (columns) are default. Horizontal bars are appropriate when category labels are long or you have more than 8 categories.
-- **Plot area margins:** left 80px (y-axis labels), bottom 60px (x-axis labels), top 40px, right 40px — inside a `0 0 1000 500` viewBox.
-- **Bar count cap:** 4–8 bars. More than 8 → group into periods or split into two charts.
-- **Bar width:** ≥ 50% of the column pitch (the gap should never exceed the bar). Typical: pitch=110px, bar=72px.
-- **Y-axis gridlines:** 4–6 horizontal lines at regular intervals. Stroke `ink @ 0.08` (very faint), 0.8px. X-axis baseline at `ink @ 0.25`, 1px.
-- **Y-axis labels:** right-aligned `arrow-label` role 8px in `muted`, at x=72 (8px left of the plot area).
-- **X-axis labels:** centered below each bar, `node-name` role 11px 600 for category names.
-- **Value labels:** `arrow-label` role 8px above each bar. Focal bar label in `accent`; others in `muted`.
-- **Focal bar:** 1 bar max in accent fill/stroke. All others in `muted @ 0.15` fill + `muted` stroke.
-- **Y-axis line:** thin vertical `<line>` at x=80 from y=40 to y=420.
+- **方向**：默认竖柱（column）。类目名很长或类目超过 8 个时改用横柱。
+- **绘图区边距**：左 80px（y 轴标签）、下 60px（x 轴标签）、上 40px、右 40px——位于 `0 0 1000 500` 的 viewBox 内。
+- **柱数上限**：4–8 根。超过 8 根 → 按时段分组，或拆成两张图。
+- **柱宽**：≥ 柱距的 50%（空隙永远不宽过柱体）。常用：柱距 110px、柱宽 72px。
+- **y 轴网格线**：4–6 条等距横线。描边 `ink @ 0.08`（极淡），0.8px。x 轴基线 `ink @ 0.30`，1px（中文版 α 梯子的轴线档；上游为 0.25）。
+- **y 轴标签**：右对齐，`arrow-label` 角色 8px，`muted`，x=72（绘图区左侧 8px）。
+- **x 轴标签**：每根柱下方居中，类目名用 `node-name` 角色 11px 600。
+- **数值标签**：每根柱上方，`arrow-label` 角色 8px。焦点柱的数值用 `accent`，其余用 `muted`。
+- **焦点柱**：至多 1 根用 accent 填充 / 描边。其余柱 `muted @ 0.15` 填充 + `muted` 描边。
+- **y 轴线**：x=80 处一条细竖 `<line>`，从 y=40 到 y=420。
 
-### Bar element pattern
+### 柱元素范式
 
 ```svg
-<!-- Opaque paper mask prevents bleed from background -->
+<!-- 不透明 paper 遮罩，防止背景透出 -->
 <rect x="X" y="Y" width="W" height="H" fill="{paper}"/>
-<!-- Bar body -->
+<!-- 柱体 -->
 <rect x="X" y="Y" width="W" height="H" fill="{muted @ 0.15}" stroke="{muted}" stroke-width="1"/>
-<!-- Value label above bar -->
-<text x="X+W/2" y="Y-8" fill="{muted}" font-size="8" font-family="{arrow-label}" text-anchor="middle">VALUE</text>
+<!-- 柱顶数值 -->
+<text x="X+W/2" y="Y-8" fill="{muted}" font-size="9"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle">5.2</text>
 ```
 
-Focal bar: replace fill with `accent @ 0.12`, stroke with `accent`, label fill with `accent`.
+焦点柱：填充换 `accent @ 0.12`，描边换 `accent`，数值文字换 `accent`。
 
-## Anti-patterns
+## 反模式
 
-- More than 8 bars without grouping (illegible at normal scale).
-- Truncated y-axis (not starting at 0) — distorts the magnitude comparison.
-- Accent on more than 1 bar ("everything is important" = nothing is).
-- 3-D bar extrusion — no shadows, no depth.
-- Category labels rotated more than 45°; prefer short labels or horizontal chart instead.
+- 超过 8 根柱却不分组（正常尺寸下读不清）。
+- 截断 y 轴（不从 0 起）——扭曲数量对比。
+- 焦点色落在多于 1 根柱上（「都重要」= 都不重要）。
+- 3D 柱体挤出——不要阴影、不要深度。
+- 类目标签旋转超过 45°；优先用短标签或改横柱图。
 
-## Variants
+## 变体
 
-- **Grouped bars:** two bars per category, side by side. Use `accent` for the primary series and `series-1` for the secondary. Max 2 groups.
-- **Stacked bars:** segments stacked to total. Use `accent` for the focal segment; muted tints for others. Document the total at the top of each stack.
-- **Dumbbell:** one row per category, two dots on a single shared horizontal scale joined by a hairline. Use it for a two-state comparison where the *distance* between the ends is the message — before/after, two cohorts, target vs actual. Two series only; a third dot makes the connector meaningless and the figure is a dot plot.
+- **分组柱**：每个类目两根并排。主系列用 `accent`，次系列用 `series-1`。至多 2 组。
+- **堆叠柱**：分段叠成总量。焦点段用 `accent`，其余段用 muted 系淡染。在每叠顶部标出总量。
+- **哑铃图（Dumbbell）**：每个类目一行，两个点落在同一条共享横向尺度上，由一条发丝线相连。用于两状态比较，且两端之间的*距离*就是信息——前 / 后、两个群组、目标 vs 实际。只能两个系列；第三个点会让连线失去意义，那就成了点图。
 
-### Dumbbell layout
+### 哑铃图布局
 
-- **Orientation:** horizontal only. Rows stack downward and the value axis runs left → right; a vertical dumbbell forces rotated category labels.
-- **Plot area:** left margin 200px for row labels — this replaces the 80px margin above — so `x` 200→960, `y` 40→420 inside `0 0 1000 500`. Row labels right-aligned at x=188, `node-name` role 11px 600 `ink` (the category-label size this type already uses).
-- **Rows:** the 4–8 bar count cap applies. Pitch and origin are fixed per row count so the block stays inside the plot band — a 64px pitch from y=96 overflows y=420 at seven rows:
+- **方向**：只做横向。行向下堆叠，值轴从左 → 右；竖向哑铃会逼出旋转的类目标签。
+- **绘图区**：左边距 200px 给行标签——替代上文的 80px 边距——即在 `0 0 1000 500` 内 `x` 200→960、`y` 40→420。行标签右对齐于 x=188，`node-name` 角色 11px 600 `ink`（本类型已在用的类目标签字号；中文类目名按中文补充改用 12px）。
+- **行**：沿用 4–8 根的柱数上限。行距和起点按行数固定，让整块落在绘图带内——从 y=96 起用 64px 行距，到第七行就溢出 y=420：
 
-  | rows | pitch | first row `y` | last row `y` |
+  | 行数 | 行距 | 首行 `y` | 末行 `y` |
   | --- | --- | --- | --- |
   | 4 | 88 | 96 | 360 |
   | 5 | 64 | 96 | 352 |
@@ -56,53 +57,63 @@ Focal bar: replace fill with `accent @ 0.12`, stroke with `accent`, label fill w
   | 7 | 52 | 72 | 384 |
   | 8 | 48 | 68 | 404 |
 
-- **Gridlines:** vertical at each tick, `ink @ 0.08` 0.8px, spanning y 56→408. At the domain floor the axis line replaces the gridline rather than doubling it: `ink @ 0.25` 1px, y 40→420.
-- **Tick labels:** centered under each gridline at y=440, `arrow-label` role 8px `muted`.
-- **Axis title:** the value axis carries the family's axis label — `eyebrow` role 7px `muted`, `letter-spacing="0.14em"`, centered at x=580, y=456, below the tick labels and clear of the legend rule. A horizontal axis takes the un-rotated form the scatter x-axis uses, not the `rotate(-90 24 230)` form the column charts apply to their y-axis. The category axis needs no title: the row labels name themselves.
-- **Dots:** r=6, positioned by value. Style by *series*: the reference end hollow (paper fill, `muted` stroke 1.5px), the focal end solid `accent` with a 1px `ink` stroke. Both marks therefore have a boundary above 3:1 even though the accent fill is not — see below. Fill weight, not hue, carries the pairing.
-- **Accent marks the series, not a focal row.** The solid dot repeats on every row — the one place this variant departs from the one-accent rule above, because the two ends must be told apart in each pair. Do not additionally accent a "most changed" row; the sort order already carries rank.
-- **Connector:** `ink @ 0.55` 1px (`rgba(45,49,66,0.55)` under the default light skin, the value `scripts/verify-dumbbell.py` checks), declared before both dots so the dots cap it. It is not the axis hairline: the connector is what says *these two dots are one row*, so it has to clear 3:1 (0.55 gives 3.19:1; the 0.25 the axis uses gives 1.60:1).
-- **Endpoint positions round, they never snap.** `x = 200 + (v − floor) ÷ (ceil − floor) × 760`, with `floor` and `ceil` set by the axis rule below, rounded to the nearest integer pixel — at most 0.5px, below one rendered pixel. Data coordinates are exempt from the 4px grid; snapping them moves the data.
-- **Value labels sit outside the pair, placed by geometry rather than by series.** A focal value *below* its reference reverses the dots, so derive `x_left = min(x_ref, x_focal)` and `x_right = max(x_ref, x_focal)`: left label right-anchored at `x_left − 12`, right label left-anchored at `x_right + 12`, both baseline `y + 4`, `arrow-label` role 8px `muted`, each still carrying its own series' value. Keying the offsets to start/end instead puts both labels *inside* the pair on every decreasing row.
-- **Floor exception.** A value sitting on the domain floor lands its label at x=188, right-anchored on baseline `y + 4` — exactly the category label's anchor and baseline, so the two texts overlap. When `x_left − 12 < 200`, centre that label above its dot at baseline `y − 10` instead.
-- **Legend:** two keys on the legend row — hollow dot, then solid dot, each with its series name. Circular keys centre at `cy=493`, the centre of the bar legend's 10px key rect at y=488, so both sit on the 497 text baseline. The row order goes in the legend or the source line, right-aligned on the same row.
+- **网格线**：每个刻度一条竖线，`ink @ 0.08` 0.8px，y 56→408。在值域下限处由轴线替代网格线，不要两条叠画：`ink @ 0.30` 1px，y 40→420。
+- **刻度标签**：每条网格线下方居中，y=440，`arrow-label` 角色 8px `muted`。
+- **轴题**：值轴带本家族的轴标签——`eyebrow` 角色 7px `muted`、`letter-spacing="0.14em"`，居中于 x=580、y=456，在刻度标签之下、避开图例分隔线。横轴用散点图 x 轴那种不旋转的写法，而不是柱状图 y 轴的 `rotate(-90 24 230)`。类目轴不需要轴题：行标签自己就是名字。
+- **点**：r=6，按数值定位。按*系列*设样式：参照端空心（paper 填充、`muted` 描边 1.5px），焦点端实心 `accent` 加 1px `ink` 描边。这样两种标记都有对比度高于 3:1 的边界，无论 accent 填充本身是否达标——见下文。区分成对两端的是填充轻重，而不是色相。
+- **accent 标记的是系列，不是焦点行。** 实心点在每一行重复出现——这是本变体唯一偏离上文「只有一个 accent」规则的地方，因为每一对的两端都必须分得清。不要再额外给「变化最大」的那一行上 accent；排序已经表达了名次。
+- **连线**：`ink @ 0.60` 1px（中文版 α 梯子没有上游的 0.55 档；默认浅色皮肤下为 `rgba(41,49,79,0.60)`，对比度 3.75:1），在两个点之前声明，让点盖住它的两端。它不是轴线发丝：连线是在说*这两个点属于同一行*，所以必须过 3:1（0.60 为 3.75:1；轴线用的 0.30 只有 1.79:1）。
+- **端点位置取整，绝不吸附。** `x = 200 + (v − floor) ÷ (ceil − floor) × 760`，`floor` 和 `ceil` 由下文轴规则确定，四舍五入到最近的整数像素——误差最多 0.5px，小于一个渲染像素。数据坐标豁免 4px 网格；吸附到网格等于挪动数据。
+- **数值标签放在这一对的外侧，按几何而非按系列定位。** 焦点值*低于*参照值时两点左右颠倒，所以先求 `x_left = min(x_ref, x_focal)`、`x_right = max(x_ref, x_focal)`：左标签右锚于 `x_left − 12`，右标签左锚于 `x_right + 12`，基线都是 `y + 4`，`arrow-label` 角色 8px `muted`，每个标签仍写自己系列的数值。若把偏移绑在起点 / 终点上，所有下降的行都会把两个标签放进这一对*内部*。
+- **下限例外。** 数值正好落在值域下限时，标签会落在 x=188、右锚、基线 `y + 4`——与类目标签的锚点和基线完全相同，两段文字重叠。当 `x_left − 12 < 200` 时，改为把该标签居中放在点的上方，基线 `y − 10`。
+- **图例**：图例行放两个图例项——先空心点，再实心点，各配系列名。圆形图例项圆心 `cy=493`，即柱状图图例 10px 色块（y=488）的中心，两者都坐在 497 的文字基线上。行的排序方式写在图例或来源行里，同一行右对齐。
 
-**Why the dots differ by fill, not hue.** The focal bar pattern above (12% tint + accent stroke) does not transfer to a 6px dot: the 12% tint across a 6px-radius disc contributes roughly 14 square pixels of colour, so the mark reads as its stroke alone and the pair separates by hue only. A solid accent dot against a hollow one separates by shape, survives greyscale and colour-vision deficiency, and leaves hue as redundant encoding.
+**为什么两点靠填充区分而不是色相。** 上文的焦点柱画法（12% 淡染 + accent 描边）搬不到 6px 的点上：半径 6px 的圆盘上 12% 的淡染只贡献约 14 平方像素的颜色，标记读起来只剩描边，两端就只能靠色相区分。实心 accent 点对空心点是靠形状区分，能扛住灰度打印和色觉差异，色相退为冗余编码。
 
-**Non-text contrast: the boundary carries it, not the fill.** The default accent clears the 3:1 WCAG 1.4.11 asks of a graphical object (4.71:1 on light paper, 5.21:1 on dark), but an onboarded accent may not, and shape redundancy does not waive that floor, because the reader still has to see the mark's edge and the line joining the pair. So neither is left to the accent: the solid endpoint takes a 1px `ink` stroke (11.82:1 against paper) and the connector takes 55% ink on light, 40% on dark (3.19:1 and 3.24:1). The hollow end already cleared it via its `muted` stroke at 6.11:1 light and 7.07:1 dark. `scripts/verify-dumbbell.py` asserts all four, so a later tint change cannot quietly drop one under the line. The hollow/solid shape difference stays as redundant encoding for greyscale and colour-vision deficiency — do not collapse the two dots to a single fill.
+**非文字对比度：靠边界承担，而不是填充。** 本项目默认 accent 已满足 WCAG 1.4.11 对图形对象要求的 3:1（浅色纸面 6.76:1，深色 7.19:1），但用户接入的品牌 accent 未必达标，而形状冗余并不能豁免这条下限——读者仍然需要看清标记的边缘和连接两端的线。所以两者都不交给 accent：实心端点加 1px `ink` 描边（对纸面 12.75:1），连线浅色用 60% ink、深色用 40%（3.75:1 和 3.26:1）。空心端已经靠 `muted` 描边达标（浅色 6.37:1、深色 8.38:1）。上游的 `scripts/verify-dumbbell.py` 断言上述四项，以后改淡染也不会悄悄把某一项拉到线下。空心 / 实心的形状差异保留为灰度与色觉差异的冗余编码——不要把两个点合并成同一种填充。
 
-**Minimum drawn gap — never clamp it.** Both dots carry `r="6"`; the hollow one paints out to 6.75 because its 1.5px stroke straddles the path, so the marks touch at 12.75px of centre separation and below about 16px the pair reads as one blob — on a 0–100 domain across 760px, a data gap of 2.1 units. Do **not** widen the separation to clear it: moving a dot off its scaled position breaks the shared-scale rule below. Keep the true positions and shrink both marks (r=4 touches at 8.75px), or print the two values and mark the row as too close to resolve.
+**最小绘制间距——绝不钳制。** 两个点都是 `r="6"`；空心点的 1.5px 描边骑在路径上，实际画到 6.75，所以两点圆心相距 12.75px 时就碰上了，低于约 16px 时这一对看起来是一团——在 0–100 值域、760px 宽度下，相当于 2.1 个单位的数据差。**不要**为了避开而拉大间距：把点挪离它的尺度位置违反下文的共享尺度规则。保留真实位置并缩小两个标记（r=4 在 8.75px 处才相碰），或者印出两个数值并注明这一行近到无法分辨。
 
-### Dumbbell element pattern
+### 哑铃图元素范式
 
 ```svg
-<!-- One row. Connector first so the dots cap it; labels outside the pair. -->
-<line x1="458" y1="96" x2="740" y2="96" stroke="{ink @ 0.55}" stroke-width="1"/>
+<!-- 一行。先画连线让点盖住两端；标签放在这一对外侧。 -->
+<line x1="458" y1="96" x2="740" y2="96" stroke="{ink @ 0.60}" stroke-width="1"/>
 <circle cx="458" cy="96" r="6" fill="{paper}" stroke="{muted}" stroke-width="1.5"/>
 <circle cx="740" cy="96" r="6" fill="{accent}" stroke="{ink}" stroke-width="1"/>
-<text x="446" y="100" fill="{muted}" font-size="8" font-family="{arrow-label}" text-anchor="end">34</text>
-<text x="752" y="100" fill="{muted}" font-size="8" font-family="{arrow-label}">71</text>
-<text x="188" y="100" fill="{ink}" font-size="11" font-weight="600" font-family="{node-name}" text-anchor="end">Platform</text>
+<text x="446" y="100" fill="{muted}" font-size="9"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="end">34</text>
+<text x="752" y="100" fill="{muted}" font-size="9"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">71</text>
+<text x="188" y="100" fill="{ink}" font-size="12" font-weight="600"
+      font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">平台组</text>
 ```
 
-Values 34 and 71 on a 0–100 domain compute to 458.4 and 739.6, rounded to 458 and 740. Had this row fallen instead, the accent dot would sit on the left; the two anchors stay tied to left and right, and each label carries its own series' value.
+34 和 71 在 0–100 值域上算出 458.4 和 739.6，取整为 458 和 740。如果这一行是下降的，accent 点就在左边；两个锚点仍分别绑在左和右，每个标签写自己系列的数值。
 
-**Dark theme.** Dots and labels keep their roles and take the dark column of [`style-guide.md`](style-guide.md): hollow `paper` fill with a `muted` stroke, solid `accent` with an `ink` stroke, labels `muted`. **The hairline opacities change too:** gridlines `ink @ 0.08`, axis `ink @ 0.20`, connector `ink @ 0.40` (`rgba(245,245,245,0.40)` under the default dark skin). The connector stays heavier than the axis, for the same 3:1 reason. Resolve `ink` against the dark column, never the light one: in the default skin light `ink` *is* dark `paper`, so a connector, gridline, or axis carried over from light composites to exactly 1.000:1 and the gap encoding and the scale both vanish.
+**深色主题。** 点和标签保持各自角色，取 [`style-guide.md`](style-guide.md) 的深色列：空心 `paper` 填充加 `muted` 描边，实心 `accent` 加 `ink` 描边，标签 `muted`。**发丝线的透明度也要变：** 网格线 `ink @ 0.08`、轴线 `ink @ 0.20`、连线 `ink @ 0.40`（默认深色皮肤下为 `rgba(224,228,255,0.40)`）。连线仍比轴线重，理由同样是 3:1。`ink` 一律按深色列解析，绝不沿用浅色列：深色纸面与浅色 ink 同为深蓝系，从浅色版搬过来的连线、网格线或轴线合成后几乎与纸面同色（浅色 ink 实色对深色纸面也只有约 1.5:1），间距编码和尺度一起消失。
 
-### Dumbbell honesty rules
+### 哑铃图诚实规则
 
-- **Never truncate the value axis.** `floor` and `ceil` follow the data's range, never its observed extremes — taking `min` and `max` as the bounds *is* the truncation. With `lo` and `hi` the smallest and largest values, the four cases are exhaustive: `lo >= 0` anchors `floor = 0` and rounds `ceil` up past `hi` (including fractional data smaller than a fixed absolute tolerance); `hi <= 0` anchors `ceil = 0` and rounds `floor` down past `lo`; `lo < 0 < hi` brackets both sides, and zero then falls inside the plot — give it a line at its scaled position in the axis-line weight, since it is what every gap is read against. The fourth case is the one a sign-based rule drops: **when every value is zero**, `lo == hi == 0` would make `ceil - floor` zero and the position formula divide by zero, so take a finite fallback span (`floor = 0`, `ceil = 1` in the data's unit) and let every dot sit on the floor, which is the truth. Data that merely *touches* zero is covered by the first two cases, not a special one. `scripts/verify-dumbbell.py` implements this and proves finite coordinates for all four. The plot width is fixed, so narrowing the domain raises px-per-unit and draws every gap wider: across the same 760px, an 8-point gap is 61px on a 0–100 axis and 152px on a 40–80 axis. Ratios *between* rows survive the zoom — what inflates is each gap's size against the frame, which is how a reader judges whether a gap is large. The gap is the entire claim, which makes this the most common way a dumbbell lies.
-- **Both dots share one scale and one unit.** Label both endpoints with their real values. Labelling only the focal end asks the reader to take the geometry on trust.
-- **The connector is a gap, not a trajectory.** It encodes the distance between two values and nothing about what lies between them — no intermediate points, no rate, no guarantee the change was monotonic. Do not narrate it as movement.
-- **State the row order** in the legend or source line: by one endpoint, by signed change, by absolute change, or by an order the subject supplies (chronological, geographic, ordinal). "By gap" alone is ambiguous — say signed or absolute. What is not allowed is an unstated order, which reads as arbitrary.
-- **A row missing an endpoint is disclosed, never imputed and never silently dropped.** Removing incomplete categories without saying so changes the population being compared. Either draw the known end and name the missing value, or drop the row *and* record which rows went and why — a lone dot is otherwise indistinguishable from two coincident dots, which is to say from a genuine zero gap.
+- **绝不截断值轴。** `floor` 和 `ceil` 跟随数据的取值范围，而不是观测到的极值——拿 `min` 和 `max` 当边界*就是*截断。设 `lo`、`hi` 为最小和最大值，四种情况穷尽一切：`lo >= 0` 时锚定 `floor = 0`，`ceil` 向上取整越过 `hi`（包括小于固定绝对容差的小数数据）；`hi <= 0` 时锚定 `ceil = 0`，`floor` 向下取整越过 `lo`；`lo < 0 < hi` 时两侧都包住，零点落在绘图区内——在它的尺度位置画一条轴线粗细的线，因为每个间距都以它为参照。第四种是按符号分情况时会漏掉的：**所有值都为零**时，`lo == hi == 0` 会让 `ceil - floor` 为零、位置公式除以零，所以取一个有限的兜底跨度（数据单位下 `floor = 0`、`ceil = 1`），让每个点都落在下限——这就是事实。只是*碰到*零的数据由前两种情况覆盖，不另作特例。上游的 `scripts/verify-dumbbell.py` 实现了这套规则，并证明四种情况下坐标都有限。绘图宽度是固定的，所以收窄值域会提高每单位像素数、把每个间距画得更宽：同样 760px，8 个点的差在 0–100 轴上是 61px，在 40–80 轴上是 152px。行与行*之间*的比例在缩放后不变——被放大的是每个间距相对画框的大小，而读者正是凭这个判断间距大不大。间距就是全部主张，所以这是哑铃图最常见的撒谎方式。
+- **两个点共用一个尺度和一个单位。** 两端都标真实数值。只标焦点端等于让读者凭几何去信任。
+- **连线是间距，不是轨迹。** 它编码两个值之间的距离，与二者之间发生了什么无关——没有中间点、没有速率、不保证变化单调。不要把它讲成「移动」。
+- **写明行的排序方式**，放在图例或来源行里：按某一端、按带符号的变化、按绝对变化，或按主题自带的顺序（时间、地理、序数）。只写「按差距」有歧义——说清是带符号还是绝对值。不允许的是不写顺序，那会读成随意排列。
+- **缺一端的行要披露，绝不插补，也绝不悄悄删掉。** 不声不响地去掉不完整的类目会改变被比较的总体。要么画出已知的一端并点名缺失的值，要么删掉该行*并*记录删了哪些行、为什么删——否则一个孤点与两个重合的点（也就是真正的零间距）无法区分。
 
-Two of these rules live in a formula rather than a drawing, so they are executable: `scripts/verify-dumbbell.py` resolves the domain over every sign case and asserts finite coordinates and 3:1 marks, and `scripts/test-verify-dumbbell.py` exercises both polarities — including all-zero and zero-touching data, and the sub-3:1 treatments this replaced. The checker reads the tokens out of this file, so prose and thresholds cannot drift apart. A shipped dumbbell example would additionally owe a check of drawn positions against the values printed at them.
+其中两条规则写在公式里而不是画面上，所以可以执行：上游的 `scripts/verify-dumbbell.py` 对每种符号情况求值域，断言坐标有限且标记达到 3:1；`scripts/test-verify-dumbbell.py` 覆盖两种极性——包括全零和碰零的数据，以及被本规则替换掉的低于 3:1 的旧画法。检查器直接从本文件（上游英文版）读取令牌，所以文字和阈值不会脱节。随附的哑铃图示例还应另外核对：画出的位置与标在旁边的数值一致。这些脚本是上游维护者工具，不随本技能分发；安装版用 `scripts/check.py` 加本节人工核对。
 
-## Examples
+## 示例
 
-- `assets/example-bar.html` — minimal light
-- `assets/example-bar-dark.html` — minimal dark
-- `assets/example-bar-full.html` — full editorial
+- [`assets/example-bar.html`](../assets/example-bar.html) — 标准浅色
+- [`assets/example-bar-dark.html`](../assets/example-bar-dark.html) — 深色版
+- [`assets/example-bar-full.html`](../assets/example-bar-full.html) — 讲解版
 
-Dumbbell domain resolution retains finite bounds for representable subnormal and extreme values. If the next nice ladder step would overflow, the finite extreme is used; opposite-sign extreme domains are scaled without overflowing their span.
+哑铃图的值域求解对可表示的次正规数和极端值仍保留有限边界。如果下一个「好看」的阶梯刻度会溢出，就用该有限极值；符号相反的极端值域按不溢出其跨度的方式缩放。
+
+## 中文补充
+
+- **中文示例的画布基线**（style-guide「容器对齐与画布基线」）：SVG 内容从 x=0、y=0 起排；绘图区 x 80..960；y 轴标签右对齐于 x=48、mono 9px；y 轴题竖排 `rotate(-90 12 190)`、基线 x=12，sans 12px、0.3em；x 轴类目标签基线 = 轴线 + 24。图例分隔线 = x 轴类目标签底 + 56，贯通 0→1000；画布高 = 图例基线 + 10 向上取整到 40 的倍数（`example-bar.html` 为 1000×520）。
+- **字号**：中文类目名 sans 12px / 600（≥10px 硬线，不用上游的 11px）；数值与刻度是纯数字，用 mono 9px。单位注记（「万人」）放在轴顶，`text-anchor="end"`。
+- **柱距**：中文示例常用柱距 144、柱宽 72，首柱 x = 轴 + 8。1–3 个真实类目同样可以画，不补造数据。
+- **哑铃图（中文版独有示例）**：[`assets/example-dumbbell.html`](../assets/example-dumbbell.html)、[`-dark`](../assets/example-dumbbell-dark.html)、[`-full`](../assets/example-dumbbell-full.html)——六类自助流程改版前后的首次完成率，按变化绝对值排序。行标签含汉字时用 sans 12px / 600；轴题用中文眉题写法（sans 10–12px、0.3em、不大写）。

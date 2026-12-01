@@ -291,10 +291,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="校验已提交产物可复现")
     parser.add_argument("--strict", action="store_true", help="有任何本地化问题即失败")
-    parser.add_argument("--relock", nargs="+", metavar="PATH", help="把覆盖文件标记为已按当前上游复核；--relock --all 全部")
+    parser.add_argument("--relock", nargs="+", metavar="PATH", help="把覆盖文件标记为已按当前上游复核；--relock all 全部")
     args = parser.parse_args()
     if args.relock:
-        return relock(args.relock)
+        return relock(["--all"] if args.relock == ["all"] else args.relock)
 
     if args.check:
         with tempfile.TemporaryDirectory() as tmp:

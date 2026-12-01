@@ -1,105 +1,107 @@
-# Layout grid, per-type budgets, page layout, and summary cards
+# 布局网格、各类型预算、页面布局与讲解卡片
 
-Routed from SKILL.md §7 and §8. SKILL.md keeps the grid rule in one line, the universal complexity limits, and the split rule. This file holds the full grid table, every per-type budget row, the page layout, and the summary card pattern.
+由 SKILL.md §7 与 §8 路由到这里。SKILL.md 用一行写网格规则、通用复杂度上限和拆图规则；本文给出完整网格表、每一行类型预算、页面布局和讲解卡片写法。
 
-## Layout & Spacing
+## 布局与间距
 
-### 4px grid
+### 4px 网格
 
-**Structural geometry, divisible by 4:** node origins, widths, heights, gaps, padding. Off-grid by design: type sizes (role ramp in `references/output-spec.md`), radii, data-derived positions, text baselines, arrow markers, `.5` offsets that keep 1px strokes crisp, stroke widths, opacity, and the 22×22 dot-pattern.
+**结构几何落在 4 的倍数上：** 节点原点、宽、高、间隙、内边距。按设计不落网格的：字号（角色坡道见 `references/output-spec.md`）、圆角、由数据推导的位置、文字基线、箭头 marker、让 1px 描边清晰的 `.5` 偏移、描边宽度、透明度、22×22 点阵，以及 style-guide 里登记的图例条内部偏移。
 
-| Category | Allowed values |
+| 类别 | 允许值 |
 |---|---|
-| Node width / height | 80, 96, 112, 120, 128, 140, 144, 160, 180, 200, 240, 320 |
-| Gap between nodes | 20, 24, 32, 40, 48 |
-| Padding inside boxes | 8, 12, 16 |
-| Border radius | 4, 6, 8 |
+| 节点宽 / 高 | 80, 96, 112, 120, 128, 140, 144, 160, 180, 200, 240, 320 |
+| 节点间隙 | 20, 24, 32, 40, 48 |
+| 盒内边距 | 8, 12, 16（含汉字的标签左右 ≥ 12） |
+| 圆角 | 4, 6, 8 |
 
-### Complexity budget (per diagram)
+节点宽度先量后定：`python3 scripts/cjk_metrics.py "节点名" --size 14 --weight 600 --box 宽度`，放不下就取表中更大一档，或把名字换成两行。
 
-These are the per-type limits. The universal rows in SKILL.md §7 (9 nodes, 12 arrows or transitions, 2 coral elements, 2 annotation callouts, and the motion limits) apply to every type on top of these, and a semantic pattern's own budget in [semantic-patterns.md](semantic-patterns.md) can only tighten them. One type is the exception: SBGN replaces the 9 nodes and 12 arrows rows with its own ceiling below, because a process square is a reaction marker rather than a node and every reaction needs its consumption and production arcs. Its other universal rows still apply, and no other type may exceed 9 nodes or 12 arrows by analogy.
+### 复杂度预算（每张图）
 
-| Limit | Rule |
+下表是各类型的上限。SKILL.md §7 的通用行（9 个节点、12 条箭头或转移、2 个焦点元素、2 条旁注，以及动效上限）在这些之上对所有类型生效；[semantic-patterns.md](semantic-patterns.md) 里语义模式自己的预算只能收紧，不能放宽。唯一例外是 SBGN：它用下面自己的上限替换「9 个节点」和「12 条箭头」两行，因为过程方块是反应标记而不是节点，每个反应都需要自己的消耗弧与生成弧。它的其他通用行照常生效，其他类型不得以此类推超过 9 个节点或 12 条箭头。
+
+| 上限 | 规则 |
 |---|---|
-| Max unique components / relationships / ledger entries (architecture delta) | 8 / 10 / 8 |
-| Max admin bands / traffic scopes / nodes (architecture containment) | 2 / 4 / 8 |
-| Max lifelines (sequence) | 5 |
-| Max combined fragments (sequence) | 1 (default); 2 only if each is single-region `opt`/`loop` |
-| Max `alt` regions (sequence) | 2 |
-| Max fragment nesting (sequence) | 1 |
-| Max lanes (swimlane) | 5 |
-| Max lanes / commits / coral (git graph) | 5 / 16 / 2 |
-| Max items (quadrant) | 12 |
-| Max entities (ER) | 8 |
-| Max nesting levels (nested) | 6 |
-| Max tree depth | 4 |
-| Max org chart depth | 4 |
-| Max org chart nodes | 12 |
-| Max layers (layer stack) | 6 |
-| Max parts / levels / focal parts (exploded axonometric) | 5 / 5 / 1, three detail levels |
-| Max tagged rooms or buildings / boxes / focal (axonometric plan) | 8 / 40 / 1 |
-| Max circles (venn) | 3 |
-| Max layers (pyramid) | 6 |
-| Max radar axes | 5 |
-| Max radar series | 5 |
-| Max focal radar series | 1 |
-| Max polar categories | 8 |
-| Max polar series | 1 |
-| Max focal polar categories | 1 |
-| Max bars (bar chart) | 8 |
-| Max bars (waterfall) | 8 incl. totals, 1 subtotal |
-| Max cells (treemap) | 8 |
-| Max series (line chart) | 5 |
-| Max tasks (Gantt) | 12 |
-| Max stages (steps) | 7, exactly 1 focal stage |
-| Max points (scatter plot) | 30 |
-| Max series / outliers (box plot) | 8 / 8, 1 focal series |
-| Max stages / nodes / flows (sankey) | 3 / 8 / 12 |
-| Max categories (fishbone) | 6 bones, 3 sub-causes each |
-| Max components / links (wardley) | 9 / 12, 2 movement arrows |
-| Max columns / cards (kanban) | 5 / 12 total, 4 per column |
-| Max stages / rows (user journey) | 6 / 3, 2 pain markers |
-| Max stages / layers (service blueprint) | 6 stages; required customer / frontstage / backstage; optional evidence / support; 1 focal cell |
-| Unit Grid | 100 equal cells; 10 × 10; 4px gutters; 1 count; at most 1 focal completed cell |
-| Max tasks / precedence links / ranks (schedule network) | 8 / 12 / 5; all critical paths and total float |
-| Max zones / nodes / paths (deployment) | 3 / 6 / 8, 9 artifacts |
-| Max nodes / edges (dependency) | 9 / 14, 4 ranks, 1 cycle |
-| Max nodes / arcs (arc diagram) | 9 / 14, 1 focal arc |
-| Max requirement rows / primary design links / primary verification links (requirement traceability) | 6 / 1 per row / 1 per row, 1 focal row |
-| Max stages / commands / events / read models (event modeling) | 6 / 1 per stage / 1 per stage / 1 per stage, 2 accent uses |
-| Max classes / relationships (UML class) | 7 / 8, 5 members per compartment |
-| Max activities / slices / cards (story map) | 5 / 3 / 12 |
-| Max tables / columns / FKs (db schema) | 5 / 8 shown / 6 |
-| Max macromolecules / processes / compartments / source-sink / arcs (SBGN) | 7 / 6 / 1 / 2 / 16; replaces the 9 nodes and 12 arrows rows |
+| 唯一组件 / 关系 / 台账条目上限（架构变更对比 architecture delta） | 8 / 10 / 8 |
+| 管理带 / 流量范围 / 节点上限（架构包含图 architecture containment） | 2 / 4 / 8 |
+| 生命线上限（时序图） | 5 |
+| 组合片段上限（时序图） | 默认 1；只有每个都是单区域 `opt`/`loop` 时才允许 2 |
+| `alt` 区域上限（时序图） | 2 |
+| 片段嵌套上限（时序图） | 1 |
+| 泳道上限（泳道图） | 5 |
+| 泳道 / 提交 / 焦点上限（Git 分支图） | 5 / 16 / 2 |
+| 条目上限（象限图） | 12 |
+| 实体上限（ER 图） | 8 |
+| 嵌套层级上限（嵌套图） | 6 |
+| 树深度上限 | 4 |
+| 组织图深度上限 | 4 |
+| 组织图节点上限 | 12 |
+| 层数上限（分层堆栈） | 6 |
+| 部件 / 层级 / 焦点部件上限（爆炸轴测图） | 5 / 5 / 1，三个细节层级 |
+| 带标签房间或建筑 / 盒子 / 焦点上限（轴测平面图） | 8 / 40 / 1 |
+| 圆上限（韦恩图） | 3 |
+| 层数上限（金字塔） | 6 |
+| 雷达轴上限 | 5 |
+| 雷达系列上限 | 5 |
+| 雷达焦点系列上限 | 1 |
+| 极坐标类目上限 | 8 |
+| 极坐标系列上限 | 1 |
+| 极坐标焦点类目上限 | 1 |
+| 柱数上限（柱状图） | 8 |
+| 柱数上限（瀑布图） | 8（含合计），1 个小计 |
+| 格数上限（矩形树图） | 8 |
+| 系列上限（折线图） | 5 |
+| 任务上限（甘特图） | 12 |
+| 阶段上限（步骤图） | 7，恰好 1 个焦点阶段 |
+| 点数上限（散点图） | 30 |
+| 系列 / 离群点上限（箱线图） | 8 / 8，1 个焦点系列 |
+| 阶段 / 节点 / 流上限（桑基图） | 3 / 8 / 12 |
+| 类目上限（鱼骨图） | 6 根主骨，每根 3 个子原因 |
+| 组件 / 连线上限（Wardley 地图） | 9 / 12，2 条演进箭头 |
+| 列 / 卡片上限（看板） | 5 / 共 12，每列 4 |
+| 阶段 / 行上限（用户旅程） | 6 / 3，2 个痛点标记 |
+| 阶段 / 层上限（服务蓝图） | 6 个阶段；必含顾客 / 前台 / 后台；可选有形证据 / 支持；1 个焦点格 |
+| 单位网格图 | 100 个等大格；10 × 10；4px 间隔；1 个计数；至多 1 个焦点完成格 |
+| 任务 / 前置连线 / 层级上限（进度网络图） | 8 / 12 / 5；标出所有关键路径与总浮动时间 |
+| 分区 / 节点 / 路径上限（部署图） | 3 / 6 / 8，9 个制品 |
+| 节点 / 边上限（依赖图） | 9 / 14，4 个层级，1 个环 |
+| 节点 / 弧上限（弧线图） | 9 / 14，1 条焦点弧 |
+| 需求行 / 主设计链接 / 主验证链接上限（需求追溯） | 6 / 每行 1 / 每行 1，1 个焦点行 |
+| 阶段 / 命令 / 事件 / 读模型上限（事件建模） | 6 / 每阶段 1 / 每阶段 1 / 每阶段 1，accent 用 2 处 |
+| 类 / 关系上限（UML 类图） | 7 / 8，每格 5 个成员 |
+| 活动 / 切片 / 卡片上限（故事地图） | 5 / 3 / 12 |
+| 表 / 显示列 / 外键上限（数据库 schema） | 5 / 显示 8 / 6 |
+| 大分子 / 过程 / 区室 / 源汇 / 弧上限（SBGN） | 7 / 6 / 1 / 2 / 16；替换「9 个节点」和「12 条箭头」两行 |
 
-If you exceed, split into two diagrams (overview + detail).
+超出就拆成两张图（总览 + 细节）。
 
-### Page layout
+### 页面布局
 
-1. **Header** — `eyebrow` role, `title` role, optional subtitle (`node-name` family, `muted`).
-2. **Diagram container** — default: **clean, borderless**, no background — the SVG sits directly on the page paper. Optional *framed* variant (for card-heavy layouts or hero placements): `paper-2` bg + 1px `rule` border + 8px radius + `1.5rem` padding + `overflow-x: auto`.
-3. **Summary cards** — 2–3 col grid with *varied* widths (e.g., `1.1fr 1fr 0.9fr`).
-4. **Footer** — colophon in the `sublabel` role, `muted`, hairline top border.
+1. **页眉**——`eyebrow` 角色（中文眉题 12px sans、0.3em 字距、不大写）、`title` 角色，可选副题（`node-name` 字体、`muted`）。
+2. **图容器**——默认**干净、无边框**、无底色——SVG 直接放在页面纸上。可选*带框*变体（卡片密集的版式或头图位）：`paper-2` 底 + 1px `rule` 边框 + 8px 圆角 + `1.5rem` 内边距 + `overflow-x: auto`。
+3. **讲解卡片**——2–3 列网格，列宽*有差异*（如 `1.1fr 1fr 0.9fr`）。
+4. **页脚**——图题用 `sublabel` 角色、`muted`，上方一条发丝线。
 
-## Summary Card Pattern
+## 讲解卡片写法
 
-Don't use 3 identical generic cards. Vary the treatment:
+不要用三张一模一样的通用卡片。处理要有差异：
 
 ```html
 <div class="card">
-  <p class="eyebrow">SECTION LABEL</p>
+  <p class="eyebrow">焦点</p>
   <div class="card-header">
-    <span class="card-dot coral"></span>
-    <h3>Card Title</h3>
+    <span class="card-dot accent"></span>
+    <h3>卡片标题</h3>
   </div>
-  <ul><li>Item</li></ul>
+  <ul><li>条目</li></ul>
 </div>
 ```
 
-Rules:
+规则：
 
-- `background: #ffffff` (not paper — slight lift without shadow)
-- `border: 1px solid` the `rule` color
-- `border-radius: 6px`, `padding: 1.25rem`
-- **No `box-shadow`**
-- Card dots: 7px, `border-radius: 50%` — ink / muted / coral / link / soft variants
+- `background` 用 `paper`（中文版默认纸面已是纯白，卡片靠描边成形，不靠底色抬升）
+- `border: 1px solid` 用 `rule` 颜色
+- `border-radius: 6px`，`padding: 1.25rem`
+- **不加 `box-shadow`**
+- 卡片圆点：7px，`border-radius: 50%`——ink / muted / accent / link / soft 几种变体

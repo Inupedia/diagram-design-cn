@@ -1,39 +1,39 @@
-# Wardley Map
+# Wardley 地图（Wardley Map）
 
-**Best for:** positioning the components of a value chain against how evolved (commoditised) each one is, so a reader can see what to build, what to buy, and what is about to move. A strategy artefact, not an architecture diagram — it says nothing about how components connect at runtime, only where each one sits on the genesis-to-commodity curve.
+**最适合**：把价值链的组件对着**演进程度**（商品化程度）定位，让读者看得出什么该自建、什么该外购、什么即将移动。它是战略产物不是架构图——不讲组件运行时怎么连接，只讲每个组件落在「创世 → 商品」曲线的哪里。
 
-## Layout conventions
+## 布局惯例
 
-- **Y axis — value chain.** `Visible to the user` at the top, down to `Invisible` at the bottom. Label the axis as stacked separate `<text>` lines flanking the axis endpoints — **never `writing-mode`** to rotate a label vertically. Axis line `rule-solid` at `0.20` opacity.
-- **X axis — evolution.** Four bands separated by three vertical hairlines: `Genesis | Custom-built | Product | Commodity`. Band separators are `rule` at `0.10` opacity, dashed `4,4`. Band labels sit along the bottom axis: `eyebrow` role 8px, uppercase, tracked, `muted`. Axis line `rule-solid` at `0.20` opacity.
-- **Components** are a small circle `r=6`, filled `paper` with an `ink` 1px stroke. Label in the `node-name` role, 12px, weight 600, placed 12px above the dot, `text-anchor="middle"`. An optional `sublabel`-role 9px `muted` sublabel can sit under the dot for a technical qualifier — use sparingly.
-- **Dependency links** are thin `muted` 0.8px straight lines from a component down to the component it depends on. **These are the one documented exemption from §6 rule 1 (mandatory orthogonal elbows) — dependency links only.** A component's y/x position on this map *is* the data; forcing it onto an axis to make an elbow route work would misplace it. No arrowhead — the line itself states the dependency.
-- **Movement** — a component that is evolving carries a short right-pointing arrow: `accent`, dashed `5,4`, `marker-end="url(#arrow-accent)"`, running from the dot's edge toward the next band. The arrow needs no on-arrow text label: the legend's "Evolving" swatch (accent dot + dashed accent arrow) already names what accent + dashes mean, and since arrows on this map can only ever point right (see Anti-patterns — a left-pointing movement arrow is a contradiction, not a design choice), the direction itself already says "toward commodity." A bare word like `COMMODITISING` restates what shape and color already signal — apply §1's remove test: can I remove this label, does color or shape already carry it? Here it does, so the label is the thing that goes, not its position.
-  An on-arrow label is legitimate only when it qualifies something the arrow *can't* express on its own — a timeframe (`BY Q3`), a driver (`VENDOR LOCK-IN`) — never a restatement of direction. If you add one, mask it, `arrow-label` role 8px, 6–10px clear of the stroke, same masking rule as any arrow label (§6 rule 2), and confirm there's runway for the mask first: the space directly around a component's dot is usually the most congested spot on the map, because that's also where its own dependency links fan out. Worked example — the moving component in `example-wardley.html` sits at `(420,156)` with links fanning to `(620,220)` and `(680,252)`; at the mandatory 6–10px gap band below the arrow (`y=164–176`), those two lines cross at `x=441.7–482.5` and `x=445–482.5` respectively — almost the full width of the arrow's own span (`x=428–504`), leaving no clear pocket wide enough for a label. Above the dot is no better: the component's own name label already occupies that band per the 12px-above-dot convention. Check both bands for interference before adding a movement label; if neither is clear, don't add one — the legend already covers it.
-- **Focal rule:** the 2 accent elements on this type are the moving component's dot (`accent-tint` fill, `accent` stroke) and its movement arrow — or two moving components sharing those 2 accent slots with no other accent anywhere else on the map.
-- **Legend:** horizontal strip at the bottom, hairline separator above it, viewBox extended ~60px — same as every other type.
+- **纵轴——价值链。**「用户可见」在上，「不可见」在下。轴端标签用分行横排的 `<text>` 叠在轴端两侧——**绝不用 `writing-mode`** 竖排。轴线 `rule-solid` @ 0.20（即 `ink @ 0.20` 1px）。
+- **横轴——演进。** 四条带、三道竖发丝线分开：`创世 | 定制 | 产品 | 商品`（Genesis | Custom-built | Product | Commodity）。带分隔线 `rule` @ 0.10，虚线 `4,4`。带名沿底轴居中，走 `eyebrow` 角色、`muted`：中文用 `eyebrow-text`（sans 12px · 500 · 0.3em），拉丁用 mono 8px 大写加字距。横轴线同 `rule-solid` @ 0.20。
+- **组件** = `r=6` 小圆点，`paper` 填充 + `ink` 1px 描边。标签走 `node-name` 角色（12px · 600），点位上方 12px、`text-anchor="middle"`。技术限定词可用 `sublabel` 角色 9px `muted` 子标签挂在点下——克制使用。
+- **依赖线** = `muted` 0.8px 细直线，从组件连到它依赖的组件。**这是对 SKILL.md §6 规则 1（强制正交肘线）唯一的明文豁免——仅限依赖线。** 组件在图上的 x / y 位置**就是数据**；为凑直角肘把它挪到轴上等于放错位置。无箭头——线本身就陈述了依赖。
+- **演进箭头**——正在演进的组件带一段向右短箭头：accent、虚线 `5,4`、`marker-end="url(#arrow-accent)"`，从圆点边缘指向下一条带。**不配箭头文字**：图例的「演进中」样（accent 点 + 虚线 accent 箭头）已经命名了 accent + 虚线的含义，且本图箭头只许向右（见反模式——左指的演进箭头是矛盾不是设计选择），方向本身就是「朝商品化」。「商品化中」这类词是在复述形状与颜色已承载的信息——套 §1 的删除测试：删掉这个标签，颜色或形状是否已经表达了？这里是，所以删的是标签，不是位置。
+  箭头配字只在**限定**箭头自己说不出的东西时合法——时限（`Q3 前`）、动因（`厂商锁定`）——绝不是复述方向。要加就垫遮罩，走 `arrow-label` 角色 8px（中文 ≥ 10px），离线身 6–10px，与任何箭头标签同一遮罩规则（§6 规则 2）；先确认遮罩有落脚处：组件圆点周围通常是全图最挤的地方，因为它自己的依赖线也从那里扇出。实例——`example-wardley.html` 中演进组件「Agent 编排」位于 `(420,132)`，依赖线扇向 `(620,196)` 与 `(680,228)`；在箭头下方强制的间隙带（`y=140–152`）里，两条线分别穿过 `x=445–482.5` 与 `x=441.7–474.2`——几乎占满箭头自身跨度（`x=428–504`），没有够宽的净空放标签。圆点上方也不行：按「点上方 12px」惯例，组件自己的名字已占着那条带。加演进标签前两条带都要查；都不净空就不加——图例已经覆盖。
+- **焦点规则**：本类型的 2 个 accent 元素 = 演进组件的圆点（`accent-tint` 填充 + accent 描边）与它的演进箭头；或两个演进组件分占这 2 个位，图上其余任何地方不再有 accent。
+- **图例**：底部横条，上方一条发丝分隔线，viewBox 加高约 60px——与其他类型一致。三项：组件 / 依赖 / 演进中（accent 点 + 虚线箭头样）。
 
-## Complexity budget
+## 复杂度预算
 
-| Limit | Rule |
+| 上限 | 规则 |
 |---|---|
-| Max components | 9 |
-| Max dependency links | 12 |
-| Max movement arrows | 2 |
-| Max accent elements | 2 |
+| 组件 | 9 |
+| 依赖线 | 12 |
+| 演进箭头 | 2 |
+| accent 元素 | 2 |
 
-## Anti-patterns
+## 反模式
 
-- **Treating the x axis as a maturity score.** Evolution is four qualitative bands (genesis / custom-built / product / commodity), not a 0–10 slider. Don't plot a component at "6.5" — place it in a band.
-- **A component with no dependency link.** If nothing in the value chain depends on it and it depends on nothing, it isn't part of the chain — delete it or wire it in.
-- **Arrows drawn right-to-left.** Evolution only moves toward commodity. A left-pointing movement arrow is a contradiction, not a design choice.
-- **Using the map as an architecture diagram.** No request/response direction, no protocols, no runtime topology — that's the architecture type. This type answers "what's worth building vs. buying," not "how does traffic flow."
-- **Numbering the y axis.** Value-chain visibility is ordinal (more visible to the user, less visible), not a quantity. Numeric ticks imply a measurement that doesn't exist.
-- **More than 2 movement arrows.** Beyond that the map stops making a single point and turns into a forecast nobody can act on.
-- **`writing-mode` vertical axis text.** Stack the words as separate horizontal `<text>` lines instead — see Layout conventions above.
+- **把横轴当成熟度打分。** 演进是四条定性带（创世 / 定制 / 产品 / 商品），不是 0–10 滑条——别把组件标在「6.5」上，放进带里。
+- **无依赖线的组件。** 价值链里没谁依赖它、它也不依赖谁——它就不在链上，删掉或连线。
+- **自右向左的箭头。** 演进只朝商品化走，左指箭头是矛盾不是设计选择。
+- **拿它当架构图。** 没有请求 / 响应方向、没有协议、没有运行时拓扑——那些是架构图的事。本类型回答「什么值得自建、什么该外购」，不回答「流量怎么走」。
+- **纵轴标数字。** 价值链可见性是序数（更可见 / 更不可见）不是量，数字刻度暗示一个不存在的测量。
+- **超过 2 支演进箭头。** 再多就不是单一论点，是一张没人能行动的预报。
+- **`writing-mode` 竖排轴标签。** 改成分行横排的 `<text>`——见上方布局惯例。
 
-## Examples
+## 示例
 
-- `assets/example-wardley.html` — minimal light. AI assistant product, agent orchestration commoditising toward Product.
-- `assets/example-wardley-dark.html` — minimal dark, same map.
-- `assets/example-wardley-full.html` — full editorial: framed container + 3 varied-width cards (the moving component, a genesis-stage build, and the commodity base).
+- [`assets/example-wardley.html`](../assets/example-wardley.html) — 标准版：AI 助手产品的价值链，从工作流内问答到 GPU 算力 / 对象存储，Agent 编排正从创世带向产品带演进。
+- [`assets/example-wardley-dark.html`](../assets/example-wardley-dark.html) — 深色版，同一张地图。
+- [`assets/example-wardley-full.html`](../assets/example-wardley-full.html) — 讲解版：容器框架 + 3 张宽度错落的说明卡（演进组件 / 创世带的自建 / 商品化的底座）+ 页脚。

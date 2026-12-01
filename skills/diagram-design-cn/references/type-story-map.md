@@ -1,46 +1,50 @@
-# User Story Map
+# 用户故事地图（User Story Map）
 
-**Best for:** the Jeff Patton user story map — it answers "what is the whole story, and where do we cut the first release?" Narrative order runs left to right; priority runs top to bottom. The **release cut** is the editorial point of the diagram: a map without one is just a backlog in a grid.
+**最适合**：Jeff Patton 式用户故事地图——回答「整个故事是什么，第一版在哪里切」。叙事顺序自左向右，优先级自上而下；**发布切线**是全图的编辑论点——没有切线的故事地图只是网格里的待办清单。
 
-This is neither **Kanban** nor **User journey**, and the distinction is load-bearing:
+它既不是**看板**也不是**用户旅程**，这个区分是承重墙：
 
-- **Kanban** shows *state* — columns are Todo/Doing/Done, there is no narrative order and nothing to slice.
-- **User journey** shows *one persona's feelings* across stages via a sentiment curve.
-- A **story map** has neither state nor sentiment. Its columns are **narrative order** and its rows are **release slices**. If you aren't slicing releases, use one of those two instead.
+- [看板](type-kanban.md)讲**状态**——列是待办 / 进行 / 完成，没有叙事序也没有可切的片。
+- [用户旅程](type-journey.md)讲**一个画像跨阶段的感受**——靠情绪曲线。
+- **故事地图**两者皆无：列是**叙事顺序**，行是**发布切片**。不切发布就用那两个。
 
-## Layout conventions
+## 布局惯例
 
-Vertical stack, top to bottom:
+纵向堆叠，自上而下五层：
 
-1. **Backbone** — up to 5 activities in left-to-right narrative order, as wide header cards (200px, `rx=6`, `ink @ 0.05` fill, `muted` stroke). Each card: the activity name in the `node-name` role, 12px, weight 600, above an `eyebrow`-role 8px uppercase tracked eyebrow (`ACTIVITY 1` … `ACTIVITY 5`). 24px gutters between cards.
-2. **Walking skeleton row** — directly under each activity, its user *steps* as smaller cards (`rx=4`, 32px tall, white fill, `ink` stroke), `node-name` family 12px. One or two per activity; reserve room for two so every activity's row bottom aligns even when it only has one step.
-3. **Release slices** — horizontal bands below the skeleton row, each a full-width lane with an `eyebrow`-role 8px uppercase tracked label (`MVP`, `RELEASE 2`, `LATER`) sitting in a 96px left margin. Band background alternates `ink @ 0.02` / none. Inside each band, story cards (`rx=4`, 48px tall) sit in their activity's column: story title in the `node-name` role, 12px, weight 600, plus a `sublabel`-role 9px estimate/ticket sublabel (e.g. `RPT-114 · 3pt`). Whenever any slice has a gap (an activity with no card in that row), add `rule` hairline column separators (0.8px, dashed `4,4`, 0.10 opacity) running from just under the backbone down to the bottom of the last slice, drawn before the cards — without them, a gappy grid reads as scattered rather than mapped to its activity.
-4. **The release cut line** — a full-width horizontal `accent` rule (1.5px) immediately under the MVP band, with a masked `arrow-label`-role 8px label `RELEASE CUT` at its right end. This is accent element one.
-5. **Legend** — horizontal strip at the bottom per the global rule (hairline separator above): one swatch for the default story card, one for the highest-risk treatment, one for the release-cut line.
+1. **骨干**——最多 5 个活动，按用户经历的叙事序自左向右排成宽表头卡（宽 200、`rx=6`，`ink @ 0.05` 填充 + `muted` 描边）。卡内：活动名走 `node-name` 角色（12px · 600）在上，下方一行 `eyebrow` 角色角标（中文「活动 1」…「活动 5」用 `eyebrow-text`；拉丁 `ACTIVITY 1` 用 `eyebrow-tech` mono 8px 大写）。卡间沟 24px。
+2. **行走骨架**——每个活动正下方挂用户**步骤**小卡（`rx=4`、32 高、纸底 + `ink` 描边，即 backend 档），`node-name` 字族 12px。每活动一到两步，**预留两行的空间**——只有一个步骤的活动行底也对齐。
+3. **发布切片**——骨架行下方的整宽行带，切片标签放在 96px 左缘内，走 `eyebrow` 角色（`MVP` 用 mono 8px · 0.18em 大写；中文切片名用 sans 12px · 0.3em），按**范围**命名（MVP / 第二批 / 后续）。行带底色交替 `ink @ 0.02` / 无。行带内的故事卡（`rx=4`、48 高）落在各自活动列：故事标题走 `node-name` 角色 12px · 600，下挂 `sublabel` 角色 9px 估算 / 工单子标签（如 `RPT-114 · 3pt`）。任何切片有空洞（该行某活动没有卡）时，补 `rule` 发丝列分隔（0.8px、虚线 `4,4`、0.10 透明度），从骨干下方通到末片行底，先于卡片绘制——没有它们，稀疏网格读作散落而不是钉在活动列上。
+4. **发布切线**——紧贴 MVP 行带下方的整宽 accent 横线（1.5px），右端垫遮罩的 `arrow-label` 角色标签「发布切线」（中文 sans 12px · 500 · 0.12em accent；拉丁 `RELEASE CUT` mono 8px）。这是第一处 accent。
+5. **图例**——底部横条按通用规格（上方一条发丝分隔线）：默认故事卡 / 风险最高 / 发布切线三项。
 
-## Focal rule
+## 焦点规则
 
-Exactly 2 accent elements: the release cut line with its `RELEASE CUT` label (counts as one), and the single riskiest story card — drawn with `accent @ 0.05` fill, `accent` dashed `4,4` stroke, and a small rectangular `RISK` tag (`rx=2`, matching the type-tag primitive) — counts as the other. Nothing else on the map is `accent`.
+恰好 2 个 accent 元素：发布切线连同其标签（算一处），和唯一风险最高的故事卡——`accent @ 0.05` 填充 + accent 虚线 `4,4` 描边 + 一个小矩形「风险」标签（`rx=2`，与类型标签图元一致）——算另一处。图上其余一切不带 accent。
 
-## Complexity budget
+## 复杂度预算
 
-- Max 5 activities, max 3 release slices, max 12 story cards total, max 4 cards per slice.
-- Max 2 accent elements (the release cut counts as one; the riskiest card counts as the other).
-- Over budget on a single activity or slice → split into one map per activity, or collapse a slice into a count card rather than listing every item.
+- 活动最多 5 个，发布切片最多 3 片，故事卡总数最多 12 张，单切片最多 4 张。
+- accent 元素最多 2 个（切线一处、风险卡一处）。
+- 单活动或单切片超预算 → 按活动拆成多张地图，或把一片折叠成计数卡，不逐条硬列。
 
-## Anti-patterns
+## 反模式
 
-- **No release cut.** A map with no cut line is a backlog in a grid, not a map — the cut is the whole point.
-- **Columns ordered by priority instead of narrative sequence.** The backbone is a story, left to right, in the order the user experiences it — not a ranked list.
-- **Story cards that are features, not user-visible outcomes.** "Add a chart" is a story; "Refactor the charting service" is not — it belongs in a backlog ticket, not the map.
-- **Slices named by date instead of by outcome.** `MVP` / `RELEASE 2` / `LATER` describe scope; `Q3` / `Q4` describe a calendar and drift the moment the schedule slips.
-- **More than 3 slices.** Beyond MVP, next, and later, nobody believes the ordering — collapse the tail into "Later."
-- **Mixing two personas in one map.** One map per persona, same as user journey.
-- **Adding state columns.** That turns it into a kanban board — this type has no state.
-- **Adding a sentiment curve.** That turns it into a user journey — this type has no feelings axis.
+- **没有发布切线。** 没有切线的地图是网格里的待办清单——切线就是全图的全部意义。
+- **列按优先级而不是叙事序排。** 骨干是一个故事，按用户经历的顺序自左向右——不是排行榜。
+- **故事卡写成功能而不是用户可见的结果。** 「加一张图表」是故事；「重构图表服务」是后台工单，进待办不进地图。
+- **切片按日期而不是按结果命名。** `MVP / 第二批 / 后续` 描述范围；`Q3 / Q4` 描述日历，排期一滑就漂。
+- **超过 3 个切片。** MVP、下一批、以后之外没人相信排序——尾巴并进「后续」。
+- **一张图混两个画像。** 与用户旅程同规矩——一图一画像。
+- **加状态列。** 那就成看板了——本类型没有状态。
+- **加情绪曲线。** 那就成用户旅程了——本类型没有感受轴。
 
-## Examples
+## 示例
 
-- `assets/example-story-map.html` — minimal light. *Reporting, first release*: four activities (`Find the data`, `Build the report`, `Share it`, `Trust it`), MVP/Release 2/Later slices, release cut under MVP, `Row-level permissions` flagged as the riskiest story.
-- `assets/example-story-map-dark.html` — minimal dark, same data.
-- `assets/example-story-map-full.html` — full editorial: container framing + 3 summary cards of varied widths + footer.
+- [`assets/example-story-map.html`](../assets/example-story-map.html) — 标准版：报表工具首个发布，四段叙事（找到数据 → 信任结果），三切片，切线压在 MVP 下，「行级权限」标为风险最高的故事。
+- [`assets/example-story-map-dark.html`](../assets/example-story-map-dark.html) — 深色版，同一份数据。
+- [`assets/example-story-map-full.html`](../assets/example-story-map-full.html) — 讲解版：容器框架 + 3 张宽度错落的说明卡 + 页脚。
+
+## 中文补充：示例几何
+
+三档同构 `viewBox 0 0 1000 560`（四活动版）：骨干卡 x = 80 / 308 / 536 / 764（宽 204、沟 24），活动卡 y=16..80；列分隔 x = 68 / 296 / 524 / 752 / 980、y = 84..472；步骤卡 y = 96 / 136（两行）；切片行带 y = 184 / 296 / 392（各高 80，一、三铺底色），故事卡 y = 行带 + 16、高 48；发布切线 y = 280；图例分隔线 = 末片行底 472 + 56 = 528、基线 546，画布高 560。中文活动名与故事标题先用 `cjk_metrics.py` 量宽，卡内左右各留 ≥ 12px，放不下就两行 `<tspan>`，不压字号。

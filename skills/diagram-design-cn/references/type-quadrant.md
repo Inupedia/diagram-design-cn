@@ -1,81 +1,89 @@
-# Quadrant
+# 象限图（Quadrant）
 
-**Best for:** prioritization (Impact × Effort), positioning (Reach × Frequency), portfolio maps, 2×2 decision frames.
+**最适合**：优先级排序（影响力 × 工作量）、定位（触达 × 频次）、组合地图、2×2 决策框架。
 
-## Layout conventions
-- 2×2 grid. Axis lines: 1px ink cross through the center.
-- **Axis labels: Jobs-minimal.** One single word at each arrow tip — no glyphs baked into the label (no `↑` / `→` / `←` / `↓`), no parentheticals, no "HIGH / LOW" modifiers. `eyebrow` role at 9px regular weight, tracked 0.18em, uppercase. Flank the arrow tips — never sit labels on top of the axis line. Shorten the arrow enough (~60–80px inside the viewBox edge) to leave breathing room for the labels beyond the tips.
-- Never label at the midpoint.
-- Items: small labeled dots (`r=4`) positioned in the quadrants. Labels 8–10px away; don't let labels cross axis lines.
-- Coral on the "do first" item (typically top-right).
-- Limit to ~12 items; cluster or split beyond that.
+## 布局惯例
 
-## Anti-patterns
-- Four filled quadrants in different colors — position + label does the work; color noise weakens it.
-- Items placed on axis lines (ambiguous quadrant).
-- Missing axis names.
+- 2×2 网格；轴 = 1px `ink` 十字过中心，单端箭头（上、右各一枚）。
+- **轴标签极简**：每个箭头尖端外**一个词**——标签里不带箭头符号（`↑` / `→` / `←` / `↓`）、不放括号注释、不放「高 / 低」前缀。走 `eyebrow` 角色、常规字重、`ink`：中文 2–4 字用 sans 12px · 0.3em；拉丁词用 mono 9px · 0.18em · 大写。标签放在尖端外侧，绝不骑在轴线上：上端 `text-anchor="middle"` 居中约 12px、右端 `start` 约 12px；箭头缩短到离 viewBox 边 60–80px，给尖端外的标签留呼吸。
+- 不在轴中点放任何标签。
+- 角标（可选）：四角动作词（优先做 / 重点投入 / 顺手做 / 暂缓），sans 12px · 0.3em · `soft`，横轴两侧 ±12px 对称放置。
+- 条目 = 小圆点 `r=4` + 标签：sans 12px · `muted`，标签离点 8–10px，**不跨轴线**。
+- accent（焦点色）给唯一「先做」条目（通常右上）——点 + 光晕（`r=8`，`accent @ 0.12`）+ 标签 600。
+- 条目约 12 个封顶；再多就分组或拆图。
 
-## Examples
-- `assets/example-quadrant.html` — minimal light
-- `assets/example-quadrant-dark.html` — minimal dark
-- `assets/example-quadrant-full.html` — full editorial
-- `assets/example-quadrant-consultant.html` — consultant special (see below)
+## 反模式
+
+- 四个象限填四种颜色——位置 + 标签已经足够，颜色是噪音。
+- 条目压在轴线上（象限归属含糊）。
+- 缺轴名。
+- 条目标签 < 10px（含汉字）。
+- 双焦点（两个焦点色点 = 没有焦点）。
+
+## 示例
+
+- [`assets/example-quadrant.html`](../assets/example-quadrant.html) — 标准版：团队 AI 自动化机会（影响力 × 工作量）
+- [`assets/example-quadrant-dark.html`](../assets/example-quadrant-dark.html) — 深色版
+- [`assets/example-quadrant-full.html`](../assets/example-quadrant-full.html) — 讲解版
+- [`assets/example-quadrant-consultant.html`](../assets/example-quadrant-consultant.html) — 顾问式变体（见下）：2027 组织形态四情景，Agent 团队为主打赌注
+- [`assets/example-quadrant-consultant-dark.html`](../assets/example-quadrant-consultant-dark.html) — 顾问式变体，深色版（中文版独有）
+- [`assets/example-quadrant-consultant-full.html`](../assets/example-quadrant-consultant-full.html) — 顾问式变体，讲解版（中文版独有）
 
 ---
 
-## Consultant special (2×2 scenario matrix)
+## 顾问式变体（2×2 情景矩阵）
 
-A **layout variant** of the standard quadrant — same house skin (warm paper, dot pattern, `title` serif, mono `eyebrow`s, one accent focal). The grammar shifts: axes hold a **range** rather than a measurement; cells hold **named scenarios** rather than positioned items.
+标准象限的**布局变体**——同一套默认皮肤（中文版默认纯白纸面、serif `title`、一个 accent 焦点）。语法变了两处：轴承载的是**区间**而非刻度；格子里放的是**命名情景**而非定位点。
 
-**Use when:** you're framing four futures, archetypes, or strategic options across two independent drivers — classic scenario planning, positioning frames, or 2×2 strategy decks (BCG/McKinsey territory). The reader should come away with four named bets, not a point cloud.
+**用于**：框定四种未来、原型或战略选项，横跨两个独立驱动因素——经典情景规划、定位框架、2×2 战略页（BCG / 麦肯锡领地）。读者应该带走四个有名字的赌注，而不是一团点云。
 
-**Do not use** for prioritization, density maps, or anything where the *position inside* a cell carries meaning — that's the standard quadrant above.
+**不用于**：优先级排序、密度图、任何「格内位置本身承载含义」的场景——那是上面的标准象限。
 
-### What makes it the consultant variant
+### 变体到底变在哪
 
-| Move | Standard quadrant | Consultant special |
+| 动作 | 标准象限 | 顾问式变体 |
 |---|---|---|
-| Axis arrows | single-ended | **double-ended** — both axes have `marker-start` + `marker-end` |
-| Cell content | small dots with labels | **named scenario + 1–3 line description** |
-| Quadrant corner | short tag (e.g. DO FIRST) | **numbered tag + axis combination** (`01 · DIMENSION-A / DIMENSION-B`) |
-| Focal accent | coral on one *item* | coral on one *quadrant* — tinted bg + coral stroke + coral corner tag |
-| Axes | 1px muted ink | **1.2px ink** (slightly heavier — the axes carry more of the figure) |
+| 轴箭头 | 单端 | **双端**——两根轴都有 `marker-start` + `marker-end` |
+| 格内容 | 小圆点 + 标签 | **命名情景 + 1–3 行描述** |
+| 四角 | 短动作词（优先做） | **编号角标 + 维度组合**（`01 · 维度A / 维度B`） |
+| 焦点 accent | 落在一个**条目**上 | 落在一个**格子**上——tint 底 + accent 描边 + accent 角标 |
+| 轴线 | 1px `ink` | **1.2px `ink`**（略重——轴承担更多画面） |
 
-Both variants use the same Jobs-minimal axis labels: one word at each arrow tip, no glyphs, no parentheticals. The only axis difference is that the consultant variant uses double-ended arrows instead of single-ended.
+两个变体用同一套极简轴标签：每个尖端一个词，无符号、无括号。唯一的轴差别是变体用双端箭头，因此**四个尖端都有标签**。
 
-Everything else — paper, dot pattern, typography, legend strip, 4px grid, complexity budget — is the house default. Don't invent new colors or fonts for this variant.
+其余一切——纸面、排版、图例条、4px 网格、复杂度预算——都是默认皮肤。不要为这个变体发明新颜色或新字体。
 
-### Style tokens (in-house)
+### 造型令牌
 
-- **Paper / bg / pattern**: defaults from `style-guide.md` (`paper`, 22×22 dot pattern at 10% ink).
-- **Axis lines**: `ink`, `stroke-width: 1.2`, `marker-start` + `marker-end` both pointing outward.
-- **Focal quadrant tint**: `accent @ 0.04` full rect behind the focal cell.
-- **Focal cell**: `accent-tint` fill, `accent` stroke at 1.2px. Corner tag in `accent`, weight 600.
-- **Non-focal cells**: `store` treatment (`ink @ 0.04` fill, `muted @ 0.28` stroke).
-- **Cell title**: `node-name` role, 16px, weight 600, `ink`.
-- **Cell description**: `node-name` role, 11px, `muted`, 1–3 lines, left-aligned inside the cell.
-- **Corner tag**: `eyebrow` role, 8px, uppercase, tracked `0.18em`, `muted` (or `accent` on focal). Format: `NN · DIMENSION-A / DIMENSION-B` — the two axis-dimension words must match the axis labels exactly.
-- **Axis labels**: `eyebrow` role 9px **regular weight** (not bold), tracked `0.18em`, uppercase, `ink`. **One word per tip.** No arrow glyphs in the label, no `HIGH / LOW` parentheticals, no multi-line sublabels. The word itself *is* the label. Position labels *beyond* the arrow tips (not on the axis line):
-  - Top tip: `text-anchor="middle"`, ~12px above the arrow tip
-  - Bottom tip: `text-anchor="middle"`, ~20px below the arrow tip
-  - Left tip: `text-anchor="end"`, ~12px left of the arrow tip, `dominant-baseline="middle"`
-  - Right tip: `text-anchor="start"`, ~12px right of the arrow tip, `dominant-baseline="middle"`
+- **纸面 / 背景**：沿用 `style-guide.md` 默认（`paper`）。上游默认皮肤是暖纸 + 22×22 点阵；中文版默认皮肤是纯白纸面，不加点阵——不要为「咨询风」额外加底色或纹理。
+- **轴线**：`ink`，`stroke-width: 1.2`，`marker-start` + `marker-end` 双向朝外。
+- **焦点象限底衬**：`accent @ 0.04–0.05` 整格 rect 垫在焦点格后面（取 α 梯子档位；深色版换基）。
+- **焦点格**：`accent-tint` 底 + accent 描边 1.2px；角标 accent · 600。
+- **非焦点格**：`store` 处理（`ink @ 0.04–0.05` 底 + `muted` 描边）。
+- **格标题**：`node-name` 角色，16px · 600 · `ink`。
+- **格描述**：`node-name` 字族，中文 12px（上游拉丁 11px）· `muted` · 1–3 行 · 格内左对齐。
+- **角标**：`eyebrow` 角色，`muted`（焦点格用 accent）。格式 `NN · 维度A / 维度B`——两个维度词必须与轴标签**逐字一致**（复制，不要改写）。中文角标 sans 12px · 500 · 0.3em；整条纯拉丁时用 mono 8px · 0.18em · 大写。
+- **轴标签**：`eyebrow` 角色**常规字重**（不加粗），`ink`。**一个尖端一个词。** 标签里没有箭头符号、没有「高 / 低」括号、没有多行副标——词本身就是标签。放在尖端**外侧**（不骑轴线）：
+  - 上尖端：`text-anchor="middle"`，尖端上方约 12px
+  - 下尖端：`text-anchor="middle"`，尖端下方约 20px
+  - 左尖端：`text-anchor="end"`，尖端左侧约 12px，`dominant-baseline="middle"`
+  - 右尖端：`text-anchor="start"`，尖端右侧约 12px，`dominant-baseline="middle"`
 
-### Layout conventions
+### 布局惯例（变体）
 
-- Four cells, equal size (240×160 or 280×180 are good defaults), arranged with a 40–60px gap from the axis cross.
-- Axis cross passes *between* the cells, not through them.
-- Arrow tips live ~20–40px outside the outermost cell edge; single-word axis labels sit ~12px beyond each tip (see Axis labels above).
-- Exactly one focal cell. Picking none makes it a placeholder template; picking two erases the signal.
-- Keep the legend strip + horizontal rule at the bottom — same as the standard quadrant. Legend swatches should show both "headline bet" (coral) and "candidate future" (neutral).
+- 四格等大（`240×160` 或 `280×180` 为基准），离轴十字 40–60px。
+- 轴十字从**格间**穿过，不穿格。
+- 箭头尖端伸出最外格边约 20–40px；单词轴标签在尖端外约 12px（见上）。
+- **恰好一个焦点格**。不选 = 空模板；选两个 = 信号清零。
+- 保留底部图例条 + 发丝线，同标准象限。图例同时给两个样本：「主打赌注」（accent）与「候选情景」（中性）。
 
-### Anti-patterns (variant-specific)
+### 反模式（变体专属）
 
-- Plain white background — the warm paper + dot pattern is load-bearing across the skill; dropping it to "look consultant" turns the diagram generic.
-- Sans-serif H1 — keep the `title` role's serif for the page title. The title/diagram contrast is the house signature.
-- Unnamed cells ("Scenario 1/2/3/4") in a shipped diagram — OK as a blank template; not OK as a finished artifact.
-- Coral on more than one cell — same focal rule as everywhere else in the skill.
-- 3×3 or 2×3 grids — those are different diagrams, not this variant.
-- Positioning dots *inside* the cells — if position matters, use the standard quadrant.
-- Bolded axis labels, arrow glyphs in the text (`↑ DRIVER`), or "HIGH / LOW" parentheticals — all forbidden. Jobs-minimal is non-negotiable on this variant.
-- Corner tags that disagree with the axis labels (e.g. axis says `REMOTE / IN-PERSON` but the tag reads `HIGH REMOTE / LOW AI`). Reader parses this as a bug in three seconds.
+- 为「咨询风」改掉默认纸面（加底色 / 加纹理，或在暖纸皮肤里换成纯白）——纸面跟随当前皮肤是全技能的承重墙，改掉它图就沦为通用货。
+- sans 的页面 H1——标题保持 `title` 角色的 serif；标题衬线 / 图形无衬线的反差是签名。
+- 交付物里出现未命名的格（「情景 1/2/3/4」）——空白模板可以，成品不行。
+- accent 多于一格——与全技能的焦点规则一致。
+- 3×3、2×3 网格——那是别的图，不是这个变体。
+- 格内放定位点——位置有意义就用标准象限。
+- 轴标签加粗、文字里带箭头符号（`↑ 增长`）、「高 / 低」前缀——全部禁止，极简轴标签不可谈判。
+- 角标与轴标签对不上（轴写「远程 / 坐班」，角标写「高远程 / 低 AI」）——读者三秒内会把它当成 bug。

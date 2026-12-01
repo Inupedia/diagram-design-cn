@@ -1,67 +1,62 @@
-# Environment doctor
+# 环境自检（doctor）
 
-Load this file when the user asks to run diagnostics, health checks, or first-run troubleshooting, or when they invoke `/diagram-design:doctor` or `/doctor`.
+用户要求运行诊断、健康检查或首次使用排障，或调用 `/diagram-design-cn:doctor`、`/doctor` 时加载本文。
 
-The goal is a one-shot report that checks local readiness for Diagram Design import/export and command routing, without mutating user files or installing dependencies.
+目标是一次性给出报告：检查本机是否具备 Diagram Design 中文版的检查、导入、导出与命令路由条件，不修改用户文件，不安装依赖。
 
-Resolve the Diagram Design installation from this loaded reference, not from the
-user's current working directory. A normal project directory is the expected
-place to invoke the doctor and must not be treated as a repository-path error.
+从加载本文的位置解析技能安装目录，而不是从用户当前的工作目录解析。普通项目目录本来就是运行自检的地方，不能当成「仓库路径错误」。
 
-Use two diagnostic modes:
+两种诊断模式：
 
-- **Installed-skill mode** (default): check the runtime and the resolved skill
-  installation. Do not require maintainer-only repository files.
-- **Maintainer-checkout mode**: use this only when the resolved installation
-  root contains `CONTRIBUTING.md`, `.github/workflows/ci.yml`, and
-  `scripts/verify-plugin-package.py`. Add the repository integrity checks below.
+- **已安装技能模式**（默认）：检查运行时和解析出的技能安装目录。不要求只有维护者仓库才有的文件。
+- **维护者仓库模式**：只在解析出的安装目录的仓库根同时含 `docs/localization-guide.md`、`overlay/policy.json` 和 `upstream/` 目录时使用。加做下面的仓库完整性检查。
 
-## Inputs
+## 依赖一览
 
-Optional flags:
+| 功能 | 需要 |
+|---|---|
+| 质量门（`check.py`）、导入（`mermaid_extract.py` / `drawio_extract.py` / `plantuml_extract.py` / `excalidraw_extract.py`）、SVG 导出、`cjk_metrics.py`、`reskin.py`、`profiles.py`、MCP 服务的 `check` | 只需 Python ≥ 3.10（标准库） |
+| 字体内嵌（`embed_fonts.py`；`export.py` 自动内嵌也用它） | `fonttools` + `brotli` |
+| PNG / PDF 导出、MCP 的 `render`、`reading_check.py` | `playwright` + Chromium |
 
-- `--strict` — treat warnings as failures in the final summary.
-- `--json` — print a machine-readable JSON report in addition to human summary.
+## 输入
 
-If no flags are provided, run in standard mode.
+可选参数：
 
-## Required checks
+- `--strict`——在最终汇总里把警告当失败。
+- `--json`——除了给人看的汇总，再输出一份机器可读的 JSON 报告。
 
-Run all checks in this order and report each as `pass`, `warn`, or `fail`.
+不带参数时按标准模式运行。
 
-1. Python runtime
-- Resolve `python3` first, then `python`. A name that is on PATH but cannot report
-  its own version does not win the resolution: fall through to the next candidate.
-  (Windows ships a `python3` App Execution Alias that is a Microsoft Store stub, not
-  an interpreter, and it sits on PATH ahead of a python.org install.) A name that
-  cannot be launched at all counts as the same kind of dud, and is reported as a
-  failed check rather than ending the run.
-- Require version >= 3.10.
-- `fail` if no Python interpreter is found.
-- `fail` if version is below 3.10.
+## 必做检查
 
-2. Playwright availability for PNG export
-- Check whether Playwright import works in the active Python interpreter (`import playwright`); an optional package version attribute is not required.
-- Verify the default headless Chromium can launch in that interpreter and close it after the probe. This includes a supported headless-shell-only installation; the full Chromium executable path is not required for default PNG export. Bound browser startup to 5 seconds and the subprocess probe to 10 seconds, then terminate the owned probe tree on timeout. Windows tree cleanup and parent reaping each have an additional 2-second limit; report cleanup failures as warnings.
-- If missing, mark `warn` and report that the host environment must provision
-  an approved Playwright installation and compatible browser.
-- Never auto-install dependencies.
+按下列顺序跑完所有检查，每项报告 `pass`、`warn` 或 `fail`。
 
-3. Expected script presence (maintainer-checkout mode only)
-- Verify these repository scripts exist:
-  - `scripts/verify-drawio-import.py`
-  - `scripts/verify-mermaid-import.py`
-  - `scripts/verify-excalidraw-import.py`
-  - `scripts/verify-plantuml-import.py`
-  - `scripts/verify-motion.py`
-  - `scripts/lint-skin.py`
-  - `scripts/verify-docs-sync.py`
-- Missing scripts are `fail` in maintainer-checkout mode.
-- In installed-skill mode, report that maintainer scripts are not applicable;
-  their absence is not a warning or failure.
+1. Python 运行时
+- 先解析 `python3`，再解析 `python`。在 PATH 上却报不出自身版本的名字不算解析成功，继续试下一个。（Windows 自带一个 `python3` 应用执行别名，它是 Microsoft Store 的占位程序而不是解释器，并且在 PATH 上排在 python.org 安装之前。）根本无法启动的名字同样算无效，作为一项失败检查报告，而不是终止整次运行。
+- 要求版本 ≥ 3.10。
+- 找不到 Python 解释器：`fail`。
+- 版本低于 3.10：`fail`。
 
-4. Plugin wiring surfaces (maintainer-checkout mode only)
-- Verify Claude command files exist and point to their references:
+2. 技能运行时脚本与资源
+- 在解析出的技能目录下确认这些脚本存在：`scripts/check.py`、`scripts/self_check.py`、`scripts/verify_geometry.py`、`scripts/zh_check.py`、`scripts/export.py`、`scripts/export_svg.py`、`scripts/export_png.py`、`scripts/export_pdf.py`、`scripts/embed_fonts.py`、`scripts/cjk_metrics.py`、`scripts/mcp_server.py`。
+- 确认 `styles/default.json` 与 `fonts/metrics.json` 存在，`fonts/` 下有随包字体（`noto-sans-sc-*.woff2`、`noto-serif-sc-*.woff2`、`geist-mono-*.woff2`）及许可证 `OFL-NotoSC.txt`、`OFL-GeistMono.txt`。
+- 缺任何一项：`fail`，建议重新安装或更新技能。
+- 用 `python3 <技能目录>/scripts/check.py <技能目录>/assets/example-architecture.html` 做一次冒烟测试：输出 `OK` 即 `pass`（「含汉字但未内嵌字体」警告属预期，示例源文件按规范不内嵌）；报出错误为 `warn`（随包示例与当前检查器不一致，建议更新技能）；脚本崩溃为 `fail`。
+
+3. 字体内嵌依赖（fonttools + brotli）
+- 在当前解释器里检查 `import fontTools` 与 `import brotli` 是否成功。
+- 缺失时标 `warn`：检查、导入、SVG 导出照常可用，但 `embed_fonts.py` 无法内嵌，`export.py` 导出时会退回系统字体并提示。给出可直接复制的修复命令：`python3 -m pip install fonttools brotli`（由用户在自己选定的环境里执行）。
+- 绝不自动安装依赖。
+
+4. PNG / PDF 导出所需的 Playwright
+- 检查当前 Python 解释器里能否导入 Playwright（`import playwright`）；不要求包有可选的版本属性。
+- 确认该解释器能启动默认的无头 Chromium，探测完关闭。支持只装了 headless-shell 的情况；默认 PNG 导出不要求完整 Chromium 可执行文件路径。浏览器启动限时 5 秒，子进程探测限时 10 秒，超时则终止自己拉起的探测进程树。Windows 进程树清理和父进程回收各再给 2 秒；清理失败按警告报告。
+- 缺失时标 `warn`，说明 PNG / PDF 导出、MCP `render` 与 `reading_check.py` 需要宿主环境提供已批准的 Playwright 安装和兼容浏览器（如 `python3 -m pip install playwright` 后 `python3 -m playwright install chromium`）。SVG 导出与质量门不受影响。
+- 绝不自动安装依赖。
+
+5. 插件命令接线（仅维护者仓库模式）
+- 确认 Claude 命令文件存在并指向对应参考文档：
   - `commands/export-diagram.md` -> `references/export.md`
   - `commands/import-drawio.md` -> `references/import-drawio.md`
   - `commands/import-mermaid.md` -> `references/import-mermaid.md`
@@ -69,62 +64,62 @@ Run all checks in this order and report each as `pass`, `warn`, or `fail`.
   - `commands/import-plantuml.md` -> `references/import-plantuml.md`
   - `commands/profile.md` -> `references/profiles.md`
   - `commands/doctor.md` -> `references/doctor.md`
-- Verify Pi prompt files exist and point to their references:
+- 确认 Pi 提示词文件存在并指向对应参考文档：
   - `prompts/export-diagram.md` -> `references/export.md`
   - `prompts/import-mermaid.md` -> `references/import-mermaid.md`
   - `prompts/import-excalidraw.md` -> `references/import-excalidraw.md`
   - `prompts/import-plantuml.md` -> `references/import-plantuml.md`
   - `prompts/profile.md` -> `references/profiles.md`
   - `prompts/doctor.md` -> `references/doctor.md`
-- Missing files are `fail`.
-- Mismatched reference routing is `fail`.
-- In installed-skill mode, report that maintainer command/prompt wiring is not
-  applicable; partial or absent repository routing trees are not failures.
+- 所有命令与提示词应指向技能 `diagram-design-cn`，脚本路径写成 `skills/diagram-design-cn/scripts/...`；仍写着上游技能名 `diagram-design` 或上游路径的为 `fail`。
+- 文件缺失为 `fail`；参考文档路由不匹配为 `fail`。
+- 已安装技能模式下，报告维护者的命令 / 提示词接线不适用；仓库路由树部分缺失或不存在都不算失败。
 
-5. Common path mistakes
-- Verify `SKILL.md` beneath the resolved installation root. Do not search for it
-  relative to the user's current project and do not instruct users to enter the
-  maintainer repository.
-- Detect Windows path quoting risk when paths contain spaces and the provided command examples omit quotes.
-- Detect references to local installed skill paths that do not exist (if command output includes one).
-- Mark these as `warn` with a precise fix suggestion.
-- A missing resolved `SKILL.md` should suggest reinstalling or updating Diagram
-  Design, not changing into a repository checkout.
+6. 常见路径错误
+- 在解析出的安装目录下确认 `SKILL.md` 存在。不要相对用户当前项目去找它，也不要让用户进入维护者仓库。
+- 路径含空格而示例命令没加引号时，提示 Windows / macOS 路径引号风险（例如 `"/Users/me/Side Projects/图.html"`）。
+- 检测命令输出里提到、但实际不存在的本地已安装技能路径。
+- 以上标 `warn`，并给出明确的修复建议。
+- 找不到解析出的 `SKILL.md` 时，建议重新安装或更新 Diagram Design 中文版，而不是切换到某个仓库目录。
 
-## Output contract
+## 输出约定
 
-Always print:
+始终打印：
 
-1. A compact summary line:
+1. 一行紧凑汇总：
 - `Doctor summary: <PASS|WARN|FAIL> (<pass_count> pass, <warn_count> warn, <fail_count> fail)`
 
-2. A checklist with one line per check:
+2. 每项检查一行的清单：
 - `[PASS] Python 3.11.9 found at ...`
-- `[WARN] Playwright not installed ...`
-- `[FAIL] Missing scripts/verify-docs-sync.py`
+- `[WARN] fonttools / brotli 未安装：无法内嵌字体`
+- `[FAIL] 缺少 scripts/check.py`
 
-3. A `Next actions` section only when warn/fail exists.
+3. 只有存在 warn / fail 时才输出 `Next actions`（后续操作）一节。
 
-4. If `--json` is present, append JSON object with:
-- `status`, `counts`, `checks[]` (`name`, `status`, `message`, `fix` optional), `timestamp`.
+4. 带 `--json` 时，追加一个 JSON 对象，含：
+- `status`、`counts`、`checks[]`（`name`、`status`、`message`，可选 `fix`）、`timestamp`。
 
-## Safety and behavior rules
+## 安全与行为规则
 
-- Read-only diagnostics only: do not modify files, do not install packages, do not run destructive git commands.
-- If any command fails unexpectedly, capture stderr and continue remaining checks.
-- Never claim a check passed unless verified directly in this run.
-- Prefer explicit, copy-pastable remediation commands.
+- 只做只读诊断：不修改文件、不安装软件包、不执行破坏性的 git 命令。
+- 某条命令意外失败时，记下 stderr，继续其余检查。
+- 没有在本次运行中直接验证过的检查，绝不声称通过。
+- 修复建议优先给出可直接复制粘贴的命令。
 
-## Example result
+## 示例结果
 
 ```text
-Doctor summary: WARN (6 pass, 2 warn, 0 fail)
+Doctor summary: WARN (5 pass, 2 warn, 0 fail)
 [PASS] Python 3.11.9 found at /usr/bin/python3
-[WARN] Playwright package not found in active interpreter
-[PASS] scripts/verify-drawio-import.py present
+[PASS] 技能脚本与随包字体齐全（skills/diagram-design-cn）
+[PASS] check.py 冒烟测试可运行
+[WARN] fonttools / brotli 未安装：检查与 SVG 导出可用，字体内嵌不可用
+[WARN] 当前解释器里没有 Playwright：PNG / PDF 导出不可用
+[PASS] SKILL.md 位于解析出的安装目录
 ...
 
 Next actions
-- Provision an approved PNG export renderer, then re-run the doctor check
-- Re-run: /diagram-design:doctor --strict
+- 在你选定的环境里执行：python3 -m pip install fonttools brotli
+- 准备好已批准的 Playwright 与 Chromium 后重新运行自检
+- 重新运行：/diagram-design-cn:doctor --strict
 ```

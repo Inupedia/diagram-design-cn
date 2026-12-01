@@ -86,26 +86,26 @@
       <!-- 流转箭头（先画） -->
       <!-- 1. 填写申请单 → 提交审批（道内水平直线） -->
       <line x1="260" y1="40" x2="308" y2="40" stroke="#a2a9ce" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <!-- 2. 提交审批 → 主管审批（跨道交接，直线斜穿） -->
-      <line x1="428" y1="64" x2="476" y2="96" stroke="#a2a9ce" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- 2. 提交审批 → 主管审批（跨道交接，右出后下折入主管审批顶边） -->
+      <path d="M428 40 H500 V96" fill="none" stroke="#a2a9ce" stroke-width="1.2" marker-end="url(#arrow)"/>
       <!-- 3. 主管审批 → 预算核对（复核类流转，虚线竖穿） -->
       <line x1="546" y1="144" x2="546" y2="176" stroke="#a2a9ce" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
       <!-- 4. 预算核对 → 核价批准（道内水平直线） -->
       <line x1="616" y1="200" x2="668" y2="200" stroke="#a2a9ce" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <!-- 5. 核价批准 → 采购下单（关键交接，accent 直线斜穿） -->
-      <line x1="738" y1="224" x2="708" y2="256" stroke="#7d98ff" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <!-- 5. 核价批准 → 采购下单（关键交接，accent 竖直下穿） -->
+      <line x1="716" y1="224" x2="716" y2="256" stroke="#7d98ff" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
       <!-- 6. 采购下单 → 到货签收（道内水平直线） -->
       <line x1="768" y1="280" x2="800" y2="280" stroke="#a2a9ce" stroke-width="1.2" marker-end="url(#arrow)"/>
 
       <!-- 箭头小签（白底遮罩 + 说明） -->
-      <rect x="430" y="66" width="44" height="14" fill="#0a0d1b"/>
-      <text x="452" y="76.5" fill="#a2a9ce" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0.2em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">交接</text>
+      <rect x="508" y="66" width="44" height="14" fill="#0a0d1b"/>
+      <text x="530" y="76.5" fill="#a2a9ce" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0.2em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">交接</text>
 
       <rect x="524" y="146" width="44" height="14" fill="#0a0d1b"/>
       <text x="546" y="156.5" fill="#a2a9ce" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0.2em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">复核</text>
 
-      <rect x="689" y="228" width="68" height="14" fill="#0a0d1b"/>
-      <text x="723" y="238.5" fill="#7d98ff" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0.2em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">下单触发</text>
+      <rect x="724" y="228" width="68" height="14" fill="#0a0d1b"/>
+      <text x="758" y="238.5" fill="#7d98ff" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0.2em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">下单触发</text>
 
       <!-- 步骤盒：落在执行者的道内 -->
       <rect x="140" y="16" width="120" height="48" rx="6" fill="#0a0d1b" stroke="rgba(224,228,255,0.40)" stroke-width="1"/>

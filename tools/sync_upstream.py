@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MIRROR = ROOT / "upstream"
 LOCK = ROOT / "UPSTREAM.lock.json"
+RELEASE = ROOT / "overlay/release.json"  # 上游版本变化时中文修订号归 1
 DEFAULT_REPO = "https://github.com/cathrynlavery/diagram-design"
 
 # 镜像范围：技能本体、仓库级校验脚本、决策记录、命令与许可。
@@ -144,6 +145,8 @@ def sync(source: Path, repo: str, dry_run: bool) -> int:
         "files": files,
     }
     LOCK.write_text(json.dumps(lock, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if old.get("version") != version:
+        RELEASE.write_text(json.dumps({"cn_revision": 1}) + "\n", encoding="utf-8")
     print(f"已同步：{old.get('version', '无')} -> {version} ({commit[:7]})，{len(files)} 个文件")
     return 0
 

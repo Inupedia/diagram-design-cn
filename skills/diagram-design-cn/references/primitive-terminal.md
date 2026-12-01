@@ -1,10 +1,12 @@
-# Terminal Window (CLI-chrome variant)
+# 终端窗口（CLI 外壳变体）
 
-Optional full-page skin that wraps any diagram in a fake terminal window — titlebar with three dots, a `$` prompt line, monospace type throughout. Use for dev-tool announcements, CLI-product posts, and technical social cards where a screenshot needs to read as "terminal," not "editorial doc."
+可选的全页皮肤，把任何图表包进一个仿真终端窗口——三个圆点的标题栏、`$` 提示行、通篇等宽字体。用于开发工具发布、CLI 产品贴、技术社交卡——截图要读出"终端"而不是"编辑文档"的场合。
 
-This is a **second, fixed skin** — see [style-guide.md § Terminal skin](style-guide.md#terminal-skin-opt-in-alternate) for the token table. It does not inherit from `onboarding.md` brand tokens and isn't part of the light/dark inversion rule; every terminal example uses the same nine tokens regardless of the host site's brand.
+这是**第二套固定皮肤**——九个 token 的表见 [style-guide.md § 终端皮肤](style-guide.md)。它不继承 `onboarding.md` 的品牌 token，也不参与浅/深反转规则；任何终端图都用同样的九个 token，与宿主网站的品牌无关。
 
-## Grammar
+## 语法
+
+以 [`assets/template-terminal.html`](../assets/template-terminal.html) 为模板（mono 栈）。结构：
 
 ```html
 <div class="terminal">
@@ -12,65 +14,49 @@ This is a **second, fixed skin** — see [style-guide.md § Terminal skin](style
     <div class="dot accent"></div>
     <div class="dot"></div>
     <div class="dot"></div>
-    <div class="titlebar-name">loop.sh — self-improving-loop</div>
+    <div class="titlebar-name">deploy.sh — AI 支持架构</div>
   </div>
   <main class="frame">
     <p class="prompt">
-      <span class="sign">$</span> diagram-design render --type loop
+      <span class="sign">$</span> diagram-design render --type architecture
     </p>
-    <h1># The self-improving loop</h1>
+    <h1># 自改进循环</h1>
     <svg>...</svg>
   </main>
 </div>
 ```
 
-```css
-body {
-  background: var(--terminal-page);
-}
-.terminal {
-  background: var(--terminal-paper);
-  border: 1px solid var(--terminal-border);
-  border-radius: 12px;
-}
-.titlebar {
-  background: var(--terminal-bar);
-  border-bottom: 1px solid var(--terminal-border);
-}
-.dot {
-  background: var(--terminal-soft);
-}
-.dot.accent {
-  background: var(--terminal-accent);
-}
-```
+SVG 内部把默认浅/深 token 1:1 换成 terminal 等价物：`paper` → `terminal-paper`，`ink` → `terminal-ink`，`muted`/`soft` → `terminal-muted`/`terminal-soft`，`accent`/`accent-tint` → `terminal-accent`/`terminal-accent-tint`。hub / 焦点节点的反色填充模式照常适用。
 
-Inside the SVG, swap the default light/dark tokens 1:1 for their `terminal-*` equivalents: `paper` → `terminal-paper`, `ink` → `terminal-ink`, `muted`/`soft` → `terminal-muted`/`terminal-soft`, `accent`/`accent-tint` → `terminal-accent`/`terminal-accent-tint`. The hub/focal-node pattern (inverted fill for the one highlighted element) still applies.
+## 中文化的关键差异
 
-## Typography
+- **等宽 = mono 栈**（Geist Mono 首选）。Sarasa 中英 2:1 等宽，中文在终端语域里第一次有了"真等宽"。系统没装 Sarasa 时退 Noto Sans SC——可读性优先，不追伪等宽。
+- **通篇等宽是唯一例外**，不违反"mono 只放技术内容"的三栈纪律——终端皮肤是语域声明，整页都是"终端里的技术内容"。但 `:root` 仍需三栈齐全（check.py 硬校验），只是 sans / serif 不出场。
+- 页面标题用 mono 加粗 + `# ` 前缀（读作注释行）。eyebrow 变 shell 提示：`$ ` 用 `terminal-accent`，命令用 `terminal-muted`。标题栏名与提示行可含中文。
 
-**Everything is monospace** — this is the one variant where that's correct. Drop Instrument Serif and Geist sans entirely; set the page title in mono, bold, prefixed with `# ` (reads as a comment line). The eyebrow becomes a shell prompt: `$ ` in `terminal-accent`, the command in `terminal-muted`.
+## 字号
 
-Run every text role about **1–2px above** the default type scale in `style-guide.md` (e.g. `node-name` 12px → 14px, `sublabel`/`arrow-label` 8–9px → 9–10px, hub label 16px → 18px). Monospace at the default sizes reads small next to the sans/serif mix it's replacing, and these cards are usually viewed at social-feed scale, not full-bleed.
+文字角色与默认坡道对齐（SKILL §7.3）：节点名 14px，中文子标签 / 箭头标签 12px，拉丁技术串 9px；hub 标签抬到 18px。**中文 ≥10px 下限不放宽**（SKILL §7.2）。等宽字在同字号下视觉更小，且终端卡常在社交信息流里缩放观看，不在全幅。
 
-## Titlebar dots
+## 标题栏圆点
 
-Three 10px circles, macOS-style. The **1-accent rule caps the color use here too**: one dot is `terminal-accent`, the other two are `terminal-soft`. Do not use a red/yellow/green traffic-light triad — that's a second and third hue, which the palette forbids.
+三个 10px 圆点，macOS 风格。**1-accent 规则在此同样生效**：一个点用 `terminal-accent`，其余两个用 `terminal-soft`。不用红黄绿交通灯三连——那是第二、第三色相，色板禁止。
 
-## Critical rules
+## 关键规则
 
-- No pure black (`#000000`) — use `terminal-page` (`#0a0a0a`) / `terminal-paper` (`#141414`). Same rule as the default skin, same reason: true black clips on OLED and in print.
-- One accent only. If a diagram needs a second focal element, use `terminal-ink` (white) for emphasis via weight/size, not a second color.
-- Background dot-grid pattern (if used) stays `rgba(255,255,255,0.06–0.08)` — barely visible texture, not a visual competitor to the titlebar chrome.
+- 灰阶九 token 是本皮肤**自有闭集**，不按默认皮肤的值集判脏；强调色用 accent-dark。墨色 `#f5f5f5` 是深底文字角色而非纸面背景，不在默认皮肤禁值令的适用范围。
+- 无纯黑——页面用 `terminal-page`、窗体用 `terminal-paper`。与默认皮肤同理：OLED 与印刷上纯黑都会裁切。
+- 只有一个 accent。需要第二焦点时用 `terminal-ink`（白）以字重 / 字号强调，不加第二种颜色。
+- 不铺背景点阵（与默认皮肤同口径）——窗体结构 + 等宽字已经是足够的终端信号，纹理会成为标题栏之外的第二个视觉焦点。
 
-## When to use
+## 何时用
 
-- Dev-tool / CLI-product launch posts (npm package, CLI flag, terminal-based workflow).
-- Technical social cards where "this is a tool for engineers" is part of the message.
-- Screenshots meant to pop in a dark-mode-heavy feed (X, Discord, dev blogs).
+- 开发工具 / CLI 产品发布贴（npm 包、CLI 参数、终端工作流）。
+- "这是给工程师的工具"本身是信息的一部分的技术社交卡。
+- 要在深色信息流（X、Discord、开发者博客）里跳出来的截图。
 
-## When not to use
+## 何时不用的场合
 
-- Editorial / long-form posts — pair with the default light or full-editorial variant instead.
-- Brand-matched output from `onboarding.md` — terminal is a fixed skin, not brand-tokenized. Don't try to reconcile the two.
-- Any diagram where the audience isn't developer-coded to read `$`/`#`/titlebar-dots as chrome rather than content.
+- 长文 / 正式文档——配默认浅色或深色变体。
+- `onboarding.md` 品牌匹配产出——终端是固定皮肤，不做品牌化，两者不调和。
+- 读者不把 `$` / `#` / 圆点读作外壳而非内容的场合。

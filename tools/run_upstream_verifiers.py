@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""在临时「上游仓库布局」下对构建产物跑上游 verify-*.py。
+
+上游脚本硬编码 `skills/diagram-design/...`。本工具把
+`skills/diagram-design-cn` 映射为该路径，再按白名单调用校验器。
+
+    python3 tools/run_upstream_verifiers.py
+    python3 tools/run_upstream_verifiers.py --only verify-git-graph.py,verify-exploded.py
+
+色板敏感的校验器（写死上游默认色）默认跳过；可用 --include-skin 强制跑并记为警告。
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL = ROOT / "skills/diagram-design-cn"
+UP_SCRIPTS = ROOT / "upstream/scripts"
+
+# 几何 / 结构为主，不依赖上游默认皮肤色值
+ALLOW = [
+    "verify-geometry.py",
+    "verify-motion.py",
+    "verify-exploded.py",
+    "verify-axonometric-plan.py",
+    "verify-architecture-containment.py",
+    "verify-architecture-delta.py",
+    "verify-arc-diagram.py",
+    "verify-git-graph.py",
+    "verify-event-modeling.py",
+    "verify-steps.py",
+    "verify-unit-grid.py" if (UP_SCRIPTS / "verify-unit-grid.py").exists() else "",
+    "verify-box-plot.py",
+    "verify-beeswarm.py",
+    "verify-bubble.py",
+    "verify-schedule-network.py",
+    "verify-service-blueprint.py",
+    "verify-sbgn.py",
+    "verify-requirement-traceability.py",
+    "verify-mermaid-import.py",
+    "verify-drawio-import.py",
+    "verify-excalidraw-import.py",
+    "verify-plantuml-import.py",
+]
+ALLOW = [name for name in ALLOW if name and (UP_SCRIPTS / name).exists()]
+
+# 已知把上游默认色 / 英文字面量写死的脚本：默认跳过，避免中文皮肤误报
+SKIN_LOCKED = {
+    "verify-steps.py",
+    "verify-box-plot.py",
+    "verify-schedule-network.py",
+    "verify-contrast.py",
+    "verify-skin-polarity.py",
+}
+
+
+def link_tree(work: Path) -> None:
+    skill_link = work / "skills/diagram-design"
+    skill_link.parent.mkdir(parents=True)
+    os.symlink(SKILL, skill_link)
+    scripts_link = work / "scripts"
+    os.symlink(UP_SCRIPTS, scripts_link)
+
+
+def run_one(work: Path, name: str) -> tuple[int, str]:
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(SKILL / "scripts")
+    script = work / "scripts" / name
+    cmd = [sys.executable, str(script)]
+    help_text = subprocess.run([sys.executable, str(script), "-h"], cwd=work, capture_output=True, text=True, env=env).stdout
+    if re.search(r"--all\b", help_text):
+        cmd.append("--all")
+    elif re.search(r"--shipped\b", help_text):
+        cmd.append("--shipped")
+    proc = subprocess.run(
+        cmd,
+        cwd=work,
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    out = (proc.stdout + proc.stderr).strip()
+    return proc.returncode, out
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--only", help="逗号分隔的脚本名，覆盖默认白名单")
+    parser.add_argument("--include-skin", action="store_true", help="也跑色板写死的校验器（失败记警告）")
+    args = parser.parse_args()
+    names = [n.strip() for n in args.only.split(",")] if args.only else list(ALLOW)
+    if not SKILL.is_dir():
+        print("FAIL 缺少构建产物 skills/diagram-design-cn，先运行 python3 tools/build_skill.py")
+        return 1
+    failed = []
+    warned = []
+    with tempfile.TemporaryDirectory(prefix="ddcn-verify-") as tmp:
+        work = Path(tmp)
+        link_tree(work)
+        for name in names:
+            if name in SKIN_LOCKED and not args.include_skin and not args.only:
+                print(f"SKIP {name}（色板写死，改用 --include-skin）")
+                continue
+            code, out = run_one(work, name)
+            skin = name in SKIN_LOCKED
+            if code == 0:
+                print(f"OK   {name}")
+            elif skin and not args.only:
+                warned.append(name)
+                print(f"WARN {name}（色板敏感失败，忽略）")
+                if out:
+                    print("\n".join(f"     {line}" for line in out.splitlines()[:8]))
+            else:
+                failed.append(name)
+                print(f"FAIL {name}")
+                if out:
+                    print("\n".join(f"     {line}" for line in out.splitlines()[:20]))
+    print(f"合计：失败 {len(failed)}，警告 {len(warned)}，白名单 {len(names)}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

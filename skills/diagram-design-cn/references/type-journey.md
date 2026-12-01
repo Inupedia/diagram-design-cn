@@ -1,55 +1,60 @@
-# User Journey Map
+# 用户旅程 / 体验地图（User journey）
 
-**Best for:** what a person does across the stages of an experience and how it *feels* at each one. The sentiment curve is the load-bearing element — without it this is just a process diagram with extra rows, so if you can't name a sentiment for every stage, use **Process** or **Timeline** instead.
+**最适合**：一个人在一个体验的各阶段**做什么**、又**感觉如何**。情绪曲线是承重元素——说不出每个阶段一种感受，就只是多了几行的流程图，改用 [流程](type-process.md) 或 [时间线](type-timeline.md)。反过来，没有人的内部系统流（无角色、无感受）是架构图或数据流的事。一张图只放**一个**用户画像；两个画像的情绪曲线叠在一张图上会互相抹掉。
 
-**Not this type:** frontstage vs backstage on a shared stage grid, with a line of visibility → **Service blueprint** (`type-service-blueprint.md`). A blueprint is a census of what the customer can see versus what the service hides; it has no sentiment curve.
+**不是这个类型**：在同一张阶段网格上区分前台与后台、带一条可见线 → **服务蓝图**（`type-service-blueprint.md`）。蓝图是在清点顾客看得见的与服务藏起来的东西，它没有情绪曲线。
 
-## Layout conventions
+## 布局约定
 
-Vertical stack, top to bottom, for one persona:
+纵向堆叠，自上而下四层：
 
-- **Stage headers** — 5 equal columns, 200px wide, 24px gutters (max 6 stages). Each column: an `eyebrow`-role 8px uppercase tracked eyebrow (`STAGE 1` … `STAGE 5`) over the stage name in the `node-name` role, 12px, weight 600, both centered on the column.
-- **Sentiment band (the differentiator)** — a 160px-tall plot area directly under the headers. 3 horizontal reference hairlines at `rule` 0.10 opacity mark the levels `HIGH` / `NEUTRAL` / `LOW` — `eyebrow` role 8px `muted`, anchored `end` in a 64px left margin. **Never emoji, never `writing-mode` vertical text for these labels.** A smooth `muted` 1.5px polyline runs through one `r=5` dot per stage, each value snapped to one of five ordinal levels (`HIGH`, `MED-HIGH`, `NEUTRAL`, `MED-LOW`, `LOW`) — only the three that are actually used need a labeled hairline. The trough stage's dot and its incoming segment are `accent`; everything else on the curve is `muted`.
-- **Content rows** — up to 3 labelled bands below the sentiment band, each with an `eyebrow`-role 8px uppercase row label sitting in the left margin (same column as the sentiment level labels, never rotated):
-  - `ACTIONS` — what the user does, `node-name` family 12px, one short line per stage.
-  - `TOUCHPOINTS` — the surface the action happens on (email, app, docs…), `sublabel` role 9px `muted`.
-  - An optional third row for a metric or owner, same treatment as touchpoints.
-  Rows are separated by hairlines that span the full plot width (from the left margin edge to the last stage's right edge).
-- **Pain markers** — on stages where sentiment drops, a small dashed-stroke tag box (`rx=2`, `accent @ 0.50` stroke dashed `3,3`, no fill or a faint accent tint) sits under that stage's actions cell, with an `arrow-label`-role 8px label naming the friction. Max 2 per diagram, and only on the trough — tagging every stage erases the signal.
-- **Legend** — horizontal strip at the bottom per the global rule (hairline separator above, 160–180px between entries): three keys, in order — the sentiment line, the trough-stage highlight, and the pain-marker tag. The trough key is not optional: the dip is the finding, so the reader needs the highlight named.
+- **列头**。等宽阶段列（默认五列），每列两行：角标「阶段 N」（中文角标档：sans 12px · 500 · 0.3em）在上，阶段名（14px · 600）在下，都居中于列心。
+- **情绪带（本类型的存在理由）**。列头正下方 160 高的绘图区，三条档位发丝线（`rule @ 0.10`）标 **高 / 中 / 低**——只标实际用到的档；档位标签在左缘**横排**（`text-anchor="end"`），永不竖排。一条 `muted` 1.8px 折线（家族数据线档）穿过每列一个 r=4 圆点，取值只落在**五档序数**上：高 / 中高 / 中 / 中低 / 低——是命名档位，不是 0–100 打分。
+- **数据线豁免**。情绪曲线是数据线不是连接线——SKILL.md §6 连线硬性规则 1（强制圆角肘）不适用于它。豁免只覆盖曲线本身；旅程图里通常没有其他连线，若有，照走 SKILL.md §6。
+- **内容行**。情绪带下方 ≤3 行带区，行标签在左缘横排（与档位标签同列）：**行为**（用户做什么，ink 12px，每阶段一行短句）、**触点**（发生在哪个面上——注册页、应用内弹窗、企业微信——muted 12px）、可选第三行放度量或责任方。行间发丝线**贯通整个绘图区**（从左边距到末列右缘）。
+- **痛点芯片**。只挂**谷底阶段**的行为行下：`rx=2` 小盒（160×16），`accent-tint` 填充 + `accent @ 0.50` 虚线 `4,3` 描边，芯片内中文 10px `accent` 实色。芯片够宽装得下 10px 中文就走中文（判别标准是装不装得下，不是芯片身份）；写**摩擦**（用量 80% 无提醒），不写修复方案。
+- **焦点规则**。恰好 2 个 accent：谷底入线段 + 谷底点（合算一处），痛点芯片（合算另一处）。其余一切曲线、点、文字一律 `muted` / `ink`。
+- **图例**。三项按序：情绪曲线（线样 + 点样）、低谷段（accent 线样 + 点样）、痛点标记（缩样）。痛点盒 160 实宽进图例会撑爆横条——样块用 16×12 缩样，描边与虚线同档；「复刻芯片实际尺寸」只适用于芯片级小样。
 
-## Connector note
+## 几何
 
-The sentiment polyline is a **data curve**, not a connector between nodes — §6 rule 1 (mandatory orthogonal elbows) does not apply to it. This exemption covers the sentiment curve **only**; any other connector in a journey map (there normally are none) still follows the standard connector rules.
+按 `0 0 1000 480` 标准画布。左边距 64（挂档位与行标签，`text-anchor="end"` 至 x=56），五列 168 宽、沟 24：
 
-## Geometry
+```
+col_center(i) = 64 + 84 + 192 × i    →  148 / 340 / 532 / 724 / 916
+```
 
-- Stage grid: left margin 64px, then 5 columns of 200px with 24px gutters (`col_left = 64 + i·224`).
-- Sentiment band: 160px tall. Hairlines at the top (`HIGH`), middle (`NEUTRAL`), and bottom (`LOW`) of the band, 80px apart.
-- Dot x = the horizontal center of its stage column. Dot y = the snapped level's hairline y (or the interpolated position for an unlabeled level).
-- Row height: enough for one line of text plus, in the `ACTIONS` row only, up to two stacked 16px-tall pain-marker boxes.
+- 列头：角标基线 y=20、阶段名基线 y=40（内容四贴·顶贴带）。
+- 情绪带：三档发丝线 y = 80 / 160 / 240（间距 80）；五档内插档（中高 / 中低）在档间中点 120 / 200。圆点 x=列心、y=所在档线。
+- 行带：情绪带底分隔线 y=260；行为行 260–356（文字基线 280，痛点芯片 292 起、两枚叠放隔 4）；触点行 356–392（基线 392）。
+- 图例：分隔线 = 触点行底 392 + 56 = 448，基线 466；画布高 = 内容底（图例色块底 468）取整 40 倍数 = **480**。
 
-## Focal rule
+**六阶段收窄**：1000 − 64 = 936，六列则列宽 (936 − 5×24) / 6 = 132——低于痛点芯片宽 160。要画第六阶段必须同步收芯片（文字压到 10px 下限附近），默认答案是拆两张旅程（如获客与留存），不硬塞。
 
-Exactly 2 accent elements: the trough dot + its incoming curve segment (counts as one), and its pain marker(s) (counts as the other). Nothing else on the map is `accent`.
+## 复杂度预算
 
-## Complexity budget
+| 上限 | 规则 |
+|---|---|
+| 阶段 | 6（默认画布 5；第 6 列见几何节） |
+| 内容行 | 3 |
+| 情绪档位 | 五档序数（命名档，非数值） |
+| 痛点芯片 | 2，且只挂谷底阶段 |
+| accent 元素 | 2（谷底段+点、痛点芯片） |
 
-Max 6 stages · max 3 content rows · 5 sentiment levels (ordinal, named — never numeric) · max 2 pain markers · max 2 accent elements.
+## 反模式
 
-## Anti-patterns
+- **没有情绪曲线。** 每个阶段感受相同、或说不出感受——那是流程图，用流程或时间线。
+- **数值情绪轴（0–100 分）。** 情绪是五档序数不是连续指标；画成分值图就成了一张没人信的柱状图。
+- **emoji 当情绪标记。** emoji 不本地化、印刷糊、小尺寸垮——用命名档位与发丝线。
+- **一张图两个画像。** 两条曲线叠着，谁也读不出——一图一画像。
+- **每个阶段都挂痛点。** 没有未标记的阶段就没有焦点——痛点只挂谷底。
+- **竖排行标签。** 横排、左缘——与全技能规矩一致。
+- **拿它画无人的内部系统流。** 没有人、没有感受、没有旅程——那是架构或数据流。
+- **痛点芯片写解决方案。** 「加一条 80% 告警」是修复；芯片写摩擦本身，修复属于正文。
+- **超过 6 个阶段。** 拆两张旅程，别把宽漏斗硬塞进一张图。
 
-- **No sentiment curve.** If every stage feels the same, or you can't name a feeling, you're drawing a process — use **Process** or **Timeline**.
-- **More than 6 stages.** Split into two journeys (e.g. acquisition and retention) rather than cramming a wide funnel into one map.
-- **Numeric sentiment axis** (a 0–100 score). Sentiment here is ordinal — five named levels, not a chart of a continuous metric.
-- **Emoji as sentiment markers.** Use the named levels and hairlines; emoji don't localize, print, or hold up at small sizes.
-- **Multiple personas on one map.** Overlaying two sentiment curves erases both. One map per persona.
-- **Pain markers on every stage.** If nothing is un-marked, nothing is focal.
-- **`writing-mode` vertical row labels.** Horizontal only, in the left margin — same rule as every other type in this skill.
-- **Using it for an internal system flow with no human in it.** No person, no sentiment, no journey map — that's an architecture or data-flow diagram.
+## 示例
 
-## Examples
-
-- `assets/example-journey.html` — minimal light. *Trial to paid: the first week*, 5 stages, trough at "Hit the limit".
-- `assets/example-journey-dark.html` — minimal dark, same data.
-- `assets/example-journey-full.html` — full editorial: container framing + 3 varied-width summary cards + footer.
+- [`assets/example-journey.html`](../assets/example-journey.html) — 标准浅色。协作工具试用转付费的第一周：五阶段行为与触点，情绪在「撞到限额」跌至谷底。
+- [`assets/example-journey-dark.html`](../assets/example-journey-dark.html) — 深色版，同一份数据。
+- [`assets/example-journey-full.html`](../assets/example-journey-full.html) — 讲解版：容器框架 + 3 张宽度错落的讲解卡 + 页脚。

@@ -1,63 +1,76 @@
-# Unit Grid
+# 单元格图（Unit Grid）
 
-**Best for:** one bounded whole expressed as equal, discrete units: completion, capacity, survey responses, inventory, or a checklist. Use the canonical waffle form when the reader needs to see an exact count out of 100.
+**最适合**：用等大、离散的单元表达一个有界整体：完成度、容量、问卷回答、库存或清单。读者需要看清「100 个里有几个」的精确计数时，用标准的华夫格（waffle）形式。
 
-Not for: category-by-category comparison (use a **bar chart**), a part-of-whole with unequal pieces (use a **treemap**), continuous change (use a **line chart**), or a matrix where row and column positions carry meaning (the future punch-card variant).
+不适合：逐类比较（用**柱状图（Bar / Column）**）、各部分大小不等的部分与整体（用**矩形树图（Treemap）**）、连续变化（用**折线图（Line）**），或行列位置本身有含义的矩阵（以后的打孔卡（punch-card）变体）。
 
-## Input contract
+## 输入契约
 
 ```yaml
-title: "Release readiness"
+title: "新用户渠道"
 total: 100
-filled: 64
-unit_label: "release check"
-focal_index: 63
-source_note: "Illustrative checklist"
+filled: 38
+unit_label: "新用户"
+focal_index: 37
+source_note: "示意数据"
 ```
 
-Validation rules:
+校验规则：
 
-1. Version 1 is a 10 by 10 grid with exactly 100 cells.
-2. `total` is exactly `100`; `filled` is an integer from `0` through `100`.
-3. Every cell represents one unit. Do not use fractional cells, scaled cells, or merged cells.
-4. At most one completed cell is focal. Accent is editorial emphasis, never a larger unit.
-5. Cells fill in reading order, left to right and top to bottom. A different order needs an explicit future variant.
-6. Rows and columns carry no category meaning in the canonical waffle form.
+1. 第 1 版是 10 × 10 网格，恰好 100 格。
+2. `total` 恰为 `100`；`filled` 是 `0` 到 `100` 的整数。
+3. 每格代表一个单位。不用小数格、缩放格或合并格。
+4. 至多一个已填格为焦点。accent（焦点色）是编辑上的强调，绝不是更大的单位。
+5. 按阅读顺序填格：从左到右、从上到下。换一种顺序需要一个明确的未来变体。
+6. 标准华夫格形式中，行与列不承载类别含义。
 
-## Layout conventions
+## 布局惯例
 
-- Use a 10 by 10 grid of equal 20px cells with a 4px gutter. The shipped examples begin at `(382, 86)`, making the grid 236px square inside a `1000 × 390` viewBox.
-- Every chart root carries `data-unit-grid="true"`, `data-unit-total="100"`, `data-unit-filled`, `data-unit-rows="10"`, and `data-unit-columns="10"`.
-- Every cell is a `<rect>` with `data-unit-cell="filled"` or `data-unit-cell="empty"` and a unique `data-unit-index` from 0 through 99. `scripts/verify-unit-grid.py` checks count, geometry, indices, the declared filled value, and printed labels.
-- Use one ink fill for completed cells, a quieter paper-relative fill for remaining cells, and no more than one accent completed cell. The count, not color, carries the value. Set each cell's literal fill on the `<rect>` (or a parent `<g>`): completed cells must match the page's `:root` `--ink` or `--accent`, and remaining cells share one other fill well away from both. Cells sit directly in the chart `<svg>` or in plain `<g>`/`<a>` groups with no `style`, `transform` or conditional attributes; cell strokes stay at or under 2px and corner radii at or under a quarter of the cell. The verifier rejects opacity, visibility, display, filter, mask, clip-path, paint-order and mix-blend-mode on cells or their ancestors, paint, stroke or hiding rules in `<style>` (after decoding escapes), `@import`, any linked stylesheet but Google Fonts, SMIL animation, and any element drawn after the first cell whose box touches the grid or cannot be computed from plain numeric attributes. It does not see HTML wrappers around the SVG or scripts.
-- Mark the percentage text with `data-unit-percent="true"` and the count text with `data-unit-count="true"`. They must read `64%` and `64 complete · 36 remaining` for `filled: 64`; both are checked against `data-unit-filled`. Each label is plain visible `<text>` inside the chart SVG (no child elements, no hiding or `style` attributes), painted `--ink` or `--muted`, at least 8px, and inside the viewBox.
-- Do not apply transforms to cells or their SVG/group ancestors, or move geometry through CSS. Bake movement into the coordinates so the verifier checks the rendered positions.
-- Put the exact count in text near the grid and state the unit in the source line. The grid must remain understandable in grayscale.
-- Keep the legend block below the grid. Label the focal cell as editorial emphasis, so it cannot be mistaken for a special unit.
+- 用 10 × 10 网格，单格 20px、间距 4px。上游随附示例从 `(382, 86)` 起，网格边长 236px，位于 `1000 × 390` 的 viewBox 内；中文示例从 `(384, 88)` 起，让每格都落在 4px 网格上，其余几何不变。
+- 每个图表根元素都带 `data-unit-grid="true"`、`data-unit-total="100"`、`data-unit-filled`、`data-unit-rows="10"` 和 `data-unit-columns="10"`。
+- 每格是一个 `<rect>`，带 `data-unit-cell="filled"` 或 `data-unit-cell="empty"`，以及 0 到 99 之间唯一的 `data-unit-index`。上游仓库的 `scripts/verify-unit-grid.py` 检查格数、几何、索引、声明的填充值与印出的标签（该脚本属于上游维护者工具，不随本技能分发；安装版用 `scripts/check.py` 跑通用质量门，本节契约逐条人工核对）。
+- 已填格用一种墨色，剩余格用一种相对纸色更安静的填充，已填格中至多一个用 accent。承载数值的是计数，不是颜色。每格的字面填充色写在 `<rect>` 上（或父级 `<g>` 上）：已填格必须与页面 `:root` 的 `--ink` 或 `--accent` 一致，剩余格共用另一种与二者明显拉开的填充。格子直接放在图表 `<svg>` 里，或放在不带 `style`、`transform` 及条件属性的普通 `<g>` / `<a>` 分组里；格子描边 ≤ 2px，圆角 ≤ 单格边长的四分之一。校验器拒绝：格子或其祖先上的 opacity、visibility、display、filter、mask、clip-path、paint-order 与 mix-blend-mode；`<style>` 里的填色、描边或隐藏规则（先解码转义）；`@import`；除 Google Fonts 以外的任何外链样式表；SMIL 动画；以及在第一个格子之后绘制、包围盒碰到网格或无法从纯数值属性算出的任何元素。它看不到 SVG 外层的 HTML 包裹或脚本。中文版本身不引用任何远程资源（包括 Google Fonts）。
+- 百分比文字标 `data-unit-percent="true"`，计数文字标 `data-unit-count="true"`。`filled: 64` 时上游要求它们读作 `64%` 和 `64 complete · 36 remaining`；中文版计数写成「64 项已完成 · 36 项待完成」这类「数字 + 量词 + 含义」两段式，两个数字都与 `data-unit-filled` 对得上。每个标签都是图表 SVG 内可见的纯 `<text>`（没有子元素、没有隐藏或 `style` 属性），用 `--ink` 或 `--muted` 着色，字号至少 8px（含汉字时至少 10px），且在 viewBox 内。
+- 不对格子或其 SVG / 分组祖先施加 transform，也不通过 CSS 移动几何。把位置直接写进坐标，校验器才能检查渲染后的位置。
+- 在网格附近用文字写出精确计数，并在口径行写明单位。网格在灰度下也必须能读懂。
+- 图例放在网格下方。把焦点格标注为编辑强调，免得被误读成特殊单位。
 
-## Honest-data rule
+## 诚实数据规则
 
-A unit grid claims that one mark equals one unit. Never round a 63.4% result to 64 filled cells without saying that the display is rounded. Never use a partial fill, larger focal cell, gradient, or area-sized mark to recover precision. If the denominator is not naturally bounded to 100, choose a number of whole cells that makes the unit honest or choose a different chart.
+单元格图声称一个图元等于一个单位。绝不把 63.4% 四舍五入成 64 个已填格而不说明显示经过取整。绝不用部分填充、更大的焦点格、渐变或按面积缩放的图元来找回精度。分母并非天然以 100 为界时，选一个能让单位保持诚实的整数格数，或换一种图表。
 
-## Complexity budget
+## 复杂度预算
 
-- Exactly 100 cells in a 10 by 10 grid.
-- One count and one optional focal completed cell.
-- One legend and one source note.
-- Static output only.
-- No categorical row or column axes in version 1.
+- 恰好 100 格，10 × 10 网格。
+- 一个计数，以及一个可选的焦点已填格。
+- 一个图例和一条口径注。
+- 只输出静态图。
+- 第 1 版没有类别化的行轴或列轴。
 
-## Anti-patterns
+## 反模式
 
-- Partial, merged, oversized, or differently shaped cells.
-- Rainbow status fills or multiple accent cells.
-- Using the grid for a denominator other than 100 without an explicit future variant.
-- Treating rows and columns as categories. That is the later punch-card variant, not this canonical waffle form.
-- Gradients, heatmap ramps, 3-D treatments, or shadows.
-- Filling in a non-reading order without explaining that order.
+- 部分填充、合并、放大或形状不同的格子。
+- 彩虹状态色，或多个 accent 格。
+- 分母不是 100 却没有明确的未来变体。
+- 把行与列当作类别。那是以后的打孔卡变体，不是这里的标准华夫格形式。
+- 渐变、热力色阶、3D 效果或阴影。
+- 不按阅读顺序填格却不说明顺序。
 
-## Examples
+## 示例
 
-- `assets/example-unit-grid.html` - minimal light.
-- `assets/example-unit-grid-dark.html` - minimal dark with the same dataset and geometry.
-- `assets/example-unit-grid-full.html` - full editorial with unchanged grid geometry.
+- [`assets/example-unit-grid.html`](../assets/example-unit-grid.html) — 标准版：每 100 名新用户中 38 名来自好友邀请（示意数据）。
+- [`assets/example-unit-grid-dark.html`](../assets/example-unit-grid-dark.html) — 深色版：同一数据、同一几何。
+- [`assets/example-unit-grid-full.html`](../assets/example-unit-grid-full.html) — 讲解版：网格几何不变，下方附说明卡片与页脚。
+
+## 中文补充
+
+- **配色角色**：已填格用 `ink`（深色版为 `paper-dark`，即深色档的墨色），焦点格用 `accent`，剩余格浅色版用 `paper`（白）配 `ink @ 0.20` 描边、画在 `paper-2` 底板上，深色版用 `paper-dark @ 0.05` 配 `@ 0.20` 描边。具体值取 `styles/default.json`。为满足上面「已填格与 `:root` 的 `--ink` / `--accent` 一致」的契约，中文示例在 `:root` 里除 `--color-*` 外另设 `--ink`、`--muted`、`--accent` 三个别名。
+- **「构成」类需求怎么画**：「每 100 名用户的渠道构成」若要同时画出四五个渠道，就得给每个渠道一种颜色——正是本类型禁止的彩虹格。单元格图只回答「整体中有多少属于这一类」：挑出要强调的那一个渠道（如「好友邀请 38 名」），其余合并为「其他渠道」；要比较各渠道，改用柱状图或矩形树图。
+- **数据自洽**：先确认原始数据能整除到每 100 个单位。示例口径是 10,000 名新用户中 3,800 名经好友邀请注册，折算后恰为 38 名，无需取整；若原始比例是 37.6%，要么在口径行写明「显示已取整为 38」，要么换图。百分比、计数两段、图例与格数四处数字必须一致（38% / 38 名 · 62 名 / 38 个已填格）。
+- **文字预算**：左侧文字区从 x=40 到网格左缘约 340px。计数行 12px 汉字约 26 个以内；口径说明用 10px、每行不超过 22 个汉字，超出就用多个 `<text>` 逐行写（单元格图契约要求标签是不带子元素的纯 `<text>`，所以这里不用 `<tspan>` 断行）。先量：
+
+  ```bash
+  python3 <技能目录>/scripts/cjk_metrics.py "38 名好友邀请 · 62 名其他渠道" --size 12 --box 340 --padding 0
+  ```
+
+- **图例**：图例色块 16 × 12、落在 4px 网格上；三组图例起点间隔 160px，中文图例文字 10px，焦点格说明写全「仅作强调，不多计数」。

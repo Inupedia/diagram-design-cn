@@ -1,75 +1,79 @@
-# Waterfall Chart
+# 瀑布图（Waterfall Chart）
 
-**Best for:** showing how a start total becomes an end total through signed contributions — a budget bridge (FY25 baseline → FY26 plan), headcount deltas (starting roster ± hires ± attrition), conversion leak/gain, P&L walk. Use when the running total is the story: every bar either anchors the total or bridges one running level to the next, and the reader traces the path from start to end.
+**最适合**：期初总量经带符号的分步变动走到期末总量——预算桥（2025 基线 → 2026 计划）、人数增减（期初编制 ± 招聘 ± 流失）、转化流失 / 补偿、损益走账。运行总量是故事主线时用：每根柱要么锚定总量，要么把前一个运行水位桥接到下一个，读者顺着它从起点走到终点。
 
-**Not this type:**
+**不是这一类**：
 
-- Two endpoints where only the *gap* matters → **dumbbell** (a Bar variant, `type-bar.md`). A dumbbell states two values and their distance; a waterfall states a path of signed steps that must reconcile. The types look adjacent but make opposite claims: the dumbbell hides what happened in between, the waterfall *is* what happened in between.
-- Independent category comparisons → **bar** (`type-bar.md`).
-- One quantity splitting and merging across stages → **Sankey** (`type-sankey.md`). A waterfall is strictly sequential and one-dimensional; the bars never branch.
-- Ordered drop-off through stages of one funnel → **pyramid / funnel** (`type-pyramid.md`).
+- 只关心两个端点之间的**差距** → **哑铃图**（柱状图的变体，`type-bar.md`；中文版另有独立文档 `type-dumbbell.md`）。哑铃陈述两个值和它们的距离；瀑布陈述一条必须对平的带符号步骤路径。两者看着相邻，主张却相反：哑铃藏起中间发生了什么，瀑布**就是**中间发生了什么。
+- 独立类目的数量比较 → **柱状图**（`type-bar.md`）。
+- 一个数量跨阶段拆分与汇合 → **桑基图**（`type-sankey.md`）。瀑布严格顺序、一维，柱子从不分叉。
+- 单一漏斗逐级有序流失 → **金字塔 / 漏斗**（`type-pyramid.md`）。
 
-## Layout conventions
+## 布局惯例
 
-- **Orientation:** vertical columns only, left → right in narrative order: start total, then each signed bridge, optional subtotal, end total. A horizontal waterfall reads as a Gantt.
-- **Plot area:** left 80px (y-axis labels), bottom 60px (category labels), top 40px, right 40px — inside a `0 0 1000 500` viewBox, same frame as the bar chart. Plot band x 80→960, y 40→420.
-- **Bar count:** 3–8 bars total, including both totals and at most one subtotal. More contributions than that → merge the tail into one named "Other" bridge (disclose what it contains) or split the walk into two charts.
-- **Bar width / pitch:** equal-width bars on an even pitch, bar ≥ 50% of the pitch. Six bars fit as width=96 on a 144px pitch starting at x=112.
-- **Totals anchor, bridges float.** The start total, any subtotal, and the end total are drawn from the domain floor (the x-axis baseline) up to their value. Bridge bars span exactly the running total before and after their contribution — an increase rises from the previous level, a decrease falls from it.
-- **Carry rules (the bridge grammar).** A horizontal connector line carries the running total across each gap between adjacent bars, drawn at the shared level: from the right edge of one bar to the left edge of the next, `ink @ 0.55` at 1px on light paper (`ink @ 0.40` on dark) — the dumbbell's connector weight, because the carry is load-bearing and must clear 3:1, not the 0.25 axis hairline. Each carry declares the running total it transports in `data-carry`.
-- **Machine-readable data contract.** Every bar rect declares `data-role` (`total`, `delta`, or `subtotal`), `data-value` (totals unsigned, deltas explicitly signed `+`/`-`), and `data-name`. `scripts/verify-waterfall.py` reads these and fails the build when the drawing and the declaration disagree — see the honesty rules below.
-- **Sign is encoded by fill weight, not hue.** Increases take the bar family's default tint (`muted @ 0.15` fill, `muted` stroke). Decreases are hollow — paper fill, same `muted` stroke — so the two directions survive greyscale and colour-vision deficiency without leaning on the accent. The geometry (which end of the bar meets the carry) and the signed printed value are the second and third encodings of the same fact.
-- **Totals are the heaviest marks:** `ink @ 0.08` fill with a 1px `ink` stroke. The reader's eye should land on the two anchors first, then walk the bridges.
-- **Focal bridge (≤1, optional):** the one contribution the chart exists to show gets the bar family's focal treatment — `accent @ 0.12` fill, `accent` stroke, accent value label. It replaces that bar's sign fill; the signed label and geometry still carry the direction.
-- **Value labels:** `arrow-label` role 8px. Totals and increases print above the bar top (baseline `top − 8`); decreases print below the bar bottom (baseline `bottom + 12`), because the space above a decrease is where its carry arrives. Deltas print with an explicit sign (`+64`, `−38`); totals print unsigned.
-- **Gridlines / axes:** identical to the bar chart — 4–6 faint horizontal gridlines `ink @ 0.08` 0.8px, y-axis line and x-axis baseline `ink @ 0.25` 1px, tick labels `arrow-label` role 8px `muted` right-aligned at x=72, rotated y-axis title `eyebrow` role 7px tracked.
-- **Category labels:** centered under each bar at y=440, `node-name` role 11px 600 `ink`; the focal bar's label may take accent.
-- **Legend:** horizontal bottom strip after a hairline rule, one key per treatment used: total, increase, decrease, focal.
+- **方向**：只画竖柱，叙事序左 → 右：期初总量 → 各带符号桥 → 可选小计 → 期末总量。横排瀑布读起来像甘特图。
+- **绘图区**：与柱状图同一框架。上游为 `0 0 1000 500` viewBox，绘图带 x 80→960、y 40→420（左 80 放 y 轴标签、底 60 放类目标签）。中文示例随中文 bar 家族：绘图带 x 80→960、顶贴 y=0、基线 y=380，`viewBox 0 0 1000 520`；画布高 = ceil40(图例基线 + 10)。
+- **柱数**：含两端总量与至多 1 个小计，共 3–8 根。贡献项更多 → 把尾部并成一根命名的「其他」桥（口径注交代构成），或把走账拆成两张图。
+- **柱宽 / 步距**：等宽柱、均匀步距，柱宽 ≥ 步距的 50%。上游六柱取宽 96 / 步距 144 / 首柱 x=112；中文示例取宽 72 / 步距 144 / 首柱 x=88。
+- **总量锚底，桥浮空。** 期初总量、小计、期末总量从值域底（x 轴基线）画到其值。桥恰好跨贡献前后的两个运行水位——增从前一水位升起，减从前一水位落下。
+- **carry 线（桥接语法）。** 一条水平连线在相邻柱之间的缺口处以共享水位传运运行总量：从前一柱右缘到后一柱左缘，浅色纸面 `ink @ 0.55`、1px（深色 `ink @ 0.40`）——与哑铃连线同重，因为 carry 是承重线，必须达到 3:1 对比度，不能用 0.25 的轴发丝档（中文示例取 `ink @ 0.50`）。每条 carry 用 `data-carry` 声明它传运的运行总量。carry 画在柱下。
+- **机器可读数据契约。** 每个柱 rect 声明 `data-role`（`total`、`delta` 或 `subtotal`）、`data-value`（总量不带符号，桥显式带 `+` / `-`）与 `data-name`。上游仓库的 `scripts/verify-waterfall.py`（开发用校验器，不随技能分发）读取这些属性，画面与声明不一致就让构建失败——见下方诚实规则。
+- **符号靠填充轻重编码，不靠色相。** 增 = bar 家族默认淡染（`muted @ 0.15` 填充、`muted` 描边）。减 = 空心——paper 填充、同样 `muted` 描边——两个方向在灰度与色觉缺陷下都不失真，也不依赖 accent。几何（桥的哪一端接 carry）与印出的带符号数值，是同一事实的第二、第三重编码。
+- **总量是最重的标记**：上游 `ink @ 0.08` 填充 + 1px `ink` 描边；中文示例取 `ink @ 0.18` 填充 + `muted` 描边（比桥体重一档，深色 α 不动）。读者的眼睛应先落在两端锚点，再沿桥走。
+- **焦点桥（≤ 1，可选）**：图要讲的那一项贡献用 bar 家族的焦点处理——`accent @ 0.12` 填充、accent 描边、accent 数值标签。它替换该柱的符号填充；带符号标签与几何仍承载方向。
+- **数值标签**：`arrow-label` 角色（mono 8–9px），中文版写纯数字、单位进口径注。总量与增印在柱顶上方（基线 `top − 8`）；减印在柱底下方（基线 `bottom + 12`），因为减的上方是 carry 到达的位置。桥带显式符号（`+64`、`−38`），总量不带。
+- **网格 / 轴**：与柱状图相同——4–6 条淡横网格 `ink @ 0.08` 0.8px，y 轴线与 x 基线 `ink @ 0.25` 1px（中文示例 0.30），刻度 `arrow-label` 角色 `muted` 右对齐（上游 x=72，中文示例 x=48），竖排 y 轴题走 `eyebrow` 角色（中文 `rotate(-90)` sans 12px · 0.3em）。
+- **类目标签**：每柱下方居中，`node-name` 角色 600 `ink`（上游拉丁 11px、y=440；中文 12px、基线 = 轴 + 24）；焦点柱的标签可用 accent。类目名过长就缩写，不旋转。
+- **图例**：底部发丝线后的横条，每种用到的处理一个样本：总量、增、减、焦点；口径注右锚 x=1000。
 
-### Waterfall element pattern
+### 瀑布元素范式
 
 ```svg
-<!-- Start total: anchored at the baseline (y=420), value 240 on a 0–400 domain, k=0.95 px/unit -->
-<rect x="112" y="192" width="96" height="228" fill="{paper}"/>
-<rect x="112" y="192" width="96" height="228" fill="{ink @ 0.08}" stroke="{ink}" stroke-width="1"
-      data-role="total" data-value="240" data-name="FY25 base"/>
-<text x="160" y="184" fill="{muted}" font-size="8" font-family="{arrow-label}" text-anchor="middle">240</text>
+<!-- 期初总量：锚在基线（y=380），值 240，k=1 px/单位 -->
+<rect x="88" y="140" width="72" height="240" fill="#ffffff"/>
+<rect x="88" y="140" width="72" height="240" fill="rgba(41,49,79,0.18)" stroke="#565e7e" stroke-width="1"
+      data-role="total" data-value="240" data-name="2025 基线"/>
+<text x="124" y="132" fill="#565e7e" font-size="9" text-anchor="middle"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">240</text>
 
-<!-- Carry: the running total (240) crosses the gap at its own level -->
-<line x1="208" y1="192" x2="256" y2="192" stroke="{ink @ 0.55}" stroke-width="1" data-carry="240"/>
+<!-- carry：运行总量 240 在自己的水位上跨过缺口 -->
+<line x1="160" y1="140" x2="232" y2="140" stroke="rgba(41,49,79,0.50)" stroke-width="1" data-carry="240"/>
 
-<!-- Increase bridge: +64 rises from 240 to 304 -->
-<rect x="256" y="131" width="96" height="61" fill="{paper}"/>
-<rect x="256" y="131" width="96" height="61" fill="{muted @ 0.15}" stroke="{muted}" stroke-width="1"
-      data-role="delta" data-value="+64" data-name="Headcount"/>
-<text x="304" y="123" fill="{muted}" font-size="8" font-family="{arrow-label}" text-anchor="middle">+64</text>
+<!-- 增桥：+64 自 240 升至 304 -->
+<rect x="232" y="76" width="72" height="64" fill="#ffffff"/>
+<rect x="232" y="76" width="72" height="64" fill="rgba(86,94,126,0.15)" stroke="#565e7e" stroke-width="1"
+      data-role="delta" data-value="+64" data-name="扩容增配"/>
+<text x="268" y="68" fill="#565e7e" font-size="9" text-anchor="middle"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">+64</text>
 ```
 
-Endpoint positions round to the nearest integer pixel and never snap to the 4px grid — data coordinates are exempt, exactly as in the dumbbell. Bar x-positions and widths are layout, so they stay on the grid.
+（色值为 `styles/default.json` 浅色档：paper、ink @ 0.18、muted、muted @ 0.15。）
 
-## Anti-patterns
+端点位置取整到整像素，不吸附 4px 网格——数据坐标豁免网格，与哑铃图完全一致。柱的 x 位置与宽度是布局，仍在网格上。
 
-- **A floating bar with no carry.** The connector is the claim that the total is conserved across the gap; without it the chart is bars at odd heights.
-- **Sign by hue alone** (green up / red down, or accent on every decrease). Hue is the one channel that does not survive greyscale or CVD; fill weight and geometry carry the sign here, and the accent stays editorial.
-- **A truncated value axis.** The domain follows the data's range, never its observed extremes — the same rule, cases, and all-zero fallback as the dumbbell (`type-bar.md` § Dumbbell honesty rules). A waterfall on a clipped domain inflates every bridge.
-- **More than one subtotal.** A walk that needs several resting points is two walks; split it.
-- **Mixing units mid-walk.** Every bar is in the start total's unit or the reconciliation is fiction.
-- **3-D, shadows, rounded bridge bars** — same editorial rules as every chart here.
+## 反模式
 
-## Waterfall honesty rules
+- **浮桥无 carry 线。** 连线是「总量跨缺口守恒」的声明；没有它，图就是几根高低不一的柱子。
+- **只靠色相表达符号**（绿涨红跌，或每个减都上 accent）。色相是唯一在灰度与色觉缺陷下失效的通道；这里由填充轻重与几何承载符号，accent 只做编辑强调。
+- **截断值轴。** 值域跟随数据范围而非观测极值——规则、分情形处理与全零兜底同哑铃图（`type-bar.md` 的「哑铃诚实规则」）。值域被裁的瀑布会放大每一根桥。
+- **多于 1 个小计。** 需要多个歇脚点的走账是两段走账，拆开。
+- **走账中途换单位。** 每根柱都必须与期初总量同单位，否则对账是虚构的。
+- **3D、阴影、圆角桥柱**——与本技能所有图表同一编辑规则。
 
-- **Decimal declarations conserve exactly.** Fractional budgets use exact decimal arithmetic for totals, carries, and printed-value identity; geometry retains its pixel-rounding allowance. A binary floating point accumulation error must not reject a reconciled dollar-and-cent walk, and an actual decimal discrepancy is still a failure.
-- **The running total must conserve.** Start + every signed bridge = each subtotal and the end total, exactly — the declared `data-value`s must reconcile before geometry is even considered. A waterfall that doesn't add up is not approximately right, it is wrong.
-- **Bridges span exactly their two running levels.** Each bar's drawn top and bottom must sit where the shared scale puts the running totals before and after it (±0.75px for integer rounding). Stretching one bridge "for legibility" moves money that doesn't exist.
-- **Every carry sits at the level it transports,** spanning its full gap, and declares that value. A carry drawn at the wrong height reconnects the walk to a different total.
-- **Every bar prints its value, deltas with an explicit sign.** An unsigned bridge asks the reader to infer direction from geometry alone; print `+`/`−`.
-- **Zero bridges are dropped, never drawn.** A zero-height bar is invisible ink that still occupies a column; state it in prose or the source line instead.
-- **A degenerate start (zero or negative total) is a named failure,** not a silently rescaled chart — the scale is derived from the start anchor.
+## 瀑布诚实规则
 
-These rules are executable: `scripts/verify-waterfall.py` reads each bar's declaration, recomputes the running totals, refits the shared scale from the start anchor, and fails on any conservation, geometry, carry, label, or sign-treatment drift. `scripts/test-verify-waterfall.py` proves both polarities — the shipped examples pass, and each mutation class above fails with a named finding.
+- **十进制声明精确守恒。** 带小数的预算在总量、carry 与印出数值一致性上用精确十进制算术；几何仍保留像素取整容差。二进制浮点累加误差不得否决一笔已经对平的元角分走账；真实的十进制差额仍判失败。
+- **运行总量必须守恒。** 期初 + 全部带符号桥 = 每个小计 = 期末，精确相等——在考虑几何之前，声明的 `data-value` 就必须对平。账不平的瀑布不是大约对，是错。
+- **桥恰好跨它的两个运行水位。** 每根柱画出的顶与底，必须落在共享比例尺给出的前后运行总量处（整数取整容差 ±0.75px）。为「好看」拉长一根桥，就是挪了不存在的钱。数据可选时取 4 的倍数、k 取 1，像素即数值。
+- **每条 carry 落在它传运的水位上**，跨满缺口，并声明该值。画错高度的 carry 把走账接到了另一个总数上。
+- **每柱印值，桥带显式符号。** 不带符号的桥要求读者只凭几何推断方向；印出 `+` / `−`。
+- **零桥删掉，绝不画出。** 零高的柱是占着一列的隐形墨水；改在正文或口径注里说明。
+- **退化的起点（零或负的总量）是命名的失败**，不是被悄悄重设比例的图——比例尺由期初锚点推出。
 
-## Examples
+这些规则可执行：上游 `scripts/verify-waterfall.py` 读取每根柱的声明，重算运行总量，从期初锚点重新拟合共享比例尺，任何守恒、几何、carry、标签或符号处理的漂移都判失败；`scripts/test-verify-waterfall.py` 验证两个方向——随附示例通过，上面每一类篡改都以具名发现失败。中文版运行时的质量门是 `python3 <技能目录>/scripts/check.py 图.html`，数据保真另见 `content_check.py`。
 
-- `assets/example-waterfall.html` — minimal light
-- `assets/example-waterfall-dark.html` — minimal dark
-- `assets/example-waterfall-full.html` — full editorial
+## 示例
+
+- [`assets/example-waterfall.html`](../assets/example-waterfall.html) — 标准版：云成本预算桥 2025 → 2026（240 → +64 扩容增配 → −40 预留实例 → +24 AI 训练负载 → −52 存储分层 → 236；焦点 = 最大降幅）
+- [`assets/example-waterfall-dark.html`](../assets/example-waterfall-dark.html) — 深色版，换基 α 不动
+- [`assets/example-waterfall-full.html`](../assets/example-waterfall-full.html) — 讲解版：焦点 / 读法 / 口径三卡

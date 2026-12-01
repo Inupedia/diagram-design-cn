@@ -1,80 +1,101 @@
-# Heatmap
+# 热力图（Heatmap）
 
-**Best for:** cross-tabulated data where *which row × column combination stands out* is the story. Use when the reader needs to scan a full matrix at once — not compare individual bars or trace a trend line — and one cell (or a cluster of cells) is editorially distinct from the field. Common uses: CI failure rate by service and sprint, support ticket volume by team and week, confusion matrix for a classifier, correlation coefficients across many variables.
+**最适合**：交叉分类数据里，*哪一行 × 哪一列的组合扎眼*就是故事。读者需要一眼扫完整个矩阵——而不是比较单根柱子或追一条趋势线——并且有一格（或一小簇格）在编辑上不同于全场时用。常见用途：服务 × 迭代的 CI 失败率、团队 × 周的工单量、分类器的混淆矩阵、多个变量之间的相关系数。
 
-The CSS geometry guard ignores comments; active transform declarations still fail.
+**不适合**：单维比较（柱状图）、趋势追踪（折线图）、以精确读数为主（表格更省墨）。
 
-## Layout conventions
+CSS 几何防护会忽略注释；生效的 transform 声明仍然判失败。
 
-- **Plot area:** left 160px (row labels), top 64px (column labels), right 40px, bottom 120px (legend area); inside `0 0 1000 500` viewBox.
-- **Cell size:** 116px wide × 56px tall, gap 4px. Maximum grid: 6 columns × 5 rows within the viewBox; smaller grids scale the cells up to fill the space.
-- **Row count:** 3–7. Fewer → a table says it with less ink; more → the cells shrink below readability at the minimum viewBox width.
-- **Column count:** 3–8. Same constraint: 8 × 116 = 928px exceeds the available 800px at this viewBox, so either reduce columns or reduce cell width proportionally (minimum cell width 80px).
-- **Axes:** row labels right-aligned in the left gutter (`sublabel` role 9px, `text-anchor="end"`, x=148); column labels centered above each column (`sublabel` role 9px, `text-anchor="middle"`); axis titles in the `eyebrow` role 7px small-caps rotated/positioned in the margins.
-- **Value text (optional):** `arrow-label` role 8px centered inside each cell. Flip text color to paper when fill opacity ≥ 0.40 (the ink ramp becomes dark enough to carry white); keep ink text below that threshold.
+## 布局约定
 
-### Cell pattern
+- **绘图区**：左 160px（行标签）、上 64px（列标签）、右 40px、下 120px（图例区）；位于 `0 0 1000 500` 的 viewBox 内。
+- **格尺寸**：宽 116px × 高 56px，间隙 4px。viewBox 内最大网格 6 列 × 5 行；网格更小时把格放大填满空间。
+- **行数**：3–7。更少 → 表格用更少的墨说清；更多 → 在最小 viewBox 宽度下格子缩到不可读。
+- **列数**：3–8。同样的约束：8 × 116 = 928px，超过本 viewBox 下可用的 800px，所以要么减列，要么按比例缩小格宽（最小格宽 80px）。
+- **坐标轴**：行标签在左侧槽内右对齐（`sublabel` 角色 9px，`text-anchor="end"`，x=148）；列标签在每列上方居中（`sublabel` 角色 9px，`text-anchor="middle"`）；轴题用 `eyebrow` 角色 7px 小型大写，旋转或摆在边距里。中文标签的字号见文末「中文补充」。
+- **格内数值（可选）**：`arrow-label` 角色 8px，在每格内居中。填充透明度 ≥ 0.50 时文字换成 paper 色（ink 坡道已深到能托住浅色字；上游阈值为 0.40，中文版九档坡道取 0.50 档起）；低于阈值保持 ink 文字。
 
-Every cell is two overlapping `<rect>` elements: a paper-fill underlay (no data attributes, paints the background), then the data rect with all three data bindings.
+### 格元素范式
+
+每个格是两个重叠的 `<rect>`：先画一个 paper 填充的垫层（不带数据属性，只负责画底），再画带全部三项数据绑定的数据格。
 
 ```svg
-<!-- Paper underlay — no data attributes, scenery only -->
+<!-- paper 垫层——无数据属性，只是布景 -->
 <rect x="160" y="64" width="116" height="56" fill="{paper}"/>
 
-<!-- Data cell — all three bindings required -->
+<!-- 数据格——三项绑定缺一不可 -->
 <rect data-row="auth" data-col="S1" data-value="4"
       x="160" y="64" width="116" height="56"
-      fill="{ink @ 0.29}"/>
+      fill="{ink @ 0.20}"/>
+<text x="218" y="95" fill="{ink}" font-size="9" text-anchor="middle"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">4%</text>
 
-<!-- Focal cell — data-focal="true" required, uses accent fill -->
+<!-- 焦点格——必须写 data-focal="true" -->
 <rect x="520" y="124" width="116" height="56" fill="{paper}"/>
 <rect data-row="payments" data-col="S4" data-value="47" data-focal="true"
       x="520" y="124" width="116" height="56"
-      fill="{accent @ 0.85}" stroke="{accent}" stroke-width="1.2"/>
+      fill="{accent @ 0.12}" stroke="{accent}" stroke-width="1.2"/>
 ```
 
-## The fill ramp
+上游的焦点格是 `accent @ 0.85` 实填充、格内配纸色字；0.85 不在中文版 α 梯子里，中文版沿用柱状图家族的焦点画法：`accent @ 0.12` 填充 + `accent` 描边 + `accent` 数值。
 
-**One ink ramp, one accent.** Non-focal cells use a single tonal ramp: `rgba(INK, opacity)` where opacity is a non-decreasing function of the data value. The shipped example uses `opacity = max(0.07, value / max_non_focal × 0.65)`. Any monotone formula (linear, sqrt, log) passes the verifier as long as opacity never decreases with value.
+## 值坡道
 
-**One focal cell only.** The accent marks the editorially focal cell — the one whose combination of row and column is the figure's argument. It is not the automatically highest value; choose the cell whose story the title is about. `data-focal="true"` is required; `scripts/verify-heatmap.py` counts all accent-fill and `data-focal` cells and fails if more than one is found.
+**一条 ink 坡道，一个 accent。** 非焦点格用单一的色调坡道：`ink @ α`，α 是数据值的单调不降函数。上游示例用 `α = max(0.07, 值 / 非焦点最大值 × 0.65)`；中文版 α 是闭集，坡道只取九档 `{0.06, 0.12, 0.15, 0.20, 0.30, 0.40, 0.45, 0.50, 0.60}`（值从低到高逐档；style-guide 登记的枚举闭合图表特例）。任何单调公式（线性、平方根、对数）都可以，只要 α 不随值下降。
 
-**Ramp bounds:** the lowest-value non-focal cell should land at ≥ 0.05 opacity (the cell must be visually distinct from the paper background) and the highest-value non-focal cell at ≤ 0.70 (the ramp must not bleed into the focal accent's territory).
+**只有一个焦点格。** accent 标记编辑上的焦点格——行与列的组合就是这张图的论点的那一格。它不自动等于最大值；选标题所讲故事对应的那一格。必须写 `data-focal="true"`；上游的 `scripts/verify-heatmap.py` 统计所有 accent 填充格和 `data-focal` 格，多于一个就判失败。
 
-## Anti-patterns
+**坡道边界**：值最低的非焦点格 α ≥ 0.05（必须与纸面背景可辨），值最高的非焦点格 α ≤ 0.70（坡道不能侵入焦点 accent 的领地）。
 
-- A hue per row or per column — hue is not a continuous variable; it maps "which series" (slopegraph contract), not "how much". The ramp carries quantity; the label carries category identity.
-- A multi-hue diverging ramp (e.g. blue–white–red) — these read as two variables (negative and positive deviation from center) and are only honest when the data is signed and the center is meaningful. For unsigned rates or counts, the single ink ramp is the honest encoding.
-- Focal accent on more than one cell — if two cells are both focal the figure needs a different title; hue-coding two things is a palette decision masquerading as an editorial one.
-- A value axis (color bar with a continuous legend) instead of a discrete ramp strip — the ink ramp is not a gradient legend; it encodes comparative reading ("S4 is much darker than S3"), not precise magnitude retrieval. If readers need the exact value, the number printed inside the cell carries it.
-- Rows or columns dropped because they made the pattern less clean — omitted rows and columns are invisible to the reader and look like "the services that didn't have this problem". Name everything included and say in the footnote if anything is excluded.
-- A transform on a cell, its underlay, or an ancestor `<g>`. The verifier reads raw `x`/`y`/`width`/`height` attributes; a transform silently moves the rendered mark off the verified position.
+## 反模式
 
-## Honest-data rule
+- 一行一种色相或一列一种色相——色相不是连续变量；它映射的是「哪个系列」（斜率图的契约），而不是「多少」。数量由坡道承担，类别身份由标签承担。
+- 多色相发散坡道（如蓝–白–红）——它读起来是两个变量（相对中点的负偏差与正偏差），只有数据带符号且中点有意义时才诚实。无符号的比率或计数，单一 ink 坡道才是诚实的编码。
+- 焦点 accent 落在多于一格上——两格都是焦点，说明这张图需要换个标题；给两样东西上色是伪装成编辑决定的配色决定。
+- 用值轴（连续图例色条）代替离散的坡道色带——ink 坡道不是渐变图例；它编码的是比较读数（「S4 比 S3 深得多」），不是精确量值的读取。读者需要确切数值时，由格内印的数字承担。
+- 因为让图案不够「干净」就删掉行或列——被省略的行列读者看不见，看起来就像「这些服务没有这个问题」。列出所有纳入的对象，有排除就在脚注里说明。
+- 在格、垫层或外层 `<g>` 上用 transform。校验器读取原始的 `x` / `y` / `width` / `height` 属性；transform 会悄悄把渲染出的标记挪离被校验的位置。
 
-**Row × column labels are complete and stated.** A heatmap that quietly drops a service with a high rate is a filtered view the reader cannot see. State every included row and column; note any exclusions in the footnote or source line.
+## 诚实数据规则
 
-**The ramp scale is declared.** The legend strip shows the range the ramp covers for non-focal cells, stated as "LOW" to "HIGH" rather than a continuous scale — because the ramp's job is comparative, not absolute. If the footnote states bounds, those bounds must match the actual minimum and maximum non-focal values in the figure.
+**行 × 列标签完整并写明。** 悄悄丢掉一个高失败率服务的热力图，是读者看不见的过滤视图。写明每个纳入的行与列；有排除就写进脚注或来源行。
 
-**The focal cell is excluded from the ramp's scale.** Its value (often an outlier) would collapse every other cell into near-identical opacity if included. The footnote must state the focal cell's value explicitly. `scripts/verify-heatmap.py` checks that the focal cell carries `data-focal="true"` and that no non-focal cell uses accent fill.
+**写明坡道刻度。** 图例色带标出坡道在非焦点格上覆盖的范围，写成「低」到「高」而不是连续刻度——因为坡道的职责是比较，不是绝对量。如果脚注写了边界，这些边界必须与图中非焦点格的实际最小值和最大值一致。
 
-## Declaring the values
+**焦点格不纳入坡道刻度。** 它的值（往往是离群值）一旦纳入，就会把其他格全压成几乎相同的深浅。脚注必须明确写出焦点格的数值。`scripts/verify-heatmap.py` 检查焦点格带 `data-focal="true"`，且没有非焦点格使用 accent 填充。
 
-The verifier accepts either matching quote delimiter for SVG attributes.
+## 声明数值
 
-**Every drawn cell is bound to its row, column, and value.** Declared data values are finite and nonnegative; unsigned counts may exceed one billion. NaN, infinity, and negative values are rejected rather than weakening grid completeness. The paper underlay carries nothing. The data rect carries all three.
+校验器接受任意一种成对的引号作为 SVG 属性分隔符。
 
-| Binding | Without it |
+**每个画出的格都绑定它的行、列和值。** 声明的数据值必须是有限的非负数；无符号计数可以超过十亿。NaN、无穷大和负数会被拒绝，而不是放松网格完整性。paper 垫层不带任何东西，数据格带全部三项。
+
+| 绑定 | 没有它 |
 |---|---|
-| `data-row` on the data rect | A row cannot be identified during verification; a swapped row passes silently. |
-| `data-col` on the data rect | A column cannot be identified; a shuffled column is invisible to the verifier. |
-| `data-value` on the data rect | The fill cannot be verified as monotone; any opacity passes. |
-| `data-focal="true"` on the focal rect | The focal cell is counted as a non-focal cell with an unexplained accent fill. |
+| 数据格上的 `data-row` | 校验时无法识别行；对调的行会悄悄通过。 |
+| 数据格上的 `data-col` | 无法识别列；打乱的列对校验器不可见。 |
+| 数据格上的 `data-value` | 无法校验填充是否单调；任何透明度都能通过。 |
+| 焦点格上的 `data-focal="true"` | 焦点格被当作带了无法解释的 accent 填充的非焦点格。 |
 
-`scripts/verify-heatmap.py` enforces the complete `rows × cols` grid, the monotone fill ramp on non-focal cells, and at most one focal cell. It does **not** verify cell geometry (position, width, height) because both axes are categorical — position encodes "which row/column", and that is carried by the label, not by a scale the checker can measure against.
+`scripts/verify-heatmap.py` 强制完整的 `行 × 列` 网格、非焦点格的单调填充坡道，以及至多一个焦点格。它**不**校验格的几何（位置、宽、高），因为两条轴都是类别轴——位置编码的是「哪一行 / 哪一列」，这由标签承担，而不是由校验器可以度量的尺度承担。
 
-Focal-text contrast measurement accepts finite unitless and explicit `px` coordinates. Unsupported relative units or malformed lengths produce a named measurement finding, never a traceback; this does not add a quantitative cell-geometry check.
+焦点文字的对比度测量接受有限的无单位坐标和显式 `px` 坐标。不支持的相对单位或格式错误的长度会产生一条具名的测量问题，而不是报错堆栈；这并没有增加定量的格几何检查。
 
-Focal-text contrast composites translucent foreground text against the resolved focal-cell fill before measuring WCAG AA. The 4.5:1 minimum applies to that foreground/background pair in both themes.
+焦点文字对比度会先把半透明的前景文字与解析后的焦点格填充合成，再按 WCAG AA 测量。4.5:1 的下限在两种主题下都适用于这一对前景 / 背景。
 
-**No `transform` on any verified element.** Bake any coordinate offsets directly into `x`/`y` attributes.
+**任何被校验的元素都不得带 `transform`。** 把坐标偏移直接算进 `x` / `y` 属性。
+
+上述脚本是上游维护者工具，不随本技能分发；安装版用 `scripts/check.py` 跑通用质量门，数据绑定按本节核对。
+
+## 示例
+
+- [`assets/example-heatmap.html`](../assets/example-heatmap.html) — 五服务 × 六个双周迭代的 CI 失败率：支付在迭代 4 飙至 47%（焦点，发版回归），迭代 6 回落到 4%；结算的基线最高
+- [`assets/example-heatmap-dark.html`](../assets/example-heatmap-dark.html) — 深色版
+- [`assets/example-heatmap-full.html`](../assets/example-heatmap-full.html) — 讲解版（焦点 / 读法 / 口径三卡 + 页脚）
+
+## 中文补充
+
+- **中文示例的画布基线**：左标签列 0..148（竖排轴题基线 x=12，行名右锚 x=148）；列头在格上方（轴题居中 y=20、列标 y=48）；格区从 x=160、y=64 起，步距 120×60。图例分隔线 = 格区底 + 56，贯通 0→1000；画布高 = 图例基线 + 10 向上取整到 40 的倍数（`example-heatmap.html` 为 1000×440）。
+- **字号**：中文行名 sans 12px / 600 右锚；中文列标 sans 12px / 500 居中；中文轴题（行维度 / 列维度名）sans 12px、0.3em，竖排或居中。格内数值 mono 9px。含汉字的标签不用上游的 7–9px。
+- **焦点值写进图例注**：例如「焦点格 47%，不入坡道」。
+- **深色版**：对称换基——纸面换深色、坡道换深色 ink 基（九档 α 不动）、深档格内的数值换深色纸面色、焦点格换深色 accent 及描边。现值对照 [`assets/example-heatmap-dark.html`](../assets/example-heatmap-dark.html)。

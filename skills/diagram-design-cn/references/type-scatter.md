@@ -1,276 +1,282 @@
-# Scatter Plot
+# 散点图（Scatter Plot）
 
-**Best for:** correlation and distribution — two continuous variables plotted against each other. Use when the relationship (or lack of one) between variables is the message, or when you need to identify clusters, outliers, and high/low performers.
+**最适合**：相关性与分布——两个连续变量互投。变量间的关系（或无关）是信息本体，或要识别聚类、离群点、高低绩效时用。
 
-## Layout conventions
+## 布局惯例
 
-- **Plot area margins:** left 80px, bottom 60px, top 40px, right 40px — inside `0 0 1000 500` viewBox.
-- **Point count:** 5–30 points. Fewer → just describe the relationship in prose; more → bin into a density contour.
-- **Axes:** X at y=420 (baseline), Y at x=80. Both use `arrow-label` role 8px gridline labels. Gridlines 4–6 per axis at equal intervals.
-- **Point shape:** `<circle>` r=5 for standard points, r=6 for focal. Focal point in `accent` fill. Others in `muted @ 0.20` fill + `muted` stroke.
-- **Labels on points (optional):** `arrow-label` role 8px next to a point. Use a paper-fill rect mask behind the label. Label at most 2–3 points; not all.
-- **Trend line (optional):** `<line>` from lower-left to upper-right, stroke `ink @ 0.25` dashed 4,3. Never force a perfect fit — only add if the trend is visually obvious.
-- **Quadrant dividers (optional):** light dashed lines at the median x and y to split into quadrants. Label each quadrant in the `arrow-label` role at 8px, `muted`.
+- **绘图区边距**：上游为 `0 0 1000 500` viewBox 内左 80、下 60、上 40、右 40。中文示例让绘图区贴满画布（`viewBox 0 0 1000 520`）：y 轴在 x=40、x 轴右缘到 1000；左侧从外到内三列——竖排轴题（`rotate(-90)`，基线 x=12，左缘即页面 / 图例对齐线）、刻度数字右对齐贴轴（x=32）、轴线；轴题与数字留约 14px、数字与轴 8px。
+- **点数**：5–30 个。更少 → 用一段话说清关系；更多 → 分箱成密度轮廓。
+- **轴**：上游 x 轴在 y=420（基线）、y 轴在 x=80；中文示例 y 轴 x=40 起于 y=0、x 轴基线贴最下网格。刻度标签走 `arrow-label` 角色（mono 8–9px；横轴首尾刻度用 `start` / `end` 锚防溢出）；每轴 4–6 条等距网格线（`ink @ 0.08`）。
+- **轴名**：一个词，放轴端外侧——同象限图的极简轴标签纪律；拉丁用 mono 9px，中文用 sans 12px。竖排轴名在最左、垂直居中于轴；横轴名在刻度下方 16px、右缘对齐。
+- **点形**：`<circle>` 常规 r=5，焦点 r=6。焦点点用 accent（`accent @ 0.15` 填充 + accent 描边）；其余 `muted @ 0.20` 填充 + `muted` 描边。
+- **点标签（可选）**：点旁 `arrow-label` 角色（拉丁 mono 8–9px，中文 sans 12px），标签下垫 paper 色遮罩。至多标 2–3 个点，不许全标。
+- **趋势线（可选）**：从左下到右上的 `<line>`（按实际趋势，也可以下降或近水平），`ink @ 0.25` 虚线 `4,3`（中文示例 `ink @ 0.30`）。绝不硬拟合——只有趋势肉眼明显时才加。
+- **象限分割线（可选）**：中位数 x / y 上的淡虚线，把绘图区切成四块；每块可配一个象限名，`arrow-label` 角色 `muted`（中文 sans 12px）。
 
-### Point pattern
+### 点元素范式
 
 ```svg
-<!-- Non-focal point — paper mask + circle -->
-<circle cx="X" cy="Y" r="5" fill="{paper}"/>
-<circle cx="X" cy="Y" r="5" fill="{muted @ 0.20}" stroke="{muted}" stroke-width="1"/>
+<!-- 非焦点点：paper 遮罩 + 圆 -->
+<circle cx="X" cy="Y" r="5" fill="#ffffff"/>
+<circle cx="X" cy="Y" r="5" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
 
-<!-- Focal point -->
-<circle cx="X" cy="Y" r="6" fill="{paper}"/>
-<circle cx="X" cy="Y" r="6" fill="{accent @ 0.15}" stroke="{accent}" stroke-width="1.2"/>
+<!-- 焦点点（中文示例另加 r=10 的 accent-tint 光晕） -->
+<circle cx="X" cy="Y" r="6" fill="#ffffff"/>
+<circle cx="X" cy="Y" r="6" fill="rgba(26,77,217,0.15)" stroke="#1a4dd9" stroke-width="1.2"/>
 ```
 
-## Anti-patterns
+（色值为 `styles/default.json` 浅色档：paper、muted @ 0.20、muted、accent @ 0.15、accent。）
 
-- More than 30 points without clustering (jitter/mush) — when the crowd itself is the story, hand it to the **beeswarm variant** below, which packs instead of jittering.
-- Forced trend line when the data is genuinely scattered — dishonest.
-- Point labels on every point (label the focal and 1–2 notable outliers only).
-- Ad-hoc bubble size encoding on a plain scatter. Size perception is unreliable enough that it earns its own contract: when the third value genuinely matters, use the **bubble variant** below, which pins area to the value and gates it with `scripts/verify-bubble.py`; when it doesn't, a third axis label or a focal choice says it cheaper.
-- Axes that don't include zero when the absolute position matters; axes that do include zero when the range is tiny and far from zero.
+## 反模式
 
-### Bubble
+- 超过 30 个点不做聚类处理（抖成一团）——当人群本身就是故事时，交给下面的**蜂群变体**，它用排布代替抖动。
+- 数据真的散还硬画趋势线——不诚实。
+- 每个点都贴标签（只标焦点 + 1–2 个值得注意的离群点）。
+- 在普通散点图上随手用气泡大小编码。大小感知不可靠到需要自己的契约：第三个值确实重要时，用下面的**气泡变体**，它把面积钉在值上，并由上游 `scripts/verify-bubble.py` 把关；不重要时，第三个轴标签或一个焦点选择更省事。
+- 绝对位置重要时轴不含零；量程很小且远离零时轴却硬含零。
 
-**Best for:** three quantities per item — x, y, and a magnitude — where the *joint* reading is the story: which items combine a bad position with a big footprint. The shipped example plots services by p95 latency and error rate with area as request volume, and the point of the figure is exactly the multiplication a two-variable scatter cannot do — the slowest service barely matters and the risky one is not the slowest.
+### 气泡变体（Bubble）
 
-Not for: a third value that is really a category (use the focal accent or facet it); two variables (that is the parent scatter — size on everything is decoration); or magnitudes spanning several orders (the small bubbles vanish; bin, or plot the magnitude on an axis of its own).
+**最适合**：每个条目三个量——x、y 与一个量级——且**联合**读法就是故事：哪些条目同时占着坏位置又有大体量。示例按 P95 时延与错误率摆放服务、面积 = 请求量，这张图的意义恰是双变量散点图做不到的那次乘法——最慢的服务几乎无关紧要，有风险的那个并不是最慢的。
 
-#### Layout conventions
+不用于：第三个值其实是类别（用焦点 accent 或分面）；只有两个变量（那是母类型散点图——给所有点加大小只是装饰）；量级跨好几个数量级（小泡会消失；分箱，或把量级放到它自己的轴上）。
 
-- **Same plot frame as the parent:** margins left 80, bottom 60, top 40, right 40 inside `0 0 1000 500`; X rule at `y=420`, Y rule at `x=80`; gridlines at the parent's positions; legend on the house rhythm (rule `y=462`, `LEGEND` at `478`, keys at `490`).
-- **Item count:** 5–15. Below 5 the leave-one-out scale check has nothing to hold onto and a table says it better; above 15 the areas start stacking and the reading degrades to a density cloud — which is the parent's contour territory, not this.
-- **Radius from area:** `r = K·√value` for one constant K across the figure, sized so the largest bubble stays inside the plot (the shipped example uses `K = 1.4` on requests-per-second, giving 10.8–42px). State the area scale in the source line.
-- **Bound axis ticks:** every tick carries `data-tick` (axis) and `data-value` (the number it prints). 4–6 per axis at equal intervals, `arrow-label` role 8px, same placement as the parent.
-- **Paper underlay per bubble**, same radius, painted immediately beneath — the translucent fill must not show gridlines through itself, because the fill's job is to read as one solid area.
-- **Draw order: largest first.** A small bubble painted early is buried under a later giant and its area is unreadable. `verify-bubble.py` checks paint order on every overlapping pair.
-- **Labels:** the focal bubble plus at most 2–3 outliers a reader will look for, `arrow-label` role 8px small-caps on a paper mask, each bound to its bubble with `data-name`. Never all of them.
-- **4px grid** applies to the designed constants — axis rules, gridlines, tick baselines, legend rows. Bubble centres and radii are data-scaled and exempt; snapping them would move the data.
+#### 布局惯例
 
-#### Colour
+- **与母类型同一绘图框**：上游 `0 0 1000 500` 内左 80、下 60、上 40、右 40；x 轴线 `y=420`、y 轴线 `x=80`；网格同母类型；图例走统一节奏（分隔线 `y=462`、`LEGEND` 478、条目 490）。中文示例沿用中文散点图的贴满画布框架。
+- **条目数**：5–15。少于 5，留一法的比例检查无从下手，表格说得更好；多于 15，面积开始堆叠，读法退化成密度云——那是母类型的轮廓地盘，不是这里。
+- **半径由面积推出**：全图一个常数 K，`r = K·√value`，大小定到最大的泡仍在绘图区内（上游示例对每秒请求数取 `K = 1.4`，得 10.8–42px）。在数据源行写明面积比例。
+- **轴刻度绑定**：每个刻度带 `data-tick`（轴）与 `data-value`（它印的数字）。每轴 4–6 个等距刻度，`arrow-label` 角色，摆位同母类型。
+- **每个泡下垫一层同半径 paper 圈**，紧贴其下——半透明填充不能透出网格，因为填充的职责是读作一块实心面积。
+- **绘制顺序：大泡先画。** 早画的小泡会被后画的大泡埋住，面积就读不出来。上游 `verify-bubble.py` 检查每对重叠泡的绘制顺序。
+- **标签**：焦点泡加至多 2–3 个读者会找的离群泡，`arrow-label` 角色（拉丁 8px 小型大写；中文 sans 12px），垫 paper 遮罩，每个用 `data-name` 绑定到它的泡。绝不全标。
+- **4px 网格**只约束设计常数——轴线、网格线、刻度基线、图例行。泡的圆心与半径按数据缩放，豁免网格；吸附它们等于挪动数据。
 
-- **One accent bubble, and an `ink` opacity ramp for everything else** — never a hue per item. Every labelled bubble is named where it sits, so hue would re-encode what the labels already carry.
-- **The accent marks the editorially focal item, not the biggest or the worst single number.** In the shipped example it marks the service whose *combination* is the risk: near-peak volume on the worst error rate.
-- **The ramp runs faintest-on-largest** (0.14 on the largest fill up to 0.35 on the smallest in the shipped example). This is ink-mass compensation, not an encoding: a giant bubble at the same opacity as a small one dominates the page by area alone, so opacity scales down as area scales up and every bubble ends up with comparable visual weight. Tone is **not** a fourth variable — the legend must say which end of the ramp is which, in skin-neutral terms ("faintest fill is the largest bubble" survives both skins; "darkest" ships false on one of them).
-- **Every bubble keeps a `muted` stroke** (6.11:1 on light paper, 7.07:1 on dark) — the fills sit at opacities well under 3:1, so the stroke is what carries WCAG 1.4.11 for the mark's edge. The focal bubble's accent stroke measures 4.71:1 on light paper with the default skin and may measure less on an onboarded one; as with the focal bar, line and slopegraph, its data is carried redundantly — position, label, and the legend naming it in words — and the accent adds only *which bubble is focal*.
-- **Labels stay `ink` or `muted`**, including the focal one. Accent text at 8px misses AA on light paper.
+#### 颜色
 
-#### Honest-data rule
+- **一个 accent 泡，其余用 `ink` 透明度梯**——绝不一个条目一种色相。每个有标签的泡就地点名，色相只会重复编码标签已经承载的信息。
+- **accent 标记编辑焦点条目，不是最大或某个单项最差的。** 示例里它标的是**组合**构成风险的服务：接近峰值的请求量 + 最差的错误率。
+- **色梯「最大泡最淡」**（上游示例最大泡填充 0.14、最小泡到 0.35）。这是墨量补偿，不是编码：同透明度下，大泡单靠面积就压住整页，所以面积越大透明度越低，每个泡最终视觉分量相当。色调**不是**第四个变量——图例必须用与皮肤无关的说法交代色梯哪端是哪端（「填充最淡的是最大泡」在两种皮肤下都成立；「最深」在其中一种皮肤里就是错的）。
+- **每个泡保留 `muted` 描边**——填充透明度远低于 3:1，描边才是承担 WCAG 1.4.11 图形边缘对比度的东西。焦点泡的 accent 描边在不同皮肤下对比度可能偏低；与焦点柱、焦点线、斜率图一样，它的数据有冗余承载——位置、标签、图例文字点名——accent 只额外告诉读者**哪个泡是焦点**。
+- **标签保持 `ink` 或 `muted`**，焦点泡的标签也一样。8px 的 accent 文字在浅色纸面达不到 AA。
 
-**Area encodes the third value — never radius.** Radius-proportional sizing squares the claim: a 6× value reads as 36× the ink. `scripts/verify-bubble.py` gates it, along with the two axis scales.
+#### 诚实数据规则
 
-- **One finite, nonzero linear scale per axis, every bubble on it.** A bubble nudged aside because two crowd each other reads as a different number; crowded bubbles are data, and the honest fixes are a hairline of separation (which the largest-first rule provides) or fewer items — never a moved centre.
-- **Axes include zero, or the source line states the bounds.** A bubble's position is read against the origin in a way a slopegraph's is not. No log scale without saying so — and area next to a log axis is a reading most audiences get wrong, so prefer not at all.
-- **Omitted items are counted in the footnote.** A bubble chart with the inconvenient giant quietly missing is the same lie as a truncated axis.
-- **A non-positive magnitude cannot be a bubble.** Area has no sign; omit the item and say so.
-- **Round once, then draw from the rounded number**, so the declared value and the drawn geometry are two statements of one number rather than two chances to disagree.
+**面积编码第三个值——绝不用半径。** 半径成比例会把主张平方：6 倍的值读作 36 倍的墨量。上游 `scripts/verify-bubble.py` 连同两条轴的比例一起把关。
 
-#### Declaring the values
+- **每轴一个有限、非零的线性比例，所有泡都在上面。** 因为两个泡挤在一起就把一个推开，它就读成了另一个数；拥挤就是数据，诚实的解法是一丝分离（大泡先画已经提供）或减少条目——绝不移动圆心。
+- **轴含零，或在数据源行写明边界。** 气泡的位置是对着原点读的，斜率图不是。不声明就不用对数刻度——面积配对数轴是大多数读者会读错的组合，最好干脆不用。
+- **被省略的条目在脚注里计数。** 悄悄少了那个碍事大泡的气泡图，与截断轴是同一种谎言。
+- **非正的量级画不成泡。** 面积没有符号；省略该条目并说明。
+- **取整一次，然后按取整后的数绘制**，让声明的值与画出的几何是同一个数的两种陈述，而不是两次出错的机会。
 
-**Every drawn quantity is bound to an attribute stating the value it encodes.** A zero-slope value axis collapses distinct values to one position and is rejected, including in the beeswarm variant. The data circle carries all three values; the paper underlay is scenery and carries nothing.
+#### 声明数值
+
+**每个画出的量都绑定一个声明其编码值的属性。** 斜率为零的值轴会把不同的值压到同一位置，会被拒绝（蜂群变体同理）。数据圆携带全部三个值；paper 垫圈是布景，什么都不带。
 
 ```svg
-<!-- A bubble: position from two shared linear scales, area from the size.
-     x = 80 + 1.76·ms, y = 420 - 95·pct, r = 1.4·√(req/s) -->
-<circle cx="537.6" cy="154" r="38.6" fill="{paper}"/>
-<circle data-name="Payments" data-x="260" data-y="2.8" data-size="760"
+<!-- 一个气泡：位置来自两条共享线性比例，面积来自 size。
+     x = 80 + 1.76·ms，y = 420 - 95·pct，r = 1.4·√(req/s) -->
+<circle cx="537.6" cy="154" r="38.6" fill="#ffffff"/>
+<circle data-name="支付服务" data-x="260" data-y="2.8" data-size="760"
         cx="537.6" cy="154" r="38.6"
-        fill="{accent @ 0.15}" stroke="{accent}" stroke-width="1.2"/>
+        fill="rgba(26,77,217,0.15)" stroke="#1a4dd9" stroke-width="1.2"/>
 
-<!-- Its label, bound to the bubble it names -->
-<text data-name="Payments" data-role="label" x="538" y="108" fill="{ink}" font-size="8" font-family="{arrow-label}" text-anchor="middle" letter-spacing="0.06em">PAYMENTS</text>
+<!-- 它的标签，绑定到它点名的泡 -->
+<text data-name="支付服务" data-role="label" x="538" y="108" fill="#29314f" font-size="12" text-anchor="middle"
+      font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">支付服务</text>
 
-<!-- An axis tick, bound to the number it prints -->
-<text data-tick="x" data-value="300" x="608" y="440" fill="{muted}" font-size="8" font-family="{arrow-label}" text-anchor="middle">300</text>
+<!-- 一个轴刻度，绑定到它印的数字 -->
+<text data-tick="x" data-value="300" x="608" y="440" fill="#565e7e" font-size="9" text-anchor="middle"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">300</text>
 ```
 
-What each binding buys, and what it costs to omit:
+每个绑定换来什么，省略要付什么代价：
 
-| Binding | Without it |
+| 绑定 | 缺了它 |
 |---|---|
-| `data-x` / `data-y` on the circle | A nudged centre could not be caught — the drawn position would be the only statement of the value. |
-| `data-size` on the circle | Nothing pins area to the value, and radius-proportional sizing renders identically plausible. |
-| `data-name` on the circle | An unnamed bubble cannot be labelled or cross-checked, and drops out of every comparison silently. |
-| `data-name` on a label | Two labels could be exchanged between bubbles, renaming both, with every number still correct in isolation. |
-| `data-tick` / `data-value` on a tick | The printed axis could be relabelled wholesale — every bubble honestly placed on a scale the axis lies about. |
+| 圆上的 `data-x` / `data-y` | 被挪动的圆心抓不到——画出的位置成了值的唯一陈述。 |
+| 圆上的 `data-size` | 没有东西把面积钉在值上，半径成比例的画法看起来同样合理。 |
+| 圆上的 `data-name` | 无名的泡无法标注或交叉核对，会悄无声息地退出所有比较。 |
+| 标签上的 `data-name` | 两个标签可以在泡之间互换，两个泡都改了名，而每个数字单看都对。 |
+| 刻度上的 `data-tick` / `data-value` | 印出的轴可以被整体改标——每个泡都诚实地放在一条撒谎的轴上。 |
 
-`scripts/verify-bubble.py` derives both axis scales and the area constant from the set itself (Theil–Sen, leave-one-out, so one dishonest bubble cannot drag the line it is measured against), requires at most one accent bubble, checks paint order on overlaps, and holds every bound label and tick against the mark it describes. Deliberately **not** `data-series`: that attribute is the slopegraph contract, and using it here would put every bubble file inside `verify-slopegraph.py`'s scope.
+上游 `scripts/verify-bubble.py` 从数据集本身推出两条轴的比例与面积常数（Theil–Sen、留一法，一个不诚实的泡拖不动衡量它的那条线），要求 accent 泡至多一个，检查重叠泡的绘制顺序，并把每个绑定的标签与刻度对着它描述的标记核对。刻意**不用** `data-series`：那是斜率图的契约，用在这里会把每个气泡文件纳入 `verify-slopegraph.py` 的作用域。
 
-**No `transform` on any of it.** The checker reads raw `cx`/`cy`/`r` and `x`/`y` attributes, so a transform on a bubble, a bound label, an ancestor `<g>`, or in a CSS rule moves the rendered mark away from the number that was verified. Bake the offset into the coordinates. The rotated value-axis caption is fine — it is neither verified geometry nor a bound label.
+**这些元素上一律不用 `transform`。** 校验器读原始的 `cx` / `cy` / `r` 与 `x` / `y` 属性，所以泡、绑定的标签、祖先 `<g>` 或 CSS 规则里的 transform 都会把渲染出的标记挪离被核验的数字。把偏移烘进坐标。旋转的值轴题没问题——它既不是被核验的几何，也不是绑定的标签。
 
-#### Anti-patterns
+#### 反模式
 
-- Radius proportional to the value — the type's one unforgivable error.
-- Moving a bubble to stop it overlapping a neighbour, or drawing a small bubble under a large one.
-- A hue per item instead of the ink ramp plus a single accent, or a legend that reads the ramp as data.
-- A log axis the source line never states, or a truncated axis with no stated bounds.
-- Labelling every bubble (the focal plus 2–3 outliers, no more).
-- A `transform` on a bubble, a bound label, an ancestor group, or in CSS.
-- An unbound visible string: a label or an axis tick with no attribute stating the same thing.
-- Size on a value nobody will read — if the areas do not change the story, this is the parent scatter wearing a costume.
+- 半径与值成正比——本变体唯一不可饶恕的错误。
+- 为避免与邻居重叠而移动泡，或把小泡画在大泡下面。
+- 一个条目一种色相，而不是 ink 色梯 + 唯一 accent；或图例把色梯当数据来读。
+- 数据源行从不交代的对数轴，或没有写明边界的截断轴。
+- 每个泡都标注（焦点 + 2–3 个离群，不再多）。
+- 泡、绑定的标签、祖先组或 CSS 上的 `transform`。
+- 未绑定的可见字符串：没有属性陈述同一件事的标签或轴刻度。
+- 给一个没人会读的值加大小——面积不改变故事，这就是母类型散点图穿了件戏服。
 
-### Beeswarm
+### 蜂群变体（Beeswarm）
 
-**Best for:** a full distribution where every unit deserves its own mark — one dot per item on a single shared value axis, dodged perpendicular so nothing overlaps. Use when the *shape* of the crowd and its outliers are the story a summary number would hide: the shipped example plots 138 per-request latency samples for one endpoint, and the point of the figure is that a healthy median and an ugly p99 are the same dataset.
+**最适合**：每个单位都值得一个标记的完整分布——每个条目一个点，落在单条共享值轴上，垂直方向避让，互不重叠。人群的**形状**与离群点就是故事、而摘要数字会把它藏起来时用：示例画了下单接口 138 个单请求延迟样本，这张图的意义在于健康的中位数与难看的 p99 是同一份数据。
 
-Not for: two variables (that is the parent scatter); comparing distributions across many groups (facet, a ridgeline, or the **box plot variant** below); more than ~300 items (the packing outgrows the band — bin into a histogram); or a handful of values (below 20 there is no distribution to swarm, and a table says it shorter).
+不用于：两个变量（那是母类型散点图）；跨多个组比较分布（分面、山脊图，或下面的**箱线图变体**）；超过约 300 个条目（排布撑破带宽——分箱成直方图）；只有几个值（少于 20 个没有分布可言，表格更短）。
 
-#### Layout conventions
+#### 布局惯例
 
-- **One value axis, horizontal, at the parent's baseline** (`y=420` inside `0 0 1000 500`, plot margins left 80, right 40), with 4–6 bound ticks at equal intervals in the `arrow-label` role at 8px and **vertical gridlines only** — the swarm axis has no scale to grid, and a horizontal rule through the band would invite reading the packing offsets as values.
-- **Dot count: 20–300**, one dot per item, all at one radius (the shipped example uses `r=4`). Both ends of the budget are enforced by `scripts/verify-beeswarm.py`.
-- **Greedy dodge around a midline** (`y=230` in the shipped example): each dot takes the first free slot alternating above/below at a fixed pitch of `2r+2`. The dodge is packing, not data — any collision-free arrangement is legitimate, and the algorithm is not part of the contract.
-- **Labels: the focal dot plus the outliers a reader will look for, at most 6.** `arrow-label` role 8px small-caps on a paper mask, one tier per label, alternating sides of the band, each tied to its dot by an unbound hairline leader and bound to it with `data-name`.
-- **4px grid** applies to the designed constants — the axis rule, gridlines, tick baselines, legend rows. Dot positions are data-scaled on the value axis and packing-scaled on the swarm axis, and both are exempt; snapping them would move the data.
+- **一条水平值轴，位于母类型的基线**（上游 `0 0 1000 500` 内 `y=420`，左 80、右 40；中文示例按单横值轴铺满 0→1000，无左轴列，左缘即标题线），4–6 个绑定刻度等距，`arrow-label` 角色，首尾刻度 `start` / `end` 锚防溢出；**只画竖向网格线**——避让轴没有可画网格的刻度，一条横穿蜂群带的横线会诱导读者把排布偏移读成数值。
+- **点数 20–300**，每个条目一个点，全部同一半径（示例 `r=4`）。上游 `scripts/verify-beeswarm.py` 两端都强制。
+- **绕中线贪心避让**（上游示例中线 `y=230`）：每个点在固定步距 `2r+2` 上上下交替取第一个空位。避让是排布不是数据——任何无碰撞的排法都合法，算法不在契约内。
+- **标签：焦点点加读者会找的离群点，至多 6 个。** `arrow-label` 角色（拉丁 8px 小型大写；中文 sans 12px），垫 paper 遮罩，每个标签单独一层、在带两侧交替，用一条不绑定的发丝引线连到点，并用 `data-name` 绑定。
+- **4px 网格**只约束设计常数——轴线、网格线、刻度基线、图例行。点位在值轴上按数据缩放、在避让轴上按排布缩放，两者都豁免；吸附它们等于挪动数据。
 
-#### Colour
+#### 颜色
 
-- **One ink fill for every non-focal dot** (`ink` at 0.55 in the shipped example) plus a `muted` stroke for the mark's edge, and **at most one accent dot**. Density must read as swarm *thickness*, never as tone: opacity as a value encoding while also dodging says one thing twice in two different lies, so `verify-beeswarm.py` requires the non-focal fill to be literally identical across the swarm.
-- **The accent marks the editorially focal item** — in the shipped example the single slowest request, the one the title is about — never a hue per group. Groups are a facet decision, not a palette decision.
-- **The focal dot keeps the shared radius.** Its cues are the accent fill and stroke, its label, and the legend naming it in words; a bigger focal dot is a second encoding and breaks the packing.
+- **所有非焦点点同一个 ink 填充**（上游示例 `ink @ 0.55`）加一条 `muted` 描边作标记边缘，**accent 点至多一个**。密度必须读作蜂群的**厚度**，绝不读作色调：一边避让、一边用透明度编码数值，是用两种谎言把一件事说两遍，所以 `verify-beeswarm.py` 要求非焦点填充在整个蜂群里字面一致。
+- **accent 标记编辑焦点条目**——示例里是标题所说的那个最慢请求——绝不一个组一种色相。分组是分面决策，不是调色板决策。
+- **焦点点保持共享半径。** 它的提示是 accent 填充与描边、它的标签和图例里的文字点名；更大的焦点点是第二种编码，还会打乱排布。
 
-#### Honest-data rule
+#### 诚实数据规则
 
-**The value axis is exact and shared; the swarm axis carries no meaning — and says so.** The legend or source line states that the vertical spread is packing, states the axis bounds, and counts anything omitted. `scripts/verify-beeswarm.py` gates the geometry half.
+**值轴精确且共享；避让轴不承载含义——并且要说出来。** 图例或数据源行写明纵向散开只是排布、写明轴的边界，并计数被省略的条目。上游 `scripts/verify-beeswarm.py` 把关几何那一半。
 
-- **No dot is dropped, binned, or jittered off its true value.** One dot = one item at exactly its value on one linear scale derived from the set itself (Theil-Sen, leave-one-out, so one dishonest dot cannot drag the line it is measured against).
-- **Overlap is resolved by the perpendicular dodge, never by moving a dot along the value axis.** Two items with one value share a position and dodge apart; crowding is data, and the honest rendering of a crowd is thickness.
-- **No two dots overprint.** A dot painted over another turns density into darkness, which the eye reads as a value nobody declared.
-- **Linear scale only in the shipped grammar.** A log axis needs its own declaration before the checker could hold it to anything, so it is refused rather than half-trusted; if the spread demands log, say so in the source line and expect the gate to disagree until the grammar grows the declaration.
+- **任何点都不删、不分箱、不抖离真实值。** 一点 = 一个条目，恰好落在从数据集本身推出的那一条线性比例上（Theil-Sen、留一法，一个不诚实的点拖不动衡量它的线）。
+- **重叠靠垂直避让解决，绝不沿值轴移动点。** 同值的两个条目共享位置、避让分开；拥挤就是数据，人群的诚实画法是厚度。
+- **任何两个点都不叠印。** 一个点盖在另一个上，把密度变成了暗度，眼睛会把它读成一个没人声明过的值。
+- **既定语法只有线性比例。** 对数轴需要自己的声明，校验器才能拿它核对，所以它被拒绝而不是半信半疑；分布确实需要对数时，在数据源行说明，并预期校验门在语法补上声明之前会不同意。
 
-#### Declaring the values
+#### 声明数值
 
-**Every dot is bound to the value it encodes.** `data-value` on a `<circle>` is the beeswarm contract — deliberately not `data-series` (slopegraph), `data-ranks` (bump) or `data-size` (bubble), so no sibling checker claims a beeswarm file and this one claims none of theirs. Detection is element-scoped: `data-value` also appears on `<text>` axis ticks in the bubble contract, so only a `<circle>` binding it puts a file inside this gate. The paper underlay beneath each dot is scenery and carries nothing.
+**每个点都绑定它编码的值。** `<circle>` 上的 `data-value` 是蜂群契约——刻意不用 `data-series`（斜率图）、`data-ranks`（凹凸图）或 `data-size`（气泡图），这样没有兄弟校验器认领蜂群文件，它也不认领它们的文件。识别按元素限定：`data-value` 在气泡契约里也出现在 `<text>` 轴刻度上，所以只有 `<circle>` 绑定它才会把文件纳入这个校验门。每个点下的 paper 垫圈是布景，什么都不带。
 
 ```svg
-<!-- A dot: position on the shared value scale, x = 80 + 2·ms. The cy is
-     packing only. -->
-<circle data-value="90" cx="260" cy="250" r="4" fill="{ink @ 0.55}" stroke="{muted}" stroke-width="0.75"/>
+<!-- 一个点：位置在共享值比例上，x = 80 + 2·ms。cy 只是排布。 -->
+<circle data-value="90" cx="260" cy="250" r="4" fill="rgba(41,49,79,0.55)" stroke="#565e7e" stroke-width="0.75"/>
 
-<!-- The focal dot — named, accented, same radius as everyone -->
-<circle data-value="431" data-name="req-4c1f" cx="942" cy="230" r="4" fill="{accent @ 0.55}" stroke="{accent}" stroke-width="1.2"/>
+<!-- 焦点点——有名字、accent、与其他点同半径 -->
+<circle data-value="431" data-name="req-4c1f" cx="942" cy="230" r="4" fill="rgba(26,77,217,0.55)" stroke="#1a4dd9" stroke-width="1.2"/>
 
-<!-- Its label, bound to the dot it names -->
-<text data-name="req-4c1f" data-role="label" x="942" y="120" fill="{ink}" font-size="8" font-family="{arrow-label}" text-anchor="middle" letter-spacing="0.06em">REQ-4C1F</text>
+<!-- 它的标签，绑定到它点名的点 -->
+<text data-name="req-4c1f" data-role="label" x="942" y="120" fill="#29314f" font-size="9" text-anchor="middle"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">req-4c1f</text>
 
-<!-- An axis tick, bound to the number it prints -->
-<text data-tick="x" data-value="200" x="480" y="440" fill="{muted}" font-size="8" font-family="{arrow-label}" text-anchor="middle">200</text>
+<!-- 一个轴刻度，绑定到它印的数字 -->
+<text data-tick="x" data-value="200" x="480" y="440" fill="#565e7e" font-size="9" text-anchor="middle"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">200</text>
 ```
 
-What each binding buys, and what it costs to omit:
+每个绑定换来什么，省略要付什么代价：
 
-| Binding | Without it |
+| 绑定 | 缺了它 |
 |---|---|
-| `data-value` on the circle | A dot nudged along the value axis could not be caught — the drawn position would be the only statement of the value. |
-| `data-name` on the focal/outlier circles | An unnamed outlier cannot be labelled or cross-checked, and two swapped labels rename both dots silently. The name must be non-empty and unique to one dot: two dots sharing a name collapse into one entry, so a single label satisfies both. |
-| `data-name` on a label | The label floats free — it could name a dot that is not there, or drift to a neighbour. |
-| `data-tick` / `data-value` on a tick | The printed axis could be relabelled wholesale — every dot honestly placed on a scale the axis lies about. |
+| 圆上的 `data-value` | 沿值轴被挪动的点抓不到——画出的位置成了值的唯一陈述。 |
+| 焦点 / 离群圆上的 `data-name` | 无名的离群点无法标注或交叉核对，两个标签互换会悄悄给两个点改名。名字必须非空且只属于一个点：两个点共用一个名字会并成一条，一个标签就同时满足了两者。 |
+| 标签上的 `data-name` | 标签漂浮无依——它可能点名一个不存在的点，或漂到邻居身上。 |
+| 刻度上的 `data-tick` / `data-value` | 印出的轴可以被整体改标——每个点都诚实地放在一条撒谎的轴上。 |
 
-`scripts/verify-beeswarm.py` derives the value scale from the dots themselves, requires dots sharing a value to share a position, refuses any overprinted pair, holds every dot to one radius and every non-focal dot to one fill, caps the accent at one dot and the labels at six, requires every `data-name` to be non-empty and unique, and checks every bound label and tick against the mark it describes; `scripts/test-verify-beeswarm.py` proves each check in both polarities and pins the sibling scope treaty in both directions.
+上游 `scripts/verify-beeswarm.py` 从点本身推出值比例，要求同值的点共享位置，拒绝任何叠印的一对，要求所有点同一半径、所有非焦点点同一填充，accent 至多一个点、标签至多六个，要求每个 `data-name` 非空且唯一，并把每个绑定的标签与刻度对着它描述的标记核对；`scripts/test-verify-beeswarm.py` 对每项检查做正反两向验证，并双向锁定与兄弟校验门的作用域约定。
 
-**Nothing may position a mark except its own attributes.** The checker reads raw `cx`/`cy`/`r` and `x`/`y`, so anything applied afterwards invalidates the check that passed. Every carrier is refused — the `transform` attribute, an inline `style="…"`, and a rule in a `<style>` block — on a dot, on a bound label or tick, or on an ancestor `<g>`/`<svg>`. So is every positioning property, not just `transform`: the Level 2 individual properties `translate`/`rotate`/`scale`, the SVG geometry properties `cx`/`cy`/`r`/`x`/`y` (CSS beats the presentation attribute), and CSS motion path. Bake the offset into the coordinates. `line-height`, `color` and font declarations are untouched — they do not move anything.
+**除了标记自己的属性，什么都不许定位它。** 校验器读原始的 `cx` / `cy` / `r` 与 `x` / `y`，事后施加的任何东西都会让已通过的检查失效。所有载体一律拒绝——`transform` 属性、内联 `style="…"`、`<style>` 块里的规则——无论在点、绑定的标签或刻度上，还是在祖先 `<g>` / `<svg>` 上。拒绝的也不只是 `transform`，而是所有定位属性：Level 2 的独立属性 `translate` / `rotate` / `scale`、SVG 几何属性 `cx` / `cy` / `r` / `x` / `y`（CSS 优先于展示属性），以及 CSS 运动路径。把偏移烘进坐标。`line-height`、`color` 与字体声明不受影响——它们不移动任何东西。
 
-#### Anti-patterns
+#### 反模式
 
-- Moving a dot along the value axis to open up space — the type's one unforgivable error.
-- Binning or averaging before plotting (that is a histogram wearing a costume), or quietly dropping the inconvenient outlier.
-- Dot size as a second encoding (that is the **bubble variant**), or opacity as a value encoding while also dodging.
-- Meaning smuggled into the swarm axis: sorting the dodge by a second variable, or a midline drawn as if it were a scale.
-- A hue per group instead of one ink plus a single accent.
-- Labelling more than the focal dot and a handful of outliers.
-- Positioning a dot, a bound label, a tick or an ancestor group from CSS — `transform`, `translate`, `rotate`, `scale`, a geometry property (`cx`/`cy`/`r`/`x`/`y`) or a motion path — whether as an attribute, an inline `style`, or a rule in a `<style>` block.
-- Two dots wearing the same `data-name`, or an empty one: a name that identifies two marks identifies neither.
-- An unbound visible string: a label or an axis tick with no attribute stating the same thing.
+- 为腾地方沿值轴移动点——本变体唯一不可饶恕的错误。
+- 绘制前先分箱或取平均（那是穿了戏服的直方图），或悄悄删掉碍事的离群点。
+- 点大小作为第二种编码（那是**气泡变体**），或一边避让一边用透明度编码数值。
+- 往避让轴里夹带含义：按第二个变量排序避让，或把中线画得像一条刻度。
+- 一个组一种色相，而不是一个 ink + 唯一 accent。
+- 标注超过焦点点与少数几个离群点。
+- 用 CSS 定位点、绑定的标签、刻度或祖先组——`transform`、`translate`、`rotate`、`scale`、几何属性（`cx` / `cy` / `r` / `x` / `y`）或运动路径——无论作为属性、内联 `style` 还是 `<style>` 块里的规则。
+- 两个点用同一个 `data-name`，或名字为空：能指认两个标记的名字一个都指认不了。
+- 未绑定的可见字符串：没有属性陈述同一件事的标签或轴刻度。
 
-### Box plot
+### 箱线图变体（Box plot）
 
-**Best for:** comparing the *shape* of a few distributions when the five-number summary is the story — one box per group on a single shared value axis. Use it when a median would hide the spread, and when drawing every unit (the beeswarm) would hide the comparison: the shipped example plots per-request latency for five services, and the point of the figure is that Checkout's median still looks survivable while its box already runs 80–200 ms.
+**最适合**：五数概括就是故事时，比较几组分布的**形状**——每组一个箱，落在单条共享值轴上。中位数会藏起离散、而画出每个单位（蜂群）又会藏起比较时用它：上游示例画了五个服务的单请求延迟，这张图的意义在于 Checkout 的中位数看着还能忍，箱体却已经跨到 80–200 ms。
 
-Not for: two continuous variables (that is the parent scatter); one distribution of individuals (that is the **beeswarm variant**); the silhouette of many distributions (that is the **ridgeline** on Line); a single number per category (that is a bar).
+不用于：两个连续变量（那是母类型散点图）；一组个体的分布（那是**蜂群变体**）；许多分布的轮廓（那是折线图的**山脊图**变体）；每个类目一个数（那是柱状图）。
 
-#### Layout conventions
+#### 布局惯例
 
-- **Orientation:** horizontal only. Rows stack downward and the value axis runs left → right; a vertical box plot forces rotated category labels, which this variant does not.
-- **Same plot frame as the parent:** value axis at `y=420` inside `0 0 1000 500`. Category labels take a 160px left margin (right-aligned at `x=148`, `node-name` role 11px 600), so the scale starts at `x=160`. The shipped example uses `x = 160 + 2·ms` on a 0–400 domain.
-- **Series count: 3–8.** Below 3 a table says it shorter; above 8 split an overview from per-series detail.
-- **One box per series**, height 32px, centred on the row. Paper underlay immediately beneath so gridlines do not show through the translucent fill.
-- **Tukey fences, not the theoretical fence:** whiskers run to the last inlier (`data-wlo` / `data-whi`) inside `q1 - 1.5·IQR` and `q3 + 1.5·IQR`, with 16px caps. Outliers are `r=4` dots strictly outside those whiskers and fences, bound with `data-x` on the circle — never `data-value`, which is the beeswarm contract.
-- **Median** is a vertical `ink` line through the box at `data-q2`, 1.5px. It is the only mark that may sit on the `ink` token at full strength; the box fill stays a tint.
-- **Labels:** the category name at the left of its row, bound with `data-name`. Value-axis ticks are bound with `data-tick="x"` and `data-value`. The category axis has no scale to tick.
-- **4px grid** applies to the designed constants — axis rule, gridlines, tick baselines, legend rows, box height, row centres. Positions on the value axis are data-scaled and exempt.
+- **方向**：只做横向。行向下堆叠、值轴左 → 右；竖向箱线图会迫使类目标签旋转，本变体不这么做。
+- **与母类型同一绘图框**：值轴在 `0 0 1000 500` 内 `y=420`。类目标签占 160px 左边距（右对齐于 `x=148`，`node-name` 角色 600；拉丁 11px，中文 12px），所以比例从 `x=160` 开始。上游示例在 0–400 值域上取 `x = 160 + 2·ms`。
+- **序列数 3–8。** 少于 3，表格更短；多于 8，拆成总览 + 各序列细节。
+- **每个序列一个箱**，高 32px，居于行中。紧贴其下垫一层 paper，让网格不透过半透明填充。
+- **Tukey 围栏，不是理论围栏**：须线伸到 `q1 - 1.5·IQR` 与 `q3 + 1.5·IQR` 之内的最后一个非离群值（`data-wlo` / `data-whi`），端帽 16px。离群点是严格落在须线与围栏之外的 `r=4` 圆，用圆上的 `data-x` 绑定——绝不用 `data-value`，那是蜂群契约。
+- **中位数**是穿过箱体、位于 `data-q2` 的竖直 `ink` 线，1.5px。它是唯一可以满强度用 `ink` 令牌的标记；箱体填充保持淡染。
+- **标签**：类目名在行左侧，用 `data-name` 绑定。值轴刻度用 `data-tick="x"` 与 `data-value` 绑定。类目轴没有可画刻度的比例。
+- **4px 网格**只约束设计常数——轴线、网格线、刻度基线、图例行、箱高、行中心。值轴上的位置按数据缩放，豁免网格。
 
-#### Colour
+#### 颜色
 
-- **One accent series, and one muted treatment for everyone else.** The shipped example accents Checkout — the IQR that will page — not the series with the most outliers.
-- **Fill weight, not hue, carries the pairing.** Non-focal boxes use `muted @ 0.15` fill + `muted` stroke; the focal box uses `accent @ 0.12` fill + `accent` stroke. Outliers inherit their series' stroke. The median stays `ink` on every row so it does not compete with the focal fill.
-- **The value axis is exact and shared.** Crowded boxes mean the summaries really are close; never nudge a box along the value axis to open up space.
+- **一个 accent 序列，其余同一个 muted 处理。** 上游示例 accent 给 Checkout——那个会触发告警的四分位距——而不是离群点最多的序列。
+- **配对靠填充轻重，不靠色相。** 非焦点箱 `muted @ 0.15` 填充 + `muted` 描边；焦点箱 `accent @ 0.12` 填充 + accent 描边。离群点继承所属序列的描边。每行的中位数都保持 `ink`，不与焦点填充抢戏。
+- **值轴精确且共享。** 箱挤在一起说明概括值真的接近；绝不为腾地方沿值轴挪箱。
 
-#### Honest-data rule
+#### 诚实数据规则
 
-**The five-number summary is ordered, and every mark sits on one linear scale.** `scripts/verify-box-plot.py` gates it.
+**五数概括有序，每个标记都在同一条线性比例上。** 上游 `scripts/verify-box-plot.py` 把关。
 
-- **`wlo ≤ q1 ≤ q2 ≤ q3 ≤ whi`.** A median outside its box, or a whisker that grows inward, is not a five-number summary.
-- **Box left is q1, box right is q3, median is q2, whiskers are wlo/whi.** Width encodes the IQR — never pad a box to fit a label.
-- **Outliers sit strictly outside the whiskers and the Tukey fences.** Drawing an inlier as a dot, or parking an outlier on the fence, hides the tail.
-- **Linear scale only, from a stated floor.** The shipped example includes zero. A truncated axis inflates every box the same way a truncated bar does.
-- **Round once, then draw from the rounded number**, so the declared value and the drawn geometry are two statements of one number.
+- **`wlo ≤ q1 ≤ q2 ≤ q3 ≤ whi`。** 中位数跑出箱外、须线往里长，都不是五数概括。
+- **箱左是 q1、箱右是 q3、中位数是 q2、须线是 wlo / whi。** 宽度编码四分位距——绝不为塞标签加宽箱体。
+- **离群点严格落在须线与 Tukey 围栏之外。** 把非离群值画成点，或把离群点停在围栏上，都藏起了尾部。
+- **只用线性比例，从声明的下限起。** 示例含零。截断轴对每个箱的放大，和截断柱状图一样。
+- **取整一次，然后按取整后的数绘制**，让声明的值与画出的几何是同一个数的两种陈述。
 
-#### Declaring the values
+#### 声明数值
 
-**Every series is bound to the five numbers it encodes.** `data-q1` on a `<g>` is the box-plot contract — deliberately not `data-value` on a `<circle>` (beeswarm), `data-size` (bubble), `data-series` (slopegraph) or `data-ranks` (bump), so no sibling checker claims a box-plot file and this one claims none of theirs.
+**每个序列绑定它编码的五个数。** `<g>` 上的 `data-q1` 是箱线图契约——刻意不用 `<circle>` 上的 `data-value`（蜂群）、`data-size`（气泡）、`data-series`（斜率图）或 `data-ranks`（凹凸图），这样没有兄弟校验器认领箱线图文件，它也不认领它们的文件。
 
 ```svg
-<!-- One series. x = 160 + 2·ms. Category y is a label rail. -->
-<g data-name="Checkout" data-q1="80" data-q2="120" data-q3="200"
+<!-- 一个序列。x = 160 + 2·ms。类目 y 只是标签轨。 -->
+<g data-name="结算服务" data-q1="80" data-q2="120" data-q3="200"
    data-wlo="40" data-whi="280">
   <line data-role="whisker-lo" x1="240" y1="216" x2="320" y2="216"/>
   <line data-role="whisker-hi" x1="560" y1="216" x2="720" y2="216"/>
   <rect data-role="box" x="320" y="200" width="240" height="32" rx="2"
-        fill="{accent @ 0.12}" stroke="{accent}" stroke-width="1.2"/>
+        fill="rgba(26,77,217,0.12)" stroke="#1a4dd9" stroke-width="1.2"/>
   <line data-role="median" x1="400" y1="200" x2="400" y2="232"/>
-  <circle data-outlier="Checkout" data-x="388" cx="936" cy="216" r="4"/>
+  <circle data-outlier="结算服务" data-x="388" cx="936" cy="216" r="4"/>
 </g>
 <text data-tick="x" data-value="200" x="560" y="440">200</text>
 ```
 
-What each binding buys, and what it costs to omit:
+每个绑定换来什么，省略要付什么代价：
 
-| Binding | Without it |
+| 绑定 | 缺了它 |
 |---|---|
-| `data-q1` / `data-q2` / `data-q3` / `data-wlo` / `data-whi` on the group | A nudged box could not be caught — the drawn geometry would be the only statement of the summary. |
-| `data-role="box"` / `"median"` / `"whisker-lo"` / `"whisker-hi"` | The checker could not tell a gridline from a whisker, or a paper underlay from the IQR. |
-| `data-x` on an outlier circle | `data-value` on a circle is the beeswarm contract; using it here would put every box-plot file inside `verify-beeswarm.py`. |
-| `data-name` on the group and its category label | Two labels exchanged between rows rename both series, with every number still correct in isolation. |
-| `data-tick` / `data-value` on a tick | The printed axis could be relabelled wholesale — every box honestly placed on a scale the axis lies about. |
+| 组上的 `data-q1` / `data-q2` / `data-q3` / `data-wlo` / `data-whi` | 被挪动的箱抓不到——画出的几何成了概括值的唯一陈述。 |
+| `data-role="box"` / `"median"` / `"whisker-lo"` / `"whisker-hi"` | 校验器分不清网格线与须线，也分不清 paper 垫层与四分位距。 |
+| 离群圆上的 `data-x` | 圆上的 `data-value` 是蜂群契约；在这里用它会把每个箱线图文件纳入 `verify-beeswarm.py`。 |
+| 组及其类目标签上的 `data-name` | 两行之间互换标签会给两个序列改名，而每个数字单看都对。 |
+| 刻度上的 `data-tick` / `data-value` | 印出的轴可以被整体改标——每个箱都诚实地放在一条撒谎的轴上。 |
 
-`scripts/verify-box-plot.py` derives the value scale from the summaries themselves, requires the five-number order, holds every box, median, whisker and outlier to that scale, refuses an outlier inside the whiskers, caps the accent at one series (read through `var()`, `hsl()` and class, id or attribute selectors), refuses a bound mark hidden by `display`, `visibility` or `opacity` and a bound mark whose own paint draws it nothing (`none`, or a zero `stroke-width`, `stroke-opacity` or `fill-opacity`), and checks every bound tick against the mark it describes; `scripts/test-verify-box-plot.py` proves each check in both polarities and pins the sibling scope treaty in both directions.
+上游 `scripts/verify-box-plot.py` 从概括值本身推出值比例，要求五数有序，把每个箱、中位数、须线与离群点对着该比例核对，拒绝落在须线内的离群点，accent 至多一个序列（会穿过 `var()`、`hsl()` 与类、id 或属性选择器去读取），拒绝被 `display`、`visibility` 或 `opacity` 隐藏的绑定标记，也拒绝自身绘制为空的绑定标记（`none`，或为零的 `stroke-width`、`stroke-opacity`、`fill-opacity`），并把每个绑定刻度对着它描述的标记核对；`scripts/test-verify-box-plot.py` 对每项检查做正反两向验证，并双向锁定与兄弟校验门的作用域约定。
 
-**Nothing may position a mark except its own attributes.** The checker reads raw `x`/`width`/`x1`/`cx` and `y`/`cy`, so anything applied afterwards invalidates the check that passed. Every carrier is refused — the `transform` attribute, an inline `style="…"`, and a rule in a `<style>` block — on a series group, on a box, on a bound label or tick, or on an ancestor `<g>`/`<svg>`. Bake the offset into the coordinates.
+**除了标记自己的属性，什么都不许定位它。** 校验器读原始的 `x` / `width` / `x1` / `cx` 与 `y` / `cy`，事后施加的任何东西都会让已通过的检查失效。所有载体一律拒绝——`transform` 属性、内联 `style="…"`、`<style>` 块里的规则——无论在序列组、箱、绑定的标签或刻度上，还是在祖先 `<g>` / `<svg>` 上。把偏移烘进坐标。
 
-#### Anti-patterns
+#### 反模式
 
-- Moving a box along the value axis to open up space — the type's one unforgivable error.
-- A median outside its box, or whiskers that grow inward.
-- Parking an outlier on the fence, or drawing an inlier as a dot.
-- A hue per series instead of one muted treatment plus a single accent.
-- `data-value` on an outlier circle (that is the beeswarm contract).
-- Positioning a mark, a bound label, a tick or an ancestor group from CSS.
-- Two series wearing the same `data-name`, or an empty one.
-- An unbound visible string: a category label or an axis tick with no attribute stating the same thing.
+- 为腾地方沿值轴挪箱——本变体唯一不可饶恕的错误。
+- 中位数跑出箱外，或须线往里长。
+- 把离群点停在围栏上，或把非离群值画成点。
+- 一个序列一种色相，而不是一个 muted 处理 + 唯一 accent。
+- 离群圆上用 `data-value`（那是蜂群契约）。
+- 用 CSS 定位标记、绑定的标签、刻度或祖先组。
+- 两个序列用同一个 `data-name`，或名字为空。
+- 未绑定的可见字符串：没有属性陈述同一件事的类目标签或轴刻度。
 
-## Examples
+## 示例
 
-- `assets/example-scatter.html` — minimal light
-- `assets/example-scatter-dark.html` — minimal dark
-- `assets/example-scatter-full.html` — full editorial
-- `assets/example-bubble.html` — bubble, minimal light
-- `assets/example-bubble-dark.html` — bubble, minimal dark
-- `assets/example-bubble-full.html` — bubble, full editorial
-- `assets/example-beeswarm.html` — beeswarm, minimal light
-- `assets/example-beeswarm-dark.html` — beeswarm, minimal dark
-- `assets/example-beeswarm-full.html` — beeswarm, full editorial
-- `assets/example-box-plot.html` — box plot, minimal light
-- `assets/example-box-plot-dark.html` — box plot, minimal dark
-- `assets/example-box-plot-full.html` — box plot, full editorial
+- [`assets/example-scatter.html`](../assets/example-scatter.html) — 标准版：广告计划，展示量 × 转化率（焦点 = 超绩效离群计划）
+- [`assets/example-scatter-dark.html`](../assets/example-scatter-dark.html) — 深色版（对称换基 α 不动，焦点光晕提档 0.10）
+- [`assets/example-scatter-full.html`](../assets/example-scatter-full.html) — 讲解版（副题 + 三张说明卡 + 页脚）
+- [`assets/example-bubble.html`](../assets/example-bubble.html) — 气泡，标准版：九个服务 P95 时延 × 错误率，面积 ∝ 每秒请求数，支付服务是风险焦点
+- [`assets/example-bubble-dark.html`](../assets/example-bubble-dark.html) — 气泡，深色版
+- [`assets/example-bubble-full.html`](../assets/example-bubble-full.html) — 气泡，讲解版
+- [`assets/example-beeswarm.html`](../assets/example-beeswarm.html) — 蜂群，标准版：下单接口 138 个请求的单请求延迟分布，p99 尾部是焦点
+- [`assets/example-beeswarm-dark.html`](../assets/example-beeswarm-dark.html) — 蜂群，深色版
+- [`assets/example-beeswarm-full.html`](../assets/example-beeswarm-full.html) — 蜂群，讲解版
+- [`assets/example-box-plot.html`](../assets/example-box-plot.html) — 箱线图，标准版
+- [`assets/example-box-plot-dark.html`](../assets/example-box-plot-dark.html) — 箱线图，深色版
+- [`assets/example-box-plot-full.html`](../assets/example-box-plot-full.html) — 箱线图，讲解版

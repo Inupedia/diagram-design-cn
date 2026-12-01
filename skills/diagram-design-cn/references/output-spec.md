@@ -1,95 +1,84 @@
-# Draw.io import output spec — format × size × detail × audience
+# 输出规格——格式 × 尺寸 × 细节 × 受众
 
-Four dials decide what an imported diagram becomes. Set them **before** redrawing — they change the deliverable, layout, type ramp, node count, and wording, so retrofitting them afterwards means redrawing.
+四个刻度盘决定一次产出长什么样。**动笔前设定**——它们改变交付物、布局、字号坡道、节点数和措辞，事后补设等于重画。适用于每一次画图请求，包括对已有图的重绘与导入重绘（draw.io、Mermaid、PlantUML、Excalidraw）。
 
-| Dial | Question it answers | Default |
+| 刻度盘 | 回答的问题 | 默认 |
 |---|---|---|
-| **Format** | Where does this file land? | `html` |
-| **Size** | How big is the canvas, and how far away is the reader? | `doc-inline` |
-| **Detail level** | Reproduce every element, or compress it? | `balanced` |
-| **Audience** | How technical should the wording be? | `mixed` |
+| **格式** | 这个文件落到哪里？ | `html` |
+| **尺寸** | 画布多大？读者离多远？ | `doc-inline` |
+| **细节级别** | 每个元素都保留，还是压缩？ | `balanced` |
+| **受众** | 措辞多技术？ | `mixed` |
 
-Infer choices that are clear from the request (for example, "for my deck" implies a slide preset). Ask one concise question for anything material that remains ambiguous. If the user does not care, use the defaults above and say which ones you used.
+请求里能推断的直接推断（「放进我的 PPT」= slide 预设）。仍有实质性含糊就问一个简短问题。用户不在乎就用上面的默认值，并说明用了哪几个。
 
 ---
 
-## 1. Format
+## 1. 格式
 
-| Format | Deliverable | Keeps | Drops |
+| 格式 | 交付物 | 保留 | 丢弃 |
 |---|---|---|---|
-| `html` | self-contained `.html` (default) | header, diagram, summary cards, footer, live fonts | nothing |
-| `svg` | `.svg` next to the source | the `<svg>` node, vector text | editorial wrapper; fonts substitute in offline tools |
-| `png` | `.png` at `device_scale_factor` | pixels exactly as the browser renders them | vector editability |
-| `pdf` | `.pdf` vector document (`export_pdf.py`) | crisp vector paths, selectable text, dark/light background | live animation controls |
-| `html+png` | both | — | — |
+| `html` | 自包含 `.html`（默认） | 页眉、图、讲解卡片、页脚、内嵌字体 | 无 |
+| `svg` | 源文件旁的 `.svg` | `<svg>` 节点、矢量文字、内嵌字体子集 | 讲解包装；用 `--system-fonts` 导出时离线工具会替换字体 |
+| `png` | 按 `device_scale_factor` 的 `.png` | 浏览器渲染的像素 | 矢量可编辑性 |
+| `pdf` | 矢量 `.pdf` 文档 | 清晰的矢量路径、可选中文字、深 / 浅背景 | 动效控件 |
+| `html+png` | 两者都要 | — | — |
 
-Always generate the HTML first — `svg` and `png` are produced *from* it via [`export.md`](export.md). Never hand-author an SVG file directly; the HTML is the source of truth and the only artifact the taste gate (SKILL.md §9) is written against.
+**永远先生成 HTML**——`svg`、`png`、`pdf` 都从它经 [`export.md`](export.md) 产出（`python3 <技能目录>/scripts/export.py 图.html --format svg|png|pdf`，先过质量门、自动内嵌字体）。绝不手写 SVG 文件；HTML 是唯一事实来源，也是质量门与 SKILL.md 交付前自检针对的对象；导出文件另验 XML / 尺寸与实际观感。
 
-Pick by destination:
+按投放地选：
 
-| Destination | Format | Size preset |
+| 投放地 | 格式 | 尺寸预设 |
 |---|---|---|
-| Blog post, README, docs site | `html` (embed) or `png` | `doc-inline` |
-| Keynote / PowerPoint / Google Slides | `png` @2 | `slide-16x9` |
-| Figma / Illustrator / further editing | `svg` | `fit` |
-| X / LinkedIn / OG link card | `png` @2 | `social-og` |
-| Printed handout, PDF deck | `png` @3 | `print-a4-landscape` |
-| Confluence / Notion / internal wiki | `png` @2 | `doc-wide` |
+| 公众号文章、博客、README、文档站 | `html`（嵌入）或 `png` | `doc-inline` |
+| PPT / Keynote / 演讲投屏 | `png` @2 | `slide-16x9` |
+| Figma / Illustrator / 二次编辑 | `svg` | `fit` |
+| X / 领英 / OG 链接卡 | `png` @2 | `social-og` |
+| 打印讲义、PDF 文档 | `pdf`，或 `png` @3 | `print-a4-landscape` |
+| 公众号封面头图 | `png` @2 | `wechat-cover` |
+| 小红书图文 | `png` @2 | `xiaohongshu-3x4` |
+| Confluence / Notion / 语雀 / 飞书文档 | `png` @2 | `doc-wide` |
 
 ---
 
-## 2. Size
+## 2. 尺寸
 
-The preset sets the SVG `viewBox`. Every value below is divisible by 4, so the grid rule in SKILL.md §7 still holds.
+用户给出准确宽高时优先采用，其他情况用下表预设。默认 `doc-inline` 沿用 [style-guide.md](style-guide.md) 的 1000 宽、内容决定高度；其余固定尺寸预设决定 SVG `viewBox`，并覆盖默认的宽 / 高 / 贴边规则。下表所有值都是 4 的倍数，4px 网格规则照常成立；平台精确尺寸与安全区优先。
 
-| Preset | viewBox | Aspect | PNG @2 | Type ramp | Use |
+| 预设 | viewBox | 宽高比 | PNG @2 | 字号坡道 | 用途 |
 |---|---|---|---|---|---|
-| `doc-inline` (default) | `0 0 960 600` | 8:5 | 1920×1200 | standard | Body-width diagram in a post or README |
-| `doc-wide` | `0 0 1280 720` | 16:9 | 2560×1440 | standard | Full-width docs, wiki pages |
-| `slide-16x9` | `0 0 1280 720` | 16:9 | 2560×1440 | presentation | Deck slide, projected |
-| `slide-4x3` | `0 0 1024 768` | 4:3 | 2048×1536 | presentation | Legacy deck templates |
-| `social-og` | `0 0 1200 632` | ~1.9:1 | 2400×1264 | presentation | Link preview card |
-| `social-square` | `0 0 1080 1080` | 1:1 | 2160×2160 | presentation | Feed post, carousel |
-| `print-a4-landscape` | `0 0 1120 792` | ~1.41:1 | @3 → 3360×2376 | print | A4 landscape, ~10mm margins at 96dpi |
-| `print-a3-landscape` | `0 0 1584 1120` | ~1.41:1 | @3 → 4752×3360 | print | A3 landscape, ~10mm margins at 96dpi |
-| `print-letter-landscape` | `0 0 1056 816` | ~1.29:1 | @3 → 3168×2448 | print | US Letter landscape |
-| `fit` | derived from content | any | @2 | standard | Vector hand-off; no fixed frame |
+| `doc-inline`（默认） | `0 0 1000 H`；H = 内容底（含图例）向上取整到 40 | 随内容 | 2000×2H | standard | 文章 / README 正文宽度的图 |
+| `doc-wide` | `0 0 1280 720` | 16:9 | 2560×1440 | standard | 全宽文档、wiki 页 |
+| `slide-16x9` | `0 0 1280 720` | 16:9 | 2560×1440 | presentation | 幻灯片、投屏 |
+| `slide-4x3` | `0 0 1024 768` | 4:3 | 2048×1536 | presentation | 老式幻灯模板 |
+| `social-og` | `0 0 1200 632` | 约 1.9:1 | 2400×1264 | presentation | 链接预览卡 |
+| `social-square` | `0 0 1080 1080` | 1:1 | 2160×2160 | presentation | 信息流帖、轮播 |
+| `wechat-cover` | `0 0 900 380` | 约 2.35:1 | 1800×760 | presentation | 公众号封面头图 |
+| `xiaohongshu-3x4` | `0 0 1080 1440` | 3:4 | 2160×2880 | presentation | 小红书图文 |
+| `print-a4-landscape` | `0 0 1120 792` | 约 1.41:1 | @3 → 3360×2376 | print | A4 横向，96dpi 下约 10mm 边距 |
+| `print-a3-landscape` | `0 0 1584 1120` | 约 1.41:1 | @3 → 4752×3360 | print | A3 横向，96dpi 下约 10mm 边距 |
+| `print-letter-landscape` | `0 0 1056 816` | 约 1.29:1 | @3 → 3168×2448 | print | US Letter 横向 |
+| `fit` | 由内容推导 | 任意 | @2 | standard | 矢量交接；无固定框 |
 
-### Holding the canvas on a narrow screen
+### 窄屏下守住画布
 
-The SVG keeps its readable width on a phone instead of shrinking into it, so
-`min-width` is **the viewBox width of the preset in use** — not a fixed number.
-Pin it lower and the whole drawing scales down and takes the type ramp with it:
-a 12px node name on a `doc-wide` 1280 viewBox pinned at 900 draws at 8.4px,
-under every floor this spec sets, and nothing on screen says so.
+SVG 在手机上保持可读宽度，而不是缩进屏幕里，所以 `min-width` 是**当前预设的 viewBox 宽度**——不是一个固定数。把它钉得更小，整张图连同字号坡道一起缩：`doc-wide` 1280 的 viewBox 钉在 900，14px 的节点名就画成 9.8px，汉字跌破 10px 下限，而屏幕上什么提示都没有。
 
-A canvas that wide has to scroll somewhere. Put it in a wrapper that scrolls on
-its own, or the document scrolls sideways and the right-hand nodes are gone
-unless the reader thinks to look for them:
+这么宽的画布总得在某处滚动。把它放进一个自己滚动的包装层里；否则整个文档横向滚动，读者不去找就看不见右边的节点：
 
 ```html
 <div class="diagram-container">
-  <svg viewBox="0 0 960 600" …> … </svg>
+  <svg viewBox="0 0 1000 560" …> … </svg>
 </div>
 ```
 
 ```css
 .diagram-container { width: 100%; overflow-x: auto; }
-svg { width: 100%; min-width: 960px; display: block; }
+svg { width: 100%; min-width: 1000px; display: block; }
 ```
 
-Two shapes need extra care. A centred grid or flex item sizes itself to the
-SVG's max-content width, so the wrapper's `width: 100%` resolves against the
-wide item and never scrolls — give that item `max-width: 100%; min-width: 0`.
-And when an ancestor is `overflow: hidden` (window chrome, a clipped card), the
-SVG is cut off instead of scrolled: no scrollbar, no page overflow, and a
-page-overflow check reports the file clean because the content was destroyed
-rather than spilled. The wrapper has to sit **inside** that ancestor.
+两种结构要格外小心。居中的 grid / flex 子项会按 SVG 的 max-content 宽度撑开，包装层的 `width: 100%` 跟着这个宽子项走，永远不滚——给该子项加 `max-width: 100%; min-width: 0`。祖先元素是 `overflow: hidden`（窗口外壳、裁剪卡片）时，SVG 会被切掉而不是滚动：没有滚动条、没有页面溢出，页面溢出检查还会报干净，因为内容是被毁掉而不是溢出。包装层必须放在那个祖先**里面**。
 
-Paper has no scrollbar, so on a sheet the same wrapper clips instead of
-scrolls. Release both in print and let the drawing scale to fit — smaller but
-whole beats sharp but cut off. The rule has to come **after** the `svg` rule,
-because a media query adds no specificity and a later plain rule would win:
+纸上没有滚动条，同一个包装层在打印时会裁切而不是滚动。打印时把两者都放开，让图缩放到页内——小一点但完整，好过清晰但被切。这条规则必须写在 `svg` 规则**之后**，因为媒体查询不增加优先级，后面的普通规则会赢：
 
 ```css
 @media print {
@@ -98,181 +87,163 @@ because a media query adds no specificity and a later plain rule would win:
 }
 ```
 
-`scripts/lint-render.py --all` renders every template at 390px and fails on
-page overflow, an unreachable clipped SVG, a missing local scroller, or a
-`min-width` that disagrees with the viewBox — including an absent one, which
-lets the SVG shrink into the phone and takes the type ramp with it.
+窄屏实测用 `reading_check.py`：它在目标窗口（默认 360×800）里量 SVG 汉字的实际显示字号与页面溢出，并能输出保持尺度的滚动版本，见 [quality-workflow.md](quality-workflow.md)。
 
-### Deriving `fit`
+### `fit` 的推导
 
-Round the content bounding box **up** to the next multiple of 4, then add the fixed chrome: 40px outer margin on every side, plus 60px at the bottom for the legend strip. Never let the content touch the viewBox edge.
+内容包围盒**向上**取整到 4 的倍数，再加固定镶边：四面 40px 外边距，底部另加 60px 给图例条。内容永远不许贴 viewBox 边。
 
-### Type ramp per size class
+### 按尺寸级别的字号坡道
 
-Node names shrink relative to the canvas as it grows — resist that. Scale the ramp with the preset so a projected slide stays readable from the back row.
+画布变大，节点名会相对变小——抵抗这个。坡道随预设缩放，投影幻灯从最后一排也要读得清。**中文字号下限（≥ 10px）在任何坡道都不放宽**：拉大画布，不缩小汉字。
 
-| Role | standard | presentation | print |
+| 角色 | standard | presentation | print |
 |---|---|---|---|
-| Title (Instrument Serif) | 28 | 40 | 32 |
-| Node name (Geist 600) | 12 | 16 | 12 |
-| Sublabel (Geist Mono) | 9 | 12 | 9 |
-| Arrow label (Geist Mono) | 8 | 12 | 8 |
-| Eyebrow / tag (Geist Mono) | 8 | 8 | 8 |
-| Node box min height | 48 | 64 | 48 |
-| Min gap between nodes | 24 | 40 | 24 |
+| 页面标题（serif 400） | 28 | 40 | 32 |
+| 节点名（sans 600） | 14 | 18 | 14 |
+| 子标签 · 中文（sans） | 12 | 14 | 12 |
+| 子标签 · 拉丁技术串（mono） | 9 | 12 | 9 |
+| 箭头标签 · 中文（sans） | 12 | 14 | 12 |
+| 箭头标签 · 拉丁（mono） | 8 | 12 | 8 |
+| 眉题 · 拉丁 mono / 中文 sans | 8 / 12 | 8 / 12 | 8 / 12 |
+| 图例项文字（legend） | 10 | 14 | 10 |
+| 时间线年份水印（mono 600） | 72 | 88 | 72 |
+| 节点盒最小高度 | 48 | 64 | 48 |
+| 节点最小间距 | 24 | 40 | 24 |
 
-The families named in these tables are the default skin's, and they are what `scripts/verify-docs-sync.py` binds each size to. Under a custom skin, read them as the `title`, `node-name`, `sublabel`, `arrow-label`, and `eyebrow` roles from [`style-guide.md`](style-guide.md); type references write those roles as `{node-name}` and so on.
+表中写的字体栈是默认皮肤的。换了皮肤，把它们读作 [`style-guide.md`](style-guide.md) 排版角色表里的 `title`、`node-name`、`sublabel-*`、`arrow-label-*`、`eyebrow-*` 角色；类型文档把这些角色写成 `{node-name}` 等占位。
 
-Every `font-size` is one of the role values above for the preset in use, or one of these named exceptions:
+每个 `font-size` 都应是当前预设上表中的某个角色值，或下列具名例外之一：
 
-| Exception | Font | Sizes |
+| 例外 | 字体 | 字号 |
 |---|---|---|
-| Dense annotation: legend keys, axis ticks, chart data labels, source lines, in-box tags | Geist Mono or Geist regular | 7 to 11, half steps allowed |
-| Chart series or row name: bar category, line or bump series, gantt row, matrix header | Geist 600 | 10 to 11 |
-| Group or entity heading | Geist 600 | 14 |
-| Decorative watermark numerals at or under 0.08 opacity | any | any |
+| 密集注记：图例键、轴刻度、图表数据标签、来源行、盒内小标签 | mono 或 sans 400 | 7–11，允许半档；含汉字时 ≥ 10 |
+| 图表系列或行名：柱状类目、折线 / 凹凸系列、甘特行、矩阵表头 | sans 600 | 10–11 |
+| 分组或实体标题 | sans 600 | 14 |
+| α ≤ 0.08 的装饰水印数字 | 任意 | 任意 |
 
-An exception is bound to the font beside it, weight included: Geist at 600 or heavier is the node-name voice, lighter Geist is annotation. So a Geist 600 node name cannot borrow the dense-annotation range down to 7, and a Geist Mono tick cannot borrow the 14 reserved for headings. A chart row carries a name in the same Geist 600 voice at a rank the ramp has no row for, which is why it has an exception of its own rather than a licence to shrink: `type-bar.md`, `type-gantt.md` and `type-line.md` all set that name at 10 or 11.
+例外绑定在旁边写的字体上，字重也算：sans 600 及以上是节点名的声音，更细的 sans 是注记。所以 600 字重的节点名不能借用密集注记的 7px 下探，mono 刻度也不能借用分组标题专用的 14。图表行名用节点名同款 sans 600，但处在坡道没有的那一级，所以它有自己的例外，而不是借此缩字：`type-bar.md`、`type-gantt.md`、`type-line.md` 都把行名设在 10 或 11。
 
-Anything else is a bug in the diagram, not a new size. The one standing carve-out is the closed inventory below.
+其他字号都是这张图的缺陷，不是新的字号。
 
-### Registered legacy sizes
+### 登记的历史字号
 
-Thirty-three declared sizes across sixteen files predate this contract. They are recorded here so the rule above is exact rather than aspirational, and frozen so the list cannot quietly grow. `scripts/verify-docs-sync.py` reads these rows against the files and fails if one gains an off-ramp size, loses one, or drops off disk.
+上游为若干英文示例登记了一份冻结的历史字号清单（数据流芯片 5–6px、树图格名 13px 等），由上游维护脚本逐文件核对。中文版的示例已整体替换：汉字一律 ≥ 10px，纯拉丁芯片码字按 [style-guide.md](style-guide.md) 的类型级例外处理，所以这份清单不随中文版沿用。新图不登记例外；要把某个示例拉回坡道，是对成品示例的视觉改动，单独提交。
 
-Each is registered against the font carrying it, because that is what the sweep checks. It classifies every element first, resolving `class` attributes through the stylesheet, `var(--font-mono)` back to the family it names, and a `{node-name}` token to the ramp row that owns it, then applies only the exceptions open to that font. The canonical role sizes stay one union, so a size on the ramp for any role is on contract wherever it appears. An element whose font it cannot read gets no exception at all. It reads the `<svg>` and any CSS rule worn by an element inside it, so the prose around a diagram does not count as diagram type.
+presentation 坡道意味着更少的节点——64px 盒子里的 18px 名称吃画布。`slide-16x9` 塞不下时，是尺寸盘在告诉你细节盘开太高了；降一级细节，别缩字号。
 
-| File | Sizes | What they are |
-|---|---|---|
-| `assets/example-data-flow.html` | Geist Mono 5, Geist Mono 6 | chip text and role label, both set in CSS |
-| `assets/example-data-flow-dark.html` | Geist Mono 5, Geist Mono 6 | chip text and role label, both set in CSS |
-| `assets/example-data-flow-full.html` | Geist Mono 5, Geist Mono 6 | chip text and role label, both set in CSS |
-| `assets/example-nested.html` | Instrument Serif 14, Instrument Serif 14 | two italic serif asides |
-| `assets/example-nested-dark.html` | Instrument Serif 14, Instrument Serif 14 | two italic serif asides |
-| `assets/example-nested-full.html` | Instrument Serif 14, Instrument Serif 14 | two italic serif asides |
-| `assets/example-paved-road-animated.html` | Geist 600 13 | boundary node name |
-| `assets/example-process.html` | Geist Mono 6 | role chip |
-| `assets/example-process-dark.html` | Geist Mono 6 | role chip |
-| `assets/example-process-full.html` | Geist Mono 6 | role chip |
-| `assets/example-quadrant-consultant.html` | Geist 600 13 | inline dot glyph in a `tspan` |
-| `assets/example-queue-animated.html` | Geist 600 13, Geist 600 22, Geist 600 24 | state caption and two fill counters |
-| `assets/example-treemap.html` | Geist 600 7, Geist 600 7, Geist 600 13, Geist 600 13 | two cell index glyphs and two cell names |
-| `assets/example-treemap-dark.html` | Geist 600 7, Geist 600 7, Geist 600 13, Geist 600 13 | two cell index glyphs and two cell names |
-| `assets/example-treemap-full.html` | Geist 600 7, Geist 600 7, Geist 600 13, Geist 600 13 | two cell index glyphs and two cell names |
-| `references/type-treemap.md` | Geist 600 13 | the cell-name line of the documented pattern |
+### 安全区
 
-New diagrams get no rows here. Bringing one of these onto the ramp is a visual change to a shipped example and belongs in its own PR.
-
-Presentation ramp implies fewer nodes — 16px names in 64px boxes eat the canvas. If a `slide-16x9` layout won't fit, that's the size dial telling you the detail dial is set too high; drop a level rather than shrinking the type.
-
-### Safe areas
-
-- **All presets:** 40px outer margin; legend strip is the bottom 60px and nothing else lives there.
-- **`social-og`:** keep the outer 64px clear on every side — link-card crops are unpredictable across platforms.
-- **`slide-*`:** keep the bottom 80px clear if the deck template has a footer bar; ask if unsure.
+- **固定尺寸与 `fit` 预设**：40px 外边距；图例条占底部 60px，其他内容不进。`doc-inline` 采用 style-guide 的对齐与图例基线，不额外套 40px 四边镶边。
+- **`social-og` / `wechat-cover`**：四面外圈 64px 保持净空——各平台的链接卡裁切不可预测。
+- **`slide-*`**：模板有页脚栏时底部 80px 净空；不确定就问。
 
 ---
 
-## 3. Detail level
+## 3. 细节级别
 
-How much of the source survives. This is a *count* dial — it governs how many elements make it through, not how they're worded (that's §4).
+源内容有多少能活下来。这是**数量**盘——管多少个元素通过，不管它们叫什么（那是 §4）。
 
-| Level | Nodes | Edges | Sublabels | What survives |
+| 级别 | 节点 | 连线 | 子标签 | 活下来什么 |
 |---|---|---|---|---|
-| `faithful` (詳細) | ≤24, zoned | ≤32 | every port, protocol, version | Every distinct component in the source. Only exact duplicates merge. |
-| `balanced` (default) | ≤12 | ≤16 | technical sublabel on ≤4 nodes | Components that carry the story; leaf clusters collapse to one node each. |
-| `simplified` (簡略) | ≤7 | ≤9 | none | Capabilities and their sequence. Infrastructure disappears. |
+| `faithful`（详尽） | ≤ 24，分区 | ≤ 32 | 每个端口、协议、版本 | 源里每个独立组件。只有完全重复的才合并。 |
+| `balanced`（默认） | ≤ 12 | ≤ 16 | ≤ 4 个节点带技术子标签 | 承载故事的主干；叶子簇各折叠成一个节点。 |
+| `simplified`（简略） | ≤ 7 | ≤ 9 | 无 | 能力与先后顺序。基础设施消失。 |
 
-`balanced` and `simplified` sit inside the standard complexity budget (SKILL.md §7). **`faithful` deliberately exceeds it** — that's the trade, and it comes with conditions:
+`balanced` 与 `simplified` 在标准复杂度预算之内。**`faithful` 有意超出预算**——这是交换，附带条件：
 
-1. **Zoning is mandatory.** Above 9 nodes, every node belongs to a labeled zone (2–4 zones, hairline-bordered, `paper-2` fill, mono uppercase zone label at top-left). An unzoned 20-node diagram is a wiring diagram, not a schematic.
-2. **Connector rules don't relax.** SKILL.md §6 rules 1–5 still apply at 24 nodes. If you can't route it without overlaps, you're over the real ceiling — split.
-3. **Above 24 nodes, split.** Produce an overview (zones as nodes, `balanced` grammar) plus one detail diagram per zone. Name them `<base>-overview.html`, `<base>-<zone>.html`. Never ship a 40-node single canvas.
-4. **Accent stays at 2.** More nodes never buys more focal elements.
+1. **必须分区。** 超过 9 个节点时，每个节点都属于一个带标签的分区（2–4 个，发丝边框，眉题式分区标签在左上角）。分区只表达真实归属；源里没有归属关系时不能为凑数发明分组。树、组织图与时序图用自己的层级 / 生命线结构。不分区的 20 节点图是接线图，不是示意图。
+2. **连线规则不放宽。** 24 个节点时，SKILL.md 的连线规则照样全部生效（正交走线、不穿盒、不遮标签，由 `check.py` 的几何检查把关）。不重叠就走不通线，说明已经超过真实上限——拆图。
+3. **超过 24 个节点就拆。** 出一张总览（分区当节点，`balanced` 语法）加每个分区一张细节图，命名 `<base>-overview.html`、`<base>-<zone>.html`，并说明每张覆盖什么、如何对回源内容。永远不交付 40 节点的单张画布。
+4. **焦点仍然 ≤ 2。** 节点再多也换不来更多焦点。
 
-### Degrade ladder
+这些数值是默认文档总览的清晰度目标，不是删除源内容的许可：`faithful` 优先完整保留，按类型、目标尺寸和实际标签密度选择扩展布局、真实分区或总览 + 细节。
 
-When the source has more than the level allows, cut in this order and stop as soon as you're under budget. Never cut ad hoc.
+### 降级梯子
 
-1. **Decorative cells** — sticky notes, free-floating text, title blocks, watermarks, the source's own legend. (Notes worth keeping become annotation callouts — max 2, see [primitive-annotation.md](primitive-annotation.md).)
-2. **Exact duplicates** — N identical workers/replicas/shards become one node labeled `Worker ×N`.
-3. **Leaf clusters** — a container whose children are all leaves collapses to the container: `Core Services` replaces its three boxes. The extractor lists these under *collapsible groups*.
-4. **Degree-1 sinks that don't change the story** — a monitoring hook, a log bucket, an archive tier.
-5. **Cross-cutting infrastructure** — logging, metrics, secrets, CI. At `simplified` these go without asking; at `balanced` keep at most one, and only if the diagram is about it.
-6. **Still over?** Split into overview + detail. Splitting beats shrinking.
+源内容超过级别允许的量时，按此顺序裁，一进预算就停。不要随手裁。按语义判断冗余，不以位置或度数替代内容判断；用户要求 `faithful` 时优先完整保留。
 
-Anything cut in steps 2–6 goes in the fidelity ledger (§5). Step 1 doesn't need reporting.
+1. **装饰单元**——便签、游离文字、标题块、水印、源自带的图例。（值得保留的便签转为旁注——最多 2 处，见 [primitive-annotation.md](primitive-annotation.md)。）
+2. **完全重复**——N 个相同的 worker / 副本 / 分片合成一个节点，标 `Worker ×N`。
+3. **叶子簇**——子节点全是叶子的容器折叠成容器本身：「核心服务」替代它的三个盒子。提取器把这些列在 *collapsible groups*（可折叠组）下。
+4. **不改故事的出度为 1 的挂件**——监控钩子、日志桶、归档层。
+5. **横切基础设施**——日志、指标、密钥、CI。`simplified` 直接省略；`balanced` 最多留一个，且只在图讲的就是它时保留。它若承载源中的关系或风险，先问再省。
+6. **还超？** 拆总览 + 细节。拆永远好过缩。
+
+第 2–6 步裁掉的内容都进保真台账（§5）。第 1 步不必报告。源图中未连接或位置不显眼，不是删除内容的充分理由。
 
 ---
 
-## 4. Audience level
+## 4. 受众级别
 
-Independent of the detail dial: the same 12 nodes get named differently for a platform team than for a steering committee. Detail sets *how many*; audience sets *what they're called*.
+与细节盘独立：同样 12 个节点，给平台团队和给指导委员会起的名字不一样。细节定**多少个**；受众定**叫什么**。
 
-| Audience | Node names | Sublabels | Edge labels | Never |
+| 受众 | 节点名 | 子标签 | 连线标签 | 禁止 |
 |---|---|---|---|---|
-| `engineer` | exact service / component names | protocol, port, version, image tag | `POST /v2/orders`, `SQL`, `gRPC` | Vague verbs like "connects to" |
-| `mixed` (default) | component names, expanded acronyms | technology only where it changes a decision | plain verbs — `verifies`, `writes`, `notifies` | Ports, versions, internal codenames |
-| `executive` | capabilities and outcomes | none | business verbs — `approves`, `pays out` | Vendor names, infrastructure, protocols |
+| `engineer` | 精确的服务 / 组件名 | 协议、端口、版本、镜像 tag | `POST /v2/orders`、`SQL`、`gRPC` | 「连接到」这类含糊动词 |
+| `mixed`（默认） | 组件名，缩写展开 | 只在影响决策处给技术 | 平实动词——校验、写入、通知 | 端口、版本、内部代号 |
+| `executive` | 能力与结果 | 无 | 业务动词——审批、放款 | 供应商名、基础设施、协议 |
 
-Worked example — the same node through all three:
+同一节点过三级的实例：
 
-| Audience | Node name | Sublabel |
+| 受众 | 节点名 | 子标签 |
 |---|---|---|
-| `engineer` | `Auth Service` | `JWT · RS256 · :8443` |
-| `mixed` | `Auth Service` | `token check` |
-| `executive` | `Sign-in` | — |
+| `engineer` | `认证服务` | `JWT · RS256 · :8443` |
+| `mixed` | `认证服务` | `token 校验` |
+| `executive` | `登录` | — |
 
-Two rules that hold at every audience level:
+所有受众级别都成立的两条规则：
 
-- **Never invent detail to fill a slot.** If an input names `svc-04` but provides no explanation, keep the identifier and ask rather than guessing a business name.
-- **Keep the source's vocabulary for proper nouns.** Renaming `Kafka` to `Message Bus` is fine at `executive`; renaming it to `Event Grid` (a different product) is a factual error.
+- **永远不为填槽编造细节。** 输入只写了 `svc-04` 而没有解释，就保留标识符并询问，不要猜一个业务名。
+- **专有名词保留源词汇。** `Kafka` 在 `executive` 改叫「消息队列」可以；改成「Event Grid」（另一个产品）是事实错误。
 
-### Non-Latin labels
+### 非拉丁标签
 
-Geist has no CJK coverage. When labels contain Japanese, Chinese, or Korean text, extend the family on those `<text>` elements — don't swap the whole skin:
+中文版的三栈原生覆盖简体中文，汉字标签直接用 sans 栈，不必逐个 `<text>` 扩展字体：
 
 ```svg
-<text font-family="'Geist', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif">認証サービス</text>
-<text font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">인증 서비스</text>
-<text font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">认证服务</text>
-<text font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">認證服務</text>
+<text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">认证服务</text>
+<text font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" font-size="9">JWT · RS256 · :8443</text>
 ```
 
-These stacks lead with the default skin's sans. Under a custom skin, lead with the `node-name` family instead and keep the CJK fallbacks after it. The Hiragino/Yu Gothic stack carries no Hangul glyphs, so Korean labels need the Korean stack — don't reuse the Japanese one. Noto Sans KR ships in the skin's font link, so it leads that stack and the local families follow it; the register, floor, and title rules Korean needs beyond the font live in [`style-guide.md`](style-guide.md#korean-labels). Japanese fonts also cover only a subset of the Chinese character set and render Simplified forms with Japanese glyph variants, so Chinese labels need a Chinese stack; Simplified and Traditional are separate stacks for the same reason. Noto Sans TC now ships in the link too, so it leads the Traditional stack and the local families follow; the register, floor, and title rules Traditional Chinese needs beyond the font live in [`style-guide.md`](style-guide.md#traditional-chinese-labels). For mono sublabels use `'Geist Mono', 'Noto Sans Mono CJK JP', monospace` (Japanese), `'Geist Mono', 'Noto Sans Mono CJK KR', monospace` (Korean), or `'Geist Mono', 'Noto Sans Mono CJK SC', monospace` / `'Geist Mono', 'Noto Sans Mono CJK TC', monospace` (Chinese). Budget **1em per full-width CJK glyph**, not a small percentage over the average Latin glyph; `verify-treemap.py` uses that conservative contract for Unicode wide/full-width characters and treats combining marks as non-advancing. Prefer 12px names over 8px sublabels for CJK; Hangul and Han go muddy below 12px, so treat 12px as the floor rather than 10px. Actual width still varies by fallback font, so run the relevant geometry verifier after translating labels.
+- 纯拉丁技术子标签走 mono 栈（Geist Mono 只有拉丁字形）；含汉字的子标签走 sans 栈，且 **≥ 10px**，按 style-guide 换成 `*-text` 角色。
+- 换了皮肤，栈首换成皮肤的 `node-name` 字体，CJK 回退保留在后面。
+- 日文、韩文、繁体标签在 sans 栈的 `'Noto Sans SC'` 之后补本文字的系统字体（日文 `'Hiragino Sans'`、`'Yu Gothic'`；韩文 `'Apple SD Gothic Neo'`、`'Malgun Gothic'`；繁体 `'PingFang TC'`、`'Microsoft JhengHei'`）。日文字体只覆盖部分汉字、并用日式字形画简体，所以中文标签不能借日文栈；简体与繁体也各用各的栈。其他文字的换档与下限见 [`style-guide.md`](style-guide.md) 的「其他文字」。
+- **宽字符按 1em 预算**，不是在拉丁平均字宽上加一点；组合符号不计宽。落笔前用 `cjk_metrics.py "文字" --size 14 --weight 600 --box 宽度` 量，翻译或改写标签后重跑 `check.py`，它内含的上游 `self_check.py` 会按同一预算检查盒内文字溢出。
+- 中英混排手动加空格：`认证 JWT`、`5 分钟`。
 
 ---
 
-## 5. Fidelity ledger
+## 5. 保真台账
 
-Any time output is smaller than input — every `balanced` and `simplified` run, and most `faithful` ones — report what you cut, in chat, after the file path. Short and specific:
+输出小于输入的每一次——所有 `balanced`、`simplified` 跑批和多数 `faithful`——在文件路径之后、对话里报告裁了什么。简短、具体：
 
 ```
-Detail: balanced · 18 source nodes → 9 drawn
-Merged:  worker-01..06 → "Ingest Worker ×6"
-Collapsed: "Observability" group (Grafana, Loki, Tempo) → one node
-Dropped: 2 sticky notes, CI pipeline (cross-cutting)
-Kept in full: the request path (Client → Gateway → Orders → Postgres)
+细节：balanced · 源 18 节点 → 画 9 个
+合并：worker-01..06 → "接入 Worker ×6"
+折叠："可观测性"组（Grafana、Loki、Tempo）→ 一个节点
+丢弃：2 张便签、CI 流水线（横切基础设施）
+完整保留：请求主链路（客户端 → 网关 → 订单 → Postgres）
 ```
 
-The reader of the diagram can't see what's missing. The person who asked for it needs to.
+看图的人看不见缺了什么。要图的人需要知道。导入场景可以用 `content_check.py --model 模型.json --source-ir 源.json` 核对导入 ID 到成品的映射，见 [quality-workflow.md](quality-workflow.md)。
 
 ---
 
-## 6. Checklist
+## 6. 清单
 
-Run alongside the SKILL.md §9 taste gate.
+与 SKILL.md 的交付前自检一起过。
 
-- [ ] All four dials set — explicitly requested, inferred from the destination, or defaulted and stated?
-- [ ] `viewBox` matches the size preset exactly, values divisible by 4?
-- [ ] `min-width` equals the preset's viewBox width, and the SVG sits in a local `overflow-x: auto` wrapper (inside any `overflow: hidden` ancestor)?
-- [ ] `@media print` releases `min-width` and `overflow-x`, placed after the `svg` rule?
-- [ ] Type ramp matches the size class — not the standard ramp on a slide?
-- [ ] 40px outer margin honoured (64px for `social-og`)?
-- [ ] Node count inside the detail level's ceiling?
-- [ ] `faithful` above 9 nodes → zoned, and split above 24?
-- [ ] Node names, sublabels, and edge labels all at the same audience level?
-- [ ] CJK labels given a font fallback?
-- [ ] Fidelity ledger reported for anything cut?
-- [ ] Diagram `<svg>` has `role="img"`, resolving `aria-labelledby`, a non-empty first-child `<title>`, a non-empty `<desc>`, and per-diagram/variant prefixed IDs?
-- [ ] Requested non-HTML formats produced via [`export.md`](export.md), not hand-authored?
+- [ ] 四个刻度盘都已设定——用户明说、按投放地推断、或用默认并说明？
+- [ ] 固定尺寸的 `viewBox` 与预设完全一致、值为 4 的倍数；`doc-inline` 的 H 按内容取整，`fit` 按包围盒和安全区推导？
+- [ ] `min-width` 等于预设的 viewBox 宽度，SVG 放在本地 `overflow-x: auto` 包装层里（且在任何 `overflow: hidden` 祖先之内）？
+- [ ] `@media print` 放开了 `min-width` 与 `overflow-x`，并写在 `svg` 规则之后？
+- [ ] 字号坡道匹配尺寸级别——没有把 standard 坡道用在幻灯上？中文 ≥ 10px 未被坡道压破？
+- [ ] 外边距守住了（通常 40px；`social-og` / `wechat-cover` 为 64px）？默认文档图遵循内容对齐线？
+- [ ] 节点数在细节级别的上限内？
+- [ ] `faithful` 超过 9 个节点 → 已分区（分区真实），超过 24 个 → 已拆图并保留对应关系？
+- [ ] 节点名、子标签、连线标签在同一个受众级别上？
+- [ ] 含汉字的标签走 sans 栈、≥ 10px，框宽量过？
+- [ ] 裁过的内容都进了保真台账？
+- [ ] `<svg>` 有 `role="img"`、可解析的 `aria-labelledby`、非空首子元素 `<title>` 与 `<desc>`，且 id 以文件名 slug 为前缀？
+- [ ] 非 HTML 格式经 [`export.md`](export.md) 产出，不是手写的？

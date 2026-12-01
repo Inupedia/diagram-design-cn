@@ -1,110 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout still imports Auth · Arc diagram · dark</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>收银台仍在依赖鉴权 · 弧线图（深色版）</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --color-paper:  #2d3142;
-      --color-ink:    #f5f5f5;
-      --color-muted:  #bfc0c0;
-      --color-accent: #f08a59;
-      --font-sans:    'Geist', system-ui, sans-serif;
-      --font-serif:   'Instrument Serif', serif;
-      --font-mono:    'Geist Mono', ui-monospace, monospace;
+      --color-paper:  #0a0d1b;
+      --color-ink:    #e0e4ff;
+      --color-muted:  #a2a9ce;
+      --color-accent: #7d98ff;
+      --font-sans:    'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:   'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono:    'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
     }
     body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
     .frame { max-width: 1200px; width: 100%; }
-    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
-    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    .eyebrow { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.3em; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: 0; line-height: 1.15; margin-bottom: 1.5rem; }
     svg { width: 100%; min-width: 760px; display: block; }
   </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">Arc diagram · Diagram Design</p>
-    <h1>Checkout still imports Auth</h1>
+    <p class="eyebrow">弧线图 · 依赖关系</p>
+    <h1>收银台仍在依赖鉴权</h1>
 
-    <!-- Seat rail at y=400, pitch 140px from x=80. Arc height is the seat
-         count it skips: a neighbour is a semicircle of r=70, a five-seat
-         skip is r=350. scripts/verify-arc-diagram.py derives the pitch
-         from the nodes and flags any arc whose radius disagrees. -->
-    <svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arc-diagram-dark-title arc-diagram-dark-desc">
-      <title id="arc-diagram-dark-title">Checkout still imports Auth</title>
-      <desc id="arc-diagram-dark-desc">Arc diagram of seven packages on one baseline; arc height encodes how many seats an import skips. Checkout sits at the far end and still imports Auth — the tallest arc, spanning five seats.</desc>
-      <defs>
-        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="0.9" fill="rgba(245,245,245,0.10)"/>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="#2d3142"/>
-      <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
-      <text x="500" y="456" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="middle">PACKAGES, LEFT TO RIGHT · EACH ARC: LEFT PACKAGE IMPORTS RIGHT · HEIGHT IS HOW MANY SEATS IT SKIPS</text>
-      <line x1="80" y1="400" x2="920" y2="400" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+    <!-- 席位轨道在 y=400，自 x=80 起每 140px 一个席位。弧高表示依赖跨越的席位数：
+         相邻依赖是 r=70 的半圆，跨 5 个席位就是 r=350。半径必须等于 跨越数 × 70，
+         同样的跨度永远画出同样的高度。 -->
+    <svg viewBox="0 0 1000 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-arc-diagram-dark-title example-arc-diagram-dark-desc">
+      <title id="example-arc-diagram-dark-title">收银台仍在依赖鉴权</title>
+      <desc id="example-arc-diagram-dark-desc">弧线图：七个前端包排在同一条基线上，弧高表示一次依赖跨越的席位数。收银台位于最右端，却仍直接依赖鉴权——全图最高的一条弧，跨越 5 个席位。</desc>
+      <rect width="100%" height="100%" fill="#0a0d1b"/>
+      <line x1="80" y1="400" x2="920" y2="400" stroke="rgba(224,228,255,0.30)" stroke-width="1"/>
 
-      <!-- Span 3, then span 2, then neighbours, then the focal skip on top. -->
-      <path data-from="Gateway" data-to="Search" data-span="3"
+      <!-- 先画跨 3、再画跨 2、再画相邻依赖，焦点长弧最后画在最上层 -->
+      <path data-from="网关" data-to="搜索" data-span="3"
             d="M 80,400 A 210,210 0 0 1 500,400"
-            fill="none" stroke="rgba(245,245,245,0.28)" stroke-width="1.2"/>
-      <path data-from="Auth" data-to="Search" data-span="2"
+            fill="none" stroke="rgba(224,228,255,0.30)" stroke-width="1.2"/>
+      <path data-from="鉴权" data-to="搜索" data-span="2"
             d="M 220,400 A 140,140 0 0 1 500,400"
-            fill="none" stroke="rgba(245,245,245,0.28)" stroke-width="1.2"/>
-      <path data-from="Gateway" data-to="Auth" data-span="1"
+            fill="none" stroke="rgba(224,228,255,0.30)" stroke-width="1.2"/>
+      <path data-from="网关" data-to="鉴权" data-span="1"
             d="M 80,400 A 70,70 0 0 1 220,400"
-            fill="none" stroke="rgba(245,245,245,0.45)" stroke-width="1.2"/>
-      <path data-from="Auth" data-to="Catalog" data-span="1"
+            fill="none" stroke="rgba(224,228,255,0.50)" stroke-width="1.2"/>
+      <path data-from="鉴权" data-to="商品" data-span="1"
             d="M 220,400 A 70,70 0 0 1 360,400"
-            fill="none" stroke="rgba(245,245,245,0.45)" stroke-width="1.2"/>
-      <path data-from="Catalog" data-to="Search" data-span="1"
+            fill="none" stroke="rgba(224,228,255,0.50)" stroke-width="1.2"/>
+      <path data-from="商品" data-to="搜索" data-span="1"
             d="M 360,400 A 70,70 0 0 1 500,400"
-            fill="none" stroke="rgba(245,245,245,0.45)" stroke-width="1.2"/>
-      <path data-from="Search" data-to="Billing" data-span="1"
+            fill="none" stroke="rgba(224,228,255,0.50)" stroke-width="1.2"/>
+      <path data-from="搜索" data-to="计费" data-span="1"
             d="M 500,400 A 70,70 0 0 1 640,400"
-            fill="none" stroke="rgba(245,245,245,0.45)" stroke-width="1.2"/>
-      <path data-from="Billing" data-to="Ledger" data-span="1"
+            fill="none" stroke="rgba(224,228,255,0.50)" stroke-width="1.2"/>
+      <path data-from="计费" data-to="账务" data-span="1"
             d="M 640,400 A 70,70 0 0 1 780,400"
-            fill="none" stroke="rgba(245,245,245,0.45)" stroke-width="1.2"/>
-      <path data-from="Ledger" data-to="Checkout" data-span="1"
+            fill="none" stroke="rgba(224,228,255,0.50)" stroke-width="1.2"/>
+      <path data-from="账务" data-to="收银台" data-span="1"
             d="M 780,400 A 70,70 0 0 1 920,400"
-            fill="none" stroke="rgba(245,245,245,0.45)" stroke-width="1.2"/>
-      <path data-from="Checkout" data-to="Auth" data-span="5"
+            fill="none" stroke="rgba(224,228,255,0.50)" stroke-width="1.2"/>
+      <path data-from="收银台" data-to="鉴权" data-span="5"
             d="M 220,400 A 350,350 0 0 1 920,400"
-            fill="none" stroke="#f08a59" stroke-width="1.6"/>
-      <!-- The one import against the rail: the arrowhead sits on Auth, the package it imports. -->
-      <polygon points="215,382 225,382 220,392" fill="#f08a59"/>
+            fill="none" stroke="#7d98ff" stroke-width="1.6"/>
+      <!-- 唯一一条逆着排列方向的依赖：箭头落在被依赖的鉴权上 -->
+      <polygon points="215,382 225,382 220,392" fill="#7d98ff"/>
 
-      <circle cx="80" cy="400" r="6" fill="#2d3142"/>
-      <circle data-name="Gateway" cx="80" cy="400" r="6" fill="rgba(245,245,245,0.55)" stroke="#bfc0c0" stroke-width="0.75"/>
-      <text data-name="Gateway" x="80" y="428" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Gateway</text>
-      <circle cx="220" cy="400" r="6" fill="#2d3142"/>
-      <circle data-name="Auth" cx="220" cy="400" r="6" fill="rgba(245,245,245,0.55)" stroke="#bfc0c0" stroke-width="0.75"/>
-      <text data-name="Auth" x="220" y="428" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Auth</text>
-      <circle cx="360" cy="400" r="6" fill="#2d3142"/>
-      <circle data-name="Catalog" cx="360" cy="400" r="6" fill="rgba(245,245,245,0.55)" stroke="#bfc0c0" stroke-width="0.75"/>
-      <text data-name="Catalog" x="360" y="428" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Catalog</text>
-      <circle cx="500" cy="400" r="6" fill="#2d3142"/>
-      <circle data-name="Search" cx="500" cy="400" r="6" fill="rgba(245,245,245,0.55)" stroke="#bfc0c0" stroke-width="0.75"/>
-      <text data-name="Search" x="500" y="428" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Search</text>
-      <circle cx="640" cy="400" r="6" fill="#2d3142"/>
-      <circle data-name="Billing" cx="640" cy="400" r="6" fill="rgba(245,245,245,0.55)" stroke="#bfc0c0" stroke-width="0.75"/>
-      <text data-name="Billing" x="640" y="428" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Billing</text>
-      <circle cx="780" cy="400" r="6" fill="#2d3142"/>
-      <circle data-name="Ledger" cx="780" cy="400" r="6" fill="rgba(245,245,245,0.55)" stroke="#bfc0c0" stroke-width="0.75"/>
-      <text data-name="Ledger" x="780" y="428" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Ledger</text>
-      <circle cx="920" cy="400" r="6" fill="#2d3142"/>
-      <circle data-name="Checkout" cx="920" cy="400" r="6" fill="rgba(245,245,245,0.55)" stroke="#bfc0c0" stroke-width="0.75"/>
-      <text data-name="Checkout" x="920" y="428" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Checkout</text>
+      <circle cx="80" cy="400" r="6" fill="#0a0d1b"/>
+      <circle data-name="网关" cx="80" cy="400" r="6" fill="rgba(224,228,255,0.60)" stroke="#a2a9ce" stroke-width="0.75"/>
+      <text data-name="网关" x="80" y="428" fill="#e0e4ff" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">网关</text>
+      <text x="80" y="442" fill="#a2a9ce" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">@shop/gateway</text>
+      <circle cx="220" cy="400" r="6" fill="#0a0d1b"/>
+      <circle data-name="鉴权" cx="220" cy="400" r="6" fill="rgba(224,228,255,0.60)" stroke="#a2a9ce" stroke-width="0.75"/>
+      <text data-name="鉴权" x="220" y="428" fill="#e0e4ff" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">鉴权</text>
+      <text x="220" y="442" fill="#a2a9ce" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">@shop/auth</text>
+      <circle cx="360" cy="400" r="6" fill="#0a0d1b"/>
+      <circle data-name="商品" cx="360" cy="400" r="6" fill="rgba(224,228,255,0.60)" stroke="#a2a9ce" stroke-width="0.75"/>
+      <text data-name="商品" x="360" y="428" fill="#e0e4ff" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">商品</text>
+      <text x="360" y="442" fill="#a2a9ce" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">@shop/catalog</text>
+      <circle cx="500" cy="400" r="6" fill="#0a0d1b"/>
+      <circle data-name="搜索" cx="500" cy="400" r="6" fill="rgba(224,228,255,0.60)" stroke="#a2a9ce" stroke-width="0.75"/>
+      <text data-name="搜索" x="500" y="428" fill="#e0e4ff" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">搜索</text>
+      <text x="500" y="442" fill="#a2a9ce" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">@shop/search</text>
+      <circle cx="640" cy="400" r="6" fill="#0a0d1b"/>
+      <circle data-name="计费" cx="640" cy="400" r="6" fill="rgba(224,228,255,0.60)" stroke="#a2a9ce" stroke-width="0.75"/>
+      <text data-name="计费" x="640" y="428" fill="#e0e4ff" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">计费</text>
+      <text x="640" y="442" fill="#a2a9ce" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">@shop/billing</text>
+      <circle cx="780" cy="400" r="6" fill="#0a0d1b"/>
+      <circle data-name="账务" cx="780" cy="400" r="6" fill="rgba(224,228,255,0.60)" stroke="#a2a9ce" stroke-width="0.75"/>
+      <text data-name="账务" x="780" y="428" fill="#e0e4ff" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">账务</text>
+      <text x="780" y="442" fill="#a2a9ce" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">@shop/ledger</text>
+      <circle cx="920" cy="400" r="6" fill="#0a0d1b"/>
+      <circle data-name="收银台" cx="920" cy="400" r="6" fill="rgba(224,228,255,0.60)" stroke="#a2a9ce" stroke-width="0.75"/>
+      <text data-name="收银台" x="920" y="428" fill="#e0e4ff" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">收银台</text>
+      <text x="920" y="442" fill="#a2a9ce" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">@shop/checkout</text>
 
-      <line x1="40" y1="462" x2="960" y2="462" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
-      <text x="40" y="478" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
-      <text x="960" y="478" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="end">HEIGHT = SEATS SKIPPED</text>
-      <line x1="48" y1="489" x2="64" y2="489" stroke="#f08a59" stroke-width="1.6"/>
-      <text x="72" y="494" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Checkout → Auth · five seats against the rail, the import that will hurt a split</text>
-      <line x1="520" y1="489" x2="536" y2="489" stroke="rgba(245,245,245,0.45)" stroke-width="1.2"/>
-      <text x="544" y="494" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">neighbour · one seat</text>
+      <text x="500" y="464" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">包按依赖层级从左到右排列 · 每条弧：左侧包依赖右侧包 · 弧高 = 跨越的席位数</text>
+
+      <line x1="40" y1="476" x2="960" y2="476" stroke="rgba(224,228,255,0.10)" stroke-width="0.8"/>
+      <text x="40" y="496" fill="#a2a9ce" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.1em">图例</text>
+      <line x1="80" y1="492" x2="104" y2="492" stroke="#7d98ff" stroke-width="1.6"/>
+      <text x="112" y="496" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">收银台 → 鉴权 · 逆着排列方向跨回 5 个席位，拆分时最先疼的依赖</text>
+      <line x1="440" y1="492" x2="464" y2="492" stroke="rgba(224,228,255,0.50)" stroke-width="1.2"/>
+      <text x="472" y="496" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">相邻依赖 · 跨 1 个席位</text>
+      <text x="960" y="496" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">弧高 = 跨越席位数</text>
     </svg>
   </div>
 </body>

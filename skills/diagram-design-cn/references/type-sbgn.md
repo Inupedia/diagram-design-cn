@@ -1,80 +1,80 @@
-# SBGN
+# SBGN（系统生物学图形标记）
 
-**Best for:** a biological process as a bipartite species/process graph — carotenoid cleavage, a signalling cascade, a metabolic map — where each reaction is a process node, each molecule is a species node, and every arc has a role (consumption, production, reversible, modulation). Use when the reader must see *what is consumed, what is produced, and inside which compartment*.
+**最适合**：把生物过程画成物种 / 过程二部图——类胡萝卜素裂解、信号级联、代谢图——每个反应是过程节点，每个分子是物种节点，每条弧有角色（消耗、产生、可逆、调节）。读者必须看清*被消耗什么、产生什么、落在哪个区室*。
 
-**Not this type:**
+**不是这一类：**
 
-- Boxes and arrows of a runtime system → **Architecture** (`type-architecture.md`). Architecture has no species/process bipartition and no role-typed arcs.
-- Decision logic with branches → **Flowchart** (`type-flowchart.md`).
-- Containment without reactions → **Nested** (`type-nested.md`). Nested shows scope; it does not host process nodes or consumption/production.
-- A quantity splitting across stages → **Sankey** (`type-sankey.md`). Sankey conserves width, not stoichiometry.
+- 运行时系统的方框与箭头 → **架构图**（`type-architecture.md`）。架构没有物种 / 过程二分，也没有按角色分型的弧。
+- 带分支的决策逻辑 → **流程图**（`type-flowchart.md`）。
+- 只有包含、没有反应 → **嵌套图**（`type-nested.md`）。嵌套表达范围，不承载过程节点与消耗 / 产生。
+- 数量跨阶段分流 → **桑基图**（`type-sankey.md`）。桑基守恒宽度，不是化学计量。
 
-Authoring-only: the model arrives as text in the prompt. This type does not import SBML or SBGN-ML.
+仅用于创作：模型以提示词中的文本到达。本类型不导入 SBML 或 SBGN-ML。
 
-## Layout conventions
+## 布局惯例
 
-- **Bipartite.** Every reaction is a **process** glyph (a 32×32 square). Every molecule is a **macromolecule** (a rounded rectangle). Never attach two species directly; never attach two processes directly.
-- **Compartment first.** Draw the enclosing compartment (cytosol, chloroplast, nucleus) as a zone rect before arrows and nodes. One compartment in the canonical budget. Label it on a paper mask on the top edge.
-- **Primary flow left → right:** substrates, then processes, then products. Fan-in to a shared product uses a dedicated vertical trunk; do not stack two productions on one y.
-- **Orthogonal connectors** with `r=8` elbows (SKILL.md §6). Consumption and production take the filled arrow marker. A reversible pair is two-headed. Modulation takes the open-circle marker.
-- **1 coral focal:** the species or process the figure exists to show, at most two accent elements in all. In the worked fixture that is beta-carotene and its cleavage process v1; every arc stays in ink.
-- **House style, SBGN shapes.** Monochrome ink/muted, one accent. Keep SBGN's shape semantics (square process, rounded macromolecule, empty-set source/sink, circle-headed modulation) rather than colour-coding roles.
+- **二部图。** 每个反应是**过程**字形（32×32 方块）。每个分子是**大分子**（圆角矩形）。绝不让两个物种直连，也不让两个过程直连。
+- **先画区室。** 把 enclosing 区室（胞质、叶绿体、细胞核）画成 zone 矩形，再画箭头与节点。规范预算内至多一个区室。标签压在顶边的 paper 遮罩上。
+- **主流程左 → 右：** 底物，再过程，再产物。扇入共享产物用专用竖向干线；不要把两条产生叠在同一 y 上。
+- **正交连线**，`r=8` 肘线（SKILL.md §6）。消耗与产生用实心箭头 marker。可逆对为双箭头。调节用空心圆 marker。
+- **至多 1 个 accent 焦点：** 图要展示的物种或过程，全部 accent 元素至多两个。工示例里通常是 β-胡萝卜素及其裂解过程 v1；每条弧保持 ink。
+- **本项目风格，SBGN 形状。** 单色 ink / muted，一个 accent。保留 SBGN 的形状语义（方形过程、圆角大分子、空集源 / 汇、圆头调节），而不是用颜色编码角色。
 
-### Glyphs (PD subset)
+### 字形（PD 子集）
 
-| Kind | Shape | `data-kind` |
+| 种类 | 形状 | `data-kind` |
 |---|---|---|
-| Macromolecule | Rounded rect, `rx=16`, 144×64 (or 160×64) | `macromolecule` |
-| Process | Square 32×32, `rx=2` | `process` |
-| Compartment | Zone rect, `rx=8`, paper-mask label | `compartment` |
-| Source / sink | Empty-set: circle r=12 plus a diagonal | `source-sink` |
-| Consumption | Filled arrow, species → process | `consumption` |
-| Production | Filled arrow, process → species | `production` |
-| Reversible | Two-headed, species ↔ process | `reversible` |
-| Modulation | Open-circle head, species → process | `modulation` |
+| 大分子 | 圆角矩形，`rx=16`，144×64（或 160×64） | `macromolecule` |
+| 过程 | 方形 32×32，`rx=2` | `process` |
+| 区室 | zone 矩形，`rx=8`，纸色遮罩标签 | `compartment` |
+| 源 / 汇 | 空集：圆 r=12 + 斜线 | `source-sink` |
+| 消耗 | 实心箭头，物种 → 过程 | `consumption` |
+| 产生 | 实心箭头，过程 → 物种 | `production` |
+| 可逆 | 双箭头，物种 ↔ 过程 | `reversible` |
+| 调节 | 空心圆头，物种 → 过程 | `modulation` |
 
 ```svg
-<!-- Macromolecule -->
+<!-- 大分子 -->
 <g data-kind="macromolecule" data-entity-id="bcar" data-compartment="cyt">
-  <rect data-role="bounds" x="80" y="80" width="144" height="64" rx="16" fill="#f5f5f5"/>
+  <rect data-role="bounds" x="80" y="80" width="144" height="64" rx="16" fill="{paper}"/>
   <rect x="80" y="80" width="144" height="64" rx="16"
-        fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
-  <text x="152" y="108" …>B-carotene</text>
+        fill="{accent @ 0.08}" stroke="{accent}" stroke-width="1"/>
+  <text x="152" y="108" …>β-胡萝卜素</text>
 </g>
 
-<!-- Process -->
+<!-- 过程 -->
 <g data-kind="process" data-process-id="v1" data-compartment="cyt">
   <rect data-role="bounds" x="280" y="96" width="32" height="32" rx="2"
-        fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        fill="{paper}" stroke="{ink}" stroke-width="1"/>
 </g>
 
-<!-- Consumption / production -->
+<!-- 消耗 / 产生 -->
 <path data-kind="consumption" data-from="bcar" data-to="v1"
-      d="M 224,112 H 280" fill="none" stroke="#4f5d75" stroke-width="1.2"
+      d="M 224,112 H 280" fill="none" stroke="{muted}" stroke-width="1.2"
       marker-end="url(#arrow)"/>
 <path data-kind="production" data-from="v1" data-to="b10"
-      d="M 312,112 H 480" fill="none" stroke="#4f5d75" stroke-width="1.2"
+      d="M 312,112 H 480" fill="none" stroke="{muted}" stroke-width="1.2"
       marker-end="url(#arrow)"/>
 ```
 
-The file has exactly one `<svg data-diagram="sbgn">`. Process squares are 32×32 so they stay below the geometry-checker's 60×40 node floor; macromolecules are the nodes the connector rules attach to. Source/sink circles are decoration-sized and also below that floor.
+文件恰好一个 `<svg data-diagram="sbgn">`。过程方块 32×32，低于几何检查器 60×40 节点下限；大分子才是连线规则附着的节点。源 / 汇圆属于装饰尺寸，也低于该下限。
 
-**Machine-readable contract.** Species, processes, and the compartment carry stable IDs. Every arc declares `data-kind`, `data-from`, and `data-to`. `scripts/verify-sbgn.py` fails duplicate IDs, unresolved endpoints, an arc whose drawn path does not start on its `data-from` glyph's edge and end on its `data-to` glyph's edge, an arc with more than one `M` subpath, an arc that touches any other glyph or meets its own glyphs anywhere but its two ends, an arc hidden by `display`, `visibility`, `opacity`, `stroke-opacity`, `stroke` or `stroke-width`, a glyph part drawn outside its bounds rect, an arc whose `data-kind` is missing or unknown, an arc that skips the bipartite rule, a macromolecule drawn outside its compartment, a glyph or arc moved by a `transform` or positional CSS, and a figure over the Bruno ceiling. Place glyphs with `x`, `y`, `width`, and `height` only, and draw arcs in map coordinates with path data only. Every other `<path>`, `<line>`, `<polyline>`, `<polygon>`, or `<use>` in the map must be a declared arc; legend samples go inside `<g data-role="legend">`, use only `<line>`, `<rect>`, `<circle>`, and `<text>`, and stay clear of every glyph. Arcs never cross, touch, stack, or end on one another, measured on the drawn stroke including curves and corners; two arcs may share only a port on a glyph's edge. Route around first, and where the layout forces a single crossing, bridge it with the hop from [type-architecture.md](type-architecture.md#crossing-arrows--bridge--hop). The shipped map has one, where v3's product route hops v4's.
+**机器可读契约。** 物种、过程、区室带稳定 ID。每条弧声明 `data-kind`、`data-from`、`data-to`。`scripts/verify-sbgn.py` 会对重复 ID、未解析端点、绘制路径未从 `data-from` 字形边出发并止于 `data-to` 字形边、弧含多于一个 `M` 子路径、弧触碰其他字形或除两端外触及自有字形、弧被 `display` / `visibility` / `opacity` / stroke 属性隐藏、字形部件画出 bounds 外、未知 `data-kind`、违反二部规则、大分子画出区室外、transform 或定位 CSS 移动字形或弧、超过 Bruno 上限等情况失败。仅用 `x`/`y`/`width`/`height` 放置字形，仅用 path 数据在图坐标画弧。图中其余 `<path>`、`<line>`、`<polyline>`、`<polygon>`、`<use>` 必须是声明的弧；图例样本放在 `<g data-role="legend">` 内，只用 `<line>`、`<rect>`、`<circle>`、`<text>`，且远离每个字形。弧不得交叉、相触、叠画或止于彼此（按描边含曲线与拐角测量）；两条弧只能共享字形边上的端口。先绕开；布局被迫单点交叉时，用 [type-architecture.md](type-architecture.md#crossing-arrows--bridge--hop) 的跳线。交付图有一处，即 v3 产物路线对 v4 跳线。
 
-## Budget
+## 预算
 
-≤7 macromolecules, ≤6 processes, ≤1 compartment, ≤2 source/sink glyphs, ≤16 arcs, 2 accent elements. This ceiling replaces SKILL.md §7's 9 nodes and 12 arrows rows for SBGN only (see [layout-budget.md](layout-budget.md#complexity-budget-per-diagram)); the other universal rows still apply. That ceiling is the Bruno_JExpBot2016 fixture: seven carotenoid species, six cleavage reactions, one cytosol. More species → split the map (overview of the pools, then one cleavage family).
+≤7 个大分子，≤6 个过程，≤1 个区室，≤2 个源 / 汇字形，≤16 条弧，2 个 accent 元素。该上限替代 SKILL.md §7 的 9 节点 / 12 箭头行（仅 SBGN，见 [layout-budget.md](layout-budget.md#complexity-budget-per-diagram)）；其余通用行仍适用。上限对应 Bruno_JExpBot2016 工示例：七种类胡萝卜素、六次裂解、一个胞质。更多物种 → 拆图（池总览 + 一个裂解家族）。
 
-## Anti-patterns
+## 反模式
 
-- A species–species arrow with no process node — that is a flowchart, and it hides the reaction.
-- A database or architecture box used as a macromolecule.
-- Colour as the only distinction between consumption and modulation — the markers must differ, because greyscale still has to tell them apart.
-- Importing SBML or SBGN-ML in this skill — author from the prompt; an extractor is a later, separate surface.
-- Flattening the compartment into a caption (`all of this is cytosol`) — the compartment is a glyph.
+- 没有过程节点的物种–物种箭头——那是流程图，且掩盖了反应。
+- 用数据库或架构盒当大分子。
+- 只靠颜色区分消耗与调节——标记必须不同，灰度也要能分。
+- 在本技能里导入 SBML 或 SBGN-ML——从提示词创作；提取器是未来独立面。
+- 把区室压成说明文字（「全是胞质」）——区室是字形。
 
-## Examples
+## 示例
 
-- `assets/example-sbgn.html` — Bruno carotenoid cleavage, minimal light
-- `assets/example-sbgn-dark.html` — identical IDs, topology, and coordinates, dark
-- `assets/example-sbgn-full.html` — full editorial treatment of the same map
+- [`assets/example-sbgn.html`](../assets/example-sbgn.html) — Bruno 类胡萝卜素裂解，标准浅色
+- [`assets/example-sbgn-dark.html`](../assets/example-sbgn-dark.html) — 相同 ID、拓扑与坐标，深色
+- [`assets/example-sbgn-full.html`](../assets/example-sbgn-full.html) — 同一地图的讲解版

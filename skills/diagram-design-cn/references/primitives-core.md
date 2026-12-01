@@ -1,20 +1,20 @@
-# Core SVG primitives
+# 核心 SVG 基元
 
-Routed from SKILL.md §6. SKILL.md keeps the six connector rules as one line each, the arrow roles, and a one-line node box summary. This file holds the markup and the long form of every rule. The copied template already carries the background rect, the commented dotted-paper pattern, and all three arrow markers, so load this file when you need exact markup or a rule's edge cases.
+由 SKILL.md §6 路由到这里。SKILL.md 只保留六条连线规则（各一行）、箭头角色和一行节点盒摘要；本文给出标记代码与每条规则的完整版。复制来的模板已经带了背景 rect、注释掉的点阵纸纹理和全部三个箭头 marker，所以只在需要精确标记或某条规则的边界情况时加载本文。
 
-Type-specialized primitives (lifeline, activation bar, region) live in the relevant type reference linked in SKILL.md §3.
+类型专用基元（生命线、激活条、区域）放在 SKILL.md §3 链接的对应类型文档里。
 
-Snippets here and in every type reference name colors and fonts by role, never by value: `{ink}`, `{muted}`, `{paper}`, `{accent}`, `{link}`, `{soft}` for colors, `{ink @ 0.10}` for a role at an opacity, and `{title}`, `{node-name}`, `{sublabel}`, `{eyebrow}`, `{arrow-label}`, `{callout}` for font families. Resolve each against the active skin in [`style-guide.md`](style-guide.md) before emitting: `{ink @ 0.10}` becomes the `ink` color as `rgba(r,g,b,0.10)`, and `{sublabel}` becomes that role's full family stack. Uppercase names (`X`, `FILL`, `STROKE`) are geometry and per-node values you compute.
+本文与所有类型文档的代码片段都按角色称呼颜色和字体，不写具体值：颜色写 `{ink}`、`{muted}`、`{paper}`、`{accent}`、`{link}`、`{soft}`，带透明度写 `{ink @ 0.10}`；字体写 `{title}`、`{node-name}`、`{sublabel}`、`{eyebrow}`、`{arrow-label}`、`{callout}`。输出前按 [`style-guide.md`](style-guide.md) 中当前皮肤逐个解析：`{ink @ 0.10}` 变成 `ink` 颜色的 `rgba(r,g,b,0.10)`，`{sublabel}` 变成该角色的完整字面字体栈。含汉字的文字取 style-guide 排版角色表里的 `*-text` 行（sans 栈），纯拉丁技术串取 `*-tech` 行（mono 栈）。大写名（`X`、`FILL`、`STROKE`）是你要计算的几何量和逐节点值。
 
-## Background
+## 背景
 
-**Default: clean paper, no dot pattern.** Single `<rect>` filled with `paper`. Don't wrap the diagram in a secondary container background — the diagram sits directly on the page.
+**默认：干净纸面，无点阵。** 一个填 `paper` 的 `<rect>`。不要给图再套一层二级容器底色——图直接放在页面上。
 
 ```svg
 <rect width="100%" height="100%" fill="{paper}"/>
 ```
 
-**Optional: dotted paper variant.** When a long-form editorial diagram benefits from textured ground (essays, hero diagrams on a dedicated page), opt in by adding the `dots` pattern and a second rect:
+**可选：点阵纸变体。** 长篇编辑类图表适合有质感的底（随笔、独立页面上的头图）时，加 `dots` 图案和第二个 rect 来启用：
 
 ```svg
 <defs>
@@ -26,9 +26,9 @@ Snippets here and in every type reference name colors and fonts by role, never b
 <rect width="100%" height="100%" fill="url(#dots)" opacity="0.6"/>
 ```
 
-Don't use the dot pattern when the diagram sits inside a product page, slide, or card — the texture compounds with surrounding chrome and reads as noise.
+图放在产品页、幻灯片或卡片里时不要用点阵——纹理会和周围的界面叠加，读起来像噪点。
 
-## Arrow markers (define all three, always)
+## 箭头 marker（三个都定义，永远如此）
 
 ```svg
 <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -42,105 +42,119 @@ Don't use the dot pattern when the diagram sits inside a product page, slide, or
 </marker>
 ```
 
-| Arrow | Stroke | When |
+| 箭头 | 描边 | 何时用 |
 |---|---|---|
-| Default | `muted` | Internal, generic |
-| Accent | `accent` | Primary / highlighted / headline |
-| Link-blue | `link` | HTTP/API calls, external systems |
-| Dashed | `stroke-dasharray="5,4"` + any color | Optional, passive, return, async |
+| 默认 | `muted` | 内部、一般连线 |
+| 焦点 | `accent` | 主路径 / 高亮 / 标题级 |
+| 链接色 | `link` | HTTP/API 调用、外部系统 |
+| 虚线 | `stroke-dasharray="5,4"` + 任意色 | 可选、被动、返回、异步 |
 
-**Draw arrows before boxes** so z-order puts lines behind nodes.
+**先画箭头再画盒子**，让层序把线压在节点后面。
 
-The geometry source gate excludes shapes inside definition-only containers (`defs`, `symbol`, `marker`, `pattern`, `clipPath`, `mask`) because those shapes do not paint at their local coordinates. It does not resolve `<use>` instances; check referenced drawings with rendered lint and visual review. Inert HTML comments and `>` inside quoted tag attributes do not alter definition custody. The gate reads single- and double-quoted SVG attributes.
+几何源检查会排除只用于定义的容器（`defs`、`symbol`、`marker`、`pattern`、`clipPath`、`mask`）里的形状，因为它们不在本地坐标上绘制。它不解析 `<use>` 实例；被引用的图形用渲染检查和目视复查。惰性的 HTML 注释、引号内属性值里的 `>` 不改变定义归属。检查同时读取单引号与双引号 SVG 属性。
 
-## Mandatory connector rules
+## 强制连线规则
 
-These six rules are **non-negotiable**. Run the pre-output checklist (SKILL.md §9) to verify before producing any diagram.
+这六条规则**没有商量余地**。产出任何图之前跑一遍交付前清单（SKILL.md §9）核对。
 
-1. **Rounded right-angle (orthogonal) connectors are mandatory.** Never use diagonal `<line>` or straight slanted paths between nodes that don't share an x or y axis. Every bend must be a quarter-arc with `r=8` (or `r=6` minimum for tight layouts). See `references/type-architecture.md` for the elbow-path formula. Reserve plain straight `<line>` only for connections whose endpoints share the same x or y coordinate. Diagonal connectors are an automatic fail. A connector also leaves and enters each box perpendicular to the edge it touches, at a port on the straight part of that edge at least 8px from a corner. A horizontal segment that starts on a top or bottom edge, or a vertical one that starts on a side edge, runs along the border behind the node fill and reads as an arrow coming out of the corner. From the installed skill directory, `python3 scripts/verify_geometry.py <file>` reports diagonal connectors, border-riding segments, and corner ports.
+1. **必须用圆角直角（正交）连线。** 不共享 x 或 y 轴的节点之间，绝不用斜的 `<line>` 或斜直路径。每个拐弯都是 `r=8` 的四分之一圆弧（布局紧时最小 `r=6`）。肘线路径公式见 `references/type-architecture.md`。普通直 `<line>` 只留给端点共享同一 x 或 y 坐标的连接。斜线连线直接判不合格。连线还要垂直于它接触的边离开、进入每个盒子，端口落在该边的直段上、离圆角至少 8px（中文版几何规范要求 ≥ 12px）。从上 / 下边出发的水平段，或从侧边出发的竖直段，会沿着节点填充后面的边框走，看起来像从角上冒出的箭头。在技能目录里，`python3 scripts/check.py <文件>` 会经上游 `verify_geometry.py` 报告斜线连线、沿边走线和贴角端口。
 
-2. **Label-to-connector margin: 6–10px gap, always.** A label must never sit *on* its arrow — the connector must remain visible. Place the label centered above (or beside, for vertical segments) the line with a **minimum 6px gap** between the bottom of the label's mask rect and the connector stroke. The opaque mask rect prevents the arrow from bleeding through, but the *visible* gap between mask edge and line preserves the reader's ability to trace the connection. If the label is large enough that 6px feels cramped, push it to 8–10px. Never let the mask rect touch or overlap the stroke.
+2. **标签与连线之间留 6–10px 间隙，始终如此。** 标签绝不能*压在*自己的箭头上——连线必须保持可见。标签居中放在线的上方（竖直段放在侧面），标签遮罩 rect 底边与连线描边之间**至少 6px**。不透明遮罩防止箭头透出来，而遮罩边与线之间*可见*的间隙，保证读者还能顺着连线看。标签大到 6px 显得局促时，推到 8–10px。遮罩 rect 绝不能碰到或盖住描边。
 
-3. **No overlapping connectors.** Two connectors must never share the same stroke path, run parallel on top of each other, or be drawn on top of each other for any segment. When two orthogonal arrows must cross at a single point, apply the **bridge / hop** primitive (see `references/type-architecture.md` § Crossing arrows). When two arrows naturally want to overlap, offset their routing by ≥12px so each line is independently traceable. If you find yourself stacking connectors, redesign the layout — it means two nodes are too close, or the diagram is over budget (split into overview + detail).
+3. **连线不得重叠。** 两条连线绝不共用同一条描边路径、不在任何一段上平行叠压或互相覆盖。两条正交箭头必须在一点相交时，用**跨线桥 / 跳线**基元（见 `references/type-architecture.md` 的 Crossing arrows 一节）。两条箭头天然想重叠时，把走线错开 ≥ 12px，让每条线都能单独追踪。发现自己在叠连线，就重新设计布局——这说明两个节点太近，或者图超了预算（拆成总览 + 细节）。
 
-4. **Shared edge → fan the attach points.** When two or more connectors enter or exit the *same edge* of a box, each must have its own distinct attach point along that edge — **no two connectors may share a single point on a box**. Spread the attach points evenly along the edge with **≥12px** between adjacent points (8px minimum for very small boxes). Routing rules:
-   - For N connectors on an edge of length L, attach point `k` (1..N) sits at offset `L * k / (N + 1)` from the edge's leading corner.
-   - When the connectors fan out to destinations on different sides, route each one orthogonally from its own attach point — no merging strokes near the box.
-   - When two parallel connectors run in the same direction, keep them ≥12px apart along their entire length, not just at the attach point. Each arrow must remain independently traceable end-to-end.
+4. **同一条边 → 端口散开。** 两条及以上连线进出盒子的*同一条边*时，每条都要有自己独立的端口——**两条连线不得共用盒子上的同一个点**。端口沿边均匀分布，相邻端口间距 **≥ 12px**（很小的盒子最少 8px）。走线规则：
+   - 长度 L 的边上有 N 条连线，第 `k`（1..N）个端口位于距该边起始角 `L * k / (N + 1)` 处。
+   - 连线扇出到不同方向的目标时，每条都从自己的端口正交走线——不要在盒子附近合并描边。
+   - 两条平行连线同向走时，全程保持 ≥ 12px 间距，不只是在端口处。每条箭头都必须能从头到尾单独追踪。
 
-   No connector may hide another. If you can't tell two arrows apart at a glance, the layout has failed.
+   任何连线都不得遮住另一条。一眼分不清两条箭头，布局就失败了。
 
-5. **A connector must not pass behind a box that isn't its source or destination — except when the box is geometrically unavoidable on a direct orthogonal path.** Reroute around intervening boxes by default. The only legitimate exception is when a cross-cutting node (e.g., a footer service, a horizontal layer bar) physically sits between the connector's source and destination on the only straight path between them. In that exception:
-   - The stroke must be **dashed** (e.g., `stroke-dasharray="4,3"`) to signal "transit, not interaction" — it tells the reader the intervening box is not an endpoint.
-   - The label sits at the **visible end** of the connector (typically near the source) so it doesn't fall behind the intervening box.
-   - No marker (arrowhead) may land on the intervening box's edge — the marker resolves at the true destination only.
+5. **连线不得从非起点、非终点的盒子背后穿过——除非在直接的正交路径上几何上无法避开。** 默认绕开中间的盒子。唯一合理的例外：一个横切节点（如底部服务、水平层条）恰好位于起点与终点之间唯一的直路径上。此时：
+   - 描边必须是**虚线**（如 `stroke-dasharray="4,3"`），表示「穿过，不是交互」——告诉读者中间那个盒子不是端点。
+   - 标签放在连线**可见的一端**（通常靠近起点），不落到中间盒子后面。
+   - 箭头 marker 不得落在中间盒子的边上——marker 只在真正的终点出现。
 
-   When in doubt, reroute. The exception exists for the narrow case where rerouting is geometrically impossible, not as a shortcut to avoid layout work.
+   拿不准就绕线。这个例外只为几何上确实无法绕开的窄场景而设，不是省掉布局功夫的捷径。
 
-6. **A label mask must not overlap a node drawn after it.** Compare their bounds after supported group and element `translate()` offsets, in the shared canvas rather than separate panel-local coordinates. Rule 2 keeps the label off its own connector; this one keeps it off the boxes. Because nodes are painted after labels, a mask that lands partly inside a node is covered by the node fill and the text renders as a fragment sitting on the node border. Place the label on a segment of the connector that runs through open canvas — for a connector leaving a node's right edge, that means clearing the node's `x + width` before the mask starts. A mask fully *inside* a node is a badge chip and is fine; a mask overlapping a zone container is fine too, since zones are painted first. From the installed skill directory, verify with `python3 scripts/verify_geometry.py <file>`.
+6. **标签遮罩不得与在它之后绘制的节点重叠。** 比较两者的边界时，先计入受支持的组与元素 `translate()` 偏移，在同一张画布坐标里比，而不是在各自的面板局部坐标里比。规则 2 让标签离开自己的连线；这一条让它离开盒子。节点画在标签之后，遮罩一旦部分落进节点，就会被节点填充盖住，文字只剩一截压在节点边框上。把标签放在连线穿过空白画布的那一段——对于从节点右边离开的连线，遮罩要在越过节点的 `x + width` 之后才开始。完全*位于*节点内部的遮罩是徽章芯片，没问题；与分区容器重叠的遮罩也没问题，因为分区先画。在技能目录里用 `python3 scripts/check.py <文件>` 检查（几何部分由 `verify_geometry.py` 完成）。
 
-## Node box — full pattern
+## 节点盒——完整写法
 
 ```svg
-<!-- 1. Opaque paper mask — prevents arrows bleeding through transparent fills -->
+<!-- 1. 不透明纸色遮罩——防止箭头从半透明填充里透出来 -->
 <rect x="X" y="Y" width="W" height="H" rx="6" fill="{paper}"/>
-<!-- 2. Styled box -->
+<!-- 2. 样式盒 -->
 <rect x="X" y="Y" width="W" height="H" rx="6" fill="FILL" stroke="STROKE" stroke-width="1"/>
-<!-- 3. Rectangular type tag (rx=2, NOT a pill) -->
+<!-- 3. 矩形类型标签（rx=2，不是胶囊）——拉丁短码用 mono 眉题 -->
 <rect x="X+8" y="Y+6" width="28" height="12" rx="2" fill="transparent" stroke="STROKE@0.40" stroke-width="0.8"/>
-<text x="X+22" y="Y+15" fill="STROKE@0.8" font-size="7" font-family="{eyebrow}"
+<text x="X+22" y="Y+15" fill="STROKE@0.8" font-size="7"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
       text-anchor="middle" letter-spacing="0.08em">API</text>
-<!-- 4. Node name (node-name role, sans: human-readable) -->
-<text x="CX" y="CY+2" fill="{ink}" font-size="12" font-weight="600"
-      font-family="{node-name}" text-anchor="middle">Node Name</text>
-<!-- 5. Technical sublabel (sublabel role, mono) -->
+<!-- 4. 节点名（node-name 角色，sans：给人读的名字） -->
+<text x="CX" y="CY+2" fill="{ink}" font-size="14" font-weight="600"
+      font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+      text-anchor="middle">订单服务</text>
+<!-- 5. 技术子标签（sublabel-tech 角色，mono：纯拉丁技术串） -->
 <text x="CX" y="CY+18" fill="{muted}" font-size="9"
-      font-family="{sublabel}" text-anchor="middle">tech:port</text>
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
+      text-anchor="middle">grpc:8443</text>
 ```
 
-## Arrow labels — always mask, always with margin
+子标签是中文说明而不是技术值时，换 `sublabel-text` 角色：sans 栈、12px、不加字距，盒高相应加大。类型标签里要放汉字（如「核心」）时同理改用 sans 12px / 500，标签框按 `cjk_metrics.py` 量宽。
 
-Every arrow label needs an opaque rect behind it. Without one it bleeds through the line. **And the label must sit with a visible gap above the connector — never on top of it.**
+## 箭头标签——永远带遮罩，永远留间隙
+
+每个箭头标签背后都要有不透明 rect，否则线会透过文字。**而且标签要与连线之间留出可见间隙——绝不压在线上。**
 
 ```svg
-<!-- Mask sits 14px above the arrow (8px text height + 6px gap). Stroke is at ARROW_Y. -->
+<!-- 拉丁标签：遮罩在箭头上方 14px（8px 字高 + 6px 间隙）。描边在 ARROW_Y。 -->
 <rect x="MID_X-18" y="ARROW_Y-20" width="36" height="12" rx="2" fill="{paper}"/>
 <text x="MID_X" y="ARROW_Y-11" fill="{soft}" font-size="8"
-      font-family="{arrow-label}" text-anchor="middle" letter-spacing="0.06em">WRITE</text>
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
+      text-anchor="middle" letter-spacing="0.06em">WRITE</text>
+
+<!-- 中文标签：12px sans 500，遮罩高 16，宽按预算取整到 4；底边距描边 6px。 -->
+<rect x="MID_X-28" y="ARROW_Y-22" width="56" height="16" rx="2" fill="{paper}"/>
+<text x="MID_X" y="ARROW_Y-10" fill="{muted}" font-size="12" font-weight="500"
+      font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+      text-anchor="middle" letter-spacing="0.12em">写入</text>
 ```
 
-Rules:
+规则：
 
-- ≤14 characters, all-caps, centered on segment midpoint.
-- **Mandatory 6–10px gap** between the bottom of the mask rect and the arrow stroke. The connector must remain visible — a label that hides its own arrow is a hard fail.
-- Never `writing-mode` vertical.
-- For vertical segments, place the label to the side (not on the line) with the same 6–10px horizontal gap.
+- 拉丁标签 ≤ 14 个字符、全大写；中文标签 ≤ 6 个字、不大写。都居中于线段中点。
+- 遮罩 rect 底边与箭头描边之间**必须留 6–10px 间隙**。连线必须保持可见——标签遮住自己的箭头直接判不合格。
+- 绝不用 `writing-mode` 竖排。
+- 竖直段把标签放在侧面（不压线），保持同样的 6–10px 水平间隙。
+- 标签色：拉丁标签可用 `soft`（8px 装饰性大写）；承载信息的中文标签用 `muted`，浅色 `soft` 对纸面只有 3:1，见 style-guide 的对比度契约。
 
-**Font substitution.** Don't estimate per-character widths — use the `style-guide.md` budget (0.60em sans / 0.62em mono per char). A production run sized mono labels at ~0.47em/char and clipped twice; the calibrated budget fits both the default skin's mono face (Geist Mono) and the common substituted mono faces (Menlo, Courier New, Monaco, all ≈0.60em). Previews via `rsvg`/`inkscape` can't fetch the injected Google Fonts, so verify with `python3 scripts/verify_geometry.py <file>` from the skill directory — it checks masks against later-painted nodes, not text fit. `scripts/self_check.py` checks text against the visible box it sits in, but not against an arrow-label mask, so on masks holding the budget is yours.
+**字体替换与宽度。** 不要凭感觉估每字宽度——用 `style-guide.md` 的逐字预算，或直接量：`python3 scripts/cjk_metrics.py "写入" --size 12 --weight 500 --tracking 0.12`。一次实际产出把 mono 标签按约 0.47em/字定宽，结果被裁了两次；随包的 Geist Mono 与常见的替代等宽字体（Menlo、Courier New、Monaco）都约 0.60em。中文版不加载远程字体，`rsvg` / `inkscape` 预览与浏览器一样只用本机或内嵌字体，所以用 `python3 scripts/check.py <文件>` 检查：其中 `verify_geometry.py` 核对遮罩与之后绘制的节点（不查文字是否放得下），`self_check.py` 核对文字是否超出所在的可见盒子，但不查箭头标签遮罩——遮罩上的宽度预算由你自己把关。
 
-## Legend — horizontal strip at the bottom
+## 图例——底部横条
 
-**Never put the legend inside the diagram area.** Place as a horizontal strip after all nodes, with a hairline separator:
+**绝不把图例放在图区内。** 放在所有节点之后，作为一条横条，上方一条发丝分隔线：
 
 ```svg
-<line x1="30" y1="LEGEND_Y-8" x2="VIEWBOX_W-30" y2="LEGEND_Y-8"
+<line x1="0" y1="LEGEND_Y-18" x2="1000" y2="LEGEND_Y-18"
       stroke="{ink @ 0.10}" stroke-width="0.8"/>
-<text x="30" y="LEGEND_Y+8" fill="{muted}" font-size="8" font-family="{eyebrow}"
-      letter-spacing="0.14em">LEGEND</text>
-<!-- Items — horizontal row, ~160px apart -->
+<text x="0" y="LEGEND_Y" fill="{muted}" font-size="10"
+      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
+      letter-spacing="0.1em">图例</text>
+<!-- 图例项——横排；标签 → 首个元素 72px -->
 ```
 
-Expand SVG `viewBox` height by ~60px.
+SVG `viewBox` 高度相应增加约 60px。中文版的图例条精确几何（基线、色块、线样偏移，距内容底 56）见 [style-guide.md](style-guide.md) 的「图例条」一节。
 
-## Accessible SVG contract
+## 无障碍 SVG 契约
 
-SKILL.md §12 lists these six points one line each; this is the long form.
+SKILL.md §12 用一行一条列出这六点；这里是完整版。
 
-Every diagram is an accessible figure by default:
+每张图默认都是无障碍图像：
 
-1. Its `<svg>` carries `role="img"` and `aria-labelledby` naming the diagram's `<title>` and `<desc>`.
-2. `<title>` is the first child of `<svg>`, before `<defs>`. Assistive technology may ignore a title placed later.
-3. The IDs are prefixed per diagram and variant: `<slug>-title` / `<slug>-desc`, where the slug matches the file (`loop`, `loop-dark`, `loop-full`). Bare `title` / `desc` IDs are banned — two inline diagrams would otherwise share one ID, and the second could be announced with the first's name. Each naming ID must also be unique across the whole document, including non-SVG elements; the packaged `scripts/self_check.py` rejects these collisions.
-4. `<title>` is the short name of the subject — roughly the page `<h1>`, and about 60 characters or fewer.
-5. `<desc>` is one sentence stating what the diagram shows in terms a reader needs without the image. Describe the content, not the geometry: “Org chart showing a command center routing work to specialist agents and escalation owners,” not “A box at the top with five boxes below it.” A shape-by-shape narration is worse than no useful description.
-6. Decorative-only SVG, such as the specimen glyphs in `assets/icons.html`, carries `aria-hidden="true"` instead.
+1. `<svg>` 带 `role="img"`，`aria-labelledby` 指向该图的 `<title>` 与 `<desc>`。
+2. `<title>` 是 `<svg>` 的第一个子元素，在 `<defs>` 之前。放在后面的标题可能被辅助技术忽略。
+3. ID 按图和变体加前缀：`<slug>-title` / `<slug>-desc`，slug 与文件名一致（`loop`、`loop-dark`、`loop-full`）。禁止裸 `title` / `desc` ID——否则页面上两张内联图会共用一个 ID，第二张可能被读成第一张的名字。每个命名 ID 在整个文档里也必须唯一，包括非 SVG 元素；`scripts/check.py`（经 `self_check.py` 与 `zh_check.py`）会拒绝这类冲突。
+4. `<title>` 是主题的短名——大致等于页面 `<h1>`，约 30 个汉字（60 个拉丁字符）以内。
+5. `<desc>` 用一句话说明图表达了什么，让看不到图的读者也能明白。描述内容，不描述几何：「组织图：指挥中心把工作分派给各专家 Agent 与升级负责人」，而不是「顶部一个盒子，下面五个盒子」。逐个形状的旁白比没有有用描述更糟。
+6. 纯装饰 SVG（如 `assets/icons.html` 里的样例图标）改用 `aria-hidden="true"`。

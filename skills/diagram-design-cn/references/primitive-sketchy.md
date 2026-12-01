@@ -1,8 +1,8 @@
-# Sketchy Filter (hand-drawn variant)
+# 手绘滤镜（sketchy 变体）
 
-Optional displacement filter that wobbles every stroke and edge slightly — turns any minimal variant into a hand-drawn "editorial" register without changing layout. Use when the diagram accompanies an essay rather than technical docs.
+可选位移滤镜，让所有描边和边缘轻微抖动——把任何极简变体变成手绘"随笔"质感，布局不变。用于图表伴随文章叙事出现的场合，而非技术文档。
 
-## Grammar
+## 语法
 
 ```svg
 <defs>
@@ -12,32 +12,36 @@ Optional displacement filter that wobbles every stroke and edge slightly — tur
   </filter>
 </defs>
 
-<!-- Apply to a group wrapping shapes — NOT text -->
+<!-- 滤镜挂在包裹形状的组上——不挂文字 -->
 <g filter="url(#sketchy)">
-  <!-- rects, paths, circles, lines go here -->
+  <!-- rect / path / circle / line 放这里 -->
 </g>
 
-<!-- Text sits OUTSIDE the filtered group — legibility stays crisp -->
-<text ...>Labels go here</text>
+<!-- 文字放在滤镜组之外的兄弟组——保持清晰 -->
+<text ...>标签放这里</text>
 ```
 
-## Tuning
+## 调参
 
-| Parameter | Range | Effect |
+| 参数 | 范围 | 效果 |
 |---|---|---|
-| `baseFrequency` | 0.01–0.04 | Lower = lazy wavy lines; higher = jittery. 0.02 default. |
-| `numOctaves` | 1–3 | More = more noise detail. 2 is plenty. |
-| `scale` | 1–6 | 1 barely-there, 1.5 default, 2 visible, 4+ cartoon. |
-| `seed` | integer | Swap for a different random pattern. |
+| `baseFrequency` | 0.01–0.04 | 低 = 懒散波浪线；高 = 紧张抖动。默认 0.02。 |
+| `numOctaves` | 1–3 | 大 = 噪声细节多。2 足够。 |
+| `scale` | 1–6 | 1 若隐若现，默认 1.5，2 明显，4+ 卡通。 |
+| `seed` | 整数 | 换一个就是另一套随机纹理。 |
 
-## Critical rule
-Filter shapes, NOT text. Displacement-mapped text becomes illegible. Structure your SVG so text is in a sibling group outside the filtered group.
+## 关键规则
 
-## When to use
-- Essay / blog post / newsletter where the diagram is the hero of a narrative page.
-- "Working sketch" register — showing something is mid-thought, not final architecture.
+**只滤形状，不滤文字。** 位移映射后的文字不可读——中文笔画密度比拉丁文高，糊得更快。SVG 结构必须让文字位于滤镜组之外的兄弟组。
 
-## When not to use
-- Technical documentation (precision matters).
-- Diagrams with dense labels or tight alignments (filter reads as noise).
-- Dark variants — wobble reads as artifact on dark backgrounds. Test first.
+## 何时用
+
+- 随笔 / 博客 / newsletter，图是叙事页面的主角。
+- "草稿感"语域——表达某事还在推敲中，不是最终定稿架构。
+
+## 何时不用的场合
+
+- 技术文档（精确性优先）。
+- 标签密集或对齐紧凑的图（滤镜读起来像噪声）。
+- 深色变体——抖动在深色底上像渲染瑕疵，要先测试。
+- 小字号中文文本周边——12px 以下汉字笔画被位移后最先糊。

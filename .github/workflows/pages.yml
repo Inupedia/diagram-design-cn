@@ -1,0 +1,67 @@
+name: 画廊 Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: 安装依赖
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+
+      - name: 构建带内嵌字体的站点
+        run: |
+          python tools/build_skill.py --check
+          python tools/build_gallery.py --check
+          rm -rf site && mkdir -p site
+          cp -R skills/diagram-design-cn/assets/. site/
+          python skills/diagram-design-cn/scripts/embed_fonts.py site/index.html
+          # 预览卡链到同目录示例；示例也内嵌，断网可打开
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess, sys
+          root = Path("site")
+          files = sorted(root.glob("example-*.html")) + [root / "icons.html"]
+          for batch in range(0, len(files), 40):
+              chunk = files[batch:batch+40]
+              subprocess.run([sys.executable, "skills/diagram-design-cn/scripts/embed_fonts.py", *map(str, chunk)], check=True)
+          print(f"已内嵌 {len(files)} 个页面")
+          PY
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

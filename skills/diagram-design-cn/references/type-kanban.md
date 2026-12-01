@@ -1,49 +1,49 @@
-# Kanban Board
+# 看板（Kanban Board）
 
-**Best for:** a snapshot of work-in-progress by state — what is queued, what is moving, what is stuck, and where the WIP limit is being breached. This is a *state census*, not a flow: a kanban board has **no connectors at all**. That is exactly what separates it from swimlane (lanes plus a flow crossing them, with handoffs as the load-bearing edges) and from process (ordered steps with directional handoffs). If the diagram needs an arrow anywhere, it isn't a kanban board anymore — reach for swimlane or process instead.
+**最适合**：按状态盘点在制工作——什么在排队、什么在推进、什么卡住了、哪里超了 WIP 限。这是**状态普查，不是流程**：看板**一条连线都没有**。这正是它与泳道（泳道 + 跨道流程，交接是承重边）和流程（有序步骤 + 定向交接）的分界——图里需要任何箭头，它就不再是看板，改用泳道或流程。
 
-## Layout conventions
+## 布局约定
 
-- **Up to 5 vertical columns of equal width (240px), 32px gutters.** Column background is `ink @ 0.02`; no column border.
-- **Header band per column:** column name in the `node-name` role, 12px, weight 600, anchored left. A right-anchored **WIP chip** — a rectangular tag (`rx=2`, **never** a pill) holding `n/limit` in the `eyebrow` role at 8px — or bare `n` on a queue or terminal column, which carries no limit. Every in-process column states one. A hairline `rule` separator sits directly under the header band, full column width.
-- **Cards:** the §6 node-box pattern ([primitives-core.md](primitives-core.md#node-box--full-pattern)) at `rx=6`, column width minus 16px padding on each side, 56px tall, 12px vertical gap between cards. Content: title in the `node-name` role, 12px, weight 600, and a `sublabel`-role 9px `muted` sublabel line for `TICKET-ID · owner` (e.g. `AVA-214 · nadia`).
-- **Drawing order:** background → column fills → header text + WIP chips → header rules → cards (each: box, then left accent bar if blocked, then title, then sublabel) → legend.
+- **≤5 条等宽竖列**，24px 列沟；列底 `ink @ 0.02` 填充，无列边框。列区 x=0 起排（容器对齐规矩）；示例 4 列 × 232px 恰满 1000 画布。
+- **列头带**：列名 sans 14px 600 左对齐；右侧 **WIP 芯片**——矩形小标（`rx=2`，**不许药丸形**；描边 `ink @ 0.40` 0.8px，与 dp 系列芯片同规格）内 mono 9px 写 `n/limit`。在制列必须有限；入口队列与终列无约束，芯片只写裸计数 `n`（攒再多已完成也不构成瓶颈，不装限）。列头带正下方一条全宽发丝线分隔（`ink @ 0.10`，与分区 / 图例线同档——@0.12 是芯片档，别混）。
+- **卡片**：SKILL.md §6 节点盒模式（标记见 [primitives-core.md](primitives-core.md#node-box--full-pattern)）`rx=6`，列宽 −16px 两侧内边距，高 56px，卡间 12px。内容两行：标题中文 sans 12px 500；子标一行 sans 12px `muted`——`票据号 · 经办人` 混排走中文行（如 `DP-214 · 婉琳`）；纯拉丁票据串才许 mono 9px。
+- **绘制顺序**：背景 → 列填充 → 列头文字 + WIP 芯片 → 列头发丝线 → 卡片（每张：盒体 → 受阻左缘条（若有）→ 标题 → 子标）→ 图例。
 
-## Card states — the type's semantic vocabulary
+## 卡片四态——本类型的语义词汇
 
-Every card renders in exactly one of four states. Document and use all four when the board has enough cards to show them:
+每张卡恰好处于四态之一；卡数够时就该把四态全用上：
 
-| State | Fill | Stroke | Extra |
+| 状态 | 填充 | 描边 | 附加 |
 |---|---|---|---|
-| `default` | white | `ink` | — |
-| `blocked` | `accent @ 0.05` | `accent` (full opacity) dashed `4,4` | 4px `accent` bar on the card's left edge |
-| `waiting / external` | `ink @ 0.02` | `ink @ 0.20` dashed `4,3` | — |
-| `done` | `ink @ 0.05` | `muted` | — |
+| `default` 常规 | `paper` | `ink` 细描边 | — |
+| `blocked` 受阻 | `accent-tint` 淡染 | `accent` 实色虚线 `4,4` | 左缘 4px `accent` 竖条 |
+| `waiting` 等待外部 | `ink @ 0.02` | `ink @ 0.20` 虚线 `4,3` | — |
+| `done` 完成 | `ink @ 0.05` | `muted` | — |
 
-These map directly onto the node-treatment table in [style-guide.md](style-guide.md#node-type--treatment) (`security` → blocked, `optional` → waiting/external, `store` → done) — the board reuses the system's existing semantic fills rather than inventing new ones.
+四态直接复用 [style-guide.md「节点类型 → 视觉处理」](style-guide.md) 节点表（SKILL.md §5）的安全 / 可选 / 存储处理（`security` → 受阻、`optional` → 等待、`store` → 完成）——看板不发明新填充，只复用系统既有语义。
 
-## Over-limit column
+## 超限列
 
-When a column's card count `n` exceeds its stated `limit`, the WIP chip's stroke and text go `accent`. That plus one blocked card is the full 2-accent budget for the diagram — don't spend the budget anywhere else.
+某列卡数 `n` 超过芯片所标 `limit` 时，该 WIP 芯片描边与文字转 `accent`。这一枚超限芯片 + 一张受阻卡 = 本类型全部 2 个 accent 预算——别处不许再花。无超限也无受阻的板子就不带焦点色，不硬造。
 
-## Complexity budget
+## 复杂度预算
 
-- Max 5 columns, max 4 cards per column, max 12 cards total.
-- Max 2 accent elements (the over-limit chip counts as one; a blocked card counts as one).
-- Over budget on a single column → aggregate the backlog into one count card (`+14 more`) rather than listing every item.
+- ≤5 列；每列 ≤4 卡；全板 ≤12 卡。
+- accent ≤2（超限芯片计 1、受阻卡计 1）。
+- 单列超预算 → 积压聚合成一张计数卡（子标写 `+14 更多`），不逐条列完。
 
-## Anti-patterns
+## 反模式
 
-- **Drawing arrows between cards.** A board shows state, not flow — if the flow itself needs to be visible, use swimlane or process instead.
-- **More than 4 cards in a column.** Aggregate into a count card; don't let a column scroll off the canvas.
-- **One card per person.** That's an org chart wearing a kanban skin.
-- **In-process columns without WIP limits.** The limit is half the point of the type — a column work flows *through* with no stated limit can't show that it's over budget. The entry queue and the terminal column are the exception: nothing is constrained by holding more done work, so they show a bare count.
-- **Accenting every blocked card.** One or two blocked cards read as signal; a column full of accent reads as noise and erases the focal rule.
-- **A "Done" column that grows without bound.** Cap it and note the archive point in the sublabel or a footnote — an unbounded Done column just becomes a second Backlog.
-- **Pill-shaped WIP tags.** The chip is a rectangle at `rx=2`, matching the type-tag primitive in the §6 node box ([primitives-core.md](primitives-core.md#node-box--full-pattern)) — pills read as status badges from an unrelated design language.
+- **卡与卡之间画箭头**——板显状态不显流；流要看就改用泳道或流程。
+- 单列超过 4 张卡不聚合——列会滚出画布。
+- **一人一卡**——那是穿看板皮的组织架构图。
+- **在制列不标 WIP 限**——限是这个类型一半的意义；工作流过的列没有限就看不出超编。入口队列和终列例外（裸计数）。
+- **每张受阻卡都上焦点色**——一两张受阻是信号，一列 accent 是噪声。
+- **「已完成」列无界增长**——封顶并在子标注明归档点，否则它变成第二个待办。
+- 药丸形 WIP 标签——芯片是 `rx=2` 矩形，与节点盒类型角标同源；药丸是另一套设计语言的徽章。
 
-## Examples
+## 示例
 
-- `assets/example-kanban.html` — minimal light. Platform-team board: Backlog (3), In progress (4/3, over limit), Review (2/3), Done (2), one blocked card.
-- `assets/example-kanban-dark.html` — minimal dark, same data.
-- `assets/example-kanban-full.html` — full editorial: container framing + 3 summary cards of varied widths + footer.
+- [`assets/example-kanban.html`](../assets/example-kanban.html) — 数据平台迭代看板：待办 3 · 进行中 4/3（超限，焦点）· 评审 2/3 · 已完成 2，一张受阻卡
+- [`assets/example-kanban-dark.html`](../assets/example-kanban-dark.html) — 深色版，同一份数据
+- [`assets/example-kanban-full.html`](../assets/example-kanban-full.html) — 讲解版：容器框架 + 3 张宽度错落的讲解卡 + 页脚

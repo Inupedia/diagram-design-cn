@@ -592,12 +592,54 @@ def accent_pattern(style_guide: Path | None) -> str:
     return "(?:" + "|".join(alternatives) + ")"
 
 
+def normalized_controller(body: str) -> str:
+    return body.replace("\r\n", "\n").replace("\r", "\n").strip()
+
+
+def reference_error(tag: str, rel: str, value: str) -> str | None:
+    stripped = value.strip()
+    lowered = stripped.casefold()
+    if not stripped or stripped.startswith("#"):
+        return None
+    if lowered.startswith("javascript:") or lowered.startswith("data:text/html"):
+        return f"<{tag}> 上的可执行 URL：{stripped[:80]}"
+    remote = lowered.startswith(("http://", "https://", "//"))
+    if not remote:
+        if lowered.startswith("data:") and not lowered.startswith("data:image/"):
+            return f"<{tag}> 上的非图片 data URL：{stripped[:80]}"
+        return None
+    if tag == "link" and "stylesheet" in rel.casefold().split():
+        return f"远程样式表不允许——字体内嵌（scripts/embed_fonts.py）或走系统三栈：{stripped[:80]}"
+    return f"<{tag}> 上的远程引用：{stripped[:80]}"
+
+
+def check_scripts(
+    parser: DiagramParser, errors: list[str], gallery_template: Path | None = None
+) -> None:
+    """画廊 / 装饰的脚本契约。单图动效脚本由上游 self_check 负责。"""
+    if parser.decorative and parser.scripts:
+        errors.append("装饰资源不允许脚本")
+        return
+    if not parser.gallery_index:
+        return
+    if gallery_template is None:
+        errors.append("画廊检查需由调用方显式提供规范模板")
+        return
+    if not parser.scripts:
+        return
+    canonical = parsed_document(gallery_template.read_text(encoding="utf-8"))
+    actual = [normalized_controller("".join(s["body"])) for s in parser.scripts]
+    expected = [normalized_controller("".join(s["body"])) for s in canonical.scripts]
+    if actual != expected or any(s["attrs"] or not s["closed"] for s in parser.scripts):
+        errors.append("画廊脚本须与 gallery_template.html 一致且无附加属性")
+
+
 def verify(
     path: Path,
     style_guide: Path | None = None,
     mode="diagram",
     *,
-    gallery_template: Path | None = None,  # noqa: ARG001——与 check.py 签名一致
+    gallery_template: Path | None = None,
 ) -> tuple[list[str], list[str]]:
     source = path.read_text(encoding="utf-8")
     if mode not in {"diagram", "gallery", "decorative"}:
@@ -614,10 +656,19 @@ def verify(
                 errors.append(f"svg {number} 不是良构 XML，无法导出独立 SVG：{exc}")
     except ValueError as exc:
         return errors + [str(exc)], warnings
-    if parser.gallery_index:
-        for tag, rel, value in parser.references:
-            if tag != "iframe" and rel != "gallery-preview":
-                continue
+    check_scripts(parser, errors, gallery_template)
+    for tag, rel, value in parser.references:
+        finding = reference_error(tag, rel, value)
+        if (
+            tag == "a"
+            and parser.gallery_index
+            and value.strip().lower().startswith(("https://", "http://", "//"))
+        ):
+            # 画廊目录页：仓库导航等 http(s) 外链是正当的，不是交付物远程依赖
+            finding = None
+        if finding:
+            errors.append(finding)
+        if parser.gallery_index and (tag == "iframe" or rel == "gallery-preview"):
             target = value.split("#")[0].split("?")[0]
             candidate = (path.parent / target).resolve()
             if (
