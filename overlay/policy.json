@@ -1,0 +1,8 @@
+{
+  "localize": [
+    "SKILL.md",
+    "references/*.md",
+    "assets/*.html"
+  ],
+  "allow_english": []
+}

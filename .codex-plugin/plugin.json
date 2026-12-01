@@ -1,0 +1,47 @@
+{
+  "name": "diagram-design-cn",
+  "description": "中文增强版 diagram-design：用中文描述系统、流程或数据，生成排版考究、字体内嵌、可离线打开的单文件 HTML / SVG 图表。覆盖架构图、流程图、时序图、状态机、ER 与数据库 schema、时间线、泳道图、组织架构、甘特图、Wardley 地图、用户旅程、服务蓝图、UML 类图、思维导图，以及柱状、折线、散点、哑铃、桑基、矩形树图、热力图等 54 种类型；可重绘 draw.io、Mermaid、Excalidraw、PlantUML 文件，导出 SVG、PNG、PDF。",
+  "author": {
+    "name": "Inupedia",
+    "url": "https://github.com/Inupedia"
+  },
+  "homepage": "https://github.com/Inupedia/diagram-design-cn",
+  "repository": "https://github.com/Inupedia/diagram-design-cn",
+  "license": "MIT",
+  "keywords": [
+    "diagrams",
+    "chinese",
+    "中文",
+    "svg",
+    "architecture",
+    "flowchart",
+    "visualization",
+    "drawio",
+    "mermaid",
+    "plantuml",
+    "excalidraw",
+    "offline-fonts"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Diagram Design 中文版",
+    "shortDescription": "生成高质量中文图表",
+    "longDescription": "描述你要表达的系统、流程或数据，技能会选择合适的图表类型，按中文排版规范生成单文件 HTML（内联 SVG）。中文字体按实际用字子集化内嵌，断网也能正确显示；支持深色、讲解、动效与品牌档案，可重绘 draw.io / Mermaid / Excalidraw / PlantUML 文件，并导出 SVG、PNG、PDF。基于 diagram-design（Cathryn Lavery）与 diagram-design-zh（Patrick Xin）。",
+    "developerName": "Inupedia",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/Inupedia/diagram-design-cn",
+    "supportURL": "https://github.com/Inupedia/diagram-design-cn/issues",
+    "termsOfServiceURL": "https://github.com/Inupedia/diagram-design-cn/blob/main/LICENSE",
+    "defaultPrompt": [
+      "画一张我们应用的生产架构图。",
+      "把这个审批流程画成流程图。",
+      "把这段 Mermaid 按中文排版规范重绘。"
+    ],
+    "brandColor": "#bf4520"
+  },
+  "version": "2.6.185-cn.1"
+}
