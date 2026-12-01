@@ -1102,7 +1102,7 @@ def merge_style_into_defs(svg: str, style_css: str, system_fonts: bool = False) 
     With system_fonts the Google Fonts @import is left out, so the SVG makes no
     network request and its font stacks fall through to installed faces.
     """
-    parts = [] if system_fonts else [GOOGLE_FONTS_IMPORT]
+    parts = []  # diagram-design-cn: fonts travel as embedded @font-face, never a remote @import
     if style_css.strip():
         parts.append(style_css.strip())
     if not parts:

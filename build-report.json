@@ -12,11 +12,33 @@
     "upstream": 327,
     "passthrough": 327,
     "replaced": 0,
-    "added": 0,
+    "added": 30,
     "dropped": 0,
-    "patches": 0
+    "patches": 3
   },
-  "patches": [],
+  "patches": [
+    {
+      "patch": "export_svg.patch",
+      "targets": [
+        "scripts/export_svg.py"
+      ],
+      "ok": true
+    },
+    {
+      "patch": "mcp_server.patch",
+      "targets": [
+        "scripts/mcp_server.py"
+      ],
+      "ok": true
+    },
+    {
+      "patch": "self_check.patch",
+      "targets": [
+        "scripts/self_check.py"
+      ],
+      "ok": true
+    }
+  ],
   "untranslated": [
     "SKILL.md",
     "assets/example-arc-diagram-dark.html",

@@ -20,6 +20,7 @@ import filecmp
 import fnmatch
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -68,16 +69,31 @@ def version() -> str:
     return f"{upstream}-cn.{release['cn_revision']}"
 
 
+def patch_targets(patch: Path) -> list[str]:
+    return [
+        line[len("+++ b/"):].strip()
+        for line in patch.read_text(encoding="utf-8").splitlines()
+        if line.startswith("+++ b/")
+    ]
+
+
 def apply_patches(out: Path) -> list[dict]:
+    """out 必须在任何 git 仓库之外：仓库内的 git apply 会按仓库根解析路径并静默跳过。"""
     results = []
     for patch in sorted(PATCHES.glob("*.patch")):
+        targets = patch_targets(patch)
+        before = {t: sha256(out / t) if (out / t).exists() else None for t in targets}
         proc = subprocess.run(
             ["git", "apply", "--whitespace=nowarn", "-p1", str(patch)],
             cwd=out, capture_output=True, text=True,
+            env={**os.environ, "GIT_CEILING_DIRECTORIES": str(out.parent)},
         )
-        entry = {"patch": patch.name, "ok": proc.returncode == 0}
+        entry = {"patch": patch.name, "targets": targets, "ok": proc.returncode == 0}
         if proc.returncode != 0:
             entry["error"] = proc.stderr.strip()
+        elif any(before[t] == (sha256(out / t) if (out / t).exists() else None) for t in targets):
+            entry["ok"] = False
+            entry["error"] = "补丁报告成功但目标文件未变化"
         results.append(entry)
     return results
 
@@ -131,7 +147,7 @@ def build(out: Path) -> dict:
             continue
         dest = out / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(UPSTREAM_SKILL / rel, dest)
+        shutil.copy(UPSTREAM_SKILL / rel, dest)
         if rel not in replace_files:
             passthrough.append(rel)
 
@@ -149,7 +165,7 @@ def build(out: Path) -> dict:
                 stale.append(rel)
         dest = out / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(REPLACE / rel, dest)
+        shutil.copy(REPLACE / rel, dest)
 
     shadowed = []
     for rel in add_files:
@@ -157,7 +173,7 @@ def build(out: Path) -> dict:
             shadowed.append(rel)
         dest = out / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ADD / rel, dest)
+        shutil.copy(ADD / rel, dest)
 
     stamp_skill_version(out)
 
@@ -257,7 +273,12 @@ def main() -> int:
             return 1
         print(f"OK 产物可复现（{report['version']}）")
     else:
-        report = build(OUT)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_out = Path(tmp) / "skill"
+            report = build(tmp_out)
+            if OUT.exists():
+                shutil.rmtree(OUT)
+            shutil.copytree(tmp_out, OUT)
         generate_manifests(ROOT)
         REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         c = report["counts"]

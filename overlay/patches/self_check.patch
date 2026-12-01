@@ -1,0 +1,20 @@
+diff --git a/scripts/self_check.py b/scripts/self_check.py
+index a5062c8..6d77471 100644
+--- a/scripts/self_check.py
++++ b/scripts/self_check.py
+@@ -526,13 +526,13 @@ def check_css_references(parser: DiagramParser, errors: list[str]) -> None:
+         found_loader = True
+     for match in CSS_URL_RE.finditer(source):
+         value = match.group(1).strip().strip("'\"").strip()
+-        if not value.startswith("#"):
++        if not value.startswith("#") and not value.casefold().startswith("data:font/"):
+             errors.append("non-fragment CSS url() is not allowed")
+             found_loader = True
+     if CSS_IMAGE_SET_RE.search(source):
+         errors.append("CSS image-set() is not allowed")
+         found_loader = True
+-    if CSS_REMOTE_RE.search(source) and not found_loader:
++    if CSS_REMOTE_RE.search(CSS_URL_RE.sub("", source)) and not found_loader:
+         errors.append("remote reference in CSS is not allowed")
+ 
+ 

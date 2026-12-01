@@ -1,0 +1,7 @@
+# 维护者与 CI 环境。技能本体的检查、导入与 SVG 导出只需 Python 标准库；
+# 字体内嵌需要 fonttools + brotli，PNG / PDF 导出与渲染回归需要 playwright。
+fonttools==4.63.0
+brotli==1.2.1
+playwright==1.60.0
+pytest==8.4.2
+Pillow==11.3.0

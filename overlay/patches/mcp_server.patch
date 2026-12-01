@@ -1,0 +1,46 @@
+diff --git a/scripts/mcp_server.py b/scripts/mcp_server.py
+index d0a6b71..dace5a2 100644
+--- a/scripts/mcp_server.py
++++ b/scripts/mcp_server.py
+@@ -34,7 +34,7 @@ import tempfile
+ from pathlib import Path
+ 
+ SCRIPTS = Path(__file__).resolve().parent
+-SERVER_INFO = {"name": "diagram-design", "version": "1.0.0"}
++SERVER_INFO = {"name": "diagram-design-cn", "version": "1.0.0"}
+ PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
+ PLAYWRIGHT_HINT = (
+     "this needs Playwright: run `python3 -m pip install playwright` and "
+@@ -122,7 +122,8 @@ def diagram_path(arguments: dict) -> Path:
+ def check(arguments: dict) -> list[dict]:
+     path = diagram_path(arguments)
+     try:
+-        problems = load("self_check").verify(path) + load("verify_geometry").check(path)
++        problems = load("self_check").verify(path, offline=True) + load("verify_geometry").check(path)
++        problems += load("cn_hooks").zh_problems(path)
+     except (OSError, UnicodeError) as exc:
+         raise ToolError(f"cannot read {path}: {exc}") from None
+     lines = [f"{len(problems)} problem(s) in {path.name}"] + [f"- {problem}" for problem in problems]
+@@ -167,9 +168,10 @@ def render(arguments: dict) -> list[dict]:
+     if isinstance(scale, bool) or not isinstance(scale, (int, float)) or not 1 <= scale <= 4:
+         raise ToolError("scale must be a number from 1 to 4")
+     export_png = playwright_module("export_png")
+-    with tempfile.TemporaryDirectory(prefix="diagram-design-") as scratch:
++    with tempfile.TemporaryDirectory(prefix="diagram-design-") as scratch, \
++            load("cn_hooks").with_embedded_fonts(path) as ready:
+         png = Path(scratch) / "preview.png"
+-        run_browser(export_png.rasterize, path, png, float(scale))
++        run_browser(export_png.rasterize, ready, png, float(scale))
+         data = base64.b64encode(png.read_bytes()).decode("ascii")
+     return [
+         {"type": "text", "text": f"Preview of {path.name} at scale {scale:g}. Not an export."},
+@@ -188,7 +190,8 @@ def export(arguments: dict) -> list[dict]:
+     # Write into a private, unpredictable folder beside the source (mkdtemp, mode 0700), then
+     # swap the file in. Nobody else can plant a link at the staging path, and os.replace swaps
+     # the directory entry itself, so a symlink at the output name is replaced, never followed.
+-    with tempfile.TemporaryDirectory(prefix=".diagram-design-", dir=out.parent) as private:
++    with tempfile.TemporaryDirectory(prefix=".diagram-design-", dir=out.parent) as private, \
++            load("cn_hooks").with_embedded_fonts(path) as path:
+         staged = Path(private) / f"export{out.suffix}"  # exporters read the format from the suffix
+         if fmt == "svg":
+             errors = io.StringIO()
