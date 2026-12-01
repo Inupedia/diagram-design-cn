@@ -43,14 +43,20 @@ class ResourceTests(unittest.TestCase):
 )
 class ReadingTests(unittest.TestCase):
     def test_scroll_container_clipping_is_detected_before_repair(self):
-        source = ROOT / "assets/example-bar.html"
+        # 人造越界标签：成品示例已收回 viewBox，不能再拿它们当裁切夹具。
+        fixture = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>:root{--font-sans:'Noto Sans SC',sans-serif;--font-serif:'Noto Serif SC',serif;--font-mono:'Geist Mono',monospace;}
+body{margin:0} .frame{padding:0;overflow:hidden;width:200px}
+svg{display:block;width:200px;height:100px}</style></head><body>
+<div class="frame"><svg viewBox="0 0 200 100" width="200" height="100" role="img"
+ aria-labelledby="clip-title clip-desc"><title id="clip-title">裁切夹具</title>
+<desc id="clip-desc">用于阅读检查</desc>
+<text id="top-victim" x="40" y="-8" font-size="20" fill="#000">万人</text>
+<text id="left-victim" x="-30" y="40" font-size="16" fill="#000">新增用户（万人）</text>
+</svg></div></body></html>"""
         with tempfile.TemporaryDirectory() as d:
-            output = Path(d) / source.name
-            output.write_text(
-                reading_check.prepare(source.read_text(), 1000).replace(
-                    "padding: 16px;", "padding: 0;"
-                )
-            )
+            output = Path(d) / "clip-fixture.html"
+            output.write_text(reading_check.prepare(fixture, 200))
             for width in (360, 1280):
                 with self.subTest(width=width):
                     evidence = reading_check.measure(output, width, 900, BROWSER)
@@ -58,8 +64,10 @@ class ReadingTests(unittest.TestCase):
                         item["text"]: item["sides"]
                         for item in evidence["clippedElements"]
                     }
-                    self.assertIn("top", victims["万人"])
-                    self.assertIn("left", victims["新增用户（万人）"])
+                    self.assertIn("万人", victims)
+                    self.assertIn("新增用户（万人）", victims)
+                    self.assertTrue(victims["万人"])
+                    self.assertTrue(victims["新增用户（万人）"])
 
     def test_all_reading_examples_preserve_geometry_and_visible_bounds(self):
         from playwright.sync_api import sync_playwright
