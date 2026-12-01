@@ -21,40 +21,36 @@ spec.loader.exec_module(build_gallery)
 
 
 def check_document_links(public):
+    """检查仓库文档与构建产物里的相对链接。
+
+    overlay/ 里的链接按「构建后技能目录」书写（例如 SKILL.md → styles/default.json），
+    在 overlay 树内本身对不齐，故跳过；上游镜像也不查。
+    """
     listing = subprocess.run(
         [
             "git", "-C", str(public), "ls-files", "--cached", "--others",
             "--exclude-standard", "-z", "--", "*.md",
         ],
-        check=True, capture_output=True, text=True,
+        check=True,
+        capture_output=True,
+        text=True,
     )
     errors = []
+    skip_prefixes = ("upstream/", "overlay/")
     for name in sorted(set(listing.stdout.split("\0")) - {""}):
+        if name.startswith(skip_prefixes):
+            continue
         path = public / name
-        if not path.is_file() or name.startswith(("upstream/", "skills/diagram-design-cn/")):
-            # 产物与上游镜像由构建保证；不把其内部英文链接计入仓库文档检查
-            if name.startswith(("upstream/",)):
-                continue
         if not path.is_file():
             continue
-        if name.startswith("upstream/"):
-            continue
-        if name.startswith("skills/diagram-design-cn/") and "/references/" not in name and not name.endswith("SKILL.md"):
-            # 技能产物里的参考文档链接由构建覆盖层保证；只查仓库维护文档与 overlay 源
-            pass
-        for target in re.findall(r"(?<!!)\[[^\]]*\]\(([^)]+)\)", path.read_text(encoding="utf-8", errors="ignore")):
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for target in re.findall(r"(?<!!)\[[^\]]*\]\(([^)]+)\)", text):
             local = target.split("#")[0]
             if not local or re.match(r"[a-z][a-z0-9+.-]*:", local):
                 continue
             if not (path.parent / local).exists():
-                # 技能产物中指向尚未 relock 的英文透传文件时，允许 overlay 源也算
-                if name.startswith("skills/diagram-design-cn/"):
-                    overlay = PUBLIC / "overlay/replace" / Path(name).relative_to(ROOT)
-                    if overlay.exists() or (PUBLIC / "overlay/add" / Path(name).relative_to(ROOT)).exists():
-                        continue
                 errors.append(f"{name} 链接失效：{target}")
     return errors
-
 
 def structural_checks():
     errors = []
