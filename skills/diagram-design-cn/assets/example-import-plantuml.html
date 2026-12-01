@@ -8,11 +8,11 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --color-paper:   #ffffff;
-      --color-ink:     #29314f;
-      --color-muted:   #565e7e;
-      --color-soft:    #8f94ab;
-      --color-accent:  #1a4dd9;
-      --color-link:    #217e7b;
+      --color-ink:     #1c2436;
+      --color-muted:   #5a6478;
+      --color-soft:    #8992a6;
+      --color-accent:  #1d4ed8;
+      --color-link:    #0f766e;
       --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -62,95 +62,95 @@
       <title id="example-import-plantuml-title">令牌刷新时序</title>
       <desc id="example-import-plantuml-desc">客户端调用资源 API 取订单；alt 片段分两支：令牌过期时 API 返回 401，客户端向认证服务换取新令牌后重试并成功；令牌有效时直接返回订单数据。API 旁的备注提示保持缓存冷启动。</desc>
       <defs>
-        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#565e7e"/></marker>
-        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#217e7b"/></marker>
-        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1a4dd9"/></marker>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a6478"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0f766e"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"/></marker>
       </defs>
 
       <rect width="100%" height="100%" fill="#ffffff"/>
 
       <!-- 生命线（最底层） -->
-      <line x1="160" y1="64" x2="160" y2="500" stroke="rgba(41,49,79,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
-      <line x1="500" y1="64" x2="500" y2="500" stroke="rgba(41,49,79,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
-      <line x1="840" y1="64" x2="840" y2="500" stroke="rgba(41,49,79,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="160" y1="64" x2="160" y2="500" stroke="rgba(28,36,54,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="500" y1="64" x2="500" y2="500" stroke="rgba(28,36,54,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="840" y1="64" x2="840" y2="500" stroke="rgba(28,36,54,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
 
       <!-- alt 片段：守卫来自源的 alt / else；源里的「== 令牌过期 ==」分隔线与守卫同义，已并入 -->
-      <rect x="96" y="176" width="808" height="276" rx="4" fill="none" stroke="rgba(41,49,79,0.20)" stroke-width="1"/>
-      <rect x="96" y="176" width="40" height="16" rx="2" fill="#ffffff" stroke="rgba(41,49,79,0.20)" stroke-width="1"/>
-      <text x="116" y="188" fill="#565e7e" font-size="9" letter-spacing="0.08em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">alt</text>
-      <text x="148" y="188" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">[令牌过期]</text>
-      <line x1="96" y1="396" x2="904" y2="396" stroke="rgba(41,49,79,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-      <text x="108" y="412" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">[else · 令牌有效]</text>
+      <rect x="96" y="176" width="808" height="276" rx="4" fill="none" stroke="rgba(28,36,54,0.20)" stroke-width="1"/>
+      <rect x="96" y="176" width="40" height="16" rx="2" fill="#ffffff" stroke="rgba(28,36,54,0.20)" stroke-width="1"/>
+      <text x="116" y="188" fill="#5a6478" font-size="9" letter-spacing="0.08em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">alt</text>
+      <text x="148" y="188" fill="#5a6478" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">[令牌过期]</text>
+      <line x1="96" y1="396" x2="904" y2="396" stroke="rgba(28,36,54,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="108" y="412" fill="#5a6478" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">[else · 令牌有效]</text>
 
       <!-- 激活条：源里的 activate / deactivate -->
-      <rect x="496" y="104" width="8" height="48" fill="#ffffff" stroke="#565e7e" stroke-width="0.8"/>
-      <rect x="836" y="256" width="8" height="48" fill="#ffffff" stroke="#565e7e" stroke-width="0.8"/>
-      <rect x="496" y="328" width="8" height="48" fill="#ffffff" stroke="#565e7e" stroke-width="0.8"/>
+      <rect x="496" y="104" width="8" height="48" fill="#ffffff" stroke="#5a6478" stroke-width="0.8"/>
+      <rect x="836" y="256" width="8" height="48" fill="#ffffff" stroke="#5a6478" stroke-width="0.8"/>
+      <rect x="496" y="328" width="8" height="48" fill="#ffffff" stroke="#5a6478" stroke-width="0.8"/>
 
       <!-- 消息：调用 = link 实线，返回 = muted 虚线，重试成功 = accent -->
-      <line id="m1" data-source="p-client" data-target="p-api" x1="160" y1="112" x2="496" y2="112" stroke="#217e7b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-      <line id="m2" data-source="p-api" data-target="p-client" x1="496" y1="148" x2="164" y2="148" stroke="#565e7e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-      <line id="m3" data-source="p-api" data-target="p-client" x1="500" y1="228" x2="164" y2="228" stroke="#565e7e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-      <line id="m4" data-source="p-client" data-target="p-auth" x1="160" y1="264" x2="836" y2="264" stroke="#217e7b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-      <line id="m5" data-source="p-auth" data-target="p-client" x1="836" y1="300" x2="164" y2="300" stroke="#565e7e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-      <line id="m6" data-source="p-client" data-target="p-api" x1="160" y1="336" x2="496" y2="336" stroke="#217e7b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-      <line id="m7" data-source="p-api" data-target="p-client" x1="496" y1="372" x2="164" y2="372" stroke="#1a4dd9" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
-      <line id="m8" data-source="p-api" data-target="p-client" x1="500" y1="432" x2="164" y2="432" stroke="#565e7e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <line id="m1" data-source="p-client" data-target="p-api" x1="160" y1="112" x2="496" y2="112" stroke="#0f766e" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <line id="m2" data-source="p-api" data-target="p-client" x1="496" y1="148" x2="164" y2="148" stroke="#5a6478" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <line id="m3" data-source="p-api" data-target="p-client" x1="500" y1="228" x2="164" y2="228" stroke="#5a6478" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <line id="m4" data-source="p-client" data-target="p-auth" x1="160" y1="264" x2="836" y2="264" stroke="#0f766e" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <line id="m5" data-source="p-auth" data-target="p-client" x1="836" y1="300" x2="164" y2="300" stroke="#5a6478" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <line id="m6" data-source="p-client" data-target="p-api" x1="160" y1="336" x2="496" y2="336" stroke="#0f766e" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <line id="m7" data-source="p-api" data-target="p-client" x1="496" y1="372" x2="164" y2="372" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <line id="m8" data-source="p-api" data-target="p-client" x1="500" y1="432" x2="164" y2="432" stroke="#5a6478" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
 
       <!-- 消息标签：协议与路径用 mono，含中文的用 sans；白底遮罩 -->
       <rect x="288" y="94" width="84" height="14" rx="2" fill="#ffffff"/>
-      <text id="t1" x="330" y="105" fill="#217e7b" font-size="10" letter-spacing="0.04em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">GET /orders</text>
+      <text id="t1" x="330" y="105" fill="#0f766e" font-size="10" letter-spacing="0.04em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">GET /orders</text>
       <rect x="288" y="130" width="84" height="14" rx="2" fill="#ffffff"/>
-      <text id="t2" x="330" y="141" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 订单数据</text>
+      <text id="t2" x="330" y="141" fill="#5a6478" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 订单数据</text>
       <rect x="308" y="210" width="44" height="14" rx="2" fill="#ffffff"/>
-      <text id="t3" x="330" y="221" fill="#565e7e" font-size="10" letter-spacing="0.04em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">401</text>
+      <text id="t3" x="330" y="221" fill="#5a6478" font-size="10" letter-spacing="0.04em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">401</text>
       <rect x="628" y="246" width="84" height="14" rx="2" fill="#ffffff"/>
-      <text id="t4" x="670" y="257" fill="#217e7b" font-size="10" letter-spacing="0.04em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">POST /token</text>
+      <text id="t4" x="670" y="257" fill="#0f766e" font-size="10" letter-spacing="0.04em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">POST /token</text>
       <rect x="628" y="282" width="84" height="14" rx="2" fill="#ffffff"/>
-      <text id="t5" x="670" y="293" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 新令牌</text>
+      <text id="t5" x="670" y="293" fill="#5a6478" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 新令牌</text>
       <rect x="280" y="318" width="100" height="14" rx="2" fill="#ffffff"/>
-      <text id="t6" x="330" y="329" fill="#217e7b" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">GET /orders 重试</text>
+      <text id="t6" x="330" y="329" fill="#0f766e" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">GET /orders 重试</text>
       <rect x="288" y="354" width="84" height="14" rx="2" fill="#ffffff"/>
-      <text id="t7" x="330" y="365" fill="#1a4dd9" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 订单数据</text>
+      <text id="t7" x="330" y="365" fill="#1d4ed8" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 订单数据</text>
       <rect x="288" y="414" width="84" height="14" rx="2" fill="#ffffff"/>
-      <text id="t8" x="330" y="425" fill="#565e7e" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 订单数据</text>
+      <text id="t8" x="330" y="425" fill="#5a6478" font-size="10" font-weight="500" letter-spacing="0.04em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">200 订单数据</text>
 
       <!-- 备注：note right of api（跟在第 8 条消息后），Creole 已剥成纯文本 -->
-      <rect x="516" y="464" width="120" height="24" rx="2" fill="#ffffff" stroke="rgba(41,49,79,0.20)" stroke-width="1"/>
-      <text x="576" y="480" fill="#565e7e" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">保持缓存冷启动</text>
+      <rect x="516" y="464" width="120" height="24" rx="2" fill="#ffffff" stroke="rgba(28,36,54,0.20)" stroke-width="1"/>
+      <text x="576" y="480" fill="#5a6478" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">保持缓存冷启动</text>
 
       <!-- 参与者头（最上层） -->
-      <rect id="p-client" x="80" y="8" width="160" height="56" rx="6" fill="rgba(86,94,126,0.08)" stroke="#8f94ab" stroke-width="1"/>
-      <text x="160" y="32" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">客户端</text>
-      <text x="160" y="50" fill="#565e7e" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">单页应用 · SDK</text>
+      <rect id="p-client" x="80" y="8" width="160" height="56" rx="6" fill="rgba(90,100,120,0.08)" stroke="#8992a6" stroke-width="1"/>
+      <text x="160" y="32" fill="#1c2436" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">客户端</text>
+      <text x="160" y="50" fill="#5a6478" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">单页应用 · SDK</text>
 
-      <rect id="p-api" x="420" y="8" width="160" height="56" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
-      <text x="500" y="32" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">资源 API</text>
-      <text x="500" y="50" fill="#565e7e" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Bearer 令牌校验</text>
+      <rect id="p-api" x="420" y="8" width="160" height="56" rx="6" fill="#ffffff" stroke="rgba(28,36,54,0.40)" stroke-width="1"/>
+      <text x="500" y="32" fill="#1c2436" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">资源 API</text>
+      <text x="500" y="50" fill="#5a6478" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Bearer 令牌校验</text>
 
-      <rect id="p-auth" x="760" y="8" width="160" height="56" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
-      <text x="840" y="32" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">认证服务</text>
-      <text x="840" y="50" fill="#565e7e" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">签发 · 刷新令牌</text>
+      <rect id="p-auth" x="760" y="8" width="160" height="56" rx="6" fill="#ffffff" stroke="rgba(28,36,54,0.40)" stroke-width="1"/>
+      <text x="840" y="32" fill="#1c2436" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">认证服务</text>
+      <text x="840" y="50" fill="#5a6478" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">签发 · 刷新令牌</text>
 
       <!-- 图例横条 -->
-      <line x1="0" y1="520" x2="1000" y2="520" stroke="rgba(41,49,79,0.10)" stroke-width="0.8"/>
-      <text x="0" y="544" fill="#565e7e" font-size="10" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">图例</text>
+      <line x1="0" y1="520" x2="1000" y2="520" stroke="rgba(28,36,54,0.10)" stroke-width="0.8"/>
+      <text x="0" y="544" fill="#5a6478" font-size="10" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">图例</text>
 
-      <rect x="72" y="532" width="28" height="16" rx="2" fill="none" stroke="rgba(41,49,79,0.20)" stroke-width="1"/>
-      <text x="86" y="543" fill="#565e7e" font-size="8" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">alt</text>
-      <text x="108" y="544" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">片段</text>
+      <rect x="72" y="532" width="28" height="16" rx="2" fill="none" stroke="rgba(28,36,54,0.20)" stroke-width="1"/>
+      <text x="86" y="543" fill="#5a6478" font-size="8" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">alt</text>
+      <text x="108" y="544" fill="#5a6478" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">片段</text>
 
-      <rect x="164" y="532" width="8" height="16" fill="#ffffff" stroke="#565e7e" stroke-width="0.8"/>
-      <text x="180" y="544" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">激活</text>
+      <rect x="164" y="532" width="8" height="16" fill="#ffffff" stroke="#5a6478" stroke-width="0.8"/>
+      <text x="180" y="544" fill="#5a6478" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">激活</text>
 
-      <line x1="236" y1="540" x2="264" y2="540" stroke="#217e7b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-      <text x="272" y="544" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">HTTP 调用</text>
+      <line x1="236" y1="540" x2="264" y2="540" stroke="#0f766e" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <text x="272" y="544" fill="#5a6478" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">HTTP 调用</text>
 
-      <line x1="348" y1="540" x2="376" y2="540" stroke="#565e7e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-      <text x="384" y="544" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">返回</text>
+      <line x1="348" y1="540" x2="376" y2="540" stroke="#5a6478" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <text x="384" y="544" fill="#5a6478" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">返回</text>
 
-      <line x1="436" y1="540" x2="464" y2="540" stroke="#1a4dd9" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
-      <text x="472" y="544" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">重试成功</text>
+      <line x1="436" y1="540" x2="464" y2="540" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <text x="472" y="544" fill="#5a6478" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">重试成功</text>
     </svg>
   </div>
 </body>

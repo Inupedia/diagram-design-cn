@@ -18,10 +18,10 @@ class StyleConfigTests(unittest.TestCase):
             p = folder / "example-architecture.html"
             g = folder / "profile.md"
             p.write_text(
-                source.replace("#1a4dd9", "#7048e8").replace("26,77,217", "112,72,232")
+                source.replace("#1d4ed8", "#7048e8").replace("29,78,216", "112,72,232")
             )
             g.write_text(
-                guide.replace("#1a4dd9", "#7048e8").replace("26,77,217", "112,72,232")
+                guide.replace("#1d4ed8", "#7048e8").replace("29,78,216", "112,72,232")
             )
             self.assertFalse(self_check.verify(p, g)[0])
             self.assertTrue(self_check.verify(p)[0])
@@ -42,7 +42,7 @@ class StyleConfigTests(unittest.TestCase):
             p.write_text(
                 (ROOT / "references/style-guide.md")
                 .read_text()
-                .replace("#29314f", "#eeeeee")
+                .replace("#1c2436", "#eeeeee")
             )
             self.assertRaises(ValueError, load_style_colors, p)
 
@@ -52,7 +52,7 @@ class StyleConfigTests(unittest.TestCase):
             p.write_text(
                 (ROOT / "references/style-guide.md")
                 .read_text()
-                .replace("`#29314f`", "`rgba(41,49,79,0.10)`", 1)
+                .replace("`#1c2436`", "`rgba(28,36,54,0.10)`", 1)
             )
             self.assertRaises(ValueError, load_style_colors, p)
 
@@ -72,10 +72,10 @@ class StyleConfigTests(unittest.TestCase):
             p = Path(d) / "example-architecture.html"
             source = (ROOT / "assets/example-architecture.html").read_text()
             p.write_text(
-                source.replace("rgba(86,94,126,0.08)", "rgba(86,94,126,0.04)", 1)
+                source.replace("rgba(90,100,120,0.08)", "rgba(90,100,120,0.04)", 1)
             )
             self.assertTrue(any("透明度" in e for e in self_check.verify(p)[0]))
-            source = source.replace("rgba(86,94,126,0.08)", "rgba(41,49,79,0.04)", 1)
+            source = source.replace("rgba(90,100,120,0.08)", "rgba(28,36,54,0.04)", 1)
             p.write_text(source)
             self.assertTrue(any("透明度" in e for e in self_check.verify(p)[0]))
             p.write_text(
@@ -88,12 +88,12 @@ class StyleConfigTests(unittest.TestCase):
             p = Path(d) / "style.md"
             s = (ROOT / "references/style-guide.md").read_text()
             s = s.replace(
-                "| `paper-2` | 容器底（少用）；深色下与纸面同色 | `#f3f2ff` | `#0a0d1b` |",
-                "| `paper-2` | 容器底 | `#f3f2ff` | `#10132a` |",
+                "| `paper-2` | 容器底（少用）；深色下与纸面同色 | `#eef1f6` | `#0a0e18` |",
+                "| `paper-2` | 容器底 | `#eef1f6` | `#10132a` |",
             )
             p.write_text(s)
             colors = load_style_colors(p)
-            self.assertEqual(colors["dark-bg"][0], "#0a0d1b")
+            self.assertEqual(colors["dark-bg"][0], "#0a0e18")
             self.assertEqual(colors["paper-2-dark"][0], "#10132a")
 
 

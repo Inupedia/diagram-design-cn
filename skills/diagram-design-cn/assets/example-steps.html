@@ -8,12 +8,12 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --color-paper:   #ffffff;
-      --color-panel:   #f3f2ff;
-      --color-ink:     #29314f;
-      --color-muted:   #565e7e;
-      --color-soft:    #8f94ab;
-      --color-rule:    rgba(41,49,79,0.10);
-      --color-accent:  #1a4dd9;
+      --color-panel:   #eef1f6;
+      --color-ink:     #1c2436;
+      --color-muted:   #5a6478;
+      --color-soft:    #8992a6;
+      --color-rule:    rgba(28,36,54,0.10);
+      --color-accent:  #1d4ed8;
       --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -80,47 +80,47 @@
         <rect width="100%" height="100%" fill="#ffffff"/>
 
         <g aria-hidden="true">
-          <rect x="80" y="240" width="224" height="48" fill="rgba(41,49,79,0.05)" data-role="rail" data-step="login" data-index="1"/>
-          <rect x="304" y="240" width="224" height="48" fill="rgba(41,49,79,0.10)" data-role="rail" data-step="income" data-index="2"/>
-          <rect x="528" y="240" width="224" height="48" fill="rgba(26,77,217,0.08)" data-role="rail" data-step="deduct" data-index="3" data-focal="true"/>
-          <line x1="528" y1="240" x2="752" y2="240" stroke="#1a4dd9" stroke-width="1"/>
-          <line x1="528" y1="288" x2="752" y2="288" stroke="#1a4dd9" stroke-width="1"/>
-          <rect x="752" y="240" width="224" height="48" fill="rgba(41,49,79,0.10)" data-role="rail" data-step="compute" data-index="4"/>
-          <rect x="976" y="240" width="224" height="48" fill="rgba(41,49,79,0.05)" data-role="rail" data-step="submit" data-index="5"/>
+          <rect x="80" y="240" width="224" height="48" fill="rgba(28,36,54,0.05)" data-role="rail" data-step="login" data-index="1"/>
+          <rect x="304" y="240" width="224" height="48" fill="rgba(28,36,54,0.10)" data-role="rail" data-step="income" data-index="2"/>
+          <rect x="528" y="240" width="224" height="48" fill="rgba(29,78,216,0.08)" data-role="rail" data-step="deduct" data-index="3" data-focal="true"/>
+          <line x1="528" y1="240" x2="752" y2="240" stroke="#1d4ed8" stroke-width="1"/>
+          <line x1="528" y1="288" x2="752" y2="288" stroke="#1d4ed8" stroke-width="1"/>
+          <rect x="752" y="240" width="224" height="48" fill="rgba(28,36,54,0.10)" data-role="rail" data-step="compute" data-index="4"/>
+          <rect x="976" y="240" width="224" height="48" fill="rgba(28,36,54,0.05)" data-role="rail" data-step="submit" data-index="5"/>
         </g>
 
         <g font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.14em" text-anchor="middle">
-          <text x="192" y="164" fill="#565e7e" data-role="number" data-step="login">01</text><line x1="192" y1="184" x2="192" y2="220" stroke="rgba(41,49,79,0.20)"/>
-          <text x="416" y="164" fill="#565e7e" data-role="number" data-step="income">02</text><line x1="416" y1="184" x2="416" y2="220" stroke="rgba(41,49,79,0.20)"/>
-          <text x="640" y="164" fill="#1a4dd9" data-role="number" data-step="deduct">03</text><line x1="640" y1="184" x2="640" y2="220" stroke="#1a4dd9"/>
-          <text x="864" y="164" fill="#565e7e" data-role="number" data-step="compute">04</text><line x1="864" y1="184" x2="864" y2="220" stroke="rgba(41,49,79,0.20)"/>
-          <text x="1088" y="164" fill="#565e7e" data-role="number" data-step="submit">05</text><line x1="1088" y1="184" x2="1088" y2="220" stroke="rgba(41,49,79,0.20)"/>
+          <text x="192" y="164" fill="#5a6478" data-role="number" data-step="login">01</text><line x1="192" y1="184" x2="192" y2="220" stroke="rgba(28,36,54,0.20)"/>
+          <text x="416" y="164" fill="#5a6478" data-role="number" data-step="income">02</text><line x1="416" y1="184" x2="416" y2="220" stroke="rgba(28,36,54,0.20)"/>
+          <text x="640" y="164" fill="#1d4ed8" data-role="number" data-step="deduct">03</text><line x1="640" y1="184" x2="640" y2="220" stroke="#1d4ed8"/>
+          <text x="864" y="164" fill="#5a6478" data-role="number" data-step="compute">04</text><line x1="864" y1="184" x2="864" y2="220" stroke="rgba(28,36,54,0.20)"/>
+          <text x="1088" y="164" fill="#5a6478" data-role="number" data-step="submit">05</text><line x1="1088" y1="184" x2="1088" y2="220" stroke="rgba(28,36,54,0.20)"/>
         </g>
 
         <g aria-hidden="true" fill="#ffffff" stroke-width="1">
-          <circle cx="192" cy="264" r="36" stroke="#29314f" data-role="medallion" data-step="login"/><circle cx="416" cy="264" r="36" stroke="#29314f" data-role="medallion" data-step="income"/><circle cx="640" cy="264" r="36" fill="#ffffff" stroke="none"/><circle cx="640" cy="264" r="36" fill="rgba(26,77,217,0.08)" stroke="#1a4dd9" data-role="medallion" data-step="deduct" data-focal="true"/><circle cx="864" cy="264" r="36" stroke="#29314f" data-role="medallion" data-step="compute"/><circle cx="1088" cy="264" r="36" stroke="#29314f" data-role="medallion" data-step="submit"/>
+          <circle cx="192" cy="264" r="36" stroke="#1c2436" data-role="medallion" data-step="login"/><circle cx="416" cy="264" r="36" stroke="#1c2436" data-role="medallion" data-step="income"/><circle cx="640" cy="264" r="36" fill="#ffffff" stroke="none"/><circle cx="640" cy="264" r="36" fill="rgba(29,78,216,0.08)" stroke="#1d4ed8" data-role="medallion" data-step="deduct" data-focal="true"/><circle cx="864" cy="264" r="36" stroke="#1c2436" data-role="medallion" data-step="compute"/><circle cx="1088" cy="264" r="36" stroke="#1c2436" data-role="medallion" data-step="submit"/>
         </g>
-        <g aria-hidden="true" fill="none" stroke="#29314f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <g aria-hidden="true" fill="none" stroke="#1c2436" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <g transform="translate(180 252)"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></g>
           <g transform="translate(404 252)"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/></g>
-          <g transform="translate(628 252)" stroke="#1a4dd9"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/></g>
+          <g transform="translate(628 252)" stroke="#1d4ed8"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/></g>
           <g transform="translate(852 252)"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></g>
           <g transform="translate(1076 252)"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0"/><path d="M15 9h.01"/></g>
         </g>
 
         <g font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">
-          <text x="192" y="360" fill="#29314f" font-size="12" font-weight="600">登录核验</text><text x="192" y="388" fill="#565e7e" font-size="10">登录个人所得税 App</text><text x="192" y="408" fill="#565e7e" font-size="10">选择 2025 综合所得汇算</text>
-          <text x="416" y="360" fill="#29314f" font-size="12" font-weight="600">核对收入</text><text x="416" y="388" fill="#565e7e" font-size="10">核对工资薪金与劳务报酬</text><text x="416" y="408" fill="#565e7e" font-size="10">确认预扣预缴记录无误</text>
-          <text x="640" y="360" fill="#1a4dd9" font-size="12" font-weight="600">填报扣除</text><text x="640" y="388" fill="#565e7e" font-size="10">补填专项附加扣除</text><text x="640" y="408" fill="#565e7e" font-size="10">子女教育、房贷、赡养老人</text>
-          <text x="864" y="360" fill="#29314f" font-size="12" font-weight="600">确认税额</text><text x="864" y="388" fill="#565e7e" font-size="10">系统汇总全年应纳税额</text><text x="864" y="408" fill="#565e7e" font-size="10">比对已预缴，得出补退</text>
-          <text x="1088" y="360" fill="#29314f" font-size="12" font-weight="600">提交申报</text><text x="1088" y="388" fill="#565e7e" font-size="10">提交申报并缴税或退税</text><text x="1088" y="408" fill="#565e7e" font-size="10">留存申报回执以备查验</text>
+          <text x="192" y="360" fill="#1c2436" font-size="12" font-weight="600">登录核验</text><text x="192" y="388" fill="#5a6478" font-size="10">登录个人所得税 App</text><text x="192" y="408" fill="#5a6478" font-size="10">选择 2025 综合所得汇算</text>
+          <text x="416" y="360" fill="#1c2436" font-size="12" font-weight="600">核对收入</text><text x="416" y="388" fill="#5a6478" font-size="10">核对工资薪金与劳务报酬</text><text x="416" y="408" fill="#5a6478" font-size="10">确认预扣预缴记录无误</text>
+          <text x="640" y="360" fill="#1d4ed8" font-size="12" font-weight="600">填报扣除</text><text x="640" y="388" fill="#5a6478" font-size="10">补填专项附加扣除</text><text x="640" y="408" fill="#5a6478" font-size="10">子女教育、房贷、赡养老人</text>
+          <text x="864" y="360" fill="#1c2436" font-size="12" font-weight="600">确认税额</text><text x="864" y="388" fill="#5a6478" font-size="10">系统汇总全年应纳税额</text><text x="864" y="408" fill="#5a6478" font-size="10">比对已预缴，得出补退</text>
+          <text x="1088" y="360" fill="#1c2436" font-size="12" font-weight="600">提交申报</text><text x="1088" y="388" fill="#5a6478" font-size="10">提交申报并缴税或退税</text><text x="1088" y="408" fill="#5a6478" font-size="10">留存申报回执以备查验</text>
         </g>
 
-        <line x1="40" y1="600" x2="1240" y2="600" stroke="rgba(41,49,79,0.10)" stroke-width="0.8"/>
-        <text x="40" y="624" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">图例</text>
-        <circle cx="52" cy="648" r="8" fill="#ffffff" stroke="#29314f"/><text x="68" y="652" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">阶段</text>
-        <circle cx="132" cy="648" r="8" fill="rgba(26,77,217,0.08)" stroke="#1a4dd9"/><text x="148" y="652" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">焦点阶段</text>
-        <text x="240" y="652" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">等宽排布只表示先后，不表示实际耗时。</text>
+        <line x1="40" y1="600" x2="1240" y2="600" stroke="rgba(28,36,54,0.10)" stroke-width="0.8"/>
+        <text x="40" y="624" fill="#5a6478" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">图例</text>
+        <circle cx="52" cy="648" r="8" fill="#ffffff" stroke="#1c2436"/><text x="68" y="652" fill="#5a6478" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">阶段</text>
+        <circle cx="132" cy="648" r="8" fill="rgba(29,78,216,0.08)" stroke="#1d4ed8"/><text x="148" y="652" fill="#5a6478" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">焦点阶段</text>
+        <text x="240" y="652" fill="#5a6478" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">等宽排布只表示先后，不表示实际耗时。</text>
       </svg>
     </div>
   </div>

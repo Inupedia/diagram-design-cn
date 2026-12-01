@@ -18,12 +18,12 @@
 ```svg
 <!-- 焦点面积（先画，闭回 x 轴基线 y=380） -->
 <polygon points="x0,y0 x1,y1 x2,y2 ... xn,yn xn,380 x0,380"
-         fill="rgba(26,77,217,0.05)"/>
+         fill="rgba(29,78,216,0.05)"/>
 
 <!-- 焦点系列 -->
 <polyline points="x0,y0 x1,y1 x2,y2 ..."
-          fill="none" stroke="#1a4dd9" stroke-width="1.8" stroke-linejoin="round"/>
-<circle cx="x0" cy="y0" r="4" fill="#1a4dd9"/>
+          fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="x0" cy="y0" r="4" fill="#1d4ed8"/>
 
 <!-- 非焦点系列 -->
 <polyline points="x0,y0 x1,y1 ..."
@@ -32,7 +32,7 @@
 
 ## 深色档
 
-照抄 [`assets/example-line-dark.html`](../assets/example-line-dark.html)：对称换基、α 不动——纸 `#0a0d1b`；网格 `ink` 深基 @0.08、轴线 @0.30；焦点面积 accent 深基 @0.05（α 不动）；系列色取深色档（`series-1` 翠绿 `#5fbf93`、`series-2` 暖橙 `#f2a267`，其余见 style-guide 系列表）；焦点线/圆点 accent 深色档；图例分隔线 `ink` 深基 @0.10。
+照抄 [`assets/example-line-dark.html`](../assets/example-line-dark.html)：对称换基、α 不动——纸 `#0a0e18`；网格 `ink` 深基 @0.08、轴线 @0.30；焦点面积 accent 深基 @0.05（α 不动）；系列色取深色档（`series-1` 翠绿 `#5fbf93`、`series-2` 暖橙 `#f2a267`，其余见 style-guide 系列表）；焦点线/圆点 accent 深色档；图例分隔线 `ink` 深基 @0.10。
 
 ## 反模式
 

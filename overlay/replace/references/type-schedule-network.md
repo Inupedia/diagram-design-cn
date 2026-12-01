@@ -47,7 +47,7 @@
   <g data-task-id="A" data-task-name="需求评审" data-duration="2"
      data-critical="true" data-rank="0" data-diagram-role="task">
     <!-- 一个纸色矩形，然后是八个各自绑定的文字节点。 -->
-    <text data-schedule-field="es" x="64" y="316" fill="#29314f"
+    <text data-schedule-field="es" x="64" y="316" fill="#1c2436"
           font-size="12" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">最早开始 0</text>
   </g>
 </svg>

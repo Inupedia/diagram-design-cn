@@ -153,9 +153,9 @@ agent-browser navigate https://example.com --screenshot out.png --html out.html
    "schema": 1,
    "name": "某某科技",
    "colors": {
--    "accent": "#1a4dd9",
+-    "accent": "#1d4ed8",
 +    "accent": "#c73a2b",
--    "ink": "#29314f"
+-    "ink": "#1c2436"
 +    "ink": "#111827"
    }
  }

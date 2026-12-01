@@ -7,10 +7,10 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --color-paper:   #0a0d1b;
-      --color-ink:     #e0e4ff;
-      --color-muted:   #a2a9ce;
-      --color-accent:  #7d98ff;
+      --color-paper:   #0a0e18;
+      --color-ink:     #e4e8f0;
+      --color-muted:   #9aa3bd;
+      --color-accent:  #8ba3ff;
       --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -60,95 +60,95 @@
       <svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" role="img" data-diagram-type="requirement-traceability" aria-labelledby="example-requirement-traceability-dark-title example-requirement-traceability-dark-desc">
         <title id="example-requirement-traceability-dark-title">支付合规需求：从条款到证据（示意）</title>
         <desc id="example-requirement-traceability-dark-desc">需求追溯矩阵（示意）：三条支付系统合规需求分别从来源条款派生，各自对应一个满足它的设计元素；前两条各有一个验证它的测试用例，第三条「退款须双人复核」没有关联验证，标为开放缺口。</desc>
-        <rect width="1200" height="720" fill="#0a0d1b"/>
+        <rect width="1200" height="720" fill="#0a0e18"/>
         <!-- four fixed columns; headings name the relationship direction -->
-        <text x="80" y="64" fill="#a2a9ce" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">来源</text>
-        <text x="304" y="64" fill="#a2a9ce" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">需求</text>
-        <text x="592" y="64" fill="#a2a9ce" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">由设计满足</text>
-        <text x="880" y="64" fill="#a2a9ce" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">由测试验证</text>
-        <line x1="64" y1="88" x2="1136" y2="88" stroke="rgba(224,228,255,0.30)" stroke-width="1"/>
+        <text x="80" y="64" fill="#9aa3bd" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">来源</text>
+        <text x="304" y="64" fill="#9aa3bd" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">需求</text>
+        <text x="592" y="64" fill="#9aa3bd" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">由设计满足</text>
+        <text x="880" y="64" fill="#9aa3bd" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">由测试验证</text>
+        <line x1="64" y1="88" x2="1136" y2="88" stroke="rgba(228,232,240,0.30)" stroke-width="1"/>
         <g data-trace-row="REQ-01" data-trace-source="PCI DSS v4.0 §3.5">
           <g data-diagram-role="source" data-trace-kind="source" data-trace-id="SRC-01" data-source-ref="PCI DSS v4.0 §3.5" data-trace-rel="derives" data-trace-from="SRC-01" data-trace-to="REQ-01">
-          <rect x="64" y="124" width="208" height="136" rx="4" fill="#0a0d1b" stroke="rgba(224,228,255,0.30)" stroke-width="1"/>
-          <text x="80" y="154" fill="#a2a9ce" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">SRC-01</text>
-          <text x="80" y="196" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">PCI DSS v4.0 §3.5</text>
-          <text x="80" y="234" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">合规来源</text>
+          <rect x="64" y="124" width="208" height="136" rx="4" fill="#0a0e18" stroke="rgba(228,232,240,0.30)" stroke-width="1"/>
+          <text x="80" y="154" fill="#9aa3bd" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">SRC-01</text>
+          <text x="80" y="196" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">PCI DSS v4.0 §3.5</text>
+          <text x="80" y="234" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">合规来源</text>
           </g>
           <g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="REQ-01">
-          <rect x="288" y="124" width="272" height="136" rx="4" fill="#0a0d1b" stroke="rgba(224,228,255,0.30)" stroke-width="1"/>
-          <text x="304" y="154" fill="#a2a9ce" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">REQ-01</text>
-          <text x="304" y="196" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">卡号落库必须加密</text>
-          <text x="304" y="234" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">派生自 SRC-01</text>
+          <rect x="288" y="124" width="272" height="136" rx="4" fill="#0a0e18" stroke="rgba(228,232,240,0.30)" stroke-width="1"/>
+          <text x="304" y="154" fill="#9aa3bd" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">REQ-01</text>
+          <text x="304" y="196" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">卡号落库必须加密</text>
+          <text x="304" y="234" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">派生自 SRC-01</text>
           </g>
           <g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="DES-01" data-trace-rel="satisfies" data-trace-from="DES-01" data-trace-to="REQ-01">
-          <rect x="576" y="124" width="272" height="136" rx="4" fill="#0a0d1b" stroke="#55b8b4" stroke-width="1.2"/>
-          <text x="592" y="154" fill="#55b8b4" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">DES-01</text>
-          <text x="592" y="196" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">卡号令牌化服务</text>
-          <text x="592" y="234" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">满足 REQ-01</text>
+          <rect x="576" y="124" width="272" height="136" rx="4" fill="#0a0e18" stroke="#2dd4bf" stroke-width="1.2"/>
+          <text x="592" y="154" fill="#2dd4bf" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">DES-01</text>
+          <text x="592" y="196" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">卡号令牌化服务</text>
+          <text x="592" y="234" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">满足 REQ-01</text>
           </g>
           <g data-diagram-role="verification" data-trace-kind="test" data-trace-id="TST-01" data-trace-rel="verifies" data-trace-from="TST-01" data-trace-to="REQ-01">
-          <rect x="864" y="124" width="272" height="136" rx="4" fill="#0a0d1b" stroke="#55b8b4" stroke-width="1.2"/>
-          <text x="880" y="154" fill="#55b8b4" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">TST-01</text>
-          <text x="880" y="196" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">落库明文扫描</text>
-          <text x="880" y="234" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">验证 REQ-01</text>
+          <rect x="864" y="124" width="272" height="136" rx="4" fill="#0a0e18" stroke="#2dd4bf" stroke-width="1.2"/>
+          <text x="880" y="154" fill="#2dd4bf" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">TST-01</text>
+          <text x="880" y="196" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">落库明文扫描</text>
+          <text x="880" y="234" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">验证 REQ-01</text>
           </g>
         </g>
-        <line x1="64" y1="280" x2="1136" y2="280" stroke="rgba(224,228,255,0.20)" stroke-width="1"/>
+        <line x1="64" y1="280" x2="1136" y2="280" stroke="rgba(228,232,240,0.20)" stroke-width="1"/>
         <g data-trace-row="REQ-02" data-trace-source="PCI DSS v4.0 §10.2">
           <g data-diagram-role="source" data-trace-kind="source" data-trace-id="SRC-02" data-source-ref="PCI DSS v4.0 §10.2" data-trace-rel="derives" data-trace-from="SRC-02" data-trace-to="REQ-02">
-          <rect x="64" y="300" width="208" height="136" rx="4" fill="#0a0d1b" stroke="rgba(224,228,255,0.30)" stroke-width="1"/>
-          <text x="80" y="330" fill="#a2a9ce" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">SRC-02</text>
-          <text x="80" y="372" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">PCI DSS v4.0 §10.2</text>
-          <text x="80" y="410" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">合规来源</text>
+          <rect x="64" y="300" width="208" height="136" rx="4" fill="#0a0e18" stroke="rgba(228,232,240,0.30)" stroke-width="1"/>
+          <text x="80" y="330" fill="#9aa3bd" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">SRC-02</text>
+          <text x="80" y="372" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">PCI DSS v4.0 §10.2</text>
+          <text x="80" y="410" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">合规来源</text>
           </g>
           <g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="REQ-02">
-          <rect x="288" y="300" width="272" height="136" rx="4" fill="#0a0d1b" stroke="rgba(224,228,255,0.30)" stroke-width="1"/>
-          <text x="304" y="330" fill="#a2a9ce" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">REQ-02</text>
-          <text x="304" y="372" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">关键操作留审计日志</text>
-          <text x="304" y="410" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">派生自 SRC-02</text>
+          <rect x="288" y="300" width="272" height="136" rx="4" fill="#0a0e18" stroke="rgba(228,232,240,0.30)" stroke-width="1"/>
+          <text x="304" y="330" fill="#9aa3bd" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">REQ-02</text>
+          <text x="304" y="372" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">关键操作留审计日志</text>
+          <text x="304" y="410" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">派生自 SRC-02</text>
           </g>
           <g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="DES-02" data-trace-rel="satisfies" data-trace-from="DES-02" data-trace-to="REQ-02">
-          <rect x="576" y="300" width="272" height="136" rx="4" fill="#0a0d1b" stroke="#55b8b4" stroke-width="1.2"/>
-          <text x="592" y="330" fill="#55b8b4" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">DES-02</text>
-          <text x="592" y="372" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">审计日志管道</text>
-          <text x="592" y="410" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">满足 REQ-02</text>
+          <rect x="576" y="300" width="272" height="136" rx="4" fill="#0a0e18" stroke="#2dd4bf" stroke-width="1.2"/>
+          <text x="592" y="330" fill="#2dd4bf" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">DES-02</text>
+          <text x="592" y="372" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">审计日志管道</text>
+          <text x="592" y="410" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">满足 REQ-02</text>
           </g>
           <g data-diagram-role="verification" data-trace-kind="test" data-trace-id="TST-02" data-trace-rel="verifies" data-trace-from="TST-02" data-trace-to="REQ-02">
-          <rect x="864" y="300" width="272" height="136" rx="4" fill="#0a0d1b" stroke="#55b8b4" stroke-width="1.2"/>
-          <text x="880" y="330" fill="#55b8b4" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">TST-02</text>
-          <text x="880" y="372" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">日志完整性回放</text>
-          <text x="880" y="410" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">验证 REQ-02</text>
+          <rect x="864" y="300" width="272" height="136" rx="4" fill="#0a0e18" stroke="#2dd4bf" stroke-width="1.2"/>
+          <text x="880" y="330" fill="#2dd4bf" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">TST-02</text>
+          <text x="880" y="372" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">日志完整性回放</text>
+          <text x="880" y="410" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">验证 REQ-02</text>
           </g>
         </g>
-        <line x1="64" y1="456" x2="1136" y2="456" stroke="rgba(224,228,255,0.20)" stroke-width="1"/>
+        <line x1="64" y1="456" x2="1136" y2="456" stroke="rgba(228,232,240,0.20)" stroke-width="1"/>
         <g data-trace-row="REQ-03" data-trace-source="内部合规评审纪要 §3">
           <g data-diagram-role="source" data-trace-kind="source" data-trace-id="SRC-03" data-source-ref="内部合规评审纪要 §3" data-trace-rel="derives" data-trace-from="SRC-03" data-trace-to="REQ-03">
-          <rect x="64" y="476" width="208" height="136" rx="4" fill="#0a0d1b" stroke="rgba(224,228,255,0.30)" stroke-width="1"/>
-          <text x="80" y="506" fill="#a2a9ce" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">SRC-03</text>
-          <text x="80" y="548" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">内部合规评审纪要 §3</text>
-          <text x="80" y="586" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">合规来源</text>
+          <rect x="64" y="476" width="208" height="136" rx="4" fill="#0a0e18" stroke="rgba(228,232,240,0.30)" stroke-width="1"/>
+          <text x="80" y="506" fill="#9aa3bd" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">SRC-03</text>
+          <text x="80" y="548" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">内部合规评审纪要 §3</text>
+          <text x="80" y="586" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">合规来源</text>
           </g>
           <g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="REQ-03">
-          <rect x="288" y="476" width="272" height="136" rx="4" fill="#0a0d1b" stroke="rgba(224,228,255,0.30)" stroke-width="1"/>
-          <text x="304" y="506" fill="#a2a9ce" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">REQ-03</text>
-          <text x="304" y="548" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">退款须双人复核</text>
-          <text x="304" y="586" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">派生自 SRC-03</text>
+          <rect x="288" y="476" width="272" height="136" rx="4" fill="#0a0e18" stroke="rgba(228,232,240,0.30)" stroke-width="1"/>
+          <text x="304" y="506" fill="#9aa3bd" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">REQ-03</text>
+          <text x="304" y="548" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">退款须双人复核</text>
+          <text x="304" y="586" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">派生自 SRC-03</text>
           </g>
           <g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="DES-03" data-trace-rel="satisfies" data-trace-from="DES-03" data-trace-to="REQ-03">
-          <rect x="576" y="476" width="272" height="136" rx="4" fill="#0a0d1b" stroke="#55b8b4" stroke-width="1.2"/>
-          <text x="592" y="506" fill="#55b8b4" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">DES-03</text>
-          <text x="592" y="548" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">退款双人复核流程</text>
-          <text x="592" y="586" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">满足 REQ-03</text>
+          <rect x="576" y="476" width="272" height="136" rx="4" fill="#0a0e18" stroke="#2dd4bf" stroke-width="1.2"/>
+          <text x="592" y="506" fill="#2dd4bf" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">DES-03</text>
+          <text x="592" y="548" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">退款双人复核流程</text>
+          <text x="592" y="586" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">满足 REQ-03</text>
           </g>
           <g data-diagram-role="coverage-gap" data-trace-rel="verifies" data-trace-missing="true" data-trace-to="REQ-03">
-          <rect x="864" y="476" width="272" height="136" rx="4" fill="rgba(125,152,255,0.10)" stroke="#7d98ff" stroke-width="1.4"/>
-          <text x="880" y="506" fill="#7d98ff" font-size="13" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">开放缺口</text>
-          <text x="880" y="548" fill="#e0e4ff" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">未关联验证用例</text>
-          <text x="880" y="586" fill="#7d98ff" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">无验证 · 不得标为已覆盖</text>
+          <rect x="864" y="476" width="272" height="136" rx="4" fill="rgba(125,152,255,0.10)" stroke="#8ba3ff" stroke-width="1.4"/>
+          <text x="880" y="506" fill="#8ba3ff" font-size="13" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">开放缺口</text>
+          <text x="880" y="548" fill="#e4e8f0" font-size="16" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">未关联验证用例</text>
+          <text x="880" y="586" fill="#8ba3ff" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">无验证 · 不得标为已覆盖</text>
           </g>
         </g>
-        <line x1="64" y1="668" x2="1136" y2="668" stroke="rgba(224,228,255,0.20)" stroke-width="1"/>
-        <text x="64" y="698" fill="#a2a9ce" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">示意追溯 · 一处验证缺口 · 不代表真实系统的合规结论</text>
+        <line x1="64" y1="668" x2="1136" y2="668" stroke="rgba(228,232,240,0.20)" stroke-width="1"/>
+        <text x="64" y="698" fill="#9aa3bd" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em">示意追溯 · 一处验证缺口 · 不代表真实系统的合规结论</text>
       </svg>
     </div>
   </div>

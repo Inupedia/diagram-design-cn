@@ -31,19 +31,19 @@
 ```svg
 <!-- 期初总量：锚在基线（y=380），值 240，k=1 px/单位 -->
 <rect x="88" y="140" width="72" height="240" fill="#ffffff"/>
-<rect x="88" y="140" width="72" height="240" fill="rgba(41,49,79,0.18)" stroke="#565e7e" stroke-width="1"
+<rect x="88" y="140" width="72" height="240" fill="rgba(28,36,54,0.18)" stroke="#5a6478" stroke-width="1"
       data-role="total" data-value="240" data-name="2025 基线"/>
-<text x="124" y="132" fill="#565e7e" font-size="9" text-anchor="middle"
+<text x="124" y="132" fill="#5a6478" font-size="9" text-anchor="middle"
       font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">240</text>
 
 <!-- carry：运行总量 240 在自己的水位上跨过缺口 -->
-<line x1="160" y1="140" x2="232" y2="140" stroke="rgba(41,49,79,0.50)" stroke-width="1" data-carry="240"/>
+<line x1="160" y1="140" x2="232" y2="140" stroke="rgba(28,36,54,0.50)" stroke-width="1" data-carry="240"/>
 
 <!-- 增桥：+64 自 240 升至 304 -->
 <rect x="232" y="76" width="72" height="64" fill="#ffffff"/>
-<rect x="232" y="76" width="72" height="64" fill="rgba(86,94,126,0.15)" stroke="#565e7e" stroke-width="1"
+<rect x="232" y="76" width="72" height="64" fill="rgba(90,100,120,0.15)" stroke="#5a6478" stroke-width="1"
       data-role="delta" data-value="+64" data-name="扩容增配"/>
-<text x="268" y="68" fill="#565e7e" font-size="9" text-anchor="middle"
+<text x="268" y="68" fill="#5a6478" font-size="9" text-anchor="middle"
       font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">+64</text>
 ```
 

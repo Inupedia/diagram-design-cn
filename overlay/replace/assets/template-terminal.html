@@ -22,7 +22,7 @@
         --color-ink: #f5f5f5;        /* terminal-ink */
         --color-muted: #9a9a9a;      /* terminal-muted */
         --color-soft: #5c5c5c;       /* terminal-soft */
-        --color-accent: #7d98ff;     /* terminal-accent——焦点蓝的深色档，黑底对比 6.8:1 */
+        --color-accent: #8ba3ff;     /* terminal-accent——焦点蓝的深色档，黑底对比 6.8:1 */
         --color-accent-tint: rgba(125, 152, 255, 0.12);
         --font-sans:  'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
         --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
@@ -169,14 +169,14 @@
               refY="3"
               orient="auto"
             >
-              <polygon points="0 0, 8 3, 0 6" fill="#7d98ff" />
+              <polygon points="0 0, 8 3, 0 6" fill="#8ba3ff" />
             </marker>
           </defs>
 
           <rect width="100%" height="100%" fill="#141414" />
 
           <!-- 连接线（画在盒子下层）。回路 = 主流程，实线；正交肘线 r=8 -->
-          <line x1="152" y1="152" x2="424" y2="152" stroke="#7d98ff" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+          <line x1="152" y1="152" x2="424" y2="152" stroke="#8ba3ff" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
           <line x1="576" y1="152" x2="848" y2="152" stroke="#9a9a9a" stroke-width="1.2" marker-end="url(#arrow)"/>
           <path d="M 924,184 V 228 Q 924,236 916,236 H 84 Q 76,236 76,228 V 184"
                 fill="none" stroke="#9a9a9a" stroke-width="1.2" marker-end="url(#arrow)"/>
@@ -187,9 +187,9 @@
 
           <!-- Node: 生成方案（focal——terminal-accent） -->
           <rect x="0" y="120" width="152" height="64" rx="6" fill="#141414"/>
-          <rect x="0" y="120" width="152" height="64" rx="6" fill="rgba(125,152,255,0.12)" stroke="#7d98ff" stroke-width="1"/>
+          <rect x="0" y="120" width="152" height="64" rx="6" fill="rgba(125,152,255,0.12)" stroke="#8ba3ff" stroke-width="1"/>
           <rect x="8" y="128" width="32" height="12" rx="2" fill="transparent" stroke="rgba(125,152,255,0.50)" stroke-width="0.8"/>
-          <text x="24" y="137" fill="#7d98ff" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GEN</text>
+          <text x="24" y="137" fill="#8ba3ff" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GEN</text>
           <text x="76" y="156" fill="#f5f5f5" font-size="14" font-weight="600" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle">生成方案</text>
           <text x="76" y="172" fill="#9a9a9a" font-size="12" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle">版本 v1</text>
 

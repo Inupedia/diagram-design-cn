@@ -18,11 +18,11 @@
 ```svg
 <!-- 非焦点点：paper 遮罩 + 圆 -->
 <circle cx="X" cy="Y" r="5" fill="#ffffff"/>
-<circle cx="X" cy="Y" r="5" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+<circle cx="X" cy="Y" r="5" fill="rgba(90,100,120,0.20)" stroke="#5a6478" stroke-width="1"/>
 
 <!-- 焦点点（中文示例另加 r=10 的 accent-tint 光晕） -->
 <circle cx="X" cy="Y" r="6" fill="#ffffff"/>
-<circle cx="X" cy="Y" r="6" fill="rgba(26,77,217,0.15)" stroke="#1a4dd9" stroke-width="1.2"/>
+<circle cx="X" cy="Y" r="6" fill="rgba(29,78,216,0.15)" stroke="#1d4ed8" stroke-width="1.2"/>
 ```
 
 （色值为 `styles/default.json` 浅色档：paper、muted @ 0.20、muted、accent @ 0.15、accent。）
@@ -80,14 +80,14 @@
 <circle cx="537.6" cy="154" r="38.6" fill="#ffffff"/>
 <circle data-name="支付服务" data-x="260" data-y="2.8" data-size="760"
         cx="537.6" cy="154" r="38.6"
-        fill="rgba(26,77,217,0.15)" stroke="#1a4dd9" stroke-width="1.2"/>
+        fill="rgba(29,78,216,0.15)" stroke="#1d4ed8" stroke-width="1.2"/>
 
 <!-- 它的标签，绑定到它点名的泡 -->
-<text data-name="支付服务" data-role="label" x="538" y="108" fill="#29314f" font-size="12" text-anchor="middle"
+<text data-name="支付服务" data-role="label" x="538" y="108" fill="#1c2436" font-size="12" text-anchor="middle"
       font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">支付服务</text>
 
 <!-- 一个轴刻度，绑定到它印的数字 -->
-<text data-tick="x" data-value="300" x="608" y="440" fill="#565e7e" font-size="9" text-anchor="middle"
+<text data-tick="x" data-value="300" x="608" y="440" fill="#5a6478" font-size="9" text-anchor="middle"
       font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">300</text>
 ```
 
@@ -151,17 +151,17 @@
 
 ```svg
 <!-- 一个点：位置在共享值比例上，x = 80 + 2·ms。cy 只是排布。 -->
-<circle data-value="90" cx="260" cy="250" r="4" fill="rgba(41,49,79,0.55)" stroke="#565e7e" stroke-width="0.75"/>
+<circle data-value="90" cx="260" cy="250" r="4" fill="rgba(28,36,54,0.55)" stroke="#5a6478" stroke-width="0.75"/>
 
 <!-- 焦点点——有名字、accent、与其他点同半径 -->
-<circle data-value="431" data-name="req-4c1f" cx="942" cy="230" r="4" fill="rgba(26,77,217,0.55)" stroke="#1a4dd9" stroke-width="1.2"/>
+<circle data-value="431" data-name="req-4c1f" cx="942" cy="230" r="4" fill="rgba(29,78,216,0.55)" stroke="#1d4ed8" stroke-width="1.2"/>
 
 <!-- 它的标签，绑定到它点名的点 -->
-<text data-name="req-4c1f" data-role="label" x="942" y="120" fill="#29314f" font-size="9" text-anchor="middle"
+<text data-name="req-4c1f" data-role="label" x="942" y="120" fill="#1c2436" font-size="9" text-anchor="middle"
       font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">req-4c1f</text>
 
 <!-- 一个轴刻度，绑定到它印的数字 -->
-<text data-tick="x" data-value="200" x="480" y="440" fill="#565e7e" font-size="9" text-anchor="middle"
+<text data-tick="x" data-value="200" x="480" y="440" fill="#5a6478" font-size="9" text-anchor="middle"
       font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">200</text>
 ```
 
@@ -234,7 +234,7 @@
   <line data-role="whisker-lo" x1="240" y1="216" x2="320" y2="216"/>
   <line data-role="whisker-hi" x1="560" y1="216" x2="720" y2="216"/>
   <rect data-role="box" x="320" y="200" width="240" height="32" rx="2"
-        fill="rgba(26,77,217,0.12)" stroke="#1a4dd9" stroke-width="1.2"/>
+        fill="rgba(29,78,216,0.12)" stroke="#1d4ed8" stroke-width="1.2"/>
   <line data-role="median" x1="400" y1="200" x2="400" y2="232"/>
   <circle data-outlier="结算服务" data-x="388" cx="936" cy="216" r="4"/>
 </g>

@@ -9,11 +9,11 @@
 
 | 槽位 | 默认值 | 说明 |
 |---|---|---|
-| `paper` / `paper-2` | `#ffffff` / `#f3f2ff` | 纸面 / 容器底 |
-| `ink` / `muted` / `soft` | `#29314f` / `#565e7e` / `#8f94ab` | 正文 / 二级 / 三级（含各自的 rgba 基） |
-| `accent` | `#1a4dd9` | 焦点 ≤2 处；也是 link 色 |
-| `paper-dark` | `#e0e4ff` | 深色档文字的纸色基（hex 与 rgba(224,228,255,α) 同源） |
-| `dark-bg` / `muted-dark` / `soft-dark` / `accent-dark` | `#0a0d1b` / `#a2a9ce` / `#787fa2` / `#7d98ff` | 深色档其余四槽 |
+| `paper` / `paper-2` | `#ffffff` / `#eef1f6` | 纸面 / 容器底 |
+| `ink` / `muted` / `soft` | `#1c2436` / `#5a6478` / `#8992a6` | 正文 / 二级 / 三级（含各自的 rgba 基） |
+| `accent` | `#1d4ed8` | 焦点 ≤2 处；也是 link 色 |
+| `paper-dark` | `#e4e8f0` | 深色档文字的纸色基（hex 与 rgba(228,232,240,α) 同源） |
+| `dark-bg` / `muted-dark` / `soft-dark` / `accent-dark` | `#0a0e18` / `#9aa3bd` / `#7a829c` / `#8ba3ff` | 深色档其余四槽 |
 | `series-1..5`（`-dark`） | 翠绿 / 暖橙 / 绛红 / 靛蓝 / 紫棠 | 图表系列色；不写就保持默认 |
 
 **不在表里、也永远不许进表**：语义色族五色（浅深两档，sem-security `#b85450`/`#bf6561` /

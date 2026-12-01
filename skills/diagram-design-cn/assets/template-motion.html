@@ -8,11 +8,11 @@
     *, *::before, *::after { box-sizing: border-box; }
     :root {
       --color-paper: #ffffff;
-      --color-ink: #29314f;
-      --color-muted: #565e7e;
-      --color-soft: #8f94ab;
-      --color-accent: #1a4dd9;
-      --color-rule: rgba(41,49,79,0.12);
+      --color-ink: #1c2436;
+      --color-muted: #5a6478;
+      --color-soft: #8992a6;
+      --color-accent: #1d4ed8;
+      --color-rule: rgba(28,36,54,0.12);
       --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono: 'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -204,44 +204,44 @@
       <desc id="template-motion-desc">请求先做字段校验，再过策略检查，进入排队，最后追加到审计日志；全程可分步回放。</desc>
       <defs>
         <marker id="template-motion-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-          <polygon points="0 0, 8 3, 0 6" fill="#565e7e"/>
+          <polygon points="0 0, 8 3, 0 6" fill="#5a6478"/>
         </marker>
       </defs>
       <rect width="1000" height="480" fill="#ffffff"/>
 
       <!-- 常驻连线承载静态语义。 -->
-      <path d="M200 180 H400" fill="none" stroke="#565e7e" marker-end="url(#template-motion-arrow)"/>
-      <path d="M600 180 H800" fill="none" stroke="#565e7e" marker-end="url(#template-motion-arrow)"/>
-      <path d="M900 232 V328" fill="none" stroke="#565e7e" marker-end="url(#template-motion-arrow)"/>
+      <path d="M200 180 H400" fill="none" stroke="#5a6478" marker-end="url(#template-motion-arrow)"/>
+      <path d="M600 180 H800" fill="none" stroke="#5a6478" marker-end="url(#template-motion-arrow)"/>
+      <path d="M900 232 V328" fill="none" stroke="#5a6478" marker-end="url(#template-motion-arrow)"/>
 
       <g data-motion-item="" data-step="1" aria-label="第 1 步：收到请求，字段齐全">
-        <rect x="0" y="128" width="200" height="104" rx="8" fill="#ffffff" stroke="#29314f"/>
-        <text x="100" y="172" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">请求</text>
-        <text x="100" y="196" text-anchor="middle" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">字段齐全</text>
+        <rect x="0" y="128" width="200" height="104" rx="8" fill="#ffffff" stroke="#1c2436"/>
+        <text x="100" y="172" text-anchor="middle" fill="#1c2436" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">请求</text>
+        <text x="100" y="196" text-anchor="middle" fill="#5a6478" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">字段齐全</text>
       </g>
       <g data-motion-item="" data-step="2" aria-label="第 2 步：策略检查通过">
-        <rect x="400" y="128" width="200" height="104" rx="8" fill="rgba(26,77,217,0.08)" stroke="#1a4dd9" stroke-width="1.4"/>
-        <text x="500" y="168" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">策略检查</text>
-        <text x="500" y="196" text-anchor="middle" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">✓ 通过 · 规则 2</text>
+        <rect x="400" y="128" width="200" height="104" rx="8" fill="rgba(29,78,216,0.08)" stroke="#1d4ed8" stroke-width="1.4"/>
+        <text x="500" y="168" text-anchor="middle" fill="#1c2436" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">策略检查</text>
+        <text x="500" y="196" text-anchor="middle" fill="#5a6478" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">✓ 通过 · 规则 2</text>
       </g>
       <g data-motion-item="" data-step="3" aria-label="第 3 步：三条排队">
-        <rect x="800" y="128" width="200" height="104" rx="8" fill="#ffffff" stroke="#29314f"/>
-        <text x="900" y="164" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">队列</text>
-        <rect x="836" y="184" width="16" height="16" fill="#565e7e"/><rect x="860" y="184" width="16" height="16" fill="#565e7e"/><rect x="884" y="184" width="16" height="16" fill="#565e7e"/>
-        <text x="908" y="196" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">3 项排队</text>
+        <rect x="800" y="128" width="200" height="104" rx="8" fill="#ffffff" stroke="#1c2436"/>
+        <text x="900" y="164" text-anchor="middle" fill="#1c2436" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">队列</text>
+        <rect x="836" y="184" width="16" height="16" fill="#5a6478"/><rect x="860" y="184" width="16" height="16" fill="#5a6478"/><rect x="884" y="184" width="16" height="16" fill="#5a6478"/>
+        <text x="908" y="196" fill="#5a6478" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">3 项排队</text>
       </g>
       <g data-motion-item="" data-step="4" aria-label="第 4 步：追加审计日志">
-        <rect x="800" y="328" width="200" height="88" rx="8" fill="#ffffff" stroke="#29314f"/>
-        <text x="900" y="364" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">审计日志</text>
-        <text x="900" y="388" text-anchor="middle" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">0042 · 已追加</text>
+        <rect x="800" y="328" width="200" height="88" rx="8" fill="#ffffff" stroke="#1c2436"/>
+        <text x="900" y="364" text-anchor="middle" fill="#1c2436" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">审计日志</text>
+        <text x="900" y="388" text-anchor="middle" fill="#5a6478" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">0042 · 已追加</text>
       </g>
       <g data-motion-item="" data-step="5" aria-label="第 5 步：评估完成">
-        <text x="0" y="376" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">结果：受理并已记录</text>
+        <text x="0" y="376" fill="#1c2436" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">结果：受理并已记录</text>
       </g>
 
       <!-- 装饰性重复路径与流动令牌不承载独有语义。 -->
       <path data-motion-item="" data-step="2" data-motion-decorative="" aria-hidden="true" focusable="false" pathLength="1" class="draw-path" d="M200 180 H400"/>
-      <circle data-motion-item="" data-step="3" data-motion-decorative="" aria-hidden="true" focusable="false" class="flow-token" cx="600" cy="180" r="6" fill="#1a4dd9"/>
+      <circle data-motion-item="" data-step="3" data-motion-decorative="" aria-hidden="true" focusable="false" class="flow-token" cx="600" cy="180" r="6" fill="#1d4ed8"/>
         </svg>
         </div>
 

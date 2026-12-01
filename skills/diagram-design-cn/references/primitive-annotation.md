@@ -6,13 +6,13 @@
 
 ```svg
 <!-- 1. 宋体正体文本（serif 栈；中文无斜体，旁注声音由 serif + 页边位置承担） -->
-<text x="904" y="36" fill="#29314f" font-size="16"
+<text x="904" y="36" fill="#1c2436" font-size="16"
       font-family="'Noto Serif SC', 'Songti SC', 'SimSun', serif" text-anchor="end">无需导入，无需配置</text>
 <!-- 2. 虚线贝塞尔引线 -->
 <path d="M 820 44 Q 700 84 520 216" fill="none"
-      stroke="rgba(41,49,79,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+      stroke="rgba(28,36,54,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
 <!-- 3. 落点圆点 -->
-<circle cx="520" cy="216" r="2" fill="#29314f"/>
+<circle cx="520" cy="216" r="2" fill="#1c2436"/>
 ```
 
 ## 规则

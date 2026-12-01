@@ -176,15 +176,15 @@ python3 <技能目录>/scripts/cjk_metrics.py "build #4821" --role mono --size 1
 
 | 角色 | 用途 | 默认值（浅色） | 深色档 |
 |---|---|---|---|
-| `paper` | 页面背景、节点底 | `#ffffff` | `#0a0d1b` |
-| `paper-2` | 容器底（少用）；深色下与纸面同色 | `#f3f2ff` | `#0a0d1b` |
-| `ink` | 主文本、主描边 | `#29314f` | `#e0e4ff` |
-| `muted` | 次文本、默认箭头 | `#565e7e` | `#a2a9ce` |
-| `soft` | 子标签、边界标签 | `#8f94ab` | `#787fa2` |
-| `rule` | 发丝线 | `rgba(41,49,79,0.10)` | `rgba(224,228,255,0.12)` |
-| `accent` | 焦点，≤ 2 处 | `#1a4dd9` | `#7d98ff` |
-| `accent-tint` | 焦点底色 | `rgba(26,77,217,0.08)` | `rgba(125,152,255,0.10)` |
-| `link` | HTTP/API 调用、对外消费线 | `#217e7b`（青） | `#55b8b4` |
+| `paper` | 页面背景、节点底 | `#ffffff` | `#0a0e18` |
+| `paper-2` | 容器底（少用）；深色下与纸面同色 | `#eef1f6` | `#0a0e18` |
+| `ink` | 主文本、主描边 | `#1c2436` | `#e4e8f0` |
+| `muted` | 次文本、默认箭头 | `#5a6478` | `#9aa3bd` |
+| `soft` | 子标签、边界标签 | `#8992a6` | `#7a829c` |
+| `rule` | 发丝线 | `rgba(28,36,54,0.10)` | `rgba(228,232,240,0.12)` |
+| `accent` | 焦点，≤ 2 处 | `#1d4ed8` | `#8ba3ff` |
+| `accent-tint` | 焦点底色 | `rgba(29,78,216,0.08)` | `rgba(139,163,255,0.10)` |
+| `link` | HTTP/API 调用、对外消费线 | `#0f766e`（青） | `#2dd4bf` |
 
 上表与 [default.json](../styles/default.json) 的 `colors` 一一对应：深色档列依次是 `dark-bg`、`paper-2-dark`、`paper-dark`、`muted-dark`、`soft-dark`、`rule-dark`、`accent-dark`、`accent-tint-dark`、`link-dark`。上游默认皮肤里的 `ink-strong`、`rule-solid` 两个角色中文版不设：焦点底上的文字用 `ink`，强分隔线用 `ink` 的 α 梯子档。
 
@@ -202,13 +202,13 @@ python3 <技能目录>/scripts/cjk_metrics.py "build #4821" --role mono --size 1
 - **一个令牌承担多种角色，就要逐一过门。** `accent` 在一处是描边、在另一处是标签文字，那就按 4.5:1 要求，而不是只按描边的 3:1。不要因为某个令牌「通常不是文字」就默认它不是。
 - **半透明色先合成再量。** `rgba()` 的填充或描边先叠到 `paper` 上再计算对比度；满色能过的值，到 0.5 透明度可能不过。
 - **`paper` 以外的表面会吃掉对比度。** 在 `accent-tint` 盒内或 `paper-2` 上，所有比值都会下降；放在那里的文字按那个表面量，不按 `paper` 量。
-- **当前默认值**（对 `#ffffff`）：`ink` 12.75:1、`muted` 6.37:1、`accent` 6.76:1、`link` 4.84:1、`soft` 3.0:1；深色档（对 `#0a0d1b`）：`ink` 15.38:1、`muted` 8.38:1、`accent` 7.19:1、`link` 8.19:1、`soft` 4.93:1。
+- **当前默认值**（对 `#ffffff`）：`ink` 12.75:1、`muted` 6.37:1、`accent` 6.76:1、`link` 4.84:1、`soft` 3.0:1；深色档（对 `#0a0e18`）：`ink` 15.38:1、`muted` 8.38:1、`accent` 7.19:1、`link` 8.19:1、`soft` 4.93:1。
 - **浅色 `soft` 只有 3.0:1，达不到普通文字门槛**：只用于大字、非文字标记或确实可以不读的辅助信息；承载信息的小字用 `muted`。
 - 机器检查范围：`style_config.py` 加载样式时要求 `ink`、`muted` 对纸面 ≥ 4.5:1，`accent` 对纸面 ≥ 3:1 且不与文本角色撞色；`reskin.py` 的皮肤门要求 `ink` 对 `paper` ≥ 4.5:1。其余角色和整图对比度需要你自己按上表评估。
 
 ### 深色换档规则（浅 → 深）
 
-浅色 **ink 基**的 `rgba(41,49,79, X)` → 深色 `rgba(224,228,255, X)`，**α 不动**；`muted` / `soft` / `accent` 换上表深色档值；深色纸面 `#0a0d1b`，backend 节点填充与纸面同色（描边成型，不再用 paper-2 垫底）；箭头标签遮罩、掩膜 rect 跟随纸面换档；焦点 tint 提一档（0.08 → 0.10）。深色档锚点：[`assets/example-architecture-dark.html`](../assets/example-architecture-dark.html) 等 `-dark` 示例（architecture / bar / data-flow / dp-integration）。
+浅色 **ink 基**的 `rgba(28,36,54, X)` → 深色 `rgba(228,232,240, X)`，**α 不动**；`muted` / `soft` / `accent` 换上表深色档值；深色纸面 `#0a0e18`，backend 节点填充与纸面同色（描边成型，不再用 paper-2 垫底）；箭头标签遮罩、掩膜 rect 跟随纸面换档；焦点 tint 提一档（0.08 → 0.10）。深色档锚点：[`assets/example-architecture-dark.html`](../assets/example-architecture-dark.html) 等 `-dark` 示例（architecture / bar / data-flow / dp-integration）。
 
 **深色是可选变体**：用户点名深色 / 暗色 / 夜间模式，或投放目标本身是深色站点 / 深色幻灯时启用，模板用 [`assets/template-dark.html`](../assets/template-dark.html)。默认仍是浅色。对比度契约两档同守。
 
@@ -283,8 +283,8 @@ python3 <技能目录>/scripts/cjk_metrics.py "build #4821" --role mono --size 1
 | `terminal-ink` | `#f5f5f5` | 主文本、主描边 |
 | `terminal-muted` | `#9a9a9a` | 次文本、子标签、环描边 |
 | `terminal-soft` | `#5c5c5c` | 三级——非活动圆点、辐条 |
-| `terminal-accent` | `#7d98ff` | 唯一 accent——焦点站、提示符、活动圆点（即默认 `accent-dark`，对 `#141414` 6.85:1） |
-| `terminal-accent-tint` | `rgba(125,152,255,0.12)` | accent 边框盒的填充 |
+| `terminal-accent` | `#8ba3ff` | 唯一 accent——焦点站、提示符、活动圆点（即默认 `accent-dark`，对 `#141414` 6.85:1） |
+| `terminal-accent-tint` | `rgba(139,163,255,0.12)` | accent 边框盒的填充 |
 
 七个灰阶即 `default.json` 的 `terminal_neutrals`，不吃换肤；非终端文件出现这些灰阶会被质量门拦下。
 

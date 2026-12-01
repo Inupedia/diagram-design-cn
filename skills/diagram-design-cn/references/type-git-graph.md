@@ -164,16 +164,16 @@ accent（焦点色）至多落在一到两个提交上，通常是发布或热�
   <title id="git-graph-min-title">功能分支合入 main</title>
   <desc id="git-graph-min-desc">main 在最上方；功能分支在焦点色提交处合回。</desc>
   <rect width="100%" height="100%" fill="#ffffff"/>
-  <line data-lane="main" data-y="240" x1="280" y1="240" x2="640" y2="240" stroke="#565e7e"/>
-  <line data-lane="feat" data-y="380" x1="400" y1="380" x2="520" y2="380" stroke="#565e7e"/>
-  <path data-from="c0" data-to="m1" d="M 280,240 H 640" fill="none" stroke="#565e7e"/>
-  <path data-from="c0" data-to="c1" d="M 280,240 V 380 H 400" fill="none" stroke="#565e7e"/>
-  <path data-from="c1" data-to="c2" d="M 400,380 H 520" fill="none" stroke="#565e7e"/>
-  <path data-from="c2" data-to="m1" d="M 520,380 H 640 V 240" fill="none" stroke="#565e7e"/>
-  <circle data-commit="c0" data-lane="main" data-column="0" cx="280" cy="240" r="8" fill="#29314f"/>
-  <circle data-commit="c1" data-lane="feat" data-column="1" cx="400" cy="380" r="8" fill="#29314f"/>
-  <circle data-commit="c2" data-lane="feat" data-column="2" cx="520" cy="380" r="8" fill="#29314f"/>
-  <circle data-commit="m1" data-lane="main" data-column="3" data-kind="merge" cx="640" cy="240" r="8" fill="#1a4dd9"/>
+  <line data-lane="main" data-y="240" x1="280" y1="240" x2="640" y2="240" stroke="#5a6478"/>
+  <line data-lane="feat" data-y="380" x1="400" y1="380" x2="520" y2="380" stroke="#5a6478"/>
+  <path data-from="c0" data-to="m1" d="M 280,240 H 640" fill="none" stroke="#5a6478"/>
+  <path data-from="c0" data-to="c1" d="M 280,240 V 380 H 400" fill="none" stroke="#5a6478"/>
+  <path data-from="c1" data-to="c2" d="M 400,380 H 520" fill="none" stroke="#5a6478"/>
+  <path data-from="c2" data-to="m1" d="M 520,380 H 640 V 240" fill="none" stroke="#5a6478"/>
+  <circle data-commit="c0" data-lane="main" data-column="0" cx="280" cy="240" r="8" fill="#1c2436"/>
+  <circle data-commit="c1" data-lane="feat" data-column="1" cx="400" cy="380" r="8" fill="#1c2436"/>
+  <circle data-commit="c2" data-lane="feat" data-column="2" cx="520" cy="380" r="8" fill="#1c2436"/>
+  <circle data-commit="m1" data-lane="main" data-column="3" data-kind="merge" cx="640" cy="240" r="8" fill="#1d4ed8"/>
   <text data-lane="main" x="88" y="244" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">main</text>
   <text data-lane="feat" x="88" y="384" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">feat</text>
   <text data-tag="v1" data-commit="m1" x="640" y="212" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">v1</text>

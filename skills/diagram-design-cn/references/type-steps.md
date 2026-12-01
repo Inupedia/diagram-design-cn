@@ -140,7 +140,7 @@ legend_y         = 636
 - **几何。** 各轨道共享 `y`、`width` 与 `height`，首尾相接。徽章居中于各自分段，半径统一；编号在 `x` 上与分段居中，并印出两位数序号。所有图元都在 viewBox 内。
 - **允许的属性。** 轨道只能带 `x y width height fill fill-opacity`，徽章只能带 `cx cy r fill stroke stroke-width`，编号只能带 `x y fill font-size font-weight font-family text-anchor`，外加各自的 `data-*` 绑定。不得有 `style`、`class`、`id`、`transform`、`dx`/`dy`、`opacity` 或其他任何属性。编号只包含文字。
 - **分组。** 图元只放在唯一根 `<svg>` 下的普通 `<g>` 分组里，绝不放进 `defs`、嵌套的 `svg` 或其他元素。图元之上的分组只能带 `aria-hidden fill stroke stroke-width stroke-linecap stroke-linejoin font-family font-size font-weight letter-spacing text-anchor`。任何元素上的属性都不得重复出现。
-- **颜色与字体。** SVG 里第一个 `<rect>` 是纸色（上游为浅色 `#f5f5f5` / 深色 `#2d3142`；中文版取 `styles/default.json` 的 `paper` / `dark-bg`，即 `#ffffff` / `#0a0d1b`）。轨道用非纸色的品牌墨色填充，α 大于零。徽章轮廓和编号用 α ≥ 0.4 的品牌墨色。编号字号解析后 ≥ 8，字体族以 Geist、Geist Mono 或 Instrument Serif 开头（中文版用 `'Geist Mono'`），并带 `text-anchor="middle"`。描边宽度不超过 4。
+- **颜色与字体。** SVG 里第一个 `<rect>` 是纸色（上游为浅色 `#f5f5f5` / 深色 `#2d3142`；中文版取 `styles/default.json` 的 `paper` / `dark-bg`，即 `#ffffff` / `#0a0e18`）。轨道用非纸色的品牌墨色填充，α 大于零。徽章轮廓和编号用 α ≥ 0.4 的品牌墨色。编号字号解析后 ≥ 8，字体族以 Geist、Geist Mono 或 Instrument Serif 开头（中文版用 `'Geist Mono'`），并带 `text-anchor="middle"`。描边宽度不超过 4。
 - **页面与 CSS。** 用表现属性给图元上样式。能作用到 SVG 的样式表规则只能设置 `box-sizing`、`margin`、`padding` 和自定义属性；任何规则都不得移动或隐藏图表。页面规则全文见上游 CONTRIBUTING.md。
 
 一个能通过检查的最小三阶段图，第二阶段为焦点：
@@ -151,20 +151,20 @@ legend_y         = 636
   <desc id="steps-min-desc">一条轨道上的三个等宽阶段；构建为焦点阶段。</desc>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g aria-hidden="true">
-    <rect x="304" y="240" width="224" height="48" fill="rgba(41,49,79,0.05)" data-role="rail" data-step="plan" data-index="1"/>
-    <rect x="528" y="240" width="224" height="48" fill="rgba(26,77,217,0.08)" data-role="rail" data-step="build" data-index="2" data-focal="true"/>
-    <rect x="752" y="240" width="224" height="48" fill="rgba(41,49,79,0.05)" data-role="rail" data-step="ship" data-index="3"/>
+    <rect x="304" y="240" width="224" height="48" fill="rgba(28,36,54,0.05)" data-role="rail" data-step="plan" data-index="1"/>
+    <rect x="528" y="240" width="224" height="48" fill="rgba(29,78,216,0.08)" data-role="rail" data-step="build" data-index="2" data-focal="true"/>
+    <rect x="752" y="240" width="224" height="48" fill="rgba(28,36,54,0.05)" data-role="rail" data-step="ship" data-index="3"/>
   </g>
   <g font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.14em" text-anchor="middle">
-    <text x="416" y="164" fill="#565e7e" data-role="number" data-step="plan">01</text>
-    <text x="640" y="164" fill="#1a4dd9" data-role="number" data-step="build">02</text>
-    <text x="864" y="164" fill="#565e7e" data-role="number" data-step="ship">03</text>
+    <text x="416" y="164" fill="#5a6478" data-role="number" data-step="plan">01</text>
+    <text x="640" y="164" fill="#1d4ed8" data-role="number" data-step="build">02</text>
+    <text x="864" y="164" fill="#5a6478" data-role="number" data-step="ship">03</text>
   </g>
   <g aria-hidden="true" fill="#ffffff" stroke-width="1">
-    <circle cx="416" cy="264" r="36" stroke="#29314f" data-role="medallion" data-step="plan"/>
+    <circle cx="416" cy="264" r="36" stroke="#1c2436" data-role="medallion" data-step="plan"/>
     <circle cx="640" cy="264" r="36" stroke="none"/>
-    <circle cx="640" cy="264" r="36" fill="rgba(26,77,217,0.08)" stroke="#1a4dd9" data-role="medallion" data-step="build" data-focal="true"/>
-    <circle cx="864" cy="264" r="36" stroke="#29314f" data-role="medallion" data-step="ship"/>
+    <circle cx="640" cy="264" r="36" fill="rgba(29,78,216,0.08)" stroke="#1d4ed8" data-role="medallion" data-step="build" data-focal="true"/>
+    <circle cx="864" cy="264" r="36" stroke="#1c2436" data-role="medallion" data-step="ship"/>
   </g>
 </svg>
 ```

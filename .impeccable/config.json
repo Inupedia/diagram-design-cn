@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-01T06:21:50.908Z",
+        "reason": "diagram-design-cn localization pins Geist Mono as the tech/mono stack across the skill; gallery must match skill identity"
+      }
+    ]
+  }
+}

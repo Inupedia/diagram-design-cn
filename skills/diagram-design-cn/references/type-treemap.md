@@ -46,10 +46,10 @@
 <rect x="X" y="Y" width="W" height="H" rx="2" fill="#ffffff"/>
 <!-- 格体（浅色档） -->
 <rect x="X" y="Y" width="W" height="H" rx="2" data-share="18.29"
-      fill="rgba(41,49,79,0.16)" stroke="rgba(41,49,79,0.30)" stroke-width="1"/>
-<text x="X+16" y="Y+28" fill="#29314f" font-size="14" font-weight="600"
+      fill="rgba(28,36,54,0.16)" stroke="rgba(28,36,54,0.30)" stroke-width="1"/>
+<text x="X+16" y="Y+28" fill="#1c2436" font-size="14" font-weight="600"
       font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">格名</text>
-<text x="X+16" y="Y+46" fill="#565e7e" font-size="9"
+<text x="X+16" y="Y+46" fill="#5a6478" font-size="9"
       font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">1.52 TB · 18%</text>
 ```
 
@@ -109,13 +109,13 @@
 
 ```svg
 <rect x="580" y="106" width="216" height="314" rx="2" data-column="移动端" data-segment="存储快照" data-amount="1980"
-      fill="rgba(26,77,217,0.15)" stroke="#1a4dd9" stroke-width="1.4"/>
-<text data-column="移动端" data-segment="存储快照" data-role="label" x="596" y="152" fill="#565e7e" font-size="10"
+      fill="rgba(29,78,216,0.15)" stroke="#1d4ed8" stroke-width="1.4"/>
+<text data-column="移动端" data-segment="存储快照" data-role="label" x="596" y="152" fill="#5a6478" font-size="10"
       font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">1,980 · 占移动端 83%</text>
-<text data-column="移动端" data-role="caption" x="688" y="438" fill="#565e7e" font-size="10" text-anchor="middle"
+<text data-column="移动端" data-role="caption" x="688" y="438" fill="#5a6478" font-size="10" text-anchor="middle"
       font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">移动端 · 24%</text>
 <!-- 图例键：node-name 字族常规字重，换成当前皮肤的 sans 栈 -->
-<text data-segment="存储快照" data-role="key" x="344" y="497" fill="#565e7e" font-size="10"
+<text data-segment="存储快照" data-role="key" x="344" y="497" fill="#5a6478" font-size="10"
       font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">存储快照</text>
 ```
 

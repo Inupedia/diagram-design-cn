@@ -4,16 +4,16 @@
  "note": "identity 皮肤；配合 --dry-run 即颜色出处普查器。深色五槽全量在表。",
  "colors": {
   "paper": "#ffffff",
-  "paper-2": "#f3f2ff",
-  "ink": "#29314f",
-  "muted": "#565e7e",
-  "soft": "#8f94ab",
-  "accent": "#1a4dd9",
-  "paper-dark": "#e0e4ff",
-  "dark-bg": "#0a0d1b",
-  "muted-dark": "#a2a9ce",
-  "soft-dark": "#787fa2",
-  "accent-dark": "#7d98ff",
+  "paper-2": "#eef1f6",
+  "ink": "#1c2436",
+  "muted": "#5a6478",
+  "soft": "#8992a6",
+  "accent": "#1d4ed8",
+  "paper-dark": "#e4e8f0",
+  "dark-bg": "#0a0e18",
+  "muted-dark": "#9aa3bd",
+  "soft-dark": "#7a829c",
+  "accent-dark": "#8ba3ff",
   "series-1": "#3ba272",
   "series-2": "#ed7d31",
   "series-3": "#d9605b",
@@ -24,7 +24,7 @@
   "series-3-dark": "#e78c88",
   "series-4-dark": "#8498dc",
   "series-5-dark": "#b795cf",
-  "link": "#217e7b",
-  "link-dark": "#55b8b4"
+  "link": "#0f766e",
+  "link-dark": "#2dd4bf"
  }
 }
