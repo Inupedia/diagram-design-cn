@@ -1,0 +1,17 @@
+{
+  "_comment": "上游动效控制器逐行替换表：键为上游原行（去首尾空白），值为中文行。构建时全部键必须命中。",
+  "lines": {
+    "? 'Ready'": "? '就绪'",
+    ".map((item) => item.getAttribute('aria-label')).join('; '));": ".map((item) => item.getAttribute('aria-label')).join('；'));",
+    "const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };": "const announce = () => { status.textContent = `第 ${step} 步 / 共 ${count} 步：${labels[step] || '已完成'}`; };",
+    "if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;": "if (userInitiated) status.textContent = `已暂停 · 第 ${step} 步 / 共 ${count} 步`;",
+    "status.textContent = `Complete · step ${count} of ${count}`;": "status.textContent = `播放完成 · 第 ${count} 步 / 共 ${count} 步`;",
+    "status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';": "status.textContent = '已减弱动效 · 完整静态画面 · 播放控件不可用';",
+    "status.textContent = 'Static frame · complete diagram · playback controls unavailable';": "status.textContent = '静态画面 · 完整图表 · 播放控件不可用';",
+    "status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;": "status.textContent = `测试画面 · 第 ${step} 步 / 共 ${count} 步 · 播放控件不可用`;",
+    "status.textContent = `Ready · step ${step} of ${count}`;": "status.textContent = `就绪 · 第 ${step} 步 / 共 ${count} 步`;",
+    "? 'Reduced motion · complete static frame · playback controls unavailable'": "? '已减弱动效 · 完整静态画面 · 播放控件不可用'",
+    ": 'Static frame · complete diagram · playback controls unavailable';": ": '静态画面 · 完整图表 · 播放控件不可用';",
+    "status.textContent = `Ready · step 0 of ${count}`;": "status.textContent = `就绪 · 第 0 步 / 共 ${count} 步`;"
+  }
+}

@@ -1,25 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Where policy traces diverge</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>成对策略评估：分歧出现在哪一步</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
-      --paper: #f5f5f5;
-      --paper-2: #ececec;
-      --ink: #2d3142;
-      --muted: #4f5d75;
-      --soft: #5a6580;
-      --rule: rgba(45,49,66,0.12);
-      --rule-strong: rgba(45,49,66,0.30);
-      --accent: #bf4520;
-      --accent-tint: rgba(191,69,32,0.08);
-      --sans: 'Geist', system-ui, sans-serif;
-      --serif: 'Instrument Serif', serif;
-      --mono: 'Geist Mono', ui-monospace, monospace;
+      --paper: #ffffff;
+      --paper-2: #f3f2ff;
+      --ink: #29314f;
+      --muted: #565e7e;
+      --soft: #8f94ab;
+      --rule: rgba(41,49,79,0.12);
+      --rule-strong: rgba(41,49,79,0.30);
+      --accent: #1a4dd9;
+      --accent-tint: rgba(26,77,217,0.08);
+      --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono: 'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
@@ -29,54 +28,64 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 32px;
+      padding: 3rem 2rem;
       color: var(--ink);
       background: var(--paper);
-      font-family: var(--sans);
+      font-family: var(--font-sans);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     [data-motion-root] {
-      width: min(100%, 1280px);
-      margin: 0 auto;
+      max-width: 1200px;
+      width: 100%;
+      padding-left: 4%;
     }
     .page-header {
       display: flex;
-      align-items: end;
+      align-items: center;
       justify-content: space-between;
-      gap: 32px;
-      margin-bottom: 16px;
+      gap: 4rem;
+      margin-bottom: 4rem;
     }
     .eyebrow {
       margin: 0 0 8px;
       color: var(--muted);
-      font: 500 8px/1.4 var(--mono);
-      letter-spacing: .18em;
-      text-transform: uppercase;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0.3em;
     }
     h1 {
       margin: 0;
-      font: 400 clamp(28px, 3vw, 40px)/1.08 var(--serif);
-      letter-spacing: -.02em;
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: 0;
     }
     .lede {
-      max-width: 480px;
-      margin: 0 0 4px;
+      flex: 0 1 420px;
+      max-width: 420px;
+      margin: 0;
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.6;
+      font-size: 1rem;
+      line-height: 1.55;
     }
     .diagram-wrap {
       overflow-x: auto;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
+      padding: 2px 0;
     }
-    svg { display: block; width: 100%; min-width: 880px; }
+    svg { display: block; width: 100%; min-width: 900px; overflow: visible; }
 
     [data-motion-controls] {
       display: none;
       align-items: center;
       gap: 8px;
-      min-height: 60px;
-      padding: 8px 0;
+      min-height: 44px;
+      margin-top: 1rem;
+      padding: 0;
     }
     .motion-ready [data-motion-controls] { display: flex; }
     [data-motion-controls][hidden] { display: none !important; }
@@ -88,7 +97,10 @@
       border-radius: 4px;
       color: var(--ink);
       background: var(--paper);
-      font: 600 12px/1 var(--sans);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
       cursor: pointer;
     }
     [data-motion-controls] button:hover { border-color: var(--accent); }
@@ -101,7 +113,19 @@
     .keyboard-help {
       margin-left: 8px;
       color: var(--soft);
-      font: 500 9px/1.4 var(--mono);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
     }
     [data-motion-status] {
       display: block;
@@ -109,16 +133,23 @@
       min-height: 16px;
       margin: 8px 0 0;
       color: var(--muted);
-      font: 500 10px/1.4 var(--mono);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.4;
       text-align: right;
     }
     noscript p {
       margin: 12px 0 0;
       color: var(--muted);
-      font: 500 10px/1.4 var(--mono);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.4;
     }
 
-    /* The source frame is complete. Hiding begins only after user activation. */
+    /* 动效条目状态：幽灵预显（见 animation.md）——
+       未揭示 = opacity .12 压暗预告；transition 挂基态，显隐双向平滑。 */
     .motion-ready [data-motion-item] {
       opacity: .12;
       transform: translateY(8px);
@@ -133,8 +164,10 @@
       opacity: 1;
       transform: none;
     }
+    /* 当前步的行聚焦框：虚线勾边，颜色之外的第二通道 */
     .row-focus { fill: transparent; stroke: transparent; stroke-width: 1.2; }
-    .motion-ready [data-motion-item].is-current .row-focus {
+    /* 行聚焦只在步进帧出现；终态（static/end）没有「当前步」，虚线勾边随之隐藏 */
+    .motion-ready:not([data-frame="static"]):not([data-frame="end"]) [data-motion-item].is-current .row-focus {
       stroke: var(--muted);
       stroke-dasharray: 4 4;
     }
@@ -174,120 +207,137 @@
       [data-motion-status] { min-width: 200px; }
       .keyboard-help { display: none; }
     }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  
   </style>
 </head>
 <body>
-  <!-- Use ?motion=static for deterministic screenshots and export. -->
-  <main data-motion-root data-motion-mode="step" data-step-count="5" data-step-current="5"
-        data-frame="static" data-static-frame="complete" tabindex="-1">
+  <!-- ?motion=static 供确定性截图与导出。 -->
+  <main data-motion-root data-motion-mode="step" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete" tabindex="-1">
     <header class="page-header">
       <div>
-        <p class="eyebrow">Semantic pattern · Paired policy-evaluation traces</p>
-        <h1>Where policy traces diverge</h1>
+        <p class="eyebrow">语义模式 · 成对策略评估追踪</p>
+        <h1>成对策略评估：分歧出现在哪一步</h1>
       </div>
-      <p class="lede">Two requests traverse the same ordered rules. Explicit states distinguish a rule that does not apply from one the evaluator never reaches.</p>
+      <p class="lede">两条请求走过同一套有序规则。显式状态区分「这条规则不适用」与「评估根本没走到那条规则」。</p>
     </header>
 
     <div class="diagram-wrap">
-      <svg viewBox="0 0 1200 660" xmlns="http://www.w3.org/2000/svg" role="img"
-           aria-labelledby="policy-trace-animated-title policy-trace-animated-desc"
-           data-motion-primitive="policy-evaluation">
-        <title id="policy-trace-animated-title">Where two policy evaluations first diverge</title>
-        <desc id="policy-trace-animated-desc">Two requests pass identity and audience checks. At the data-class rule, the read-only request passes while the sensitive-write request fails; later rules are skipped or not reached, producing permitted and denied outcomes.</desc>
-        <rect width="1200" height="660" fill="#f5f5f5"/>
+      <svg viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-policy-trace-animated-title example-policy-trace-animated-desc" data-motion-primitive="policy-evaluation">
+        <title id="example-policy-trace-animated-title">成对策略评估：首个分歧在数据分级规则</title>
+        <desc id="example-policy-trace-animated-desc">两条请求先后通过身份绑定与内部受众检查；到数据分级规则处，只读请求通过而敏感写入请求失败；后续规则一条被跳过、一条未到达，最终分别得到允许与拒绝两种结果。</desc>
+        <rect width="1000" height="640" fill="#ffffff"/>
 
-        <!-- Persistent trace paths are meaningful in every frame. -->
-        <line x1="620" y1="104" x2="620" y2="576" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
-        <line data-trace-connector="trace-b" x1="936" y1="104" x2="936" y2="336" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <g transform="translate(0 -44)">
+        <!-- 贯穿线：追踪 B 在失败终态处截断（每帧都有意义） -->
+        <line x1="512" y1="104" x2="512" y2="528" stroke="rgba(41,49,79,0.30)" stroke-width="1"/>
+        <line data-trace-connector="trace-b" x1="840" y1="104" x2="840" y2="336" stroke="rgba(41,49,79,0.30)" stroke-width="1"/>
 
-        <!-- Shared rule column and trace headers. -->
-        <text x="72" y="76" fill="#4f5d75" font-family="'Geist Mono', monospace" font-size="12" letter-spacing="1.6">ORDERED POLICY</text>
-        <rect x="500" y="44" width="240" height="60" rx="6" fill="#ffffff" stroke="#2d3142"/>
-        <text x="620" y="72" text-anchor="middle" fill="#2d3142" font-family="'Geist', sans-serif" font-size="12" font-weight="600">Trace A · read-only</text>
-        <text x="620" y="92" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', monospace" font-size="12">internal metrics request</text>
-        <rect x="816" y="44" width="240" height="60" rx="6" fill="#ffffff" stroke="#2d3142"/>
-        <text x="936" y="72" text-anchor="middle" fill="#2d3142" font-family="'Geist', sans-serif" font-size="12" font-weight="600">Trace B · sensitive write</text>
-        <text x="936" y="92" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', monospace" font-size="12">restricted records request</text>
+        <!-- 规则列与两条追踪的表头 -->
+        <text x="40" y="76" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" letter-spacing="0.3em">有序策略规则</text>
+        <rect x="392" y="44" width="240" height="60" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+        <text x="512" y="72" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">追踪 A · 只读</text>
+        <text x="512" y="92" text-anchor="middle" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">内部指标请求</text>
+        <rect x="720" y="44" width="240" height="60" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+        <text x="832" y="72" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">追踪 B · 敏感写入</text>
+        <text x="832" y="92" text-anchor="middle" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">受限记录请求</text>
 
-        <g data-motion-item data-step="1" aria-label="Rule 1: Identity bound passes for both traces">
-          <rect class="row-focus" x="48" y="124" width="1080" height="68" rx="4"/>
-          <text x="72" y="152" fill="#2d3142" font-family="'Geist', sans-serif" font-size="12" font-weight="600">1 · Identity bound</text>
-          <text x="72" y="172" fill="#4f5d75" font-family="'Geist Mono', monospace" font-size="12">named principal required</text>
-          <rect x="532" y="132" width="176" height="52" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75"/>
-          <text x="620" y="164" text-anchor="middle" fill="#2d3142" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">✓ PASS</text>
-          <rect x="848" y="132" width="176" height="52" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75"/>
-          <text x="936" y="164" text-anchor="middle" fill="#2d3142" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">✓ PASS</text>
+        <g transform="translate(-48 0)">
+        <g data-motion-item="" data-step="1" aria-label="规则 1 身份绑定：两条追踪都通过">
+          <rect class="row-focus" fill="none" stroke="none" x="48" y="124" width="952" height="68" rx="4"/>
+          <text x="88" y="152" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">1 · 身份绑定</text>
+          <text x="88" y="172" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">要求具名主体</text>
+          <rect x="440" y="132" width="240" height="52" rx="4" fill="rgba(41,49,79,0.05)" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+          <text x="560" y="164" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">✓ 通过</text>
+          <rect x="760" y="132" width="240" height="52" rx="4" fill="rgba(41,49,79,0.05)" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+          <text x="880" y="164" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">✓ 通过</text>
         </g>
 
-        <g data-motion-item data-step="2" aria-label="Rule 2: Internal audience passes for both traces">
-          <rect class="row-focus" x="48" y="200" width="1080" height="68" rx="4"/>
-          <text x="72" y="228" fill="#2d3142" font-family="'Geist', sans-serif" font-size="12" font-weight="600">2 · Internal audience</text>
-          <text x="72" y="248" fill="#4f5d75" font-family="'Geist Mono', monospace" font-size="12">employees only</text>
-          <rect x="532" y="208" width="176" height="52" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75"/>
-          <text x="620" y="240" text-anchor="middle" fill="#2d3142" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">✓ PASS</text>
-          <rect x="848" y="208" width="176" height="52" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75"/>
-          <text x="936" y="240" text-anchor="middle" fill="#2d3142" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">✓ PASS</text>
+        <g data-motion-item="" data-step="2" aria-label="规则 2 内部受众：两条追踪都通过">
+          <rect class="row-focus" fill="none" stroke="none" x="48" y="200" width="952" height="68" rx="4"/>
+          <text x="88" y="228" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">2 · 内部受众</text>
+          <text x="88" y="248" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">仅限员工</text>
+          <rect x="440" y="208" width="240" height="52" rx="4" fill="rgba(41,49,79,0.05)" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+          <text x="560" y="240" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">✓ 通过</text>
+          <rect x="760" y="208" width="240" height="52" rx="4" fill="rgba(41,49,79,0.05)" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+          <text x="880" y="240" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">✓ 通过</text>
         </g>
 
-        <g data-motion-item data-step="3" aria-label="Rule 3 is the first divergence: Trace A passes and Trace B fails">
-          <rect class="row-focus" x="48" y="276" width="1080" height="80" rx="4"/>
-          <text x="72" y="304" fill="#2d3142" font-family="'Geist', sans-serif" font-size="12" font-weight="600">3 · Data class</text>
-          <text x="72" y="324" fill="#4f5d75" font-family="'Geist Mono', monospace" font-size="12">restricted writes denied</text>
-          <rect x="532" y="284" width="176" height="52" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75"/>
-          <text x="620" y="316" text-anchor="middle" fill="#2d3142" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">✓ PASS</text>
-          <rect data-trace-b-terminal="fail" x="848" y="284" width="176" height="52" rx="4" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
-          <text x="936" y="316" text-anchor="middle" fill="#bf4520" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">× FAIL</text>
-          <path d="M716 344 V352 H840 V344" fill="none" stroke="#bf4520" stroke-width="1.2"/>
-          <rect x="712" y="336" width="132" height="20" rx="2" fill="#f5f5f5"/>
-          <text x="778" y="351" text-anchor="middle" fill="#bf4520" font-family="'Geist Mono', monospace" font-size="12" font-weight="600" letter-spacing=".8">FIRST DIVERGENCE</text>
+        <g data-motion-item="" data-step="3" aria-label="规则 3 数据分级是首个分歧：追踪 A 通过，追踪 B 失败">
+          <rect class="row-focus" fill="none" stroke="none" x="48" y="276" width="952" height="80" rx="4"/>
+          <text x="88" y="304" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">3 · 数据分级</text>
+          <text x="88" y="324" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">受限写入一律拒绝</text>
+          <rect x="440" y="284" width="240" height="52" rx="4" fill="rgba(41,49,79,0.05)" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+          <text x="560" y="316" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">✓ 通过</text>
+          <rect data-trace-b-terminal="fail" x="760" y="284" width="240" height="52" rx="4" fill="rgba(26,77,217,0.08)" stroke="#1a4dd9" stroke-width="1.2"/>
+          <text x="880" y="316" text-anchor="middle" fill="#1a4dd9" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">× 失败</text>
+          <path d="M680 344 V352 H768 V344" fill="none" stroke="#1a4dd9" stroke-width="1.2"/>
+          <rect x="688" y="335" width="72" height="22" rx="2" fill="#ffffff"/>
+          <text x="724" y="351" text-anchor="middle" fill="#1a4dd9" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" letter-spacing="0.12em">首个分歧</text>
         </g>
 
-        <g data-motion-item data-step="4" aria-label="Rule 4 is skipped for Trace A and not reached for Trace B">
-          <rect class="row-focus" x="48" y="364" width="1080" height="68" rx="4"/>
-          <text x="72" y="392" fill="#2d3142" font-family="'Geist', sans-serif" font-size="12" font-weight="600">4 · Human approval</text>
-          <text x="72" y="412" fill="#4f5d75" font-family="'Geist Mono', monospace" font-size="12">required only for writes</text>
-          <rect x="532" y="372" width="176" height="52" rx="4" fill="#f5f5f5" stroke="#5a6580" stroke-dasharray="4 4"/>
-          <text x="620" y="404" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">— SKIPPED</text>
-          <rect data-trace-b-state="not-reached" x="848" y="372" width="176" height="52" rx="4" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.30)" stroke-dasharray="4 4"/>
-          <text x="936" y="404" text-anchor="middle" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">○ NOT REACHED</text>
+        <g data-motion-item="" data-step="4" aria-label="规则 4 人工审批：对追踪 A 是跳过，对追踪 B 是未到达">
+          <rect class="row-focus" fill="none" stroke="none" x="48" y="364" width="952" height="68" rx="4"/>
+          <text x="88" y="392" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">4 · 人工审批</text>
+          <text x="88" y="412" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">仅写入类请求需要</text>
+          <rect x="440" y="372" width="240" height="52" rx="4" fill="#ffffff" stroke="#8f94ab" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="560" y="404" text-anchor="middle" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">— 跳过</text>
+          <rect data-trace-b-state="not-reached" x="760" y="372" width="240" height="52" rx="4" fill="rgba(41,49,79,0.02)" stroke="rgba(41,49,79,0.30)" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="880" y="404" text-anchor="middle" fill="#8f94ab" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">○ 未到达</text>
         </g>
 
-        <g data-motion-item data-step="5" aria-label="Rule 5 passes for Trace A and is not reached for Trace B; outcomes are permitted and denied">
-          <rect class="row-focus" x="48" y="440" width="1080" height="152" rx="4"/>
-          <text x="72" y="468" fill="#2d3142" font-family="'Geist', sans-serif" font-size="12" font-weight="600">5 · Deploy gate</text>
-          <text x="72" y="488" fill="#4f5d75" font-family="'Geist Mono', monospace" font-size="12">all reached rules must pass</text>
-          <rect x="532" y="448" width="176" height="52" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75"/>
-          <text x="620" y="480" text-anchor="middle" fill="#2d3142" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">✓ PASS</text>
-          <rect data-trace-b-state="not-reached" x="848" y="448" width="176" height="52" rx="4" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.30)" stroke-dasharray="4 4"/>
-          <text x="936" y="480" text-anchor="middle" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">○ NOT REACHED</text>
+        <g data-motion-item="" data-step="5" aria-label="规则 5 部署门禁：追踪 A 通过而追踪 B 未到达；最终结果分别是允许与拒绝">
+          <rect class="row-focus" fill="none" stroke="none" x="48" y="440" width="952" height="152" rx="4"/>
+          <text x="88" y="468" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">5 · 部署门禁</text>
+          <text x="88" y="488" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">所有到达的规则须全部通过</text>
+          <rect x="440" y="448" width="240" height="52" rx="4" fill="rgba(41,49,79,0.05)" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+          <text x="560" y="480" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">✓ 通过</text>
+          <rect data-trace-b-state="not-reached" x="760" y="448" width="240" height="52" rx="4" fill="rgba(41,49,79,0.02)" stroke="rgba(41,49,79,0.30)" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="880" y="480" text-anchor="middle" fill="#8f94ab" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">○ 未到达</text>
 
-          <rect x="500" y="528" width="240" height="56" rx="6" fill="#2d3142" stroke="#2d3142"/>
-          <text x="620" y="552" text-anchor="middle" fill="#f5f5f5" font-family="'Geist Mono', monospace" font-size="12" letter-spacing="1.2">OUTCOME</text>
-          <text x="620" y="572" text-anchor="middle" fill="#f5f5f5" font-family="'Geist', sans-serif" font-size="12" font-weight="600">Permitted</text>
-          <rect data-trace-b-outcome="denied" x="816" y="528" width="240" height="56" rx="6" fill="#f5f5f5"/>
-          <rect x="816" y="528" width="240" height="56" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
-          <text x="936" y="552" text-anchor="middle" fill="#bf4520" font-family="'Geist Mono', monospace" font-size="12" letter-spacing="1.2">OUTCOME</text>
-          <text x="936" y="572" text-anchor="middle" fill="#2d3142" font-family="'Geist', sans-serif" font-size="12" font-weight="600">Denied · review</text>
+          <rect x="440" y="528" width="240" height="56" rx="6" fill="#29314f" stroke="#29314f"/>
+          <text x="560" y="552" text-anchor="middle" fill="#e0e4ff" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" letter-spacing="0.3em">最终结果</text>
+          <text x="560" y="572" text-anchor="middle" fill="#e0e4ff" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">允许</text>
+          <rect data-trace-b-outcome="denied" x="760" y="528" width="240" height="56" rx="6" fill="#ffffff"/>
+          <rect x="760" y="528" width="240" height="56" rx="6" fill="rgba(26,77,217,0.08)" stroke="#1a4dd9" stroke-width="1.2"/>
+          <text x="880" y="552" text-anchor="middle" fill="#1a4dd9" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" letter-spacing="0.3em">最终结果</text>
+          <text x="880" y="572" text-anchor="middle" fill="#29314f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">拒绝 · 转人工复核</text>
+        </g>
+        </g>
         </g>
 
-        <line x1="72" y1="620" x2="1128" y2="620" stroke="rgba(45,49,66,0.12)"/>
-        <text x="72" y="640" fill="#4f5d75" font-family="'Geist Mono', monospace" font-size="12">✓ PASS</text>
-        <text x="176" y="640" fill="#bf4520" font-family="'Geist Mono', monospace" font-size="12">× FAIL</text>
-        <text x="272" y="640" fill="#4f5d75" font-family="'Geist Mono', monospace" font-size="12">— SKIPPED · rule intentionally bypassed</text>
-        <text x="564" y="640" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="12">○ NOT REACHED · earlier terminal result</text>
+        <!-- 图例（常驻：静态回退也必须能读懂状态记法） -->
+        <line x1="0" y1="596" x2="1000" y2="596" stroke="rgba(41,49,79,0.10)" stroke-width="0.8"/>
+        <text x="0" y="614" fill="#565e7e" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" font-size="10" letter-spacing="1">图例</text>
+        <text x="72" y="614" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">✓ 通过</text>
+        <text x="152" y="614" fill="#1a4dd9" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">× 失败</text>
+        <text x="232" y="614" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">— 跳过 · 该规则被有意绕过</text>
+        <text x="452" y="614" fill="#8f94ab" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">○ 未到达 · 评估更早出现终态</text>
       </svg>
     </div>
 
-    <div data-motion-controls role="group" aria-label="Policy trace playback controls">
-      <button type="button" data-motion-action="prev">Previous</button>
-      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
-      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
-      <button type="button" data-motion-action="next">Next</button>
-      <button type="button" data-motion-action="replay">Replay</button>
-      <span class="keyboard-help">←/→ step · Space play/pause · R replay · Home/End jump</span>
+    <!-- 播放控件 -->
+    <div data-motion-controls role="group" aria-label="策略追踪播放控件">
+      <button type="button" data-motion-action="prev">上一步</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">播放</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">暂停</button>
+      <button type="button" data-motion-action="next">下一步</button>
+      <button type="button" data-motion-action="replay">重放</button>
+      <span class="keyboard-help">←/→ 单步 · 空格 播放/暂停 · R 重放 · Home/End 跳转</span>
+      <span data-motion-status-visible aria-hidden="true">第 <span data-motion-step-label>5</span> 步 / 共 5 步</span>
     </div>
-    <span data-motion-status role="status" aria-live="polite" aria-atomic="true">Static frame · all 5 rules visible</span>
-    <noscript><p>Animation controls require JavaScript. The complete final policy trace is shown above.</p></noscript>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>动效播放控件需要 JavaScript。上方展示的已是完整成品图。</p></noscript>
   </main>
 
   <script data-diagram-controls>
@@ -305,9 +355,9 @@
         const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
         const items = [...root.querySelectorAll('[data-motion-item]')];
         const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
-          ? 'Ready'
+          ? '就绪'
           : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
-              .map((item) => item.getAttribute('aria-label')).join('; '));
+              .map((item) => item.getAttribute('aria-label')).join('；'));
         const controls = root.querySelector('[data-motion-controls]');
         const status = root.querySelector('[data-motion-status]');
         const visibleStep = root.querySelector('[data-motion-step-label]');
@@ -319,7 +369,7 @@
 
         const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
         const clearClock = () => { window.clearTimeout(timer); timer = 0; };
-        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const announce = () => { status.textContent = `第 ${step} 步 / 共 ${count} 步：${labels[step] || '已完成'}`; };
         const setControlsAvailable = (available) => {
           controls.hidden = !available;
           controls.setAttribute('aria-hidden', String(!available));
@@ -349,13 +399,13 @@
           root.classList.remove('is-playing');
           buttons('play').setAttribute('aria-pressed', 'false');
           buttons('pause').setAttribute('aria-pressed', 'true');
-          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+          if (userInitiated) status.textContent = `已暂停 · 第 ${step} 步 / 共 ${count} 步`;
         }
 
         function finish() {
           pause(false);
           root.dataset.frame = 'end';
-          status.textContent = `Complete · step ${count} of ${count}`;
+          status.textContent = `播放完成 · 第 ${count} 步 / 共 ${count} 步`;
         }
 
         function tick() {
@@ -420,13 +470,13 @@
             render(count, false);
             root.dataset.frame = 'static';
             root.dataset.motionState = 'reduced';
-            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+            status.textContent = '已减弱动效 · 完整静态画面 · 播放控件不可用';
           } else if (staticOverride || root.dataset.motionMode === 'none') {
             setControlsAvailable(false);
             render(count, false);
             root.dataset.frame = 'static';
             root.dataset.motionState = 'static';
-            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+            status.textContent = '静态画面 · 完整图表 · 播放控件不可用';
           } else {
             delete root.dataset.motionState;
             if (exactStep !== null) {
@@ -434,11 +484,11 @@
               render(exactStep, false);
               root.dataset.frame = 'step';
               root.dataset.motionState = 'test';
-              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+              status.textContent = `测试画面 · 第 ${step} 步 / 共 ${count} 步 · 播放控件不可用`;
             } else {
               setControlsAvailable(true);
               render(stepBeforeReduce, false);
-              status.textContent = `Ready · step ${step} of ${count}`;
+              status.textContent = `就绪 · 第 ${step} 步 / 共 ${count} 步`;
               if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
                 play(false, false);
               }
@@ -454,7 +504,7 @@
           render(count, false);
           root.dataset.frame = 'static';
           root.dataset.motionState = 'static';
-          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          status.textContent = '静态画面 · 完整图表 · 播放控件不可用';
         } else if (reduce.matches || root.dataset.motionMode === 'none') {
           pause(false);
           setControlsAvailable(false);
@@ -462,8 +512,8 @@
           root.dataset.frame = 'static';
           root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
           status.textContent = reduce.matches
-            ? 'Reduced motion · complete static frame · playback controls unavailable'
-            : 'Static frame · complete diagram · playback controls unavailable';
+            ? '已减弱动效 · 完整静态画面 · 播放控件不可用'
+            : '静态画面 · 完整图表 · 播放控件不可用';
         } else if (exactStep !== null) {
           document.documentElement.dataset.motion = 'step';
           pause(false);
@@ -471,7 +521,7 @@
           render(exactStep, false);
           root.dataset.frame = 'step';
           root.dataset.motionState = 'test';
-          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+          status.textContent = `测试画面 · 第 ${step} 步 / 共 ${count} 步 · 播放控件不可用`;
         } else if (root.dataset.motionMode === 'reveal') {
           setControlsAvailable(true);
           render(0, false);
@@ -480,7 +530,7 @@
           pause(false);
           setControlsAvailable(true);
           render(0, false);
-          status.textContent = `Ready · step 0 of ${count}`;
+          status.textContent = `就绪 · 第 0 步 / 共 ${count} 步`;
         }
         root.classList.add('motion-ready');
       });

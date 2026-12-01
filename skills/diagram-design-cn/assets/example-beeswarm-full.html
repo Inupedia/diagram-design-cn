@@ -1,416 +1,433 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Per-request latency, one dot per request · Beeswarm</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>下单接口单请求延迟分布 · 蜂群图</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --color-paper:#f5f5f5; --color-paper-2:#ececec; --color-ink:#2d3142; --color-muted:#4f5d75; --color-soft:#5a6580; --color-rule:rgba(45,49,66,0.12); --color-accent:#bf4520; --font-sans:'Geist',system-ui,sans-serif; --font-serif:'Instrument Serif',serif; --font-mono:'Geist Mono',ui-monospace,monospace; }
-    body { font-family: var(--font-sans); background: var(--color-paper); min-height: 100vh; padding: 3rem 2rem; color: var(--color-ink); }
-    .container { max-width: 1200px; margin: 0 auto; }
-    .header { margin-bottom: 2.5rem; }
-    .header-eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.75rem; }
-    h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.5rem; }
-    .subtitle { font-size: 1rem; line-height: 1.55; color: var(--color-muted); max-width: 58ch; }
-    .diagram-container { background: var(--color-paper-2); border-radius: 8px; border: 1px solid var(--color-rule); padding: 1.5rem; overflow-x: auto; }
-    svg { width: 100%; min-width: 760px; display: block; }
-    .cards { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 1rem; margin-top: 1.5rem; }
-    @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
-    .card { background: #fff; border-radius: 6px; border: 1px solid var(--color-rule); padding: 1.25rem; }
-    .card .eyebrow { font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
-    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid rgba(45,49,66,0.08); }
-    .card-dot { width: 7px; height: 7px; border-radius: 50%; }
-    .card-dot.coral { background: var(--color-accent); }
-    .card-dot.ink-strong { background: rgba(45,49,66,0.80); }
-    .card-dot.ink-light { background: rgba(45,49,66,0.62); }
-    .card h3 { font-size: 0.875rem; font-weight: 600; }
-    .card p { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.55; }
-    .footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(45,49,66,0.10); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--color-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    :root {
+      /* full token set */
+      --color-paper:      #ffffff;
+      --color-paper-2:    #f3f2ff;
+      --color-ink:        #29314f;
+      --color-muted:      #565e7e;
+      --color-soft:       #8f94ab;
+      --color-rule:       rgba(41,49,79,0.10);
+      --color-accent:     #1a4dd9;
+      --color-accent-tint: rgba(26,77,217,0.08);
+      --color-link:       #217e7b;
+      --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+
+    .diagram-container { overflow-x: auto; padding: 2px 0; }
+
+    .cards { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 1rem; margin-top: 2rem; }
+    @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
+    .card { background: var(--color-paper); border-radius: 6px; border: 1px solid var(--color-rule); padding: 1.25rem; }
+    .card .eyebrow { margin-bottom: 0.5rem; }
+    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid rgba(41,49,79,0.10); }
+    .card-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+    .card-dot.accent { background: var(--color-accent); }
+    .card-dot.ink { background: var(--color-ink); }
+    .card-dot.muted { background: var(--color-muted); }
+    .card h3 { font-size: 0.875rem; font-weight: 600; letter-spacing: 0; }
+    .card p, .card ul { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.55; }
+    .card ul { list-style: none; margin: 0; padding: 0; }
+    .card li { margin-bottom: 0.3rem; padding-left: 0.875rem; position: relative; }
+    .card li::before { content: '\2014'; position: absolute; left: 0; color: rgba(41,49,79,0.20); }
+
+    .footer {
+      margin-top: 1rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(41,49,79,0.10);
+      font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em;
+      color: var(--color-soft);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    }
+
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <p class="header-eyebrow">Beeswarm · Diagram Design</p>
-      <h1>The median hides the tail</h1>
-      <p class="subtitle">A hundred and thirty-eight per-request latency samples for one checkout endpoint, one dot per request on a shared linear axis from zero. The median sits near 105&nbsp;ms and looks perfectly healthy; the story is the three requests past 380&nbsp;ms, because the p99 is what a customer at the wrong moment actually experiences.</p>
-    </div>
+  <div class="frame">
+    <p class="eyebrow">蜂群图</p>
+    <h1>下单接口单请求延迟分布</h1>
+
     <div class="diagram-container">
-      <!-- Value axis: 0-440ms over 880px, x = 80 + 2*ms, linear from zero.
-           The vertical (swarm) axis carries NO meaning: each dot's y offset is
-           greedy packing at pitch 10 (2r+2) around the y=230 midline, first
-           free slot alternating above/below, and overlap is never resolved by
-           moving a dot along the value axis. scripts/verify-beeswarm.py derives
-           the value scale from the dots themselves and flags any dot that
-           disagrees with its peers, any overlapping pair, and any second dot
-           radius or non-focal fill. -->
-      <svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="beeswarm-full-title beeswarm-full-desc">
-        <title id="beeswarm-full-title">The median hides the tail</title>
-        <desc id="beeswarm-full-desc">Beeswarm of 138 per-request latency samples for one checkout endpoint on a shared linear value axis from zero; vertical spread is packing only and carries no value, and three requests past 380 ms form the p99 tail.</desc>
-        <defs>
-          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
-          </pattern>
-        </defs>
+    <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-beeswarm-full-title example-beeswarm-full-desc">
+      <title id="example-beeswarm-full-title">下单接口单请求延迟分布</title>
+      <desc id="example-beeswarm-full-desc">蜂群图：下单接口 138 个请求的单请求延迟，共享线性值轴自 0 起、铺满整幅；纵向散开只是避让排布、不承载数值，440 ms 以外的 3 个请求构成 p99 尾部（焦点）——中位数藏住了尾部。</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
 
-        <rect width="100%" height="100%" fill="#f5f5f5"/>
-        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+<!-- 竖向网格线（单横值轴：值轴铺满 0→1000，左缘即标题线；纵向偏移只是避让不承载数值，不画横线） -->
+      <line x1="200" y1="20" x2="200" y2="380" stroke="rgba(41,49,79,0.08)" stroke-width="0.8"/>
+      <line x1="400" y1="20" x2="400" y2="380" stroke="rgba(41,49,79,0.08)" stroke-width="0.8"/>
+      <line x1="600" y1="20" x2="600" y2="380" stroke="rgba(41,49,79,0.08)" stroke-width="0.8"/>
+      <line x1="800" y1="20" x2="800" y2="380" stroke="rgba(41,49,79,0.08)" stroke-width="0.8"/>
+      <line x1="1000" y1="20" x2="1000" y2="380" stroke="rgba(41,49,79,0.08)" stroke-width="0.8"/>
 
-        <!-- Axis caption -->
-        <text x="520" y="492" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="middle">PER-REQUEST LATENCY, MS</text>
+<!-- 值轴：自 0 起，铺满 0→1000 -->
+      <line x1="0" y1="380" x2="1000" y2="380" stroke="rgba(41,49,79,0.30)" stroke-width="1"/>
 
-        <!-- Vertical gridlines only: the swarm axis has no scale to grid.
-             A horizontal rule through the band would invite reading the
-             packing offsets as values, which they are not. -->
-        <line x1="280" y1="40" x2="280" y2="420" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
-        <line x1="480" y1="40" x2="480" y2="420" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
-        <line x1="680" y1="40" x2="680" y2="420" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
-        <line x1="880" y1="40" x2="880" y2="420" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<!-- 刻度（纯数字 mono 9px，首尾 start/end 锚防溢出） -->
+      <text x="0" y="400" fill="#565e7e" font-size="9" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace">0</text>
+      <text x="200" y="400" fill="#565e7e" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">100</text>
+      <text x="400" y="400" fill="#565e7e" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">200</text>
+      <text x="600" y="400" fill="#565e7e" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">300</text>
+      <text x="800" y="400" fill="#565e7e" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">400</text>
+      <text x="1000" y="400" fill="#565e7e" font-size="9" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace">500</text>
 
-        <!-- Value axis, from zero. -->
-        <line x1="80" y1="420" x2="960" y2="420" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<!-- 轴名（刻度下方 16px · 右缘对齐） -->
+      <text x="1000" y="420" fill="#565e7e" font-size="12" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">单请求延迟（ms）</text>
 
-        <!-- Tick labels are BOUND: data-tick names the (one) value axis and
-             data-value the number the tick claims to sit at. verify-beeswarm.py
-             cross-checks each against the scale the dots themselves describe. -->
-        <text data-tick="x" data-value="0" x="80" y="440" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">0</text>
-        <text data-tick="x" data-value="100" x="280" y="440" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">100</text>
-        <text data-tick="x" data-value="200" x="480" y="440" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">200</text>
-        <text data-tick="x" data-value="300" x="680" y="440" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">300</text>
-        <text data-tick="x" data-value="400" x="880" y="440" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">400</text>
+<!-- 蜂群：一点 = 一个请求，x 恰在值上；纸底垫圈挡网格透色 -->
+      <circle cx="80" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="80" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="100" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="100" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="102" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="102" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="104" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="104" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="106" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="106" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="110" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="110" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="114" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="114" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="116" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="116" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="116" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="116" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="120" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="120" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="124" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="124" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="126" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="126" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="126" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="126" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="132" cy="220" r="4" fill="#ffffff"/>
+      <circle cx="132" cy="220" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="132" cy="220" r="4" fill="#ffffff"/>
+      <circle cx="132" cy="220" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="134" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="134" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="140" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="140" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="148" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="148" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="148" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="148" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="150" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="150" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="150" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="150" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="154" cy="170" r="4" fill="#ffffff"/>
+      <circle cx="154" cy="170" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="154" cy="170" r="4" fill="#ffffff"/>
+      <circle cx="154" cy="170" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="158" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="158" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="158" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="158" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="160" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="160" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="160" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="160" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="162" cy="240" r="4" fill="#ffffff"/>
+      <circle cx="162" cy="240" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="162" cy="240" r="4" fill="#ffffff"/>
+      <circle cx="162" cy="240" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="162" cy="240" r="4" fill="#ffffff"/>
+      <circle cx="162" cy="240" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="164" cy="220" r="4" fill="#ffffff"/>
+      <circle cx="164" cy="220" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="166" cy="170" r="4" fill="#ffffff"/>
+      <circle cx="166" cy="170" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="168" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="168" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="170" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="170" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="170" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="170" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="170" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="170" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="174" cy="220" r="4" fill="#ffffff"/>
+      <circle cx="174" cy="220" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="176" cy="230" r="4" fill="#ffffff"/>
+      <circle cx="176" cy="230" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="176" cy="230" r="4" fill="#ffffff"/>
+      <circle cx="176" cy="230" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="178" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="178" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="180" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="180" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="180" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="180" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="182" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="182" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="184" cy="220" r="4" fill="#ffffff"/>
+      <circle cx="184" cy="220" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="186" cy="230" r="4" fill="#ffffff"/>
+      <circle cx="186" cy="230" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="186" cy="230" r="4" fill="#ffffff"/>
+      <circle cx="186" cy="230" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="188" cy="160" r="4" fill="#ffffff"/>
+      <circle cx="188" cy="160" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="188" cy="160" r="4" fill="#ffffff"/>
+      <circle cx="188" cy="160" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="192" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="192" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="196" cy="220" r="4" fill="#ffffff"/>
+      <circle cx="196" cy="220" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="196" cy="220" r="4" fill="#ffffff"/>
+      <circle cx="196" cy="220" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="196" cy="220" r="4" fill="#ffffff"/>
+      <circle cx="196" cy="220" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="198" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="198" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="200" cy="150" r="4" fill="#ffffff"/>
+      <circle cx="200" cy="150" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="200" cy="150" r="4" fill="#ffffff"/>
+      <circle cx="200" cy="150" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="200" cy="150" r="4" fill="#ffffff"/>
+      <circle cx="200" cy="150" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="200" cy="150" r="4" fill="#ffffff"/>
+      <circle cx="200" cy="150" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="200" cy="150" r="4" fill="#ffffff"/>
+      <circle cx="200" cy="150" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="204" cy="140" r="4" fill="#ffffff"/>
+      <circle cx="204" cy="140" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="204" cy="140" r="4" fill="#ffffff"/>
+      <circle cx="204" cy="140" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="204" cy="140" r="4" fill="#ffffff"/>
+      <circle cx="204" cy="140" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="206" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="206" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="206" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="206" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="208" cy="130" r="4" fill="#ffffff"/>
+      <circle cx="208" cy="130" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="208" cy="130" r="4" fill="#ffffff"/>
+      <circle cx="208" cy="130" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="208" cy="130" r="4" fill="#ffffff"/>
+      <circle cx="208" cy="130" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="208" cy="130" r="4" fill="#ffffff"/>
+      <circle cx="208" cy="130" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="210" cy="170" r="4" fill="#ffffff"/>
+      <circle cx="210" cy="170" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="212" cy="120" r="4" fill="#ffffff"/>
+      <circle cx="212" cy="120" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="212" cy="120" r="4" fill="#ffffff"/>
+      <circle cx="212" cy="120" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="212" cy="120" r="4" fill="#ffffff"/>
+      <circle cx="212" cy="120" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="212" cy="120" r="4" fill="#ffffff"/>
+      <circle cx="212" cy="120" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="212" cy="120" r="4" fill="#ffffff"/>
+      <circle cx="212" cy="120" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="212" cy="120" r="4" fill="#ffffff"/>
+      <circle cx="212" cy="120" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="214" cy="280" r="4" fill="#ffffff"/>
+      <circle cx="214" cy="280" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="214" cy="280" r="4" fill="#ffffff"/>
+      <circle cx="214" cy="280" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="214" cy="280" r="4" fill="#ffffff"/>
+      <circle cx="214" cy="280" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="214" cy="280" r="4" fill="#ffffff"/>
+      <circle cx="214" cy="280" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="216" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="216" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="218" cy="260" r="4" fill="#ffffff"/>
+      <circle cx="218" cy="260" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="218" cy="260" r="4" fill="#ffffff"/>
+      <circle cx="218" cy="260" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="218" cy="260" r="4" fill="#ffffff"/>
+      <circle cx="218" cy="260" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="218" cy="260" r="4" fill="#ffffff"/>
+      <circle cx="218" cy="260" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="220" cy="170" r="4" fill="#ffffff"/>
+      <circle cx="220" cy="170" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="226" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="226" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="228" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="228" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="228" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="228" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="232" cy="220" r="4" fill="#ffffff"/>
+      <circle cx="232" cy="220" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="232" cy="220" r="4" fill="#ffffff"/>
+      <circle cx="232" cy="220" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="234" cy="230" r="4" fill="#ffffff"/>
+      <circle cx="234" cy="230" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="234" cy="230" r="4" fill="#ffffff"/>
+      <circle cx="234" cy="230" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="236" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="236" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="238" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="238" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="238" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="238" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="240" cy="160" r="4" fill="#ffffff"/>
+      <circle cx="240" cy="160" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="242" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="242" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="244" cy="220" r="4" fill="#ffffff"/>
+      <circle cx="244" cy="220" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="246" cy="170" r="4" fill="#ffffff"/>
+      <circle cx="246" cy="170" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="246" cy="170" r="4" fill="#ffffff"/>
+      <circle cx="246" cy="170" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="248" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="248" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="248" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="248" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="254" cy="230" r="4" fill="#ffffff"/>
+      <circle cx="254" cy="230" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="254" cy="230" r="4" fill="#ffffff"/>
+      <circle cx="254" cy="230" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="254" cy="230" r="4" fill="#ffffff"/>
+      <circle cx="254" cy="230" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="260" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="260" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="260" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="260" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="266" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="266" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="268" cy="180" r="4" fill="#ffffff"/>
+      <circle cx="268" cy="180" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="278" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="278" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="282" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="282" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="304" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="304" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="306" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="306" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="312" cy="210" r="4" fill="#ffffff"/>
+      <circle cx="312" cy="210" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="322" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="322" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="322" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="322" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="332" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="332" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="368" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="368" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="386" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="386" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="392" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="392" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="398" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="398" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="406" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="406" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="414" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="414" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="418" cy="190" r="4" fill="#ffffff"/>
+      <circle cx="418" cy="190" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="464" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="464" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="496" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="496" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="522" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="522" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="550" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="550" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="580" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="580" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="608" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="608" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="636" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="636" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="664" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="664" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="698" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="698" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="732" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="732" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="768" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="768" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
+      <circle cx="810" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="810" cy="200" r="4" fill="rgba(86,94,126,0.20)" stroke="#565e7e" stroke-width="1"/>
 
-        <!-- ─── THE SWARM. One dot = one request, every dot exactly at its
-             value on the shared axis; the vertical offset is the greedy dodge
-             and states nothing. One radius for every dot (size as a second
-             encoding is a bubble chart) and one ink fill for every non-focal
-             dot (opacity as a value encoding is banned while dodging). Each
-             dot sits on a paper underlay so gridlines do not show through
-             the translucent fill. -->
-        <circle cx="184" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="52" cx="184" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="186" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="53" cx="186" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="190" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="55" cx="190" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="192" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="56" cx="192" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="200" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="60" cx="200" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="202" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="61" cx="202" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="202" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="61" cx="202" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="214" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="67" cx="214" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="218" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="69" cx="218" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="226" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="73" cx="226" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="232" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="76" cx="232" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="232" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="76" cx="232" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="234" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="77" cx="234" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="240" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="80" cx="240" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="240" cy="250" r="4" fill="#f5f5f5"/>
-        <circle data-value="80" cx="240" cy="250" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="244" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="82" cx="244" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="244" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="82" cx="244" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="246" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="83" cx="246" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="248" cy="200" r="4" fill="#f5f5f5"/>
-        <circle data-value="84" cx="248" cy="200" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="248" cy="260" r="4" fill="#f5f5f5"/>
-        <circle data-value="84" cx="248" cy="260" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="248" cy="190" r="4" fill="#f5f5f5"/>
-        <circle data-value="84" cx="248" cy="190" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="250" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="85" cx="250" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="250" cy="250" r="4" fill="#f5f5f5"/>
-        <circle data-value="85" cx="250" cy="250" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="252" cy="270" r="4" fill="#f5f5f5"/>
-        <circle data-value="86" cx="252" cy="270" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="254" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="87" cx="254" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="256" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="88" cx="256" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="256" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="88" cx="256" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="256" cy="180" r="4" fill="#f5f5f5"/>
-        <circle data-value="88" cx="256" cy="180" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="258" cy="200" r="4" fill="#f5f5f5"/>
-        <circle data-value="89" cx="258" cy="200" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="258" cy="260" r="4" fill="#f5f5f5"/>
-        <circle data-value="89" cx="258" cy="260" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="260" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="90" cx="260" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="260" cy="250" r="4" fill="#f5f5f5"/>
-        <circle data-value="90" cx="260" cy="250" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="260" cy="190" r="4" fill="#f5f5f5"/>
-        <circle data-value="90" cx="260" cy="190" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="262" cy="270" r="4" fill="#f5f5f5"/>
-        <circle data-value="91" cx="262" cy="270" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="268" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="94" cx="268" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="270" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="95" cx="270" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="278" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="99" cx="278" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="278" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="99" cx="278" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="278" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="99" cx="278" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="286" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="103" cx="286" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="286" cy="250" r="4" fill="#f5f5f5"/>
-        <circle data-value="103" cx="286" cy="250" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="290" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="105" cx="290" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="290" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="105" cx="290" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="292" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="106" cx="292" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="292" cy="200" r="4" fill="#f5f5f5"/>
-        <circle data-value="106" cx="292" cy="200" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="292" cy="260" r="4" fill="#f5f5f5"/>
-        <circle data-value="106" cx="292" cy="260" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="292" cy="190" r="4" fill="#f5f5f5"/>
-        <circle data-value="106" cx="292" cy="190" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="292" cy="270" r="4" fill="#f5f5f5"/>
-        <circle data-value="106" cx="292" cy="270" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="294" cy="180" r="4" fill="#f5f5f5"/>
-        <circle data-value="107" cx="294" cy="180" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="294" cy="280" r="4" fill="#f5f5f5"/>
-        <circle data-value="107" cx="294" cy="280" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="296" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="108" cx="296" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="298" cy="250" r="4" fill="#f5f5f5"/>
-        <circle data-value="109" cx="298" cy="250" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="300" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="110" cx="300" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="300" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="110" cx="300" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="300" cy="170" r="4" fill="#f5f5f5"/>
-        <circle data-value="110" cx="300" cy="170" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="306" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="113" cx="306" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="308" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="114" cx="308" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="308" cy="250" r="4" fill="#f5f5f5"/>
-        <circle data-value="114" cx="308" cy="250" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="310" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="115" cx="310" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="310" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="115" cx="310" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="312" cy="200" r="4" fill="#f5f5f5"/>
-        <circle data-value="116" cx="312" cy="200" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="314" cy="260" r="4" fill="#f5f5f5"/>
-        <circle data-value="117" cx="314" cy="260" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="314" cy="190" r="4" fill="#f5f5f5"/>
-        <circle data-value="117" cx="314" cy="190" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="314" cy="270" r="4" fill="#f5f5f5"/>
-        <circle data-value="117" cx="314" cy="270" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="316" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="118" cx="316" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="316" cy="180" r="4" fill="#f5f5f5"/>
-        <circle data-value="118" cx="316" cy="180" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="318" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="119" cx="318" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="320" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="120" cx="320" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="324" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="122" cx="324" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="326" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="123" cx="326" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="326" cy="250" r="4" fill="#f5f5f5"/>
-        <circle data-value="123" cx="326" cy="250" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="334" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="127" cx="334" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="334" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="127" cx="334" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="334" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="127" cx="334" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="334" cy="200" r="4" fill="#f5f5f5"/>
-        <circle data-value="127" cx="334" cy="200" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="336" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="128" cx="336" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="342" cy="250" r="4" fill="#f5f5f5"/>
-        <circle data-value="131" cx="342" cy="250" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="344" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="132" cx="344" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="350" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="135" cx="350" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="354" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="137" cx="354" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="362" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="141" cx="362" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="366" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="143" cx="366" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="370" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="145" cx="370" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="370" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="145" cx="370" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="372" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="146" cx="372" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="376" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="148" cx="376" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="380" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="150" cx="380" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="382" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="151" cx="382" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="384" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="152" cx="384" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="384" cy="250" r="4" fill="#f5f5f5"/>
-        <circle data-value="152" cx="384" cy="250" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="386" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="153" cx="386" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="390" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="155" cx="390" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="390" cy="200" r="4" fill="#f5f5f5"/>
-        <circle data-value="155" cx="390" cy="200" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="394" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="157" cx="394" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="394" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="157" cx="394" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="402" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="161" cx="402" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="404" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="162" cx="404" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="408" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="164" cx="408" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="428" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="174" cx="428" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="444" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="182" cx="444" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="454" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="187" cx="454" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="458" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="189" cx="458" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="460" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="190" cx="460" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="468" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="194" cx="468" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="470" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="195" cx="470" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="470" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="195" cx="470" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="472" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="196" cx="472" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="472" cy="250" r="4" fill="#f5f5f5"/>
-        <circle data-value="196" cx="472" cy="250" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="474" cy="200" r="4" fill="#f5f5f5"/>
-        <circle data-value="197" cx="474" cy="200" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="482" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="201" cx="482" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="488" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="204" cx="488" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="492" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="206" cx="492" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="494" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="207" cx="494" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="508" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="214" cx="508" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="510" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="215" cx="510" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="514" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="217" cx="514" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="518" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="219" cx="518" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="530" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="225" cx="530" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="538" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="229" cx="538" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="546" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="233" cx="546" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="546" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="233" cx="546" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="556" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="238" cx="556" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="578" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="249" cx="578" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="590" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="255" cx="590" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="592" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="256" cx="592" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="608" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="264" cx="608" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="616" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="268" cx="616" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="634" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="277" cx="634" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="640" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="280" cx="640" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="646" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="283" cx="646" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="650" cy="220" r="4" fill="#f5f5f5"/>
-        <circle data-value="285" cx="650" cy="220" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="652" cy="240" r="4" fill="#f5f5f5"/>
-        <circle data-value="286" cx="652" cy="240" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="658" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="289" cx="658" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="658" cy="210" r="4" fill="#f5f5f5"/>
-        <circle data-value="289" cx="658" cy="210" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="704" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="312" cx="704" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="856" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="388" data-name="req-77d3" cx="856" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="884" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="402" data-name="req-09aa" cx="884" cy="230" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <circle cx="942" cy="230" r="4" fill="#f5f5f5"/>
-        <circle data-value="431" data-name="req-4c1f" cx="942" cy="230" r="4" fill="rgba(191,69,32,0.55)" stroke="#bf4520" stroke-width="1.2"/>
+<!-- p99 尾部（焦点，3 个请求 > 440 ms） -->
+      <circle cx="904" cy="200" r="5" fill="#ffffff"/>
+      <circle cx="904" cy="200" r="5" fill="rgba(26,77,217,0.15)" stroke="#1a4dd9" stroke-width="1.4"/>
+      <circle cx="936" cy="200" r="5" fill="#ffffff"/>
+      <circle cx="936" cy="200" r="5" fill="rgba(26,77,217,0.15)" stroke="#1a4dd9" stroke-width="1.4"/>
+      <circle cx="972" cy="200" r="5" fill="#ffffff"/>
+      <circle cx="972" cy="200" r="5" fill="rgba(26,77,217,0.15)" stroke="#1a4dd9" stroke-width="1.4"/>
+      <rect x="856" y="156" width="144" height="18" fill="#ffffff"/>
+      <text x="1000" y="170" fill="#1a4dd9" font-size="12" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">p99 尾部 · 3 个请求</text>
 
-        <!-- Labels: the p99 tail only, one tier per label, alternating sides,
-             each bound to its dot by data-name and tied to it by a hairline
-             leader. verify-beeswarm.py proves each label sits nearer its own
-             dot than any other named dot along the value axis. -->
-        <line x1="856" y1="222" x2="856" y2="158" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
-        <rect x="826" y="141" width="60" height="12" rx="2" fill="#f5f5f5"/>
-        <text data-name="req-77d3" data-role="label" x="856" y="150" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">REQ-77D3</text>
-        <line x1="884" y1="238" x2="884" y2="298" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
-        <rect x="854" y="301" width="60" height="12" rx="2" fill="#f5f5f5"/>
-        <text data-name="req-09aa" data-role="label" x="884" y="310" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">REQ-09AA</text>
-        <line x1="942" y1="222" x2="942" y2="128" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
-        <rect x="912" y="111" width="60" height="12" rx="2" fill="#f5f5f5"/>
-        <text data-name="req-4c1f" data-role="label" x="942" y="120" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">REQ-4C1F</text>
-
-        <!-- Legend -->
-        <line x1="40" y1="462" x2="960" y2="462" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
-        <text x="40" y="478" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
-        <text x="960" y="478" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="end">ONE DOT = ONE REQUEST · VALUE AXIS 0–440 MS, LINEAR FROM ZERO · VERTICAL SPREAD IS PACKING, NOT A VALUE · ILLUSTRATIVE FIGURES, NOT MEASURED TRAFFIC</text>
-
-        <circle cx="52" cy="490" r="4" fill="rgba(191,69,32,0.55)" stroke="#bf4520" stroke-width="1.2"/>
-        <text x="68" y="494" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">req-4c1f · focal, the slowest request in the window</text>
-        <circle cx="660" cy="490" r="4" fill="rgba(45,49,66,0.55)" stroke="#4f5d75" stroke-width="0.75"/>
-        <text x="676" y="494" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">request · vertical offset is packing only</text>
-      </svg>
+<!-- 口径线（单序列无图例条，锚 = 内容底 + 56） -->
+      <line x1="0" y1="480" x2="1000" y2="480" stroke="rgba(41,49,79,0.10)" stroke-width="0.8"/>
+      <text x="0" y="500" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">一点 = 一个请求 · 值轴自 0 起 · 示意数据</text>
+    </svg>
     </div>
+
     <div class="cards">
       <div class="card">
-        <div class="card-header"><span class="card-dot coral"></span><h3>The tail is the story</h3></div>
-        <p class="eyebrow">Read the swarm, not the middle</p>
-        <p>req-4c1f took 431&nbsp;ms — four times the median — and it is one of three requests past 380&nbsp;ms in a five-minute window. At this rate, roughly one checkout in fifty gets a visibly slow page, which is exactly the reading a single averaged number would have hidden.</p>
+        <p class="eyebrow">焦点</p>
+        <div class="card-header"><span class="card-dot accent"></span><h3>p99 尾部：3 个请求拖过 440 ms</h3></div>
+        <p>138 个请求的大部队在 100 ms 量级，真正吃 SLA 的是尾部 3 个点。尾部点放大一号（r=5）、accent@0.15 + 1.4 描边，遮罩标签点名——三点算一组焦点，不给每个点单独配戏。</p>
       </div>
       <div class="card">
-        <div class="card-header"><span class="card-dot ink-strong"></span><h3>Every unit keeps its mark</h3></div>
-        <p class="eyebrow">One dot = one request</p>
-        <p>No binning, no averaging: each request is its own dot at its exact value. Density reads as thickness — the swarm bulges where requests crowd — so the shape of the distribution and its outliers arrive in one glance.</p>
+        <p class="eyebrow">读法</p>
+        <div class="card-header"><span class="card-dot ink"></span><h3>纵向只是避让，值全在横轴上</h3></div>
+        <ul>
+          <li>一点 = 一个请求，x 恰在其值上（值域 0..500 ms，x=2v）</li>
+          <li>纵向 10px 行格是避让排布，不承载数值——所以只有竖向网格</li>
+          <li>值轴铺满 0→1000，左缘与标题、口径线同线</li>
+        </ul>
       </div>
       <div class="card">
-        <div class="card-header"><span class="card-dot ink-light"></span><h3>The vertical axis says nothing</h3></div>
-        <p class="eyebrow">Packing, not a value</p>
-        <p>Dots dodge up and down only so they do not overlap; the offset is greedy packing at a fixed pitch and carries no meaning. A dot is never moved along the value axis to make room — crowding is data.</p>
+        <p class="eyebrow">口径</p>
+        <div class="card-header"><span class="card-dot muted"></span><h3>样本粒度是对直方图的全部优势</h3></div>
+        <p>138 个示意请求，半径统一 r=4——点大小编码第三变量是气泡变体的活，两套编码混用读者无从下口。样本再密一档（300+）蜂群会挤成一堵墙，改直方图。</p>
       </div>
     </div>
-    <div class="footer">
-      <span>POST /checkout · one five-minute window · illustrative figures, not measured traffic</span>
-      <span>DIAGRAM DESIGN · BEESWARM</span>
-    </div>
+
+    <footer class="footer">
+      <span>下单接口单请求延迟分布</span>
+    </footer>
   </div>
 </body>
 </html>

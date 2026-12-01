@@ -263,9 +263,9 @@
         const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
         const items = [...root.querySelectorAll('[data-motion-item]')];
         const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
-          ? 'Ready'
+          ? '就绪'
           : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
-              .map((item) => item.getAttribute('aria-label')).join('; '));
+              .map((item) => item.getAttribute('aria-label')).join('；'));
         const controls = root.querySelector('[data-motion-controls]');
         const status = root.querySelector('[data-motion-status]');
         const visibleStep = root.querySelector('[data-motion-step-label]');
@@ -277,7 +277,7 @@
 
         const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
         const clearClock = () => { window.clearTimeout(timer); timer = 0; };
-        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const announce = () => { status.textContent = `第 ${step} 步 / 共 ${count} 步：${labels[step] || '已完成'}`; };
         const setControlsAvailable = (available) => {
           controls.hidden = !available;
           controls.setAttribute('aria-hidden', String(!available));
@@ -307,13 +307,13 @@
           root.classList.remove('is-playing');
           buttons('play').setAttribute('aria-pressed', 'false');
           buttons('pause').setAttribute('aria-pressed', 'true');
-          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+          if (userInitiated) status.textContent = `已暂停 · 第 ${step} 步 / 共 ${count} 步`;
         }
 
         function finish() {
           pause(false);
           root.dataset.frame = 'end';
-          status.textContent = `Complete · step ${count} of ${count}`;
+          status.textContent = `播放完成 · 第 ${count} 步 / 共 ${count} 步`;
         }
 
         function tick() {
@@ -378,13 +378,13 @@
             render(count, false);
             root.dataset.frame = 'static';
             root.dataset.motionState = 'reduced';
-            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+            status.textContent = '已减弱动效 · 完整静态画面 · 播放控件不可用';
           } else if (staticOverride || root.dataset.motionMode === 'none') {
             setControlsAvailable(false);
             render(count, false);
             root.dataset.frame = 'static';
             root.dataset.motionState = 'static';
-            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+            status.textContent = '静态画面 · 完整图表 · 播放控件不可用';
           } else {
             delete root.dataset.motionState;
             if (exactStep !== null) {
@@ -392,11 +392,11 @@
               render(exactStep, false);
               root.dataset.frame = 'step';
               root.dataset.motionState = 'test';
-              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+              status.textContent = `测试画面 · 第 ${step} 步 / 共 ${count} 步 · 播放控件不可用`;
             } else {
               setControlsAvailable(true);
               render(stepBeforeReduce, false);
-              status.textContent = `Ready · step ${step} of ${count}`;
+              status.textContent = `就绪 · 第 ${step} 步 / 共 ${count} 步`;
               if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
                 play(false, false);
               }
@@ -412,7 +412,7 @@
           render(count, false);
           root.dataset.frame = 'static';
           root.dataset.motionState = 'static';
-          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          status.textContent = '静态画面 · 完整图表 · 播放控件不可用';
         } else if (reduce.matches || root.dataset.motionMode === 'none') {
           pause(false);
           setControlsAvailable(false);
@@ -420,8 +420,8 @@
           root.dataset.frame = 'static';
           root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
           status.textContent = reduce.matches
-            ? 'Reduced motion · complete static frame · playback controls unavailable'
-            : 'Static frame · complete diagram · playback controls unavailable';
+            ? '已减弱动效 · 完整静态画面 · 播放控件不可用'
+            : '静态画面 · 完整图表 · 播放控件不可用';
         } else if (exactStep !== null) {
           document.documentElement.dataset.motion = 'step';
           pause(false);
@@ -429,7 +429,7 @@
           render(exactStep, false);
           root.dataset.frame = 'step';
           root.dataset.motionState = 'test';
-          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+          status.textContent = `测试画面 · 第 ${step} 步 / 共 ${count} 步 · 播放控件不可用`;
         } else if (root.dataset.motionMode === 'reveal') {
           setControlsAvailable(true);
           render(0, false);
@@ -438,7 +438,7 @@
           pause(false);
           setControlsAvailable(true);
           render(0, false);
-          status.textContent = `Ready · step 0 of ${count}`;
+          status.textContent = `就绪 · 第 0 步 / 共 ${count} 步`;
         }
         root.classList.add('motion-ready');
       });

@@ -1,88 +1,211 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data Platform · Access Matrix</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <title>平台访问矩阵 · 安全矩阵</title>
   <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--soft:#5a6580;--rule:rgba(45,49,66,.12);--accent:#bf4520;--sans:'Geist',system-ui,sans-serif;--serif:'Instrument Serif',serif;--mono:'Geist Mono',ui-monospace,monospace}
-    body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3rem 2rem;background:var(--paper);color:var(--ink);font-family:var(--sans)}
-    .frame{width:100%;max-width:1200px}.eyebrow{margin-bottom:.5rem;color:var(--muted);font:500 .66rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
-    h1{margin-bottom:.35rem;font:400 clamp(1.5rem,2.4vw + .75rem,2rem)/1.15 var(--serif);letter-spacing:-.02em}.subtitle{margin-bottom:1.5rem;color:var(--muted);font-size:.9rem;line-height:1.5}
-    .diagram{overflow-x:auto}svg{display:block;width:100%;min-width:1040px}
-    svg .component-head,svg .component{fill:#fff;stroke:rgba(45,49,66,.12);stroke-width:.8}svg .role{fill:#2d3142}
-    svg .head-name,svg .component-name,svg .role-name,svg .value{font-family:'Geist',sans-serif}svg .head-name,svg .component-name,svg .role-name{font-size:11px;font-weight:600}
-    svg .head-name,svg .component-name{fill:#2d3142}svg .role-name,svg .role-code{fill:#f5f5f5}svg .head-sub,svg .role-code,svg .hint,svg .legend-text,svg .focal-sub{font-family:'Geist Mono',monospace}
-    svg .head-sub,svg .hint,svg .legend-text{fill:#4f5d75}svg .head-sub,svg .role-code,svg .hint{font-size:9px}svg .role-code{opacity:.85}
-    svg .cell{stroke:rgba(45,49,66,.12);stroke-width:.6}svg .full{fill:rgba(45,49,66,.08)}svg .write{fill:#fff}svg .read{fill:rgba(79,93,117,.08)}svg .none{fill:#f5f5f5}
-    svg .value{font-size:10px}svg .value.full-text{fill:#2d3142;font-weight:600}svg .value.write-text{fill:#2d3142}svg .value.read-text{fill:#4f5d75}svg .value.none-text{fill:#5a6580}
-    svg .focal{fill:rgba(191,69,32,.07);stroke:#bf4520;stroke-width:1.4}svg .focal-text{fill:#bf4520;font-weight:600}svg .focal-sub{fill:#bf4520;font-size:8px;opacity:.85}
-    svg .legend-text{font-size:9px}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #ffffff;
+      --color-ink:     #29314f;
+      --color-muted:   #565e7e;
+      --color-accent:  #1a4dd9;
+      --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 3rem;
+    }
+
+    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+  
   </style>
 </head>
 <body>
-  <main class="frame">
-    <p class="eyebrow">DP security matrix · Diagram Design</p><h1>Data platform access matrix</h1><p class="subtitle">Five operating roles × five platform components, expressed as admin, write, read, or none.</p>
-    <div class="diagram">
-      <svg viewBox="0 0 1084 400" role="img" aria-labelledby="dp-security-matrix-title dp-security-matrix-desc" xmlns="http://www.w3.org/2000/svg">
-        <title id="dp-security-matrix-title">Data platform access matrix</title><desc id="dp-security-matrix-desc">A five by five permission matrix for platform roles and components.</desc>
-        <rect width="1084" height="400" fill="#f5f5f5"/>
+  <div class="frame">
+    <p class="eyebrow">数据平台 · 安全矩阵</p>
+    <h1>平台访问矩阵</h1>
 
-        <!-- Header: y=72, h=52; role x positions derive from the 148px column formula -->
-        <rect class="component-head" x="12" y="72" width="208" height="52" rx="6"/><text class="head-name" x="116" y="96" text-anchor="middle">Component</text><text class="head-sub" x="116" y="112" text-anchor="middle">vs. AD group</text>
-        <rect class="role" x="232" y="72" width="148" height="52" rx="6"/><text class="role-name" x="306" y="92" text-anchor="middle">Data Engineer</text><text class="role-code" x="306" y="108" text-anchor="middle">GRP-DATA-ENG</text>
-        <rect class="role" x="396" y="72" width="148" height="52" rx="6"/><text class="role-name" x="470" y="92" text-anchor="middle">Data Scientist</text><text class="role-code" x="470" y="108" text-anchor="middle">GRP-DATA-SCI</text>
-        <rect class="role" x="560" y="72" width="148" height="52" rx="6"/><text class="role-name" x="634" y="92" text-anchor="middle">Analyst</text><text class="role-code" x="634" y="108" text-anchor="middle">GRP-ANALYST</text>
-        <rect class="role" x="724" y="72" width="148" height="52" rx="6"/><text class="role-name" x="798" y="92" text-anchor="middle">Administrator</text><text class="role-code" x="798" y="108" text-anchor="middle">GRP-ADMIN</text>
-        <rect class="role" x="888" y="72" width="148" height="52" rx="6"/><text class="role-name" x="962" y="92" text-anchor="middle">External Partner</text><text class="role-code" x="962" y="108" text-anchor="middle">GRP-PARTNER</text>
+    <svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-dp-security-matrix-title example-dp-security-matrix-desc">
+      <title id="example-dp-security-matrix-title">平台访问矩阵</title>
+      <desc id="example-dp-security-matrix-desc">权限矩阵：四个 AD 组（数据管理员、数据工程师、数据科学家、数据消费者）对八个平台组件的访问权限；焦点格是数据消费者对 Trino 指标目录仅有 SELECT——唯一消费出口。</desc>
 
-        <!-- Object storage, y=140 -->
-        <rect class="component" x="12" y="140" width="208" height="36" rx="4"/><text class="component-name" x="24" y="162">Object storage</text><text class="hint" x="208" y="162" text-anchor="end">S3</text>
-        <rect class="cell write" x="232" y="140" width="148" height="36" rx="4"/><text class="value write-text" x="306" y="162" text-anchor="middle">Write</text>
-        <rect class="cell read" x="396" y="140" width="148" height="36" rx="4"/><text class="value read-text" x="470" y="162" text-anchor="middle">Read</text>
-        <rect class="cell none" x="560" y="140" width="148" height="36" rx="4"/><text class="value none-text" x="634" y="162" text-anchor="middle">None</text>
-        <rect class="cell full" x="724" y="140" width="148" height="36" rx="4"/><text class="value full-text" x="798" y="162" text-anchor="middle">Admin</text>
-        <rect class="cell none" x="888" y="140" width="148" height="36" rx="4"/><text class="value none-text" x="962" y="162" text-anchor="middle">None</text>
+      <rect width="100%" height="100%" fill="#ffffff"/>
 
-        <!-- Query engine, y=180 -->
-        <rect class="component" x="12" y="180" width="208" height="36" rx="4"/><text class="component-name" x="24" y="202">Query engine</text><text class="hint" x="208" y="202" text-anchor="end">SQL</text>
-        <rect class="cell write" x="232" y="180" width="148" height="36" rx="4"/><text class="value write-text" x="306" y="202" text-anchor="middle">Write</text>
-        <rect class="cell read" x="396" y="180" width="148" height="36" rx="4"/><text class="value read-text" x="470" y="202" text-anchor="middle">Read</text>
-        <rect class="cell read" x="560" y="180" width="148" height="36" rx="4"/><text class="value read-text" x="634" y="202" text-anchor="middle">Read</text>
-        <rect class="cell full" x="724" y="180" width="148" height="36" rx="4"/><text class="value full-text" x="798" y="202" text-anchor="middle">Admin</text>
-        <rect class="cell read" x="888" y="180" width="148" height="36" rx="4"/><text class="value read-text" x="962" y="202" text-anchor="middle">Read</text>
+      <!-- 表头：组件列表头 + 四条角色横幅 -->
+      <rect x="0" y="0" width="208" height="52" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.8"/>
+      <text x="104" y="22" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">组件</text>
+      <text x="104" y="40" fill="#565e7e" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">vs. AD group</text>
 
-        <!-- Notebooks, y=220 -->
-        <rect class="component" x="12" y="220" width="208" height="36" rx="4"/><text class="component-name" x="24" y="242">Notebooks</text><text class="hint" x="208" y="242" text-anchor="end">PY</text>
-        <rect class="cell write" x="232" y="220" width="148" height="36" rx="4"/><text class="value write-text" x="306" y="242" text-anchor="middle">Write</text>
-        <rect class="cell write" x="396" y="220" width="148" height="36" rx="4"/><text class="value write-text" x="470" y="242" text-anchor="middle">Write</text>
-        <rect class="cell none" x="560" y="220" width="148" height="36" rx="4"/><text class="value none-text" x="634" y="242" text-anchor="middle">None</text>
-        <rect class="cell full" x="724" y="220" width="148" height="36" rx="4"/><text class="value full-text" x="798" y="242" text-anchor="middle">Admin</text>
-        <rect class="cell none" x="888" y="220" width="148" height="36" rx="4"/><text class="value none-text" x="962" y="242" text-anchor="middle">None</text>
+      <rect x="264" y="0" width="148" height="52" rx="6" fill="#29314f"/>
+      <text x="338" y="22" fill="#ffffff" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">数据管理员</text>
+      <text x="338" y="40" fill="#ffffff" opacity="0.85" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">DL-DataAdmins</text>
 
-        <!-- BI tool, y=260; one focal access boundary -->
-        <rect class="component" x="12" y="260" width="208" height="36" rx="4"/><text class="component-name" x="24" y="282">BI tool</text><text class="hint" x="208" y="282" text-anchor="end">DASH</text>
-        <rect class="cell write" x="232" y="260" width="148" height="36" rx="4"/><text class="value write-text" x="306" y="282" text-anchor="middle">Write</text>
-        <rect class="cell read" x="396" y="260" width="148" height="36" rx="4"/><text class="value read-text" x="470" y="282" text-anchor="middle">Read</text>
-        <rect class="cell write" x="560" y="260" width="148" height="36" rx="4"/><text class="value write-text" x="634" y="282" text-anchor="middle">Write</text>
-        <rect class="cell full" x="724" y="260" width="148" height="36" rx="4"/><text class="value full-text" x="798" y="282" text-anchor="middle">Admin</text>
-        <rect class="focal" x="888" y="260" width="148" height="36" rx="4"/><text class="value focal-text" x="962" y="278" text-anchor="middle">Read</text><text class="focal-sub" x="962" y="290" text-anchor="middle">shared dashboards</text>
+      <rect x="444" y="0" width="148" height="52" rx="6" fill="#29314f"/>
+      <text x="518" y="22" fill="#ffffff" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">数据工程师</text>
+      <text x="518" y="40" fill="#ffffff" opacity="0.85" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">DL-DataEngineers</text>
 
-        <!-- Orchestrator, y=300 -->
-        <rect class="component" x="12" y="300" width="208" height="36" rx="4"/><text class="component-name" x="24" y="322">Orchestrator</text><text class="hint" x="208" y="322" text-anchor="end">DAG</text>
-        <rect class="cell write" x="232" y="300" width="148" height="36" rx="4"/><text class="value write-text" x="306" y="322" text-anchor="middle">Write</text>
-        <rect class="cell read" x="396" y="300" width="148" height="36" rx="4"/><text class="value read-text" x="470" y="322" text-anchor="middle">Read</text>
-        <rect class="cell none" x="560" y="300" width="148" height="36" rx="4"/><text class="value none-text" x="634" y="322" text-anchor="middle">None</text>
-        <rect class="cell full" x="724" y="300" width="148" height="36" rx="4"/><text class="value full-text" x="798" y="322" text-anchor="middle">Admin</text>
-        <rect class="cell none" x="888" y="300" width="148" height="36" rx="4"/><text class="value none-text" x="962" y="322" text-anchor="middle">None</text>
+      <rect x="624" y="0" width="148" height="52" rx="6" fill="#29314f"/>
+      <text x="698" y="22" fill="#ffffff" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">数据科学家</text>
+      <text x="698" y="40" fill="#ffffff" opacity="0.85" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">DL-DataScientists</text>
 
-        <!-- Legend: rows_bottom=336, legend_y_top=356 -->
-        <line x1="12" y1="356" x2="1072" y2="356" stroke="rgba(45,49,66,.12)" stroke-width=".8"/><text class="legend-text" x="12" y="380" letter-spacing=".14em">LEGEND</text>
-        <rect class="cell full" x="96" y="368" width="16" height="12" rx="2"/><text class="legend-text" x="120" y="380">Admin</text><rect class="cell write" x="200" y="368" width="16" height="12" rx="2"/><text class="legend-text" x="224" y="380">Write</text><rect class="cell read" x="304" y="368" width="16" height="12" rx="2"/><text class="legend-text" x="328" y="380">Read</text><rect class="cell none" x="408" y="368" width="16" height="12" rx="2"/><text class="legend-text" x="432" y="380">None</text><rect class="focal" x="504" y="368" width="16" height="12" rx="2"/><text class="legend-text" x="528" y="380">partner read boundary</text>
-      </svg>
-    </div>
-  </main>
+      <rect x="804" y="0" width="148" height="52" rx="6" fill="#29314f"/>
+      <text x="878" y="22" fill="#ffffff" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">数据消费者</text>
+      <text x="878" y="40" fill="#ffffff" opacity="0.85" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">DL-DataConsumers</text>
+
+      <!-- 行 0：Keycloak -->
+      <rect x="0" y="68" width="208" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.8"/>
+      <text x="12" y="91" fill="#29314f" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Keycloak</text>
+      <text x="196" y="91" fill="#565e7e" font-size="10" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace">SSO</text>
+      <rect x="264" y="68" width="148" height="36" rx="4" fill="rgba(41,49,79,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="338" y="91" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">管理</text>
+      <rect x="444" y="68" width="148" height="36" rx="4" fill="rgba(86,94,126,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="518" y="91" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">登录</text>
+      <rect x="624" y="68" width="148" height="36" rx="4" fill="rgba(86,94,126,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="698" y="91" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">登录</text>
+      <rect x="804" y="68" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="878" y="91" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">登录</text>
+
+      <!-- 行 1：MinIO raw -->
+      <rect x="0" y="108" width="208" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.8"/>
+      <text x="12" y="131" fill="#29314f" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">MinIO</text>
+      <text x="196" y="131" fill="#565e7e" font-size="10" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace">raw 桶</text>
+      <rect x="264" y="108" width="148" height="36" rx="4" fill="rgba(41,49,79,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="338" y="131" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">完全</text>
+      <rect x="444" y="108" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="518" y="131" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">读写</text>
+      <rect x="624" y="108" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="698" y="131" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">无访问</text>
+      <rect x="804" y="108" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="878" y="131" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">无访问</text>
+
+      <!-- 行 2：MinIO 脱敏 / staging / 指标 -->
+      <rect x="0" y="148" width="208" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.8"/>
+      <text x="12" y="171" fill="#29314f" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">MinIO</text>
+      <text x="196" y="171" fill="#565e7e" font-size="10" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace">脱敏 · staging · 指标</text>
+      <rect x="264" y="148" width="148" height="36" rx="4" fill="rgba(41,49,79,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="338" y="171" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">完全</text>
+      <rect x="444" y="148" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="518" y="171" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">读写</text>
+      <rect x="624" y="148" width="148" height="36" rx="4" fill="rgba(86,94,126,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="698" y="171" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">只读</text>
+      <rect x="804" y="148" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="878" y="171" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">无访问</text>
+
+      <!-- 行 3：Trino raw -->
+      <rect x="0" y="188" width="208" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.8"/>
+      <text x="12" y="211" fill="#29314f" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Trino</text>
+      <text x="196" y="211" fill="#565e7e" font-size="10" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace">raw 目录</text>
+      <rect x="264" y="188" width="148" height="36" rx="4" fill="rgba(41,49,79,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="338" y="211" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">完全</text>
+      <rect x="444" y="188" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="518" y="211" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">读写</text>
+      <rect x="624" y="188" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="698" y="211" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">无访问</text>
+      <rect x="804" y="188" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="878" y="211" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">无访问</text>
+
+      <!-- 行 4：Trino 脱敏-staging -->
+      <rect x="0" y="228" width="208" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.8"/>
+      <text x="12" y="251" fill="#29314f" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Trino</text>
+      <text x="196" y="251" fill="#565e7e" font-size="10" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace">脱敏-staging</text>
+      <rect x="264" y="228" width="148" height="36" rx="4" fill="rgba(41,49,79,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="338" y="251" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">完全</text>
+      <rect x="444" y="228" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="518" y="251" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">读写</text>
+      <rect x="624" y="228" width="148" height="36" rx="4" fill="rgba(86,94,126,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="698" y="251" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">SELECT</text>
+      <rect x="804" y="228" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="878" y="251" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">无访问</text>
+
+      <!-- 行 5：Trino 指标（焦点格在列 3） -->
+      <rect x="0" y="268" width="208" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.8"/>
+      <text x="12" y="291" fill="#29314f" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Trino</text>
+      <text x="196" y="291" fill="#565e7e" font-size="10" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace">指标</text>
+      <rect x="264" y="268" width="148" height="36" rx="4" fill="rgba(41,49,79,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="338" y="291" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">完全</text>
+      <rect x="444" y="268" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="518" y="291" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">读写</text>
+      <rect x="624" y="268" width="148" height="36" rx="4" fill="rgba(86,94,126,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="698" y="291" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">SELECT</text>
+      <rect x="804" y="268" width="148" height="36" rx="4" fill="rgba(26,77,217,0.08)" stroke="#1a4dd9" stroke-width="1.4"/>
+      <text x="878" y="285" fill="#1a4dd9" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">仅 SELECT</text>
+      <text x="878" y="298" fill="#1a4dd9" opacity="0.85" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">唯一消费出口</text>
+
+      <!-- 行 6：JupyterHub -->
+      <rect x="0" y="308" width="208" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.8"/>
+      <text x="12" y="331" fill="#29314f" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">JupyterHub</text>
+      <rect x="264" y="308" width="148" height="36" rx="4" fill="rgba(41,49,79,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="338" y="331" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">管理</text>
+      <rect x="444" y="308" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="518" y="331" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">读写</text>
+      <rect x="624" y="308" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="698" y="331" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">读写</text>
+      <rect x="804" y="308" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="878" y="331" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">无访问</text>
+
+      <!-- 行 7：NiFi -->
+      <rect x="0" y="348" width="208" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.8"/>
+      <text x="12" y="371" fill="#29314f" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">NiFi</text>
+      <rect x="264" y="348" width="148" height="36" rx="4" fill="rgba(41,49,79,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="338" y="371" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">管理</text>
+      <rect x="444" y="348" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="518" y="371" fill="#29314f" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">读写</text>
+      <rect x="624" y="348" width="148" height="36" rx="4" fill="rgba(86,94,126,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="698" y="371" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">只读</text>
+      <rect x="804" y="348" width="148" height="36" rx="4" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="878" y="371" fill="#565e7e" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">无访问</text>
+
+      <!-- 图例条 -->
+      <line x1="0" y1="440" x2="1000" y2="440" stroke="rgba(41,49,79,0.10)" stroke-width="0.8"/>
+      <text x="0" y="458" fill="#565e7e" font-size="10" letter-spacing="0.1em" font-family="'Geist Mono', ui-monospace, monospace">图例</text>
+
+      <rect x="72" y="448" width="16" height="12" rx="2" fill="rgba(41,49,79,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="96" y="458" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">管理 / 完全</text>
+
+      <rect x="192" y="448" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="216" y="458" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">读写</text>
+
+      <rect x="280" y="448" width="16" height="12" rx="2" fill="rgba(86,94,126,0.08)" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="304" y="458" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">只读 / 登录</text>
+
+      <rect x="400" y="448" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(41,49,79,0.12)" stroke-width="0.6"/>
+      <text x="424" y="458" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">无访问</text>
+
+      <rect x="500" y="448" width="16" height="12" rx="2" fill="rgba(26,77,217,0.08)" stroke="#1a4dd9" stroke-width="1.4"/>
+      <text x="524" y="458" fill="#565e7e" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">焦点：关键访问规则</text>
+    </svg>
+  </div>
 </body>
 </html>

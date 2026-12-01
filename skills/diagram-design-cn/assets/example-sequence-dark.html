@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Article request · Sequence</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>扫码点单链路 · 时序</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --color-paper:   #2d3142;
-      --color-ink:     #f5f5f5;
-      --color-muted:   #bfc0c0;
-      --color-accent:  #f08a59;
-      --font-sans:     'Geist', system-ui, sans-serif;
-      --font-serif:    'Instrument Serif', serif;
-      --font-mono:     'Geist Mono', ui-monospace, monospace;
+      --color-paper:   #0a0d1b;
+      --color-ink:     #e0e4ff;
+      --color-muted:   #a2a9ce;
+      --color-accent:  #7d98ff;
+      --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
     }
 
     body {
@@ -28,14 +27,13 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; }
+    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
 
     .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      letter-spacing: 0.3em;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
@@ -44,178 +42,108 @@
       font-family: var(--font-serif);
       font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
       font-weight: 400;
-      letter-spacing: -0.02em;
+      letter-spacing: 0;
       line-height: 1.15;
       color: var(--color-ink);
-      margin-bottom: 1.5rem;
+      margin-bottom: 3rem;
     }
 
-    svg { width: 100%; min-width: 900px; display: block; }
+    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+  
   </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">Sequence · Diagram Design</p>
-    <h1>Article request, cold cache</h1>
+    <p class="eyebrow">餐饮门店 · 时序图</p>
+    <h1>扫码点单链路 · 从提单到取餐码</h1>
 
-    <svg viewBox="0 0 1000 584" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sequence-dark-title sequence-dark-desc">
-      <title id="sequence-dark-title">Article request, cold cache</title>
-      <desc id="sequence-dark-desc">Sequence diagram showing a cold-cache article request moving from reader and browser through Cloudflare to an Astro origin and analytics beacon.</desc>
+    <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-sequence-dark-title example-sequence-dark-desc">
+      <title id="example-sequence-dark-title">扫码点单链路时序图</title>
+      <desc id="example-sequence-dark-desc">时序图：用户、小程序、订单服务、支付服务四个参与者，时间自上而下。用户提起点单，小程序创建订单并发起支付，支付服务先做风控校验再异步回调订单服务，订单服务返回确认，最后小程序向用户展示取餐码（主线成功）。</desc>
         <defs>
-          <!-- Dot grid background -->
-          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="0.9" fill="rgba(245,245,245,0.10)"/>
-          </pattern>
-
-          <!-- Arrow markers -->
-          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-            <polygon points="0 0, 8 3, 0 6" fill="#bfc0c0"/>
-          </marker>
-          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-            <polygon points="0 0, 8 3, 0 6" fill="#f08a59"/>
-          </marker>
-          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-            <polygon points="0 0, 8 3, 0 6" fill="#739fdf"/>
-          </marker>
+          <marker id="arrow-filled" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a2a9ce"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7d98ff"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#55b8b4"/></marker>
         </defs>
 
-        <!-- Background: paper + dot grid -->
-        <rect width="100%" height="100%" fill="#2d3142"/>
-        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+        <rect width="100%" height="100%" fill="#0a0d1b"/>
 
-        <!-- =================================================================
-             LIFELINES — dashed vertical lines from each actor, behind everything.
-             Actor lifeline x-coords: 128, 352, 584, 800
-             ================================================================= -->
-        <line x1="128" y1="128" x2="128" y2="488" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-        <line x1="352" y1="128" x2="352" y2="488" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-        <line x1="584" y1="128" x2="584" y2="488" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-        <line x1="800" y1="128" x2="800" y2="488" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+        <!-- 参与者：顶部一排盒子 -->
+        <rect x="0" y="0" width="120" height="40" rx="6" fill="#0a0d1b" stroke="rgba(224,228,255,0.40)" stroke-width="1"/>
+        <text x="60" y="25" fill="#e0e4ff" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户</text>
+        <rect x="264" y="0" width="120" height="40" rx="6" fill="rgba(125,152,255,0.10)" stroke="#7d98ff" stroke-width="1.4"/>
+        <text x="324" y="25" fill="#e0e4ff" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">小程序</text>
+        <rect x="528" y="0" width="120" height="40" rx="6" fill="#0a0d1b" stroke="rgba(224,228,255,0.40)" stroke-width="1"/>
+        <text x="588" y="25" fill="#e0e4ff" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">订单服务</text>
+        <rect x="792" y="0" width="120" height="40" rx="6" fill="#0a0d1b" stroke="rgba(224,228,255,0.40)" stroke-width="1"/>
+        <text x="852" y="25" fill="#e0e4ff" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">支付服务</text>
 
-        <!-- =================================================================
-             ACTIVATION BARS — w=8 rects on lifelines showing control duration.
-             Drawn before message arrows so arrows land on their edges.
-             ================================================================= -->
-        <!-- Cloudflare activation: receives at y=176, responds at y=408 -->
-        <rect x="348" y="180" width="8" height="232" fill="rgba(245,245,245,0.06)" stroke="#bfc0c0" stroke-width="0.8"/>
-        <!-- Astro activation: called at y=232, returns at y=352 -->
-        <rect x="580" y="236" width="8" height="120" fill="rgba(245,245,245,0.06)" stroke="#bfc0c0" stroke-width="0.8"/>
+        <!-- 生命线 -->
+        <line x1="60" y1="40" x2="60" y2="440" stroke="rgba(224,228,255,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="324" y1="40" x2="324" y2="440" stroke="rgba(224,228,255,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="588" y1="40" x2="588" y2="440" stroke="rgba(224,228,255,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="852" y1="40" x2="852" y2="440" stroke="rgba(224,228,255,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
 
-        <!-- =================================================================
-             MESSAGE ARROWS — time flows top→down.
-             Draw before labels so label masks cover the line.
-             ================================================================= -->
+        <!-- 激活条：该参与者持有控制的区间 -->
+        <rect x="320" y="88" width="8" height="264" fill="rgba(224,228,255,0.05)" stroke="#a2a9ce" stroke-width="0.8"/>
+        <rect x="584" y="132" width="8" height="176" fill="rgba(224,228,255,0.05)" stroke="#a2a9ce" stroke-width="0.8"/>
+        <rect x="848" y="176" width="8" height="88" fill="rgba(224,228,255,0.05)" stroke="#a2a9ce" stroke-width="0.8"/>
 
-        <!-- M1: Reader → Cloudflare  (HTTPS request · link-blue) -->
-        <line x1="128" y1="176" x2="352" y2="176" stroke="#739fdf" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <!-- 1 同步调用：用户 → 小程序 -->
+        <rect x="160" y="70" width="64" height="12" fill="#0a0d1b"/>
+        <text x="192" y="82" fill="#a2a9ce" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">提起点单</text>
+        <line x1="60" y1="88" x2="320" y2="88" stroke="#a2a9ce" stroke-width="1.2" marker-end="url(#arrow-filled)"/>
 
-        <!-- M2: Cloudflare → Astro  (cache miss · muted) -->
-        <line x1="352" y1="232" x2="580" y2="232" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- 2 同步调用：小程序 → 订单服务 -->
+        <rect x="424" y="114" width="64" height="12" fill="#0a0d1b"/>
+        <text x="456" y="126" fill="#a2a9ce" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">创建订单</text>
+        <line x1="328" y1="132" x2="584" y2="132" stroke="#a2a9ce" stroke-width="1.2" marker-end="url(#arrow-filled)"/>
 
-        <!-- M3: Astro self-message  (render MDX · muted U-loop) -->
-        <path d="M 588 284 L 624 284 L 624 316 L 588 316" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- 3 同步调用：订单服务 → 支付服务 -->
+        <rect x="688" y="158" width="64" height="12" fill="#0a0d1b"/>
+        <text x="720" y="170" fill="#a2a9ce" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">发起支付</text>
+        <line x1="592" y1="176" x2="848" y2="176" stroke="#a2a9ce" stroke-width="1.2" marker-end="url(#arrow-filled)"/>
 
-        <!-- M4: Astro → Cloudflare  (return HTML · muted dashed) -->
-        <line x1="580" y1="352" x2="356" y2="352" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <!-- 4 自消息：支付服务风控校验，直角 U 形回路，与激活条（176–264）垂直居中 -->
+        <path d="M 856,204 H 892 V 236 H 856" fill="none" stroke="#a2a9ce" stroke-width="1.2" marker-end="url(#arrow-filled)"/>
+        <text x="900" y="224" fill="#a2a9ce" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">风控校验</text>
 
-        <!-- M5: Cloudflare → Reader  (primary success · coral) -->
-        <line x1="348" y1="408" x2="128" y2="408" stroke="#f08a59" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <!-- 5 异步回调：支付服务 → 订单服务（虚线 + 空心箭头）——虚线止于箭头基部 640，不穿空心箭头 -->
+        <rect x="688" y="246" width="64" height="12" fill="#0a0d1b"/>
+        <text x="720" y="258" fill="#a2a9ce" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">支付回调</text>
+        <line x1="848" y1="264" x2="592" y2="264" stroke="#55b8b4" stroke-width="1.2" marker-end="url(#arrow-link)"/>
 
-        <!-- M6: Reader → Analytics  (async beacon · muted dashed) -->
-        <line x1="128" y1="464" x2="800" y2="464" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <!-- 6 返回：订单服务 → 小程序（虚线 + 实心箭头） -->
+        <rect x="424" y="290" width="64" height="12" fill="#0a0d1b"/>
+        <text x="456" y="302" fill="#a2a9ce" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">订单确认</text>
+        <line x1="584" y1="308" x2="328" y2="308" stroke="rgba(162,169,206,0.60)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-filled)"/>
 
-        <!-- =================================================================
-             MESSAGE LABELS — each with an opaque paper-colored mask.
-             ================================================================= -->
+        <!-- 7 主线成功：小程序 → 用户（唯一焦点） -->
+        <rect x="160" y="334" width="64" height="12" fill="#0a0d1b"/>
+        <text x="192" y="346" fill="#7d98ff" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">取餐码</text>
+        <line x1="320" y1="352" x2="64" y2="352" stroke="#7d98ff" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
 
-        <!-- M1 label -->
-        <rect x="188" y="160" width="104" height="12" rx="2" fill="#2d3142"/>
-        <text x="240" y="170" fill="#739fdf" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GET /ARTICLES/SLUG</text>
+        <!-- 图例横条 -->
+        <line x1="0" y1="496" x2="1000" y2="496" stroke="rgba(224,228,255,0.10)" stroke-width="0.8"/>
+        <text x="0" y="514" fill="#a2a9ce" font-size="10" letter-spacing="0.1em" font-family="'Geist Mono', ui-monospace, monospace">图例</text>
 
-        <!-- M2 label -->
-        <rect x="416" y="216" width="100" height="12" rx="2" fill="#2d3142"/>
-        <text x="466" y="226" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CACHE MISS · ORIGIN</text>
+        <rect x="72" y="504" width="16" height="12" rx="2" fill="rgba(125,152,255,0.10)" stroke="#7d98ff" stroke-width="1.4"/>
+        <text x="96" y="514" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">焦点参与者</text>
 
-        <!-- M3 label (to the right of the self-loop) -->
-        <rect x="632" y="292" width="72" height="12" rx="2" fill="#2d3142"/>
-        <text x="668" y="302" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RENDER MDX</text>
+        <rect x="204" y="500" width="4" height="16" fill="rgba(224,228,255,0.05)" stroke="#a2a9ce" stroke-width="0.8"/>
+        <text x="216" y="514" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">激活条</text>
 
-        <!-- M4 label -->
-        <rect x="420" y="336" width="96" height="12" rx="2" fill="#2d3142"/>
-        <text x="468" y="346" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">200 · HTML + MAX-AGE</text>
+        <line x1="294" y1="510" x2="322" y2="510" stroke="#a2a9ce" stroke-width="1.2" marker-end="url(#arrow-filled)"/>
+        <text x="330" y="514" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">同步调用</text>
 
-        <!-- M5 label (coral · primary response) -->
-        <rect x="192" y="392" width="96" height="12" rx="2" fill="#2d3142"/>
-        <text x="240" y="402" fill="#f08a59" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">200 · EDGE-CACHED</text>
+        <line x1="418" y1="510" x2="446" y2="510" stroke="rgba(162,169,206,0.60)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-filled)"/>
+        <text x="454" y="514" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">返回</text>
 
-        <!-- M6 label (placed between Astro and Analytics lifelines, a clear gap) -->
-        <rect x="648" y="448" width="96" height="12" rx="2" fill="#2d3142"/>
-        <text x="696" y="458" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PAGEVIEW BEACON</text>
+        <line x1="522" y1="510" x2="550" y2="510" stroke="#55b8b4" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="558" y="514" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">异步通知</text>
 
-        <!-- =================================================================
-             ACTOR BOXES — drawn after arrows/labels.
-             Each actor: 144–160 wide × 56 tall. Centers: 128, 352, 584, 800.
-             ================================================================= -->
-
-        <!-- Actor 1: Reader (external / soft) -->
-        <rect x="56" y="72" width="144" height="56" rx="6" fill="#2d3142"/>
-        <rect x="56" y="72" width="144" height="56" rx="6" fill="rgba(191,192,192,0.10)" stroke="#949eb2" stroke-width="1"/>
-        <rect x="64" y="80" width="28" height="12" rx="2" fill="transparent" stroke="rgba(142,140,131,0.40)" stroke-width="0.8"/>
-        <text x="78" y="89" fill="#949eb2" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
-        <text x="128" y="104" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Reader</text>
-        <text x="128" y="119" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Browser</text>
-
-        <!-- Actor 2: Cloudflare (cloud / muted) -->
-        <rect x="280" y="72" width="144" height="56" rx="6" fill="#2d3142"/>
-        <rect x="280" y="72" width="144" height="56" rx="6" fill="rgba(245,245,245,0.03)" stroke="rgba(245,245,245,0.30)" stroke-width="1"/>
-        <rect x="288" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.22)" stroke-width="0.8"/>
-        <text x="304" y="89" fill="#949eb2" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EDGE</text>
-        <text x="352" y="104" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Cloudflare</text>
-        <text x="352" y="119" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Pages · cache</text>
-
-        <!-- Actor 3: Astro Origin (focal / coral) -->
-        <rect x="504" y="72" width="160" height="56" rx="6" fill="#2d3142"/>
-        <rect x="504" y="72" width="160" height="56" rx="6" fill="rgba(240,138,89,0.08)" stroke="#f08a59" stroke-width="1"/>
-        <rect x="512" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(240,138,89,0.50)" stroke-width="0.8"/>
-        <text x="528" y="89" fill="#f08a59" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ORIG</text>
-        <text x="584" y="104" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Astro Origin</text>
-        <text x="584" y="119" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">SSR + MDX</text>
-
-        <!-- Actor 4: Analytics (optional / dashed) -->
-        <rect x="728" y="72" width="144" height="56" rx="6" fill="#2d3142"/>
-        <rect x="728" y="72" width="144" height="56" rx="6" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="4,3"/>
-        <rect x="736" y="80" width="28" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.22)" stroke-width="0.8"/>
-        <text x="750" y="89" fill="#949eb2" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ASY</text>
-        <text x="800" y="104" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Analytics</text>
-        <text x="800" y="119" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Beacon · async</text>
-
-        <!-- =================================================================
-             LEGEND — horizontal strip at the bottom.
-             Separator at y=504, eyebrow at y=520, items at y=540–548.
-             ================================================================= -->
-        <line x1="56" y1="504" x2="944" y2="504" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
-        <text x="56" y="520" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
-
-        <!-- Item 1: Actor swatch (coral focal) -->
-        <rect x="56" y="540" width="14" height="10" rx="2" fill="rgba(240,138,89,0.08)" stroke="#f08a59" stroke-width="1"/>
-        <text x="76" y="548" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Focal actor</text>
-
-        <!-- Item 2: Activation bar swatch -->
-        <rect x="188" y="536" width="4" height="18" fill="rgba(245,245,245,0.06)" stroke="#bfc0c0" stroke-width="0.8"/>
-        <text x="200" y="548" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
-
-        <!-- Item 3: Request arrow (link-blue) -->
-        <line x1="308" y1="546" x2="336" y2="546" stroke="#739fdf" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-        <text x="344" y="548" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">HTTP request</text>
-
-        <!-- Item 4: Return / async (muted dashed) -->
-        <line x1="476" y1="546" x2="504" y2="546" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-        <text x="512" y="548" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Return / async</text>
-
-        <!-- Item 5: Primary response (coral) -->
-        <line x1="652" y1="546" x2="680" y2="546" stroke="#f08a59" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
-        <text x="688" y="548" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Primary response</text>
-
+        <line x1="646" y1="510" x2="674" y2="510" stroke="#7d98ff" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <text x="682" y="514" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">主线成功</text>
       </svg>
   </div>
 </body>

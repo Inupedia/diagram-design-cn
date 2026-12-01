@@ -21,6 +21,7 @@ import fnmatch
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -41,6 +42,7 @@ UPSTREAM_LOCK = ROOT / "UPSTREAM.lock.json"
 OUT = ROOT / "skills" / "diagram-design-cn"
 REPORT = ROOT / "build-report.json"
 MANIFEST_TEMPLATE = OVERLAY / "plugin.json"
+STRINGS = OVERLAY / "strings"
 MANIFEST_TARGETS = [".codex-plugin/plugin.json", ".claude-plugin/plugin.json"]
 IGNORED = {".DS_Store"}
 
@@ -96,6 +98,41 @@ def apply_patches(out: Path) -> list[dict]:
             entry["error"] = "补丁报告成功但目标文件未变化"
         results.append(entry)
     return results
+
+
+CONTROLLER_RE = re.compile(r"(<script data-diagram-controls>)(.*?)(</script>)", re.S)
+
+
+def sync_motion_controller(out: Path) -> dict:
+    """由上游控制器 + 逐行对照表生成中文控制器，写回模板与全部动效示例。
+
+    动效示例必须与 template-motion.html 的控制器逐字节一致；上游一改控制器，
+    这里自动跟进，对照表没命中的行列入报告。
+    """
+    table = read_json(STRINGS / "motion-controller.json", {}).get("lines", {})
+    upstream_template = UPSTREAM_SKILL / "assets" / "template-motion.html"
+    match = CONTROLLER_RE.search(upstream_template.read_text(encoding="utf-8"))
+    if not match or not table:
+        return {"updated": 0, "unused_lines": []}
+    used = set()
+    lines = []
+    for line in match.group(2).split("\n"):
+        key = line.strip()
+        if key in table:
+            used.add(key)
+            line = line[: len(line) - len(line.lstrip())] + table[key]
+        lines.append(line)
+    controller = "\n".join(lines)
+    updated = 0
+    for path in sorted((out / "assets").glob("*.html")):
+        source = path.read_text(encoding="utf-8")
+        if "<script data-diagram-controls>" not in source:
+            continue
+        new = CONTROLLER_RE.sub(lambda m: m.group(1) + controller + m.group(3), source)
+        if new != source:
+            path.write_text(new, encoding="utf-8")
+            updated += 1
+    return {"updated": updated, "unused_lines": sorted(set(table) - used)}
 
 
 def generate_manifests(dest_root: Path) -> list[str]:
@@ -176,6 +213,7 @@ def build(out: Path) -> dict:
         shutil.copy(ADD / rel, dest)
 
     stamp_skill_version(out)
+    controller = sync_motion_controller(out)
 
     def matches(rel: str, patterns: list[str]) -> bool:
         return any(fnmatch.fnmatch(rel, p) for p in patterns)
@@ -197,6 +235,7 @@ def build(out: Path) -> dict:
             "patches": len(patch_results),
         },
         "patches": patch_results,
+        "motion_controller": controller,
         "untranslated": untranslated,
         "stale_translations": stale,
         "orphan_replacements": orphans,
@@ -210,6 +249,8 @@ def problems(report: dict) -> list[str]:
     for entry in report["patches"]:
         if not entry["ok"]:
             found.append(f"补丁失败 {entry['patch']}: {entry.get('error', '')}")
+    for line in report.get("motion_controller", {}).get("unused_lines", []):
+        found.append(f"动效控制器对照行未命中（上游改了控制器文案，需更新 overlay/strings/motion-controller.json）：{line[:60]}")
     for key, label in [
         ("untranslated", "未本地化"),
         ("stale_translations", "上游已变、翻译待复核"),

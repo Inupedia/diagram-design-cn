@@ -1,712 +1,416 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Diagram Design · Gallery</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      :root {
-        --paper: #f5f4ed;
-        --paper-2: #efeee5;
-        --ink: #0b0d0b;
-        --muted: #52534e;
-        --soft: #65655c;
-        --rule: rgba(11, 13, 11, 0.12);
-        --rule-strong: rgba(11, 13, 11, 0.25);
-        --accent: #f7591f;
-        --sans: "Geist", system-ui, sans-serif;
-        --serif: "Instrument Serif", serif;
-        --mono: "Geist Mono", ui-monospace, monospace;
-      }
-      html,
-      body {
-        height: 100%;
-      }
-      body {
-        font-family: var(--sans);
-        background: var(--paper);
-        color: var(--ink);
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-      }
+<html lang="zh-CN" data-gallery-index>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>类型画廊 · diagram-design-zh</title>
+<style>
+  :root {
+    --font-sans:  'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+    --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    --font-mono:  'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
+    --paper: #ffffff; --paper-2: #f3f2ff;
+    --ink: #29314f; --muted: #565e7e; --soft: #8f94ab;
+    --rule: rgba(41,49,79,0.10);
+    --accent: #1a4dd9; --accent-tint: rgba(26,77,217,0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 14px/1.6 var(--font-sans);
+    display: flex; flex-direction: column; overflow: hidden; }
+  a { color: inherit; }
 
-      .topbar {
-        padding: 0.875rem 1.25rem;
-        border-bottom: 1px solid var(--rule);
-        flex: 0 0 auto;
-      }
-      .title-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 0.625rem;
-        gap: 1rem;
-      }
-      .title-row h1 {
-        font-family: var(--serif);
-        font-size: 1.5rem;
-        font-weight: 400;
-        letter-spacing: -0.01em;
-        line-height: 1;
-      }
-      .title-row .meta {
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      .title-row .open-raw {
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        letter-spacing: 0.06em;
-        color: var(--muted);
-        text-decoration: none;
-        padding: 0.3rem 0.625rem;
-        border: 1px solid var(--rule);
-        border-radius: 4px;
-        transition:
-          color 0.15s,
-          border-color 0.15s;
-      }
-      .open-raw:hover {
-        color: var(--accent);
-        border-color: var(--accent);
-      }
+  .top { flex: none; display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 0.75rem 1.5rem; flex-wrap: wrap; padding: 0.5rem 1.5rem 0.625rem; }
+  .brand h1 { font: 400 1.5rem/1.2 var(--font-serif); margin: 0 0 0.25rem; letter-spacing: 0.01em; }
+  .tagline { margin: 0 0 0.5rem; font-size: 12px; line-height: 1.6; color: var(--soft); }
+  .tagline b { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .repo { font-size: 12px; color: var(--muted); text-decoration: none;
+    margin-top: 0.375rem; white-space: nowrap; }
+  .repo:hover { color: var(--accent); }
+  .cmd { display: inline-flex; align-items: stretch; border: 1px solid var(--rule);
+    border-radius: 6px; overflow: hidden; }
+  .cmd code { font: 400 11px/1.6 var(--font-mono); color: var(--muted);
+    padding: 0.25rem 0.625rem; }
+  .cmd .copy { appearance: none; background: none; border: 0; border-left: 1px solid var(--rule);
+    padding: 0.25rem 0.625rem; cursor: pointer; font: 500 11px/1.6 var(--font-sans);
+    color: var(--muted); }
+  .cmd .copy:hover, .cmd .copy.ok { color: var(--accent); }
 
-      .tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.375rem;
-        margin-bottom: 0.5rem;
-      }
-      .tabs.variants {
-        margin-bottom: 0;
-        padding: 0;
-        border: 0;
-        flex-wrap: nowrap;
-        flex: 0 1 auto;
-        gap: 0.25rem;
-      }
-      .tab {
-        font-family: var(--sans);
-        font-size: 0.8125rem;
-        font-weight: 500;
-        padding: 0.375rem 0.75rem;
-        background: transparent;
-        color: var(--muted);
-        border: 1px solid var(--rule);
-        border-radius: 4px;
-        cursor: pointer;
-        transition: all 0.12s;
-        letter-spacing: -0.005em;
-      }
-      .tab:hover {
-        color: var(--ink);
-        border-color: var(--rule-strong);
-      }
-      .tab:disabled {
-        opacity: 0.35;
-        cursor: not-allowed;
-      }
-      .tab.active {
-        background: var(--ink);
-        color: var(--paper);
-        border-color: var(--ink);
-      }
-      .tab .eyebrow {
-        display: inline-block;
-        margin-right: 0.25rem;
-        font-family: var(--mono);
-        font-size: 0.6875rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: inherit;
-        opacity: 0.5;
-      }
-      .tab.new::after {
-        content: "NEW";
-        display: inline-block;
-        margin-left: 0.35rem;
-        font-family: var(--mono);
-        font-size: 0.6875rem;
-        letter-spacing: 0.12em;
-        color: var(--accent);
-        vertical-align: 1px;
-      }
-      .tab.active.new::after {
-        color: var(--paper);
-      }
+  .tabsrow { flex: none; display: flex; align-items: stretch; gap: 1.25rem;
+    border-bottom: 1px solid var(--rule); padding: 0 1.5rem; }
+  .tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+  .tabs button { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent;
+    padding: 0.5rem 0.75rem; margin-bottom: -1px; cursor: pointer;
+    font: 500 12px/1.6 var(--font-sans); letter-spacing: 0.12em; color: var(--muted); }
+  .tabs button span { margin-left: 0.375rem; font-size: 12px; color: var(--soft);
+    font-variant-numeric: tabular-nums; }
+  .tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .search { align-self: center; appearance: none; background: none;
+    border: 1px solid var(--rule); border-radius: 6px; padding: 0.3rem 0.75rem;
+    width: 11rem; margin-left: auto; outline: none;
+    font: 400 12px/1.5 var(--font-sans); color: var(--ink); }
+  .search:focus { border-color: var(--accent); }
+  .search::placeholder { color: var(--soft); }
 
-      main {
-        flex: 1 1 auto;
-        position: relative;
-        background: var(--paper-2);
-        overflow: hidden;
-      }
-      iframe {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        border: 0;
-        background: var(--paper);
-        display: block;
-      }
+  .layout { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 264px 1fr; }
+  .list { min-height: 0; overflow-y: auto; border-right: 1px solid var(--rule); padding: 0.5rem 0 1rem; }
+  .list h2 { font: 500 12px/1.6 var(--font-sans); letter-spacing: 0.3em; color: var(--soft);
+    margin: 1.25rem 1.25rem 0.5rem; }
+  .list h2 span { margin-left: 0.5rem; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .list ul { list-style: none; margin: 0; padding: 0; }
+  .list a { display: block; padding: 0.5rem 1rem 0.5rem 1.125rem; border-left: 2px solid transparent;
+    text-decoration: none; }
+  .list a b { display: block; font-weight: 600; font-size: 14px; line-height: 1.5; }
+  .list a small { display: block; font-size: 12px; line-height: 1.5; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .list a:hover { background: var(--paper-2); }
+  .list a.active { border-left-color: var(--accent); background: var(--accent-tint); }
 
-      [hidden] { display: none !important; }
-      main { min-height: 0; }
-      .brand, .header-actions, .controls, .catalog-tools {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        min-width: 0;
-      }
-      .header-actions { gap: 0.5rem; }
-      .nav-toggle { display: inline-flex; align-items: center; gap: 0.5rem; flex: 0 0 auto; }
-      .nav-toggle svg { width: 16px; height: 16px; }
-      .nav-toggle[aria-expanded="true"] { background: var(--paper-2); color: var(--ink); }
-      .controls { justify-content: space-between; gap: 1rem; }
-      .current-diagram { font-size: 0.8125rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .catalog { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); }
-      .catalog-tools { justify-content: space-between; margin-bottom: 0.625rem; }
-      .search-label { display: flex; align-items: center; gap: 0.625rem; font-size: 0.75rem; min-width: 0; }
-      #diagram-search {
-        width: min(20rem, 45vw);
-        padding: 0.5rem 0.625rem;
-        border: 1px solid var(--rule-strong);
-        border-radius: 4px;
-        background: transparent;
-        font: 0.8125rem var(--sans);
-        color: var(--ink);
-        caret-color: var(--accent);
-      }
-      #diagram-search::placeholder { color: var(--muted); }
-      .catalog-hint, .empty-results { font-size: 0.75rem; color: var(--muted); }
-      #type-tabs {
-        max-height: min(10rem, 22vh);
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        scrollbar-width: thin;
-        scrollbar-color: var(--rule-strong) var(--paper);
-        margin: 0;
-        padding: 2px 0.5rem 2px 2px;
-      }
-      #type-tabs .tab { text-align: left; max-width: 100%; overflow-wrap: anywhere; }
-      .empty-results { padding: 0.75rem 0; }
-      :is(button, a, input):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-      ::selection { background: var(--ink); color: var(--paper); }
-      @media (max-width: 640px) {
-        .topbar { padding: 0.75rem; }
-        .title-row { flex-wrap: wrap; gap: 0.625rem; }
-        .brand { flex: 1 1 auto; }
-        .title-row h1 { font-size: 1.35rem; }
-        .title-row .meta { display: none; }
-        .header-actions { margin-left: auto; }
-        .controls { flex-wrap: wrap; gap: 0.5rem; }
-        .current-diagram { flex-basis: 100%; }
-        .tabs.variants { flex-wrap: wrap; max-width: 100%; }
-        .catalog-hint { display: none; }
-        .search-label { width: 100%; }
-        #diagram-search { flex: 1; width: 0; }
-        #type-tabs { max-height: min(8rem, 18vh); }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="title-row">
-        <div class="brand">
-          <button class="tab nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="diagram-nav">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-            Diagrams
-          </button>
-        <h1>
-          Diagram Design
-          <span
-            class="meta"
-            style="
-              font-family: var(--mono);
-              font-size: 0.75rem;
-              margin-left: 0.5rem;
-            "
-            >· gallery</span
-          >
-        </h1>
-        </div>
-        <div class="header-actions">
-          <a class="open-raw" href="icons.html" target="_blank" rel="noopener"
-            >icon library ↗</a
-          >
-          <a
-            class="open-raw"
-            id="open-raw"
-            href="#"
-            target="_blank"
-            rel="noopener"
-            >open in new tab ↗</a
-          >
-        </div>
+  .viewer { min-width: 0; min-height: 0; display: flex; flex-direction: column;
+    padding: 1rem 1.5rem 1.25rem; }
+  .bar { flex: none; display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; margin-bottom: 0.75rem; }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .seg button { appearance: none; background: none; border: 0; padding: 0.375rem 0.875rem;
+    cursor: pointer; font: 500 12px/1.5 var(--font-sans); color: var(--muted); }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button[aria-pressed="true"] { background: var(--accent-tint); color: var(--accent); }
+  .seg button:disabled { color: var(--rule); cursor: default; }
+  .src { font-size: 12px; color: var(--muted); text-decoration: none; }
+  .src:hover { color: var(--accent); }
+
+  .stage { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; }
+  .stage.scroll { display: block; overflow-y: auto; }
+  .ph { display: none; width: 100%; }
+  .stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .js .stage iframe { position: absolute; left: 50%; top: 50%; width: 1440px;
+    transform-origin: center center; }
+  .js .stage.scroll iframe { left: 0; top: 0; transform-origin: top left; }
+
+  @media (max-width: 920px) {
+    body { height: auto; min-height: 100%; overflow: visible; }
+    .top { padding: 0.625rem 1rem 0.5rem; }
+    .cmd { display: none; }
+    .tabsrow { padding: 0 1rem; }
+    .search { width: 8rem; }
+    .layout { display: block; }
+    .list { max-height: 15rem; border-right: 0; border-bottom: 1px solid var(--rule); }
+    .viewer { padding: 1rem 1rem 1.5rem; }
+    .stage { height: 70vh; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>diagram-design-zh</h1>
+    <p class="tagline">为 coding agent 提供的中文图表规则与资源 · <b>71</b> 张示例 · <b>45</b> 种图表类型与变体 · MIT</p>
+    <span class="cmd"><code>npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-design-zh</code><button type="button" class="copy">复制</button></span>
+  </div>
+  <a class="repo" href="https://github.com/Inupedia/diagram-design-cn" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+</header>
+<div class="tabsrow">
+  <nav class="tabs" role="tablist" aria-label="分组">
+<button id="tab-0" role="tab" aria-selected="true" aria-controls="panel-0" data-g="0">系统与流程<span>20</span></button>
+<button id="tab-1" role="tab" aria-selected="false" aria-controls="panel-1" data-g="1">计划与叙事<span>8</span></button>
+<button id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" data-g="2">数据图表<span>12</span></button>
+<button id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" data-g="3">数据平台<span>5</span></button>
+<button id="tab-4" role="tab" aria-selected="false" aria-controls="panel-4" data-g="4">变体<span>20</span></button>
+<button id="tab-5" role="tab" aria-selected="false" aria-controls="panel-5" data-g="5">动效<span>6</span></button>
+  </nav>
+  <input class="search" type="search" placeholder="搜索图表" aria-label="搜索图表" autocomplete="off">
+</div>
+<div class="layout">
+  <aside class="list">
+<section id="panel-0" role="tabpanel" aria-labelledby="tab-0" data-g="0">
+<h2>系统与流程<span data-n="20">20</span></h2>
+<ul>
+<li><a href="example-architecture.html" target="_blank" rel="noopener" title="架构图：用户网站请求经 API 网关进入对话 Agent（焦点），Agent 调用外部 LLM API、写入 Postgres 并读写 Redis 缓存。" data-base="architecture" data-h="648" data-full-h="1464" data-dark="example-architecture-dark.html" data-full="example-architecture-full.html"><b>架构图</b><small>AI 客服平台 · 生产架构</small></a></li>
+<li><a href="example-data-flow.html" target="_blank" rel="noopener" title="数据流图：管理员、工程师、分析师、使用者四条角色道，采集、存储、加工、分析、发布五个步骤；焦点为分析步骤的探索建模节点与工程师向分析师的匿名数据交接；权限管控节点锈红标注治理关注点。" data-base="data-flow" data-h="968" data-full-h="1792" data-dark="example-data-flow-dark.html" data-full="example-data-flow-full.html"><b>数据流图</b><small>数据平台 · 谁在哪个阶段碰数据</small></a></li>
+<li><a href="example-db-schema.html" target="_blank" rel="noopener" title="物理 schema：public 四表加 billing.invoices，列级外键、SQL 类型、约束芯片与索引区；订单删除时订单项级联删除，其余外键 RESTRICT" data-base="db-schema" data-h="832" data-full-h="1656" data-dark="example-db-schema-dark.html" data-full="example-db-schema-full.html"><b>数据库 schema</b><small>电商数据库 · 订单子系统</small></a></li>
+<li><a href="example-dependency.html" target="_blank" rel="noopener" title="rank 分层依赖图：web 与 admin 两个入口，shared-types 以四个依赖方成为结构故事；utils 回指 shared-types 构成唯一环（回边虚线标注 CYCLE），zod 为外部依赖" data-base="dependency" data-h="880" data-full-h="1696" data-dark="example-dependency-dark.html" data-full="example-dependency-full.html"><b>依赖图</b><small>TypeScript 单仓 · 依赖结构</small></a></li>
+<li><a href="example-deployment.html" target="_blank" rel="noopener" title="部署图：边缘 CDN 区、杭州生产 Kubernetes 区（ingress 与结算 API 三副本、含 sidecar）、数据区（PostgreSQL 主库流复制到备机）；跨区链路标协议与端口，主库与复制流为焦点" data-base="deployment" data-h="696" data-full-h="1512" data-dark="example-deployment-dark.html" data-full="example-deployment-full.html"><b>部署图</b><small>结算服务 · 生产部署</small></a></li>
+<li><a href="example-er.html" target="_blank" rel="noopener" title="实体关系图：作者撰写多篇文章，文章为聚合根（焦点强调），通过文章标签联表与标签多对多关联。" data-base="er" data-h="648" data-full-h="1464" data-dark="example-er-dark.html" data-full="example-er-full.html"><b>实体关系图</b><small>内容平台 · 数据模型</small></a></li>
+<li><a href="example-fishbone.html" target="_blank" rel="noopener" title="一次查询 p99 延迟 4 倍事故的根因分析：发布、数据、运行时、可观测、值班五类候选原因，订单表缺索引在数据类下实锤为根因" data-base="fishbone" data-h="784" data-full-h="1608" data-dark="example-fishbone-dark.html" data-full="example-fishbone-full.html"><b>鱼骨图</b><small>查询 p99 延迟事故 · 根因分析</small></a></li>
+<li><a href="example-flowchart.html" target="_blank" rel="noopener" title="流程图：线上告警后值班确认影响面——核心链路受损且能在 30 分钟内修复时走热修验证（焦点主路径）；链路完好则观察跟进，短时间修不完则立即回滚。" data-base="flowchart" data-h="880" data-full-h="1696" data-dark="example-flowchart-dark.html" data-full="example-flowchart-full.html"><b>流程图</b><small>线上告警怎么处置？</small></a></li>
+<li><a href="example-kanban.html" target="_blank" rel="noopener" title="按状态盘点在制工作：待办 3、进行中 4/3 超限、评审 2/3、已完成 2，其中商户标签回刷受阻" data-base="kanban" data-h="784" data-full-h="1608" data-dark="example-kanban-dark.html" data-full="example-kanban-full.html"><b>看板</b><small>数据平台迭代看板 · 2026 W36</small></a></li>
+<li><a href="example-layers.html" target="_blank" rel="noopener" title="层级堆叠：从上到下依次是界面层、智能体框架（焦点强调层）、提示词层、SDK 客户端、模型权重层；左侧竖向标尺指示越往上越抽象。" data-base="layers" data-h="736" data-full-h="1560" data-dark="example-layers-dark.html" data-full="example-layers-full.html"><b>层级堆叠</b><small>AI 应用技术栈 · 差异化到底发生在哪一层</small></a></li>
+<li><a href="example-mindmap.html" target="_blank" rel="noopener" title="思维导图：账号运营展开为内容策划、流量获取、粉丝互动、商业变现、数据复盘五支，每支两组、每组两词，三级曲线放射。" data-base="mindmap" data-h="1016" data-full-h="1840" data-dark="example-mindmap-dark.html" data-full="example-mindmap-full.html"><b>思维导图</b><small>短视频账号运营</small></a></li>
+<li><a href="example-nested.html" target="_blank" rel="noopener" title="嵌套图：数据访问边界从外向内逐层收窄——全公司之内是业务域，业务域之内是项目，项目内是生产环境，最内层的机密数据（焦点）只对项目维护者开放写入。" data-base="nested" data-h="784" data-full-h="1608" data-dark="example-nested-dark.html" data-full="example-nested-full.html"><b>嵌套图</b><small>数据访问边界</small></a></li>
+<li><a href="example-org-chart.html" target="_blank" rel="noopener" title="组织架构图：研发负责人是统一入口（焦点），下设前端、产品、后端、测试四个小组和六个专席角色；虚线条列出当前的人员与接入缺口。" data-base="org-chart" data-h="928" data-full-h="1744" data-dark="example-org-chart-dark.html" data-full="example-org-chart-full.html"><b>组织架构图</b><small>研发部责任图 · 谁拥有什么</small></a></li>
+<li><a href="example-process.html" target="_blank" rel="noopener" title="流程图：研究设计、数据工程、现场执行、质控审核、内容发布五条角色道，设计、分配、采集、审核、清洗、制表、发布七个步骤接力；焦点为采集步骤的数据采集节点；现场异常以虚线触发上报回数据工程。" data-base="process" data-h="1016" data-full-h="1840" data-dark="example-process-dark.html" data-full="example-process-full.html"><b>流程</b><small>季度入户调查 · 从问卷设计到公开发布</small></a></li>
+<li><a href="example-sequence.html" target="_blank" rel="noopener" title="时序图：用户、小程序、订单服务、支付服务四个参与者，时间自上而下。用户提起点单，小程序创建订单并发起支付，支付服务先做风控校验再异步回调订单服务，订单服务返回确认，最后小程序向用户展示取餐码（主线成功）。" data-base="sequence" data-h="832" data-full-h="1656" data-dark="example-sequence-dark.html" data-full="example-sequence-full.html"><b>时序图</b><small>扫码点单链路 · 从提单到取餐码</small></a></li>
+<li><a href="example-state.html" target="_blank" rel="noopener" title="状态机：文章从草稿起步，提交后进入审核中，通过后发布上线（焦点强调），过期后归档并最终清理；驳回时带修改意见退回草稿。" data-base="state" data-h="648" data-full-h="1464" data-dark="example-state-dark.html" data-full="example-state-full.html"><b>状态机</b><small>文章生命周期 · 从草稿到归档</small></a></li>
+<li><a href="example-swimlane.html" target="_blank" rel="noopener" title="泳道图：申请人、直属主管、财务、采购部四条横向泳道——填写申请单、提交审批后交接给直属主管，主管审批转财务复核，预算核对、核价批准后触发采购部下单，到货签收闭环（焦点终点）。" data-base="swimlane" data-h="696" data-full-h="1512" data-dark="example-swimlane-dark.html" data-full="example-swimlane-full.html"><b>泳道图</b><small>采购审批流 · 谁在什么时候接手</small></a></li>
+<li><a href="example-tree.html" target="_blank" rel="noopener" title="树状图：订单系统为根（焦点），下分商品、支付、风控三个一级分支，共五个二级叶子模块；连接线全部正交。" data-base="tree" data-h="696" data-full-h="1512" data-dark="example-tree-dark.html" data-full="example-tree-full.html"><b>树状图</b><small>订单系统模块分解</small></a></li>
+<li><a href="example-uml-class.html" target="_blank" rel="noopener" title="支付域的类图：Card 与 BankTransfer 实现 PaymentMethod 接口，PaymentService 依赖该接口，Order 组合 OrderLine 并关联 Customer，六种 UML 关系词在图例全列" data-base="uml-class" data-h="968" data-full-h="1792" data-dark="example-uml-class-dark.html" data-full="example-uml-class-full.html"><b>UML 类图</b><small>支付域 · 类图</small></a></li>
+<li><a href="example-wardley.html" target="_blank" rel="noopener" title="AI 助手产品的价值链 Wardley 地图：从用户可见的工作流内问答到不可见的 GPU 算力与对象存储，按创世到商品四档排布，Agent 编排正从创世带向产品带演进" data-base="wardley" data-h="736" data-full-h="1560" data-dark="example-wardley-dark.html" data-full="example-wardley-full.html"><b>Wardley 地图</b><small>AI 助手产品 · Wardley 地图</small></a></li>
+</ul>
+</section>
+<section id="panel-1" role="tabpanel" aria-labelledby="tab-1" data-g="1">
+<h2>计划与叙事<span data-n="8">8</span></h2>
+<ul>
+<li><a href="example-gantt.html" target="_blank" rel="noopener" title="甘特图：十二周排期（9–11 月）分三个阶段——设计（设计稿、设计评审）、开发（前端重构为焦点任务、接口联调）、发布（灰度放量、全量发布）。任务名列与时间轴以轴线分隔，按月分刻度。" data-base="gantt" data-h="736" data-full-h="1560" data-dark="example-gantt-dark.html" data-full="example-gantt-full.html"><b>甘特图</b><small>App 2.0 重构 · 十二周排期</small></a></li>
+<li><a href="example-journey.html" target="_blank" rel="noopener" title="新用户试用协作工具的第一周旅程：注册开通、首次上手、邀请团队、撞到限额、升级付费五个阶段的用户行为与触点，情绪曲线在撞到限额阶段跌至谷底，升级付费后回升" data-base="journey" data-h="784" data-full-h="1608" data-dark="example-journey-dark.html" data-full="example-journey-full.html"><b>用户旅程</b><small>协作工具试用转付费 · 第一周</small></a></li>
+<li><a href="example-loop.html" target="_blank" rel="noopener" title="飞轮图：免费产品、内容触达、注册激活、付费转化、收入再投入、产品变好六个环节顺时针循环，每一圈都把沉淀写回中间的社区知识库。" data-base="loop" data-h="968" data-full-h="1792" data-dark="example-loop-dark.html" data-full="example-loop-full.html"><b>飞轮图</b><small>开发者工具的增长飞轮</small></a></li>
+<li><a href="example-pyramid.html" target="_blank" rel="noopener" title="金字塔图：社区用户按参与深度分层——潜水用户约九成只浏览，互动用户点赞评论，贡献用户产出内容；塔尖的核心创作者（约千分之一）定义社区调性，是全图焦点；越往上越稀有、影响越大。" data-base="pyramid" data-h="784" data-full-h="1608" data-dark="example-pyramid-dark.html" data-full="example-pyramid-full.html"><b>金字塔</b><small>用户参与金字塔 · 少数人创造多数价值</small></a></li>
+<li><a href="example-quadrant.html" target="_blank" rel="noopener" title="象限图：横轴为工作量（左低右高），纵轴为影响力（下低上高），八个 AI 自动化候选项目按两个维度定位，代码评审助手是优先启动项。" data-base="quadrant" data-h="832" data-full-h="1656" data-dark="example-quadrant-dark.html" data-full="example-quadrant-full.html"><b>象限图</b><small>团队 AI 自动化机会 · 2026 H2</small></a></li>
+<li><a href="example-story-map.html" target="_blank" rel="noopener" title="报表工具首个发布的用户故事地图：找到数据、搭建报表、分享报表、信任结果四段叙事自左向右，行走骨架挂在各活动下，MVP、第二批、后续三个发布切片由发布切线切开，行级权限标记为最高风险故事" data-base="story-map" data-h="880" data-full-h="1696" data-dark="example-story-map-dark.html" data-full="example-story-map-full.html"><b>用户故事地图</b><small>报表工具 · 首个发布</small></a></li>
+<li><a href="example-timeline.html" target="_blank" rel="noopener" title="时间线：2025-02 立项、2025-05 设计定稿、2025-11 灰度 10%、2026-03 全量发布（重大里程碑）、2026-07 增长复盘；跨两个年份，年份以 72px 大字水印标注在轴下方背景，节点间距按真实时间等比分布。" data-base="timeline" data-h="600" data-full-h="1424" data-dark="example-timeline-dark.html" data-full="example-timeline-full.html"><b>时间线</b><small>App 2.0 · 2025–2026 五个关键节点</small></a></li>
+<li><a href="example-venn.html" target="_blank" rel="noopener" title="维恩图：工程、分析、业务三个能力集合交叠，三环共同交出的甜点位是数据产品负责人（焦点）。" data-base="venn" data-h="736" data-full-h="1560" data-dark="example-venn-dark.html" data-full="example-venn-full.html"><b>维恩图</b><small>数据团队成员画像</small></a></li>
+</ul>
+</section>
+<section id="panel-2" role="tabpanel" aria-labelledby="tab-2" data-g="2">
+<h2>数据图表<span data-n="12">12</span></h2>
+<ul>
+<li><a href="example-axonometric-plan.html" target="_blank" rel="noopener" title="轴测平面图：三层办公区含开放办公区、会议室、茶水间、前台与电话亭，会议室为焦点房间。" data-base="axonometric-plan" data-h="752" data-full-h="1568" data-dark="example-axonometric-plan-dark.html" data-full="example-axonometric-plan-full.html"><b>轴测平面图</b><small>三层办公区：团队真正落座的地方</small></a></li>
+<li><a href="example-bar.html" target="_blank" rel="noopener" title="柱状图：六个获客渠道按新增用户数比较，内容营销以 5.2 万居首，是本季度的增长焦点；应用商店 2.4 万、搜索引擎 3.6 万、合作渠道 1.6 万、邮件召回 0.8 万、线下活动 2.0 万。" data-base="bar" data-h="832" data-full-h="1656" data-dark="example-bar-dark.html" data-full="example-bar-full.html"><b>柱状图</b><small>2026 H1 各渠道新增用户</small></a></li>
+<li><a href="example-dumbbell.html" target="_blank" rel="noopener" title="哑铃图比较六类自助流程改版前后的首次完成率：权限调整 47% 到 82%、账号找回 42% 到 68%、退款申请 34% 到 57%、工单升级 55% 到 73%、新成员接入 31% 到 44%、账单查询 64% 到 61%。示意数据，按变化绝对值降序。" data-base="dumbbell" data-h="880" data-full-h="1696" data-dark="example-dumbbell-dark.html" data-full="example-dumbbell-full.html"><b>哑铃图</b><small>改版后，哪些自助流程更容易一次完成？</small></a></li>
+<li><a href="example-exploded.html" target="_blank" rel="noopener" title="爆炸轴测视图：数据层在底、逻辑层居中、界面层在顶，逻辑层为焦点层。" data-base="exploded" data-h="872" data-full-h="1696" data-dark="example-exploded-dark.html" data-full="example-exploded-full.html"><b>爆炸轴测图</b><small>应用三层结构：一个产品的拆解</small></a></li>
+<li><a href="example-heatmap.html" target="_blank" rel="noopener" title="五个服务在六个双周迭代里的 CI 流水线失败率热力图：支付在迭代 4 因发版回归飙到 47%（焦点格），迭代 6 恢复到 4%；结算基线最高，迭代 3 时 9%" data-base="heatmap" data-h="736" data-full-h="1560" data-dark="example-heatmap-dark.html" data-full="example-heatmap-full.html"><b>热力图</b><small>支付在迭代 4 出的事故</small></a></li>
+<li><a href="example-line.html" target="_blank" rel="noopener" title="折线图：十二周内三条用户曲线——付费版（焦点）从 1.2 万稳步涨到 4.4 万，总活跃从 7.2 万涨到 10.6 万，试用版在 4 万到 5 万间徘徊；付费版是增长主线。" data-base="line" data-h="832" data-full-h="1656" data-dark="example-line-dark.html" data-full="example-line-full.html"><b>折线图</b><small>近 12 周活跃用户趋势</small></a></li>
+<li><a href="example-polar.html" target="_blank" rel="noopener" title="0–100% 标尺下的在线课堂分时段并发负载：18–21 点为 100% 峰值，其余时段自 00–03 起顺时针排列" data-base="polar" data-h="832" data-full-h="1656" data-dark="example-polar-dark.html" data-full="example-polar-full.html"><b>极坐标图</b><small>在线课堂并发负载 · 分时段</small></a></li>
+<li><a href="example-radar.html" target="_blank" rel="noopener" title="雷达图：四个存储方案在吞吐量、响应、生态、运维、成本五项维度上按十分制对比，OpenSearch 综合面最均衡（推荐焦点），ClickHouse 吞吐突出但运维与成本弱。" data-base="radar" data-h="736" data-full-h="1560" data-dark="example-radar-dark.html" data-full="example-radar-full.html"><b>雷达图</b><small>存储方案选型评估</small></a></li>
+<li><a href="example-sankey.html" target="_blank" rel="noopener" title="12,000 月度流水线分钟拆进单元测试、端到端、构建、静态检查四个阶段，再汇入通过、失败、抖动重跑三种结果，抖动重跑路径是唯一焦点流" data-base="sankey" data-h="832" data-full-h="1656" data-dark="example-sankey-dark.html" data-full="example-sankey-full.html"><b>桑基图</b><small>流水线算力 · 一个月的构建分钟</small></a></li>
+<li><a href="example-scatter.html" target="_blank" rel="noopener" title="散点图：三十个广告计划按展示量与转化率分布，整体呈温和正相关；投放 A-17 以中低展示量拿到约 4% 转化率，是显著超绩效的离群焦点。" data-base="scatter" data-h="832" data-full-h="1656" data-dark="example-scatter-dark.html" data-full="example-scatter-full.html"><b>散点图</b><small>广告计划：展示量 × 转化率</small></a></li>
+<li><a href="example-treemap.html" target="_blank" rel="noopener" title="矩形树图：4.78 TB 对象存储按业务拆分——备份归档占 31% 最大，视频素材 24% 是增长最快的业务线（焦点），日志 16%、用户上传 12%、数仓分层 8.8%、临时区 4%、元数据 2.4%、其他 1.6%；面积即存储量。" data-base="treemap" data-h="784" data-full-h="1608" data-dark="example-treemap-dark.html" data-full="example-treemap-full.html"><b>矩形树图</b><small>对象存储占用分布</small></a></li>
+<li><a href="example-waterfall.html" target="_blank" rel="noopener" title="瀑布图：2025 年月度云成本基线 240 千元，经扩容增配 +64、预留实例 -40、AI 训练负载 +24、存储分层 -52 四步桥接，汇至 2026 计划 236 千元；存储分层为最大降幅焦点。" data-base="waterfall" data-h="832" data-full-h="1656" data-dark="example-waterfall-dark.html" data-full="example-waterfall-full.html"><b>瀑布图</b><small>云成本预算桥 · 2025 → 2026</small></a></li>
+</ul>
+</section>
+<section id="panel-3" role="tabpanel" aria-labelledby="tab-3" data-g="3">
+<h2>数据平台<span data-n="5">5</span></h2>
+<ul>
+<li><a href="example-dp-integration.html" target="_blank" rel="noopener" title="集成图：三个源（业务数据库、POS 导出、事件流）接入数据平台——对象存储（焦点）承载版本化数据对象，查询引擎（焦点）对外提供联邦 SQL；调度器触发组件，BI 工具、笔记本、合作方 API 分别经 JDBC、内核、HTTPS 消费；统一身份与集中日志作为层内服务接入整个平台层。" data-base="dp-integration" data-h="928" data-full-h="1744" data-dark="example-dp-integration-dark.html" data-full="example-dp-integration-full.html"><b>集成图</b><small>数据平台集成拓扑</small></a></li>
+<li><a href="example-dp-security-matrix.html" target="_blank" rel="noopener" title="权限矩阵：四个 AD 组（数据管理员、数据工程师、数据科学家、数据消费者）对八个平台组件的访问权限；焦点格是数据消费者对 Trino 指标目录仅有 SELECT——唯一消费出口。" data-base="dp-security-matrix" data-h="784" data-full-h="1608" data-dark="example-dp-security-matrix-dark.html" data-full="example-dp-security-matrix-full.html"><b>安全矩阵</b><small>平台访问矩阵</small></a></li>
+<li><a href="example-high-level.html" target="_blank" rel="noopener" title="数据栈全景图：五个阶段（数据源、采集、存储、加工、可视化）横向排开；四个外部源汇入 NiFi 采集，写入 MinIO 对象存储（焦点枢纽）；Trino 对存储做联邦查询，Notebook 加工后与 Trino 查询结果一同交 Superset 出看板；DolphinScheduler 定时触发采集、加工与报表刷新；统一身份（Keycloak · LDAP · OIDC）横贯底部、覆盖全部组件。" data-base="high-level" data-h="832" data-full-h="1656" data-dark="example-high-level-dark.html" data-full="example-high-level-full.html"><b>高层架构</b><small>K8s 数据栈全景</small></a></li>
+<li><a href="example-it-state.html" target="_blank" rel="noopener" title="现状图：制造集团平台化之前的数据管道——采集区三个源（门店 POS、经销商门户、供应商报表）以 CSV、邮件、Excel 汇入共享盘（无版本控制，痛点），分析师工作站手工拷贝搬运，SQL Server 本地部署（将保留），分发依赖老报表门户（手工瓶颈）再进官网与集团兄弟单位。" data-base="it-state" data-h="784" data-full-h="1608" data-dark="example-it-state-dark.html" data-full="example-it-state-full.html"><b>现状图</b><small>现行 IT 版图 · 数据平台建成之前</small></a></li>
+<li><a href="example-medallion.html" target="_blank" rel="noopener" title="奖章架构：季度调研数据从左到右经过五层——原始数据含 PII，去标识化后进脱敏层，清洗加权进暂存工作区，汇聚成业务指标，最终归档冷存。" data-base="medallion" data-h="880" data-full-h="1696" data-dark="example-medallion-dark.html" data-full="example-medallion-full.html"><b>奖章架构</b><small>五层奖章架构 · 季度调研数据</small></a></li>
+</ul>
+</section>
+<section id="panel-4" role="tabpanel" aria-labelledby="tab-4" data-g="4">
+<h2>变体<span data-n="20">20</span></h2>
+<ul>
+<li><a href="example-architecture-delta.html" target="_blank" rel="noopener" title="架构变更对比：持久化订单队列取代老派单器，订单服务从 v1 升到 v2，履约 worker 换位置不改实现，用户端小程序与订单库保持不变——两张快照之间共七处组件与关系变更。" data-base="architecture-delta" data-h="1016" data-full-h="1840" data-dark="example-architecture-delta-dark.html" data-full="example-architecture-delta-full.html"><b>变更对比</b><small>订单履约：改造前与改造后</small></a></li>
+<li><a href="example-axonometric-plan-campus.html" target="_blank" rel="noopener" title="轴测校园总平面：一期建图书馆与实验楼，二期两栋宿舍，三期体育馆与停车场；图书馆为焦点建筑。" data-base="axonometric-plan-campus" data-h="808" data-full-h="1624" data-dark="example-axonometric-plan-campus-dark.html" data-full="example-axonometric-plan-campus-full.html"><b>轴测平面图</b><small>北校区：三期建设，六栋建筑</small></a></li>
+<li><a href="example-beeswarm.html" target="_blank" rel="noopener" title="蜂群图：下单接口 138 个请求的单请求延迟，共享线性值轴自 0 起、铺满整幅；纵向散开只是避让排布、不承载数值，440 ms 以外的 3 个请求构成 p99 尾部（焦点）——中位数藏住了尾部。" data-base="beeswarm" data-h="832" data-full-h="1656" data-dark="example-beeswarm-dark.html" data-full="example-beeswarm-full.html"><b>蜂群图</b><small>下单接口单请求延迟分布</small></a></li>
+<li><a href="example-bubble.html" target="_blank" rel="noopener" title="九个服务按 P95 时延与错误率分布的气泡图，气泡面积正比于每秒请求数，双轴自零起；支付服务以接近峰值的流量顶着最高错误率，是全图焦点" data-base="bubble" data-h="832" data-full-h="1656" data-dark="example-bubble-dark.html" data-full="example-bubble-full.html"><b>气泡图</b><small>最大的风险不是最慢的服务</small></a></li>
+<li><a href="example-bump.html" target="_blank" rel="noopener" title="五个内部包按周下载量的季度排名凹凸图：旧版 HTTP 库从一季度第一一路跌到四季度垫底，新请求库二季度登顶并保持到年底" data-base="bump" data-h="880" data-full-h="1696" data-dark="example-bump-dark.html" data-full="example-bump-full.html"><b>凹凸图</b><small>被悄悄换掉的默认包</small></a></li>
+<li><a href="example-datalake.html" target="_blank" rel="noopener" title="数据湖平台的无编排边界变体：业务库、SFTP、网页表单三个外部源汇入 NiFi 流式采集，写入 MinIO 单一数据湖（焦点），Trino 对湖联邦查询后交 Superset 出看板、Notebook 探索分析；五个阶段直连成流，不画容器边界" data-base="datalake" data-h="696" data-full-h="1512" data-dark="example-datalake-dark.html" data-full="example-datalake-full.html"><b>数据栈全景图</b><small>数据湖平台 · 五段直连</small></a></li>
+<li><a href="example-exploded-phone.html" target="_blank" rel="noopener" title="手机爆炸视图：屏幕从中框上方取出，露出内部的主板与电池；主板为焦点部件。" data-base="exploded-phone" data-h="952" data-full-h="1768" data-dark="example-exploded-phone-dark.html" data-full="example-exploded-phone-full.html"><b>爆炸轴测图</b><small>手机拆解：玻璃下面是什么</small></a></li>
+<li><a href="example-exploded-unboxing.html" target="_blank" rel="noopener" title="产品包装的爆炸视图：印刷盒盖、音箱与线材、纸浆内衬、硬质盒体，自上而下即开箱顺序；音箱为焦点部件。" data-base="exploded-unboxing" data-h="1344" data-full-h="2160" data-dark="example-exploded-unboxing-dark.html" data-full="example-exploded-unboxing-full.html"><b>爆炸轴测图</b><small>开箱：你看到的顺序，就是拆开的顺序</small></a></li>
+<li><a href="example-high-level-vertical.html" target="_blank" rel="noopener" title="数据栈全景图的竖排编排变体：五段阶段横幅下，调度与安全以竖排 chevron 挂右侧条、可观测横贯底部；外部源汇入 NiFi 与 DataX 采集，写入 MinIO 对象存储（焦点枢纽），Notebook 加工后交 Superset，Trino 对湖做联邦查询；竖条与节点的配对看标签不看纵向对齐" data-base="high-level-vertical" data-h="832" data-full-h="1656" data-dark="example-high-level-vertical-dark.html" data-full="example-high-level-vertical-full.html"><b>数据栈全景图</b><small>K8s 数据栈全景 · 竖排编排</small></a></li>
+<li><a href="example-import-drawio.html" target="_blank" rel="noopener" title="从 draw.io 重绘的架构图：Web 应用与移动 App 两路客户端经 API 网关（焦点强调）进入，分别到达认证服务与订单服务，订单写入 Postgres 与对象存储，认证走 Redis 缓存会话。" data-base="import-drawio" data-h="784" data-full-h="1608" data-dark="example-import-drawio-dark.html" data-full="example-import-drawio-full.html"><b>draw.io 导入</b><small>订单平台 · 请求链路</small></a></li>
+<li><a href="example-import-mermaid.html" target="_blank" rel="noopener" title="Web 与移动端请求经 API 网关统一入口进入，通过令牌校验后由订单服务写入 Postgres；校验失败回到网关重试。" data-base="import-mermaid" data-h="832" data-full-h="1656" data-dark="example-import-mermaid-dark.html" data-full="example-import-mermaid-full.html"><b>Mermaid 导入</b><small>请求校验与订单写入</small></a></li>
+<li><a href="example-loop-terminal.html" target="_blank" rel="noopener" title="飞轮图：免费产品、内容触达、注册激活、付费转化、收入再投入、产品变好六个环节顺时针循环，每一圈都把沉淀写回中间的社区知识库。" data-base="loop-terminal" data-h="968"><b>飞轮（终端）</b><small>增长飞轮 · 开发者工具</small></a></li>
+<li><a href="example-marimekko.html" target="_blank" rel="noopener" title="马赛克图：2026 年第三季度 9,840 万元云开销按五条产品线 × 三类资源分解——列宽 = 产品线占总额份额，段高 = 资源在列内份额，面积 = 联合份额；移动端的存储段（测试快照未清理）独占 1,947 万元，约为全公司云账单的 19.8%；风控线未采购存储故无存储段；内部工具列太窄以圆点标记。" data-base="marimekko" data-h="832" data-full-h="1656" data-dark="example-marimekko-dark.html" data-full="example-marimekko-full.html"><b>马赛克图</b><small>移动端没清的快照，吃掉全公司近两成云开销</small></a></li>
+<li><a href="example-quadrant-consultant.html" target="_blank" rel="noopener" title="顾问式 2×2 情景矩阵：以远程到坐班、人力到 AI 两根双端轴框定四种组织未来——分布式团队、Agent 团队、经典办公室、智能园区，Agent 团队是主打赌注" data-base="quadrant-consultant" data-h="1016" data-full-h="1840" data-dark="example-quadrant-consultant-dark.html" data-full="example-quadrant-consultant-full.html"><b>象限图（顾问式）</b><small>2027 组织形态 · 远程 × AI</small></a></li>
+<li><a href="example-ridgeline.html" target="_blank" rel="noopener" title="五个服务一周请求时延分布的山脊图：每脊是落在 40ms 桶里的请求占比，共用同一振幅刻度；结账接口在 300ms 外拖着其他四个都没有的第二峰" data-base="ridgeline" data-h="832" data-full-h="1656" data-dark="example-ridgeline-dark.html" data-full="example-ridgeline-full.html"><b>山脊图</b><small>结账慢有两种慢法</small></a></li>
+<li><a href="example-sequence-oauth.html" target="_blank" rel="noopener" title="客户端带 Bearer token 调用 API 的时序图：alt 组合片段给出两条路径——token 有效直接返回 200，token 过期则收到 401 后向认证服务刷新令牌、再带新 Bearer 重试成功" data-base="sequence-oauth" data-h="928" data-full-h="1744" data-dark="example-sequence-oauth-dark.html" data-full="example-sequence-oauth-full.html"><b>时序图</b><small>OAuth Bearer 调用 · 带刷新分支</small></a></li>
+<li><a href="example-slopegraph.html" target="_blank" rel="noopener" title="加缓存层前后各服务 P95 响应时间的斜率图，两轴同一 100–550ms 刻度：四个服务变快，推荐服务反而变慢并越过了其中三条线" data-base="slopegraph" data-h="880" data-full-h="1696" data-dark="example-slopegraph-dark.html" data-full="example-slopegraph-full.html"><b>斜率图</b><small>只有一个服务反着走</small></a></li>
+<li><a href="example-state-lifecycle.html" target="_blank" rel="noopener" title="生命周期相位图：主相位轨上是草稿、编辑、排期、发送中、已发送；等待/恢复带里是审批与投递重试；终态带是已取消与已失败（重试耗尽）。" data-base="state-lifecycle" data-h="832" data-full-h="1656" data-dark="example-state-lifecycle-dark.html" data-full="example-state-lifecycle-full.html"><b>生命周期相位图</b><small>公众号推文从草稿到发出的完整生命周期</small></a></li>
+<li><a href="example-streamgraph.html" target="_blank" rel="noopener" title="五条流水线十二周的构建分钟流图，对称基线上包络高度即每周总量：端到端从 12 涨到 118 分钟并在第八周超过单元流水线（焦点层），文档流水线在第五、六周归零后恢复（1.25px = 1 分钟）" data-base="streamgraph" data-h="832" data-full-h="1656" data-dark="example-streamgraph-dark.html" data-full="example-streamgraph-full.html"><b>流图</b><small>多出来的构建时间都去哪了</small></a></li>
+<li><a href="example-tree-block-decomposition.html" target="_blank" rel="noopener" title="支付网关分解为卡授权、风控筛查与结算台账三块；每块带稳定 ID、输入、输出、约束与实现路径，分解全程可追溯。" data-base="tree-block-decomposition" data-h="600" data-full-h="1424" data-dark="example-tree-block-decomposition-dark.html" data-full="example-tree-block-decomposition-full.html"><b>块分解树</b><small>支付网关块分解</small></a></li>
+</ul>
+</section>
+<section id="panel-5" role="tabpanel" aria-labelledby="tab-5" data-g="5">
+<h2>动效<span data-n="6">6</span></h2>
+<ul>
+<li><a href="example-axonometric-plan-campus-animated.html" target="_blank" rel="noopener" title="轴测校园总平面：一期建图书馆与实验楼，二期两栋宿舍，三期体育馆与停车场；图书馆为焦点建筑。" data-base="axonometric-plan-campus-animated" data-h="808"><b>可选动效</b><small>北校区：三期建设，六栋建筑</small></a></li>
+<li><a href="example-exploded-phone-animated.html" target="_blank" rel="noopener" title="手机爆炸视图：屏幕从中框上方取出，露出内部的主板与电池；主板为焦点部件。" data-base="exploded-phone-animated" data-h="952"><b>可选动效</b><small>手机拆解：玻璃下面是什么</small></a></li>
+<li><a href="example-exploded-unboxing-animated.html" target="_blank" rel="noopener" title="产品包装的爆炸视图：印刷盒盖、音箱与线材、纸浆内衬、硬质盒体，自上而下即开箱顺序；音箱为焦点部件。" data-base="exploded-unboxing-animated" data-h="1344"><b>可选动效</b><small>开箱：你看到的顺序，就是拆开的顺序</small></a></li>
+<li><a href="example-paved-road-animated.html" target="_blank" rel="noopener" title="分步演示授权代码沿铺路流水线完成签名构建、关卡审批并部署进隔离生产运行时的全过程，以及未授权旁路尝试在边界防火墙被拦截、事件写入不可变审计轨迹的过程。" data-base="paved-road-animated" data-h="928"><b>安全铺路</b><small>安全铺路架构：授权部署与旁路拦截</small></a></li>
+<li><a href="example-policy-trace-animated.html" target="_blank" rel="noopener" title="两条请求先后通过身份绑定与内部受众检查；到数据分级规则处，只读请求通过而敏感写入请求失败；后续规则一条被跳过、一条未到达，最终分别得到允许与拒绝两种结果。" data-base="policy-trace-animated" data-h="968"><b>成对策略评估追踪</b><small>成对策略评估：分歧出现在哪一步</small></a></li>
+<li><a href="example-queue-animated.html" target="_blank" rel="noopener" title="分步演示请求汇聚入口、队列缓冲、限流背压与工作服务处理的全过程。" data-base="queue-animated" data-h="928"><b>汇聚排队 / 瓶颈</b><small>汇聚排队与入口瓶颈分析</small></a></li>
+</ul>
+</section>
+  </aside>
+  <main class="viewer">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="样式档">
+        <button type="button" data-v="std" aria-pressed="true">浅色</button>
+        <button type="button" data-v="dark" aria-pressed="false">深色</button>
+        <button type="button" data-v="full" aria-pressed="false">全档</button>
       </div>
+      <a class="src" href="example-architecture.html" target="_blank" rel="noopener">在新标签打开源文件 ↗</a>
+    </div>
+    <div class="stage" id="stage">
+      <div class="ph" id="ph" aria-hidden="true"></div>
+      <iframe title="图表预览" src="example-architecture.html"></iframe>
+    </div>
+  </main>
+</div>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
+  var links = [].slice.call(document.querySelectorAll('.list a'));
+  var segBtns = [].slice.call(document.querySelectorAll('.seg button'));
+  var iframe = document.querySelector('.stage iframe');
+  var stage = document.getElementById('stage');
+  var ph = document.getElementById('ph');
+  var srcLink = document.querySelector('.src');
+  var search = document.querySelector('.search');
+  var copyBtn = document.querySelector('.copy');
+  var current = null, variant = 'std';
 
-      <div class="controls">
-        <p class="current-diagram" id="current-diagram">Architecture</p>
-        <div
-          class="tabs variants"
-          id="variant-tabs"
-          role="radiogroup"
-          aria-label="Variant"
-        >
-          <button class="tab active" data-variant="">Minimal light</button>
-          <button class="tab" data-variant="-dark">Minimal dark</button>
-          <button class="tab" data-variant="-full">Full editorial</button>
-        </div>
-      </div>
-      <nav class="catalog" id="diagram-nav" aria-label="Diagram catalog">
-        <div class="catalog-tools">
-          <label class="search-label" for="diagram-search">Find a diagram
-            <input id="diagram-search" type="search" placeholder="Search diagrams…" autocomplete="off" />
-          </label>
-          <span class="catalog-hint">Click the preview to hide navigation</span>
-        </div>
-      <div class="tabs" id="type-tabs" role="radiogroup" aria-label="Diagram type">
-        <button class="tab active" data-type="architecture">
-          <span class="eyebrow">01</span>Architecture
-        </button>
-        <button class="tab" data-type="datalake" data-parent-type="architecture">
-          <span class="eyebrow">01a</span>Architecture · data lake
-        </button>
-        <button class="tab" data-type="import-drawio" data-parent-type="architecture" data-single>
-          <span class="eyebrow">01b</span>Import · draw.io
-        </button>
-        <button class="tab" data-type="paved-road-animated" data-parent-type="architecture" data-single>
-          <span class="eyebrow">01c</span>Secure paved road · animated
-        </button>
-        <button class="tab" data-type="architecture-containment" data-parent-type="architecture">
-          <span class="eyebrow">01d</span>Architecture · containment
-        </button>
-        <button class="tab" data-type="architecture-delta">
-          <span class="eyebrow">02</span>Architecture delta
-        </button>
-        <button class="tab" data-type="it-state">
-          <span class="eyebrow">03</span>IT current-state
-        </button>
-        <button class="tab" data-type="flowchart">
-          <span class="eyebrow">04</span>Flowchart
-        </button>
-        <button class="tab" data-type="import-mermaid" data-parent-type="flowchart" data-single>
-          <span class="eyebrow">04a</span>Import · Mermaid
-        </button>
-        <button class="tab" data-type="import-excalidraw" data-parent-type="flowchart" data-single>
-          <span class="eyebrow">04b</span>Import · Excalidraw
-        </button>
-        <button class="tab" data-type="policy-trace-animated" data-parent-type="flowchart" data-single>
-          <span class="eyebrow">04c</span>Policy trace · animated
-        </button>
-        <button class="tab" data-type="sequence">
-          <span class="eyebrow">05</span>Sequence
-        </button>
-        <button class="tab" data-type="sequence-oauth" data-parent-type="sequence">
-          <span class="eyebrow">05a</span>Sequence · OAuth
-        </button>
-        <button class="tab" data-type="import-plantuml" data-parent-type="sequence" data-single>
-          <span class="eyebrow">05b</span>Import · PlantUML
-        </button>
-        <button class="tab" data-type="state">
-          <span class="eyebrow">06</span>State
-        </button>
-        <button class="tab" data-type="state-lifecycle" data-parent-type="state">
-          <span class="eyebrow">06a</span>State · lifecycle
-        </button>
-        <button class="tab" data-type="er">
-          <span class="eyebrow">07</span>ER
-        </button>
-        <button class="tab" data-type="timeline">
-          <span class="eyebrow">08</span>Timeline
-        </button>
-        <button class="tab" data-type="swimlane">
-          <span class="eyebrow">09</span>Swimlane
-        </button>
-        <button class="tab" data-type="quadrant">
-          <span class="eyebrow">10</span>Quadrant
-        </button>
-        <button class="tab" data-type="quadrant-consultant" data-parent-type="quadrant" data-single>
-          <span class="eyebrow">10a</span>Quadrant · consultant
-        </button>
-        <button class="tab" data-type="radar">
-          <span class="eyebrow">11</span>Radar
-        </button>
-        <button class="tab" data-type="polar">
-          <span class="eyebrow">12</span>Polar
-        </button>
-        <button class="tab" data-type="loop">
-          <span class="eyebrow">13</span>Loop
-        </button>
-        <button class="tab" data-type="loop-terminal" data-parent-type="loop" data-single>
-          <span class="eyebrow">13a</span>Loop · terminal
-        </button>
-        <button class="tab" data-type="nested">
-          <span class="eyebrow">14</span>Nested
-        </button>
-        <button class="tab" data-type="tree">
-          <span class="eyebrow">15</span>Tree
-        </button>
-        <button class="tab" data-type="tree-block-decomposition" data-parent-type="tree">
-          <span class="eyebrow">15a</span>Tree · block decomposition
-        </button>
-        <button class="tab" data-type="org-chart">
-          <span class="eyebrow">16</span>Org chart
-        </button>
-        <button class="tab" data-type="layers">
-          <span class="eyebrow">17</span>Layers
-        </button>
-        <button class="tab" data-type="exploded">
-          <span class="eyebrow">18</span>Exploded axonometric
-        </button>
-        <button class="tab" data-type="exploded-phone" data-parent-type="exploded">
-          <span class="eyebrow">18a</span>Exploded · phone
-        </button>
-        <button class="tab" data-type="exploded-unboxing" data-parent-type="exploded">
-          <span class="eyebrow">18b</span>Exploded · unboxing
-        </button>
-        <button class="tab" data-type="exploded-ai-stack" data-parent-type="exploded">
-          <span class="eyebrow">18c</span>Exploded · AI agent stack
-        </button>
-        <button class="tab" data-type="exploded-keyboard" data-parent-type="exploded">
-          <span class="eyebrow">18d</span>Exploded · keyboard
-        </button>
-        <button class="tab" data-type="exploded-phone-animated" data-parent-type="exploded" data-single>
-          <span class="eyebrow">18e</span>Exploded · phone, animated
-        </button>
-        <button class="tab" data-type="exploded-unboxing-animated" data-parent-type="exploded" data-single>
-          <span class="eyebrow">18f</span>Exploded · unboxing, animated
-        </button>
-        <button class="tab" data-type="exploded-ai-stack-animated" data-parent-type="exploded" data-single>
-          <span class="eyebrow">18g</span>Exploded · AI agent stack, animated
-        </button>
-        <button class="tab" data-type="exploded-keyboard-animated" data-parent-type="exploded" data-single>
-          <span class="eyebrow">18h</span>Exploded · keyboard, animated
-        </button>
-        <button class="tab" data-type="axonometric-plan">
-          <span class="eyebrow">19</span>Axonometric plan
-        </button>
-        <button class="tab" data-type="axonometric-plan-campus" data-parent-type="axonometric-plan">
-          <span class="eyebrow">19a</span>Axonometric plan · campus
-        </button>
-        <button class="tab" data-type="axonometric-plan-coffee-shop" data-parent-type="axonometric-plan">
-          <span class="eyebrow">19b</span>Axonometric plan · coffee shop
-        </button>
-        <button class="tab" data-type="axonometric-plan-warehouse" data-parent-type="axonometric-plan">
-          <span class="eyebrow">19c</span>Axonometric plan · warehouse
-        </button>
-        <button class="tab" data-type="axonometric-plan-campus-animated" data-parent-type="axonometric-plan" data-single>
-          <span class="eyebrow">19d</span>Axonometric plan · campus, animated
-        </button>
-        <button class="tab" data-type="axonometric-plan-coffee-shop-animated" data-parent-type="axonometric-plan" data-single>
-          <span class="eyebrow">19e</span>Axonometric plan · coffee shop, animated
-        </button>
-        <button class="tab" data-type="axonometric-plan-warehouse-animated" data-parent-type="axonometric-plan" data-single>
-          <span class="eyebrow">19f</span>Axonometric plan · warehouse, animated
-        </button>
-        <button class="tab" data-type="venn">
-          <span class="eyebrow">20</span>Venn
-        </button>
-        <button class="tab" data-type="pyramid">
-          <span class="eyebrow">21</span>Pyramid
-        </button>
-        <button class="tab" data-type="bar">
-          <span class="eyebrow">22</span>Bar
-        </button>
-        <button class="tab" data-type="waterfall">
-          <span class="eyebrow">23</span>Waterfall
-        </button>
-        <button class="tab" data-type="treemap">
-          <span class="eyebrow">24</span>Treemap
-        </button>
-        <button class="tab" data-type="marimekko" data-parent-type="treemap">
-          <span class="eyebrow">24a</span>Marimekko
-        </button>
-        <button class="tab" data-type="heatmap">
-          <span class="eyebrow">25</span>Heatmap
-        </button>
-        <button class="tab" data-type="line">
-          <span class="eyebrow">26</span>Line
-        </button>
-        <button class="tab" data-type="slopegraph" data-parent-type="line">
-          <span class="eyebrow">26a</span>Line · slopegraph
-        </button>
-        <button class="tab" data-type="ridgeline" data-parent-type="line">
-          <span class="eyebrow">26b</span>Line · ridgeline
-        </button>
-        <button class="tab" data-type="streamgraph" data-parent-type="line">
-          <span class="eyebrow">26c</span>Line · streamgraph
-        </button>
-        <button class="tab" data-type="bump" data-parent-type="line">
-          <span class="eyebrow">26d</span>Line · bump
-        </button>
-        <button class="tab" data-type="gantt">
-          <span class="eyebrow">27</span>Gantt
-        </button>
-        <button class="tab" data-type="scatter">
-          <span class="eyebrow">28</span>Scatter
-        </button>
-        <button class="tab" data-type="bubble" data-parent-type="scatter">
-          <span class="eyebrow">28a</span>Scatter · bubble
-        </button>
-        <button class="tab" data-type="beeswarm" data-parent-type="scatter">
-          <span class="eyebrow">28b</span>Scatter · beeswarm
-        </button>
-        <button class="tab" data-type="box-plot" data-parent-type="scatter">
-          <span class="eyebrow">28c</span>Scatter · box plot
-        </button>
-        <button class="tab" data-type="high-level">
-          <span class="eyebrow">29</span>High-Level
-        </button>
-        <button class="tab" data-type="high-level-vertical" data-parent-type="high-level">
-          <span class="eyebrow">29a</span>High-Level / Parametric
-        </button>
-        <button class="tab" data-type="process">
-          <span class="eyebrow">30</span>Process
-        </button>
-        <button class="tab" data-type="medallion">
-          <span class="eyebrow">31</span>Medallion
-        </button>
-        <button class="tab" data-type="data-flow">
-          <span class="eyebrow">32</span>Data flow
-        </button>
-        <button class="tab" data-type="queue-animated" data-parent-type="data-flow" data-single>
-          <span class="eyebrow">32a</span>Fan-in queue · animated
-        </button>
-        <button class="tab" data-type="dp-integration">
-          <span class="eyebrow">33</span>DP integration
-        </button>
-        <button class="tab" data-type="dp-security-matrix">
-          <span class="eyebrow">34</span>DP security matrix
-        </button>
-        <button class="tab" data-type="sankey">
-          <span class="eyebrow">35</span>Sankey
-        </button>
-        <button class="tab" data-type="fishbone">
-          <span class="eyebrow">36</span>Fishbone
-        </button>
-        <button class="tab" data-type="wardley">
-          <span class="eyebrow">37</span>Wardley map
-        </button>
-        <button class="tab" data-type="kanban">
-          <span class="eyebrow">38</span>Kanban
-        </button>
-        <button class="tab" data-type="journey">
-          <span class="eyebrow">39</span>User journey
-        </button>
-        <button class="tab" data-type="deployment">
-          <span class="eyebrow">40</span>Deployment
-        </button>
-        <button class="tab" data-type="dependency">
-          <span class="eyebrow">41</span>Dependency graph
-        </button>
-        <button class="tab" data-type="arc-diagram" data-parent-type="dependency">
-          <span class="eyebrow">41a</span>Dependency · arc diagram
-        </button>
-        <button class="tab" data-type="uml-class">
-          <span class="eyebrow">42</span>UML class
-        </button>
-        <button class="tab" data-type="story-map">
-          <span class="eyebrow">43</span>Story map
-        </button>
-        <button class="tab" data-type="db-schema">
-          <span class="eyebrow">44</span>Database schema
-        </button>
-        <button class="tab" data-type="service-blueprint">
-          <span class="eyebrow">45</span>Service blueprint
-        </button>
-        <button class="tab" data-type="sbgn">
-          <span class="eyebrow">46</span>SBGN
-        </button>
-        <button class="tab" data-type="requirement-traceability">
-          <span class="eyebrow">47</span>Requirement traceability
-        </button>
-        <button class="tab" data-type="event-modeling">
-          <span class="eyebrow">48</span>Event modeling
-        </button>
-        <button class="tab" data-type="steps">
-          <span class="eyebrow">49</span>Steps
-        </button>
-        <button class="tab" data-type="unit-grid">
-          <span class="eyebrow">50</span>Unit Grid
-        </button>
-        <button class="tab" data-type="schedule-network">
-          <span class="eyebrow">51</span>Schedule network
-        </button>
-        <button class="tab" data-type="git-graph">
-          <span class="eyebrow">52</span>Git graph
-        </button>
-      </div>
-
-        <p class="empty-results" id="empty-results" role="status" hidden>No diagrams found. Try another search.</p>
-      </nav>
-    </header>
-
-    <main>
-      <iframe
-        id="preview"
-        src="example-architecture.html"
-        title="Preview"
-      ></iframe>
-    </main>
-
-    <script>
-      const state = { type: "architecture", variant: "" };
-      const iframe = document.getElementById("preview");
-      const openRaw = document.getElementById("open-raw");
-
-      const nav = document.getElementById("diagram-nav");
-      const navToggle = document.getElementById("nav-toggle");
-      const search = document.getElementById("diagram-search");
-      const typeTabs = [...document.querySelectorAll("#type-tabs .tab")];
-      const diagramName = (tab) => [...tab.childNodes]
-        .filter((node) => node.nodeType === Node.TEXT_NODE)
-        .map((node) => node.textContent).join("").trim();
-
-      function setNavigation(open) {
-        nav.hidden = !open;
-        navToggle.setAttribute("aria-expanded", String(open));
-      }
-      navToggle.addEventListener("click", () => setNavigation(nav.hidden));
-      nav.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-          setNavigation(false);
-          navToggle.focus();
-        }
+  function cardOf(base) {
+    for (var i = 0; i < links.length; i++) if (links[i].dataset.base === base) return links[i];
+    return null;
+  }
+  function fromHash() {
+    var h = location.hash.slice(1);
+    if (!h) return null;
+    var m = h.match(/^(.+?)(?:-(dark|full))$/);
+    var c = cardOf(m ? m[1] : h);
+    return c ? [c, m ? m[2] : 'std'] : null;
+  }
+  function showGroup(gi) {
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', t.dataset.g === gi ? 'true' : 'false');
+    });
+    document.querySelectorAll('.list section').forEach(function (s) {
+      s.hidden = s.dataset.g !== gi;
+    });
+  }
+  function fit() {
+    if (!current) return;
+    var h = variant === 'full' && current.dataset.fullH
+      ? +current.dataset.fullH : +current.dataset.h;
+    iframe.style.height = h + 'px';
+    if (variant === 'full') {
+      // 全档是带讲解卡片的长页：按宽度缩放保字号可读，预览区内滚动
+      var sw = stage.clientWidth / 1440;
+      stage.classList.add('scroll');
+      ph.style.display = 'block';
+      ph.style.height = Math.round(h * sw) + 'px';
+      iframe.style.transform = 'scale(' + sw + ')';
+    } else {
+      stage.classList.remove('scroll');
+      ph.style.display = 'none';
+      var s = Math.min(stage.clientWidth / 1440, stage.clientHeight / h);
+      iframe.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+  }
+  function select(a, v) {
+    variant = v || 'std';
+    current = a;
+    links.forEach(function (l) { l.classList.toggle('active', l === a); });
+    if (!search.value.trim()) showGroup(a.closest('section').dataset.g);
+    var file = variant === 'std' ? a.getAttribute('href') : a.dataset[variant];
+    iframe.src = file;
+    iframe.title = a.querySelector('b').textContent + ' 预览';
+    srcLink.href = file;
+    segBtns.forEach(function (b) {
+      var key = b.dataset.v;
+      b.disabled = key !== 'std' && !a.dataset[key];
+      b.setAttribute('aria-pressed', key === variant ? 'true' : 'false');
+    });
+    history.replaceState(null, '', '#' + a.dataset.base + (variant === 'std' ? '' : '-' + variant));
+    stage.scrollTop = 0;
+    fit();
+  }
+  function step(dir) {
+    var vis = links.filter(function (l) {
+      return !l.closest('section').hidden && l.parentElement.style.display !== 'none';
+    });
+    var i = vis.indexOf(current);
+    if (i < 0) return;
+    var n = vis[i + dir];
+    if (n) { select(n); n.scrollIntoView({ block: 'nearest' }); }
+  }
+  function applyFilter(q) {
+    q = q.trim().toLowerCase();
+    var sections = [].slice.call(document.querySelectorAll('.list section'));
+    if (!q) {
+      links.forEach(function (l) { l.parentElement.style.display = ''; });
+      sections.forEach(function (s) {
+        var c = s.querySelector('h2 span');
+        c.textContent = c.dataset.n;
       });
-      function filterDiagrams() {
-        const query = search.value.trim().toLowerCase();
-        typeTabs.forEach((tab) => {
-          tab.hidden = !diagramName(tab).toLowerCase().includes(query);
-        });
-        const visible = typeTabs.filter((tab) => !tab.hidden);
-        // Keep one visible option reachable with Tab even if selection is filtered out.
-        const focusable = visible.find((tab) => tab.dataset.type === state.type) || visible[0];
-        typeTabs.forEach((tab) => { tab.tabIndex = tab === focusable ? 0 : -1; });
-        document.getElementById("empty-results").hidden = visible.length > 0;
+      showGroup(current ? current.closest('section').dataset.g : '0');
+      return;
+    }
+    var counts = {};
+    links.forEach(function (l) {
+      var hay = (l.querySelector('b').textContent + ' ' +
+        l.querySelector('small').textContent + ' ' + l.title).toLowerCase();
+      var hit = hay.indexOf(q) > -1;
+      l.parentElement.style.display = hit ? '' : 'none';
+      if (hit) {
+        var g = l.closest('section').dataset.g;
+        counts[g] = (counts[g] || 0) + 1;
       }
-      search.addEventListener("input", filterDiagrams);
-      // Collapse on click, not pointerdown: hiding the catalog moves the preview
-      // up, so collapsing mid-press would pull a control out from under the pointer
-      // and its click would never fire.
-      document.querySelector("main").addEventListener("click", () => setNavigation(false));
-      iframe.addEventListener("load", () => {
-        try {
-          // Iframe events do not bubble to the gallery. Bind after each example load.
-          iframe.contentDocument.addEventListener("click", () => setNavigation(false));
-        } catch {
-          // Local file previews may have an opaque origin; focus is handled below.
-        }
-      });
-      // Opaque local previews expose only the focus change on press. Wait for a
-      // normal click to finish inside the example before moving it.
-      const PREVIEW_CLICK_GRACE_MS = 400;
-      let blurCollapse = 0;
-      window.addEventListener("blur", () => {
-        if (document.activeElement !== iframe) return;
-        let accessible = false;
-        try { accessible = iframe.contentDocument !== null; } catch { accessible = false; }
-        if (accessible) return;
-        clearTimeout(blurCollapse);
-        blurCollapse = setTimeout(() => {
-          if (document.activeElement === iframe) setNavigation(false);
-        }, PREVIEW_CLICK_GRACE_MS);
-      });
+    });
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+    sections.forEach(function (s) {
+      s.querySelector('h2 span').textContent = counts[s.dataset.g] || 0;
+      s.hidden = !counts[s.dataset.g];
+    });
+  }
 
-      function update() {
-        const activeType = [...document.querySelectorAll("#type-tabs .tab")].find(
-          (tab) => tab.dataset.type === state.type,
-        );
-        const name = diagramName(activeType);
-        document.getElementById("current-diagram").textContent = name;
-        iframe.title = `${name} preview`;
-        const single = activeType && activeType.hasAttribute("data-single");
-        const variantTabs = document.querySelectorAll("#variant-tabs .tab");
-        if (single) state.variant = "";
-        variantTabs.forEach((tab) => {
-          tab.disabled = single && tab.dataset.variant !== "";
-        });
-        for (const [containerId, key] of [
-          ["type-tabs", "type"],
-          ["variant-tabs", "variant"],
-        ]) {
-          document.querySelectorAll(`#${containerId} .tab`).forEach((tab) => {
-            const active = tab.dataset[key] === state[key];
-            tab.classList.toggle("active", active);
-            tab.setAttribute("aria-checked", String(active));
-            tab.tabIndex = active ? 0 : -1;
-          });
-        }
-        const src = `example-${state.type}${state.variant}.html`;
-        iframe.src = src;
-        openRaw.href = src;
-        filterDiagrams();
-        const selectedTabs = document.querySelectorAll('#variant-tabs [role="radio"][aria-checked="true"]');
-        iframe.setAttribute(
-          "aria-labelledby",
-          ["current-diagram", ...[...selectedTabs].map((tab) => tab.id)].join(" "),
-        );
-      }
+  links.forEach(function (l) {
+    l.addEventListener('click', function (e) { e.preventDefault(); select(l); });
+  });
+  segBtns.forEach(function (b) {
+    b.addEventListener('click', function () { if (!b.disabled) select(current, b.dataset.v); });
+  });
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showGroup(t.dataset.g); tabs[i].focus(); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      showGroup(n.dataset.g); n.focus();
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest('[role=tab]') || e.target.closest('input')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+  search.addEventListener('input', function () { applyFilter(search.value); });
+  search.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      search.value = '';
+      applyFilter('');
+      search.blur();
+    }
+  });
+  copyBtn.addEventListener('click', function () {
+    var text = copyBtn.parentElement.querySelector('code').textContent;
+    function done() {
+      copyBtn.textContent = '已复制';
+      copyBtn.classList.add('ok');
+      setTimeout(function () {
+        copyBtn.textContent = '复制';
+        copyBtn.classList.remove('ok');
+      }, 1500);
+    }
+    function legacy() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) { /* 放弃 */ }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, legacy);
+    } else legacy();
+  });
+  window.addEventListener('hashchange', function () {
+    var r = fromHash();
+    if (r) select(r[0], r[1]);
+  });
+  window.addEventListener('resize', fit);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage);
 
-      function bindTabs(containerId, key) {
-        const container = document.getElementById(containerId);
-        const tabs = [...container.querySelectorAll(".tab")];
-        tabs.forEach((tab, index) => {
-          tab.id = `${containerId}-${index}`;
-          tab.setAttribute("role", "radio");
-          tab.setAttribute("aria-controls", "preview");
-        });
-
-        function activate(tab, focus = false) {
-          state[key] = tab.dataset[key];
-          update();
-          if (focus) tab.focus();
-        }
-
-        container.addEventListener("click", (e) => {
-          const btn = e.target.closest(".tab");
-          if (!btn || btn.disabled) return;
-          activate(btn);
-        });
-        container.addEventListener("keydown", (e) => {
-          const current = e.target.closest('[role="radio"]');
-          if (!current || !container.contains(current)) return;
-          const enabledTabs = tabs.filter((tab) => !tab.disabled && !tab.hidden);
-          const index = enabledTabs.indexOf(current);
-          let next;
-          if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-            next = enabledTabs[(index + 1) % enabledTabs.length];
-          }
-          if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-            next = enabledTabs[(index - 1 + enabledTabs.length) % enabledTabs.length];
-          }
-          if (e.key === "Home") next = enabledTabs[0];
-          if (e.key === "End") next = enabledTabs.at(-1);
-          if (!next) return;
-          e.preventDefault();
-          activate(next, true);
-        });
-      }
-
-      bindTabs("type-tabs", "type");
-      bindTabs("variant-tabs", "variant");
-      update();
-    </script>
-  </body>
+  var initial = fromHash() || [links[0], 'std'];
+  select(initial[0], initial[1]);
+})();
+</script>
+</body>
 </html>

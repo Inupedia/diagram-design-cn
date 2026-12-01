@@ -1,140 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deploy frequency vs lead time · Scatter · dark</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>广告计划：展示量 × 转化率 · 散点图</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --color-paper:#f5f5f5; --color-ink:#2d3142; --color-muted:#4f5d75; --color-accent:#bf4520; --font-sans:'Geist',system-ui,sans-serif; --font-serif:'Instrument Serif',serif; --font-mono:'Geist Mono',ui-monospace,monospace; }
-    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
-    .frame { max-width: 1200px; width: 100%; }
-    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
-    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
-    svg { width: 100%; min-width: 760px; display: block; }
+    :root {
+      --color-paper:   #0a0d1b;
+      --color-ink:     #e0e4ff;
+      --color-muted:   #a2a9ce;
+      --color-accent:  #7d98ff;
+      --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 3rem;
+    }
+
+    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+  
   </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">Scatter · Diagram Design</p>
-    <h1>Deploy frequency vs. lead time · 12 teams</h1>
+    <p class="eyebrow">广告投放 · 散点图</p>
+    <h1>广告计划：展示量 × 转化率</h1>
 
-    <!-- X: 0-20 deploys/week → 880px. x = 80 + f/20*880 = 80+44*f -->
-    <!-- Y: 0-24 days lead time → 380px. y = 420 - lt/24*380. High lt = high y (worse) -->
-    <svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scatter-dark-title scatter-dark-desc">
-      <title id="scatter-dark-title">Deploy frequency vs. lead time · 12 teams</title>
-      <desc id="scatter-dark-desc">Scatter plot showing twelve engineering teams by deploy frequency and lead time, with Platform in the best-performing quadrant.</desc>
-      <defs>
-        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="0.9" fill="rgba(245,245,245,0.10)"/>
-        </pattern>
-      </defs>
+    <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-scatter-dark-title example-scatter-dark-desc">
+      <title id="example-scatter-dark-title">广告计划：展示量 × 转化率</title>
+      <desc id="example-scatter-dark-desc">散点图：三十个广告计划按展示量与转化率分布，整体呈温和正相关；投放 A-17 以中低展示量拿到约 4% 转化率，是显著超绩效的离群焦点。</desc>
+        <rect width="100%" height="100%" fill="#0a0d1b"/>
 
-      <rect width="100%" height="100%" fill="#f5f5f5"/>
-      <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+      <!-- 网格线 -->
+      <line x1="40" y1="20"  x2="1000" y2="20"  stroke="rgba(224,228,255,0.08)" stroke-width="0.8"/>
+      <line x1="40" y1="92" x2="1000" y2="92" stroke="rgba(224,228,255,0.08)" stroke-width="0.8"/>
+      <line x1="40" y1="164" x2="1000" y2="164" stroke="rgba(224,228,255,0.08)" stroke-width="0.8"/>
+      <line x1="40" y1="236" x2="1000" y2="236" stroke="rgba(224,228,255,0.08)" stroke-width="0.8"/>
+      <line x1="40" y1="308" x2="1000" y2="308" stroke="rgba(224,228,255,0.08)" stroke-width="0.8"/>
+      <line x1="233" y1="20" x2="233" y2="380" stroke="rgba(224,228,255,0.08)" stroke-width="0.8"/>
+      <line x1="425" y1="20" x2="425" y2="380" stroke="rgba(224,228,255,0.08)" stroke-width="0.8"/>
+      <line x1="617" y1="20" x2="617" y2="380" stroke="rgba(224,228,255,0.08)" stroke-width="0.8"/>
+      <line x1="809" y1="20" x2="809" y2="380" stroke="rgba(224,228,255,0.08)" stroke-width="0.8"/>
 
-      <!-- Axis labels -->
-      <text transform="rotate(-90 24 230)" x="24" y="230" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="middle">LEAD TIME (DAYS)</text>
-      <text x="520" y="492" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="middle">DEPLOYS PER WEEK</text>
+      <!-- 坐标轴 -->
+      <line x1="40" y1="0" x2="40" y2="380" stroke="rgba(224,228,255,0.30)" stroke-width="1"/>
+      <line x1="40" y1="380" x2="1000" y2="380" stroke="rgba(224,228,255,0.30)" stroke-width="1"/>
 
-      <!-- Gridlines -->
-      <!-- Horizontal (constant lead time) -->
-      <line x1="80" y1="325" x2="960" y2="325" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
-      <line x1="80" y1="230" x2="960" y2="230" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
-      <line x1="80" y1="135" x2="960" y2="135" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
-      <line x1="80" y1="40"  x2="960" y2="40"  stroke="rgba(245,245,245,0.06)" stroke-width="0.8"/>
-      <!-- Vertical (constant deploy freq) -->
-      <line x1="256" y1="40" x2="256" y2="420" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
-      <line x1="432" y1="40" x2="432" y2="420" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
-      <line x1="608" y1="40" x2="608" y2="420" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
-      <line x1="784" y1="40" x2="784" y2="420" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+      <!-- 轴刻度 -->
+      <text x="32" y="384" fill="#a2a9ce" font-size="9" text-anchor="end"  font-family="'Geist Mono', ui-monospace, monospace">0</text>
+      <text x="32" y="312" fill="#a2a9ce" font-size="9" text-anchor="end"  font-family="'Geist Mono', ui-monospace, monospace">1</text>
+      <text x="32" y="240" fill="#a2a9ce" font-size="9" text-anchor="end"  font-family="'Geist Mono', ui-monospace, monospace">2</text>
+      <text x="32" y="168" fill="#a2a9ce" font-size="9" text-anchor="end"  font-family="'Geist Mono', ui-monospace, monospace">3</text>
+      <text x="32" y="96" fill="#a2a9ce" font-size="9" text-anchor="end"  font-family="'Geist Mono', ui-monospace, monospace">4</text>
+      <text x="32" y="24" fill="#a2a9ce" font-size="9" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace">5</text>
+      <text x="40"  y="404" fill="#a2a9ce" font-size="9" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace">0</text>
+      <text x="233" y="404" fill="#a2a9ce" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">10</text>
+      <text x="425" y="404" fill="#a2a9ce" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">20</text>
+      <text x="617" y="404" fill="#a2a9ce" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">30</text>
+      <text x="809" y="404" fill="#a2a9ce" font-size="9" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">40</text>
+      <text x="1000" y="404" fill="#a2a9ce" font-size="9" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace">50</text>
 
-      <!-- Axes -->
-      <line x1="80" y1="40" x2="80" y2="420" stroke="rgba(245,245,245,0.20)" stroke-width="1"/>
-      <line x1="80" y1="420" x2="960" y2="420" stroke="rgba(245,245,245,0.20)" stroke-width="1"/>
+      <!-- 轴名（极简：轴端一个词 + 单位） -->
+      <text x="1000" y="432" fill="#a2a9ce" font-size="12" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">展示量（万次）</text>
+      <text transform="rotate(-90 12 200)" x="12" y="200" fill="#a2a9ce" font-size="12" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">转化率（%）</text>
 
-      <!-- Y-axis labels (lead time: 0 at bottom, 24 at top) -->
-      <text x="72" y="324" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">6</text>
-      <text x="72" y="234" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">12</text>
-      <text x="72" y="139" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">18</text>
-      <text x="72" y="44"  fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">24</text>
-      <text x="72" y="424" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">0</text>
+      <!-- 趋势线（温和正相关，虚线） -->
+      <line x1="74" y1="364" x2="957" y2="108" stroke="rgba(224,228,255,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
 
-      <!-- X-axis labels (deploy frequency) -->
-      <text x="80"  y="440" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">0</text>
-      <text x="256" y="440" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">4</text>
-      <text x="432" y="440" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">8</text>
-      <text x="608" y="440" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">12</text>
-      <text x="784" y="440" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">16</text>
-      <text x="960" y="440" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">20</text>
+      <!-- 常规点（muted 淡染） -->
+      <circle cx="98" cy="344" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="126" cy="328" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="152" cy="352" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="179" cy="300" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="205" cy="316" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="232" cy="272" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="259" cy="288" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="285" cy="256" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="313" cy="268" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="339" cy="232" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="367" cy="248" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="393" cy="212" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="419" cy="224" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="446" cy="196" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="473" cy="208" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="500" cy="176" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="527" cy="188" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="554" cy="160" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="580" cy="172" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="608" cy="144" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="634" cy="156" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="660" cy="132" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="687" cy="144" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="714" cy="116" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="740" cy="128" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="768" cy="104" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="795" cy="116" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="821" cy="88" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <circle cx="914" cy="72" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
 
-      <!-- Trend line (dashed, approximate) -->
-      <line x1="168" y1="103" x2="900" y2="388" stroke="rgba(245,245,245,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      <!-- 焦点离群点：光晕 + accent -->
+      <circle cx="219" cy="140" r="10" fill="rgba(125,152,255,0.10)"/>
+      <circle cx="219" cy="140" r="6" fill="rgba(125,152,255,0.15)" stroke="#7d98ff" stroke-width="1.4"/>
+      <rect x="237" y="126" width="84" height="16" rx="2" fill="#0a0d1b"/>
+      <text x="245" y="138" fill="#7d98ff" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">投放 A-17</text>
 
-      <!-- ─── DATA POINTS (non-focal first) ─── -->
-      <!-- (freq, lt) → (x=80+44*f, y=420-380*lt/24) -->
-      <!-- (2,20)→(168,103), (4,18)→(256,135), (4,16)→(256,167), (6,14)→(344,198) -->
-      <!-- (8,12)→(432,230), (8,10)→(432,262), (10,8)→(520,293), (12,6)→(608,325) -->
-      <!-- (12,10)→(608,262), (16,4)→(784,357), (18,3)→(872,372) FOCAL, (20,2)→(960,388) -->
+      <!-- 图例横条 -->
+      <line x1="0" y1="492" x2="1000" y2="492" stroke="rgba(224,228,255,0.10)" stroke-width="0.8"/>
+      <text x="0" y="510" fill="#a2a9ce" font-size="10" letter-spacing="0.1em" font-family="'Geist Mono', ui-monospace, monospace">图例</text>
 
-      <circle cx="168" cy="103" r="5" fill="#f5f5f5"/>
-      <circle cx="168" cy="103" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
+      <circle cx="77" cy="506" r="6" fill="rgba(125,152,255,0.15)" stroke="#7d98ff" stroke-width="1.4"/>
+      <text x="90" y="510" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">超绩效计划</text>
 
-      <circle cx="256" cy="135" r="5" fill="#f5f5f5"/>
-      <circle cx="256" cy="135" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
+      <circle cx="188" cy="506" r="5" fill="rgba(162,169,206,0.20)" stroke="#a2a9ce" stroke-width="1"/>
+      <text x="201" y="510" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">常规计划</text>
 
-      <circle cx="256" cy="167" r="5" fill="#f5f5f5"/>
-      <circle cx="256" cy="167" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
-
-      <circle cx="344" cy="198" r="5" fill="#f5f5f5"/>
-      <circle cx="344" cy="198" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
-
-      <circle cx="432" cy="230" r="5" fill="#f5f5f5"/>
-      <circle cx="432" cy="230" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
-
-      <circle cx="432" cy="262" r="5" fill="#f5f5f5"/>
-      <circle cx="432" cy="262" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
-
-      <circle cx="520" cy="293" r="5" fill="#f5f5f5"/>
-      <circle cx="520" cy="293" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
-
-      <circle cx="608" cy="325" r="5" fill="#f5f5f5"/>
-      <circle cx="608" cy="325" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
-
-      <circle cx="608" cy="262" r="5" fill="#f5f5f5"/>
-      <circle cx="608" cy="262" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
-
-      <circle cx="784" cy="357" r="5" fill="#f5f5f5"/>
-      <circle cx="784" cy="357" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
-
-      <circle cx="960" cy="388" r="5" fill="#f5f5f5"/>
-      <circle cx="960" cy="388" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
-
-      <!-- FOCAL: Platform team (18,3) → (872,372) -->
-      <circle cx="872" cy="372" r="6" fill="#f5f5f5"/>
-      <circle cx="872" cy="372" r="6" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.2"/>
-
-      <!-- Focal label -->
-      <rect x="798" y="348" width="64" height="12" rx="2" fill="#f5f5f5"/>
-      <text x="830" y="357" fill="#f08a59" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">PLATFORM</text>
-
-      <!-- Quadrant guides (optional) -->
-      <text x="88"  y="56"  fill="rgba(245,245,245,0.22)" font-size="8" font-family="'Geist Mono', monospace">HIGH LEAD TIME</text>
-      <text x="88"  y="412" fill="rgba(245,245,245,0.22)" font-size="8" font-family="'Geist Mono', monospace">LOW LEAD TIME</text>
-
-      <!-- Legend -->
-      <line x1="40" y1="462" x2="960" y2="462" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
-      <text x="40" y="478" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
-
-      <circle cx="52" cy="490" r="6" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.2"/>
-      <text x="68" y="494" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Platform team · best performer</text>
-
-      <circle cx="256" cy="490" r="5" fill="rgba(191,192,192,0.20)" stroke="#bfc0c0" stroke-width="1"/>
-      <text x="272" y="494" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Engineering team</text>
-
-      <line x1="416" y1="490" x2="440" y2="490" stroke="rgba(245,245,245,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-      <text x="448" y="494" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Trend</text>
+      <line x1="289" y1="506" x2="317" y2="506" stroke="rgba(224,228,255,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="325" y="510" fill="#a2a9ce" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">趋势</text>
     </svg>
   </div>
 </body>

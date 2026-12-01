@@ -1,191 +1,216 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payments domain · UML class diagram</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>支付域 · 类图 · UML 类图</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --color-paper:#f5f5f5; --color-paper-2:#ececec; --color-ink:#2d3142; --color-muted:#4f5d75; --color-soft:#5a6580; --color-rule:rgba(45,49,66,0.12); --color-accent:#bf4520; --color-link:#2e5aa8; --font-sans:'Geist',system-ui,sans-serif; --font-serif:'Instrument Serif',serif; --font-mono:'Geist Mono',ui-monospace,monospace; }
-    body { font-family: var(--font-sans); background: var(--color-paper); min-height: 100vh; padding: 3rem 2rem; color: var(--color-ink); }
-    .container { max-width: 1240px; margin: 0 auto; }
-    .header { margin-bottom: 2.5rem; }
-    .header-eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.75rem; }
-    h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.5rem; }
-    .subtitle { font-size: 1rem; line-height: 1.55; color: var(--color-muted); max-width: 60ch; }
-    .diagram-container { background: var(--color-paper-2); border-radius: 8px; border: 1px solid var(--color-rule); padding: 1.5rem; overflow-x: auto; }
-    svg { width: 100%; min-width: 900px; display: block; }
-    .cards { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 1rem; margin-top: 1.5rem; }
+    :root {
+      /* full token set */
+      --color-paper:      #ffffff;
+      --color-paper-2:    #f3f2ff;
+      --color-ink:        #29314f;
+      --color-muted:      #565e7e;
+      --color-soft:       #8f94ab;
+      --color-rule:       rgba(41,49,79,0.10);
+      --color-accent:     #1a4dd9;
+      --color-accent-tint: rgba(26,77,217,0.08);
+      --color-link:       #217e7b;
+      --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+
+    .diagram-container { overflow-x: auto; padding: 2px 0; }
+
+    .cards { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 1rem; margin-top: 2rem; }
     @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
-    .card { background: #fff; border-radius: 6px; border: 1px solid var(--color-rule); padding: 1.25rem; }
-    .card .eyebrow { font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
-    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid rgba(45,49,66,0.08); }
-    .card-dot { width: 7px; height: 7px; border-radius: 50%; }
-    .card-dot.ink { background: var(--color-ink); } .card-dot.muted { background: var(--color-muted); } .card-dot.coral { background: var(--color-accent); }
-    .card h3 { font-size: 0.875rem; font-weight: 600; }
-    .card p, .card ul { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.55; list-style: none; }
+    .card { background: var(--color-paper); border-radius: 6px; border: 1px solid var(--color-rule); padding: 1.25rem; }
+    .card .eyebrow { margin-bottom: 0.5rem; }
+    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid rgba(41,49,79,0.10); }
+    .card-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+    .card-dot.accent { background: var(--color-accent); }
+    .card-dot.ink { background: var(--color-ink); }
+    .card-dot.muted { background: var(--color-muted); }
+    .card h3 { font-size: 0.875rem; font-weight: 600; letter-spacing: 0; }
+    .card p, .card ul { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.55; }
+    .card ul { list-style: none; margin: 0; padding: 0; }
     .card li { margin-bottom: 0.3rem; padding-left: 0.875rem; position: relative; }
-    .card li::before { content: '—'; position: absolute; left: 0; color: rgba(45,49,66,0.25); font-size: 0.75rem; }
-    .footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(45,49,66,0.10); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--color-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    .card li::before { content: '—'; position: absolute; left: 0; color: rgba(41,49,79,0.20); }
+
+    .footer {
+      margin-top: 1rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(41,49,79,0.10);
+      font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em;
+      color: var(--color-soft);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    }
+
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <p class="header-eyebrow">UML class · Diagram Design</p>
-      <h1>Payments domain · class diagram</h1>
-      <p class="subtitle">PaymentMethod is the contract two payment methods realize. Order composes its line items and references a customer. PaymentService only depends on the interface, never the concrete methods.</p>
-    </div>
+  <div class="frame">
+    <p class="eyebrow">UML 类图</p>
+    <h1>支付域 · 类图</h1>
 
     <div class="diagram-container">
-      <svg viewBox="0 0 980 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="uml-class-full-title uml-class-full-desc">
-        <title id="uml-class-full-title">Payments domain · UML class diagram</title>
-        <desc id="uml-class-full-desc">Class diagram showing Card and BankTransfer realizing a PaymentMethod interface, PaymentService depending on PaymentMethod, and Order composed of OrderLine while associated with Customer.</desc>
-        <defs>
-          <marker id="uml-triangle" markerWidth="16" markerHeight="12" refX="15" refY="6" orient="auto" markerUnits="userSpaceOnUse">
-            <polygon points="0 0, 16 6, 0 12" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
-          </marker>
-          <marker id="uml-diamond-filled" markerWidth="18" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-            <polygon points="0 5, 9 0, 18 5, 9 10" fill="#2d3142"/>
-          </marker>
-          <marker id="uml-diamond-hollow" markerWidth="18" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-            <polygon points="0 5, 9 0, 18 5, 9 10" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
-          </marker>
-          <marker id="uml-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
-            <path d="M0,0 L9,4 L0,8" fill="none" stroke="#4f5d75" stroke-width="1"/>
-          </marker>
-        </defs>
-
-        <rect width="100%" height="100%" fill="#f5f5f5"/>
-
-        <!-- Relationships (drawn before boxes) -->
-        <!-- Card realizes PaymentMethod -->
-        <line x1="480" y1="240" x2="480" y2="140" stroke="#bf4520" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#uml-triangle)"/>
-        <!-- BankTransfer realizes PaymentMethod -->
-        <line x1="760" y1="240" x2="760" y2="140" stroke="#bf4520" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#uml-triangle)"/>
-        <!-- PaymentService depends on PaymentMethod -->
-        <line x1="320" y1="100" x2="420" y2="100" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#uml-open)"/>
-        <!-- Order composed of OrderLine -->
-        <line x1="260" y1="480" x2="380" y2="480" stroke="#4f5d75" stroke-width="1" marker-start="url(#uml-diamond-filled)"/>
-        <!-- Order associates Customer (routed below to clear OrderLine) -->
-        <path d="M 160,540 V 572 Q 160,580 168,580 H 752 Q 760,580 760,572 V 540" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#uml-open)"/>
-
-        <!-- Dependency label -->
-        <rect x="352" y="80" width="32" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="368" y="89" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">USES</text>
-
-        <!-- Composition multiplicities -->
-        <rect x="288" y="474" width="12" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="294" y="484" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">1</text>
-        <rect x="348" y="474" width="24" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="360" y="484" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">1..*</text>
-
-        <!-- Association multiplicities -->
-        <rect x="164" y="548" width="28" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="178" y="557" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">0..*</text>
-        <rect x="752" y="548" width="16" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="760" y="557" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">1</text>
-
-        <!-- Class: PaymentMethod (interface, focal) -->
-        <rect x="420" y="40" width="360" height="100" rx="6" fill="rgba(191,69,32,0.04)" stroke="#bf4520" stroke-width="1"/>
-        <rect x="420" y="40" width="360" height="40" rx="6" fill="rgba(191,69,32,0.10)"/>
-        <rect x="420" y="72" width="360" height="8" fill="rgba(191,69,32,0.10)"/>
-        <line x1="420" y1="80" x2="780" y2="80" stroke="rgba(191,69,32,0.40)" stroke-width="1"/>
-        <text x="600" y="56" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">«interface»</text>
-        <text x="600" y="72" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">PaymentMethod</text>
-        <text x="436" y="100" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ authorize(amount: Money): AuthResult</text>
-        <text x="436" y="120" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ capture(ref: String): void</text>
-
-        <!-- Class: Card -->
-        <rect x="380" y="240" width="200" height="120" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <line x1="380" y1="280" x2="580" y2="280" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
-        <text x="480" y="264" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Card</text>
-        <text x="396" y="300" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- number: String</text>
-        <text x="396" y="320" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- expiry: Date</text>
-        <text x="396" y="340" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- cvv: String</text>
-
-        <!-- Class: BankTransfer -->
-        <rect x="660" y="240" width="200" height="100" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <line x1="660" y1="280" x2="860" y2="280" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
-        <text x="760" y="264" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">BankTransfer</text>
-        <text x="676" y="300" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- iban: String</text>
-        <text x="676" y="320" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- accountHolder: String</text>
-
-        <!-- Class: PaymentService -->
-        <rect x="40" y="60" width="280" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <line x1="40" y1="100" x2="320" y2="100" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
-        <text x="180" y="84" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">PaymentService</text>
-        <text x="56" y="120" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ charge(order: Order): Receipt</text>
-
-        <!-- Class: Order -->
-        <rect x="60" y="420" width="200" height="120" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <line x1="60" y1="460" x2="260" y2="460" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
-        <text x="160" y="444" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Order</text>
-        <text x="76" y="480" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- id: String</text>
-        <text x="76" y="500" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- placedAt: Date</text>
-        <text x="76" y="520" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- total: Money</text>
-
-        <!-- Class: OrderLine -->
-        <rect x="380" y="420" width="200" height="120" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <line x1="380" y1="460" x2="580" y2="460" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
-        <text x="480" y="444" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">OrderLine</text>
-        <text x="396" y="480" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- sku: String</text>
-        <text x="396" y="500" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- qty: Int</text>
-        <text x="396" y="520" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- price: Money</text>
-
-        <!-- Class: Customer -->
-        <rect x="660" y="420" width="200" height="120" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <line x1="660" y1="460" x2="860" y2="460" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
-        <text x="760" y="444" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Customer</text>
-        <text x="676" y="480" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- id: String</text>
-        <text x="676" y="500" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- name: String</text>
-        <text x="676" y="520" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- email: String</text>
-
-        <!-- Legend: relationship vocabulary -->
-        <line x1="40" y1="604" x2="940" y2="604" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
-        <text x="40" y="620" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND · RELATIONSHIPS</text>
-
-        <line x1="40" y1="636" x2="68" y2="636" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-triangle)"/>
-        <text x="76" y="640" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Inheritance</text>
-
-        <line x1="188" y1="636" x2="216" y2="636" stroke="#2d3142" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#uml-triangle)"/>
-        <text x="224" y="640" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Realization</text>
-
-        <line x1="336" y1="636" x2="364" y2="636" stroke="#2d3142" stroke-width="1" marker-start="url(#uml-diamond-filled)"/>
-        <text x="372" y="640" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Composition · owns</text>
-
-        <line x1="484" y1="636" x2="512" y2="636" stroke="#2d3142" stroke-width="1" marker-start="url(#uml-diamond-hollow)"/>
-        <text x="520" y="640" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Aggregation · has</text>
-
-        <line x1="632" y1="636" x2="660" y2="636" stroke="#4f5d75" stroke-width="1" marker-end="url(#uml-open)"/>
-        <text x="668" y="640" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Association</text>
-
-        <line x1="780" y1="636" x2="808" y2="636" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#uml-open)"/>
-        <text x="816" y="640" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Dependency · uses</text>
-      </svg>
+    <svg viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-uml-class-full-title example-uml-class-full-desc">
+<title id="example-uml-class-full-title">支付域 · 类图 · UML 类图</title>
+<desc id="example-uml-class-full-desc">支付域的类图：Card 与 BankTransfer 实现 PaymentMethod 接口，PaymentService 依赖该接口，Order 组合 OrderLine 并关联 Customer，六种 UML 关系词在图例全列</desc>
+  <defs>
+    <marker id="example-uml-class-triangle" markerWidth="16" markerHeight="12" refX="15" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 0, 16 6, 0 12" fill="#ffffff" stroke="#29314f" stroke-width="1"/>
+    </marker>
+    <marker id="example-uml-class-diamond-filled" markerWidth="18" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 5, 9 0, 18 5, 9 10" fill="#29314f"/>
+    </marker>
+    <marker id="example-uml-class-diamond-hollow" markerWidth="18" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 5, 9 0, 18 5, 9 10" fill="#ffffff" stroke="#29314f" stroke-width="1"/>
+    </marker>
+    <marker id="example-uml-class-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L9,4 L0,8" fill="none" stroke="#565e7e" stroke-width="1"/>
+    </marker>
+  </defs>
+  <!-- 关系（先画线后画盒）：实现×2 accent 虚线 5,4；依赖 4,3；组合实菱形；关联开箭头 -->
+  <line x1="440" y1="220" x2="440" y2="120" stroke="#1a4dd9" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#example-uml-class-triangle)"/>
+  <line x1="720" y1="220" x2="720" y2="120" stroke="#1a4dd9" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#example-uml-class-triangle)"/>
+  <line x1="280" y1="80" x2="380" y2="80" stroke="#565e7e" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#example-uml-class-open)"/>
+  <line x1="220" y1="460" x2="340" y2="460" stroke="#565e7e" stroke-width="1" marker-start="url(#example-uml-class-diamond-filled)"/>
+  <path d="M 120,520 V 552 Q 120,560 128,560 H 712 Q 720,560 720,552 V 520" fill="none" stroke="#565e7e" stroke-width="1" marker-end="url(#example-uml-class-open)"/>
+  <rect x="314" y="70" width="32" height="12" rx="2" fill="#ffffff"/>
+  <text x="330" y="79" fill="#565e7e" font-size="8" text-anchor="middle" letter-spacing="0.06em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">USES</text>
+  <rect x="248" y="454" width="12" height="12" rx="2" fill="#ffffff"/>
+  <text x="254" y="464" fill="#29314f" font-size="8" font-weight="600" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">1</text>
+  <rect x="308" y="454" width="24" height="12" rx="2" fill="#ffffff"/>
+  <text x="320" y="464" fill="#29314f" font-size="8" font-weight="600" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">1..*</text>
+  <rect x="124" y="528" width="28" height="12" rx="2" fill="#ffffff"/>
+  <text x="138" y="538" fill="#29314f" font-size="8" font-weight="600" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">0..*</text>
+  <rect x="712" y="528" width="16" height="12" rx="2" fill="#ffffff"/>
+  <text x="720" y="538" fill="#29314f" font-size="8" font-weight="600" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">1</text>
+  <!-- PaymentMethod（接口 = 焦点类）：实现边组算另一处焦点 -->
+  <rect x="380" y="20" width="360" height="100" rx="6" fill="rgba(26,77,217,0.08)" stroke="#1a4dd9" stroke-width="1"/>
+  <line x1="380" y1="60" x2="740" y2="60" stroke="rgba(41,49,79,0.10)" stroke-width="1"/>
+  <text x="560.0" y="36" fill="#1a4dd9" font-size="8" text-anchor="middle" letter-spacing="0.08em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">«interface»</text>
+  <text x="560.0" y="56" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">PaymentMethod</text>
+  <text x="396" y="80" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">+ authorize(amount: Money): AuthResult</text>
+  <text x="396" y="100" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">+ capture(ref: String): void</text>
+  <!-- PaymentService：依赖 PaymentMethod -->
+  <rect x="0" y="40" width="280" height="80" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+  <line x1="0" y1="80" x2="280" y2="80" stroke="rgba(41,49,79,0.10)" stroke-width="1"/>
+  <text x="140.0" y="64" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">PaymentService</text>
+  <text x="16" y="100" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">+ charge(order: Order): Receipt</text>
+  <!-- Card：实现 PaymentMethod -->
+  <rect x="340" y="220" width="200" height="120" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+  <line x1="340" y1="260" x2="540" y2="260" stroke="rgba(41,49,79,0.10)" stroke-width="1"/>
+  <text x="440.0" y="244" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">Card</text>
+  <text x="356" y="280" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- number: String</text>
+  <text x="356" y="300" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- expiry: Date</text>
+  <text x="356" y="320" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- cvv: String</text>
+  <!-- BankTransfer：实现 PaymentMethod -->
+  <rect x="620" y="220" width="200" height="100" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+  <line x1="620" y1="260" x2="820" y2="260" stroke="rgba(41,49,79,0.10)" stroke-width="1"/>
+  <text x="720.0" y="244" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">BankTransfer</text>
+  <text x="636" y="280" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- iban: String</text>
+  <text x="636" y="300" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- accountHolder: String</text>
+  <!-- Order：组合 OrderLine、关联 Customer -->
+  <rect x="20" y="400" width="200" height="120" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+  <line x1="20" y1="440" x2="220" y2="440" stroke="rgba(41,49,79,0.10)" stroke-width="1"/>
+  <text x="120.0" y="424" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">Order</text>
+  <text x="36" y="460" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- id: String</text>
+  <text x="36" y="480" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- placedAt: Date</text>
+  <text x="36" y="500" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- total: Money</text>
+  <!-- OrderLine -->
+  <rect x="340" y="400" width="200" height="120" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+  <line x1="340" y1="440" x2="540" y2="440" stroke="rgba(41,49,79,0.10)" stroke-width="1"/>
+  <text x="440.0" y="424" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">OrderLine</text>
+  <text x="356" y="460" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- sku: String</text>
+  <text x="356" y="480" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- qty: Int</text>
+  <text x="356" y="500" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- price: Money</text>
+  <!-- Customer -->
+  <rect x="620" y="400" width="200" height="120" rx="6" fill="#ffffff" stroke="rgba(41,49,79,0.40)" stroke-width="1"/>
+  <line x1="620" y1="440" x2="820" y2="440" stroke="rgba(41,49,79,0.10)" stroke-width="1"/>
+  <text x="720.0" y="424" fill="#29314f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">Customer</text>
+  <text x="636" y="460" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- id: String</text>
+  <text x="636" y="480" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- name: String</text>
+  <text x="636" y="500" fill="#29314f" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- email: String</text>
+  <!-- 图例：关系词全表（本类型图例即语法参考，六种全列） -->
+  <line x1="0" y1="600" x2="1000" y2="600" stroke="rgba(41,49,79,0.10)" stroke-width="0.8"/>
+  <text x="0" y="618" font-size="10" fill="#565e7e" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">图例 · 关系</text>
+  <line x1="72" y1="614" x2="100" y2="614" stroke="#29314f" stroke-width="1" marker-end="url(#example-uml-class-triangle)"/>
+  <text x="108" y="618" font-size="10" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">继承</text>
+  <line x1="176" y1="614" x2="204" y2="614" stroke="#29314f" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#example-uml-class-triangle)"/>
+  <text x="212" y="618" font-size="10" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">实现</text>
+  <line x1="280" y1="614" x2="308" y2="614" stroke="#29314f" stroke-width="1" marker-start="url(#example-uml-class-diamond-filled)"/>
+  <text x="316" y="618" font-size="10" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">组合 · 拥有</text>
+  <line x1="424" y1="614" x2="452" y2="614" stroke="#29314f" stroke-width="1" marker-start="url(#example-uml-class-diamond-hollow)"/>
+  <text x="460" y="618" font-size="10" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">聚合 · 引用</text>
+  <line x1="568" y1="614" x2="596" y2="614" stroke="#565e7e" stroke-width="1" marker-end="url(#example-uml-class-open)"/>
+  <text x="604" y="618" font-size="10" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">关联</text>
+  <line x1="672" y1="614" x2="700" y2="614" stroke="#565e7e" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#example-uml-class-open)"/>
+  <text x="708" y="618" font-size="10" fill="#565e7e" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">依赖 · 使用</text>
+  <text x="1000" y="618" font-size="10" fill="#565e7e" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">菱形标在拥有方一端</text>
+</svg>
     </div>
-
     <div class="cards">
       <div class="card">
-        <p class="eyebrow">THE HEADLINE</p>
-        <div class="card-header"><span class="card-dot coral"></span><h3>PaymentMethod is the contract</h3></div>
-        <p>Card and BankTransfer both realize the interface — the dashed line with the hollow triangle. PaymentService only ever talks to the interface, never to a concrete method.</p>
+        <p class="eyebrow">焦点</p>
+        <div class="card-header"><span class="card-dot accent"></span><h3>恰好 2 个：焦点类 + 实现边组</h3></div>
+        <p>正在被实现 / 扩展的类走焦点处理（accent-tint 底 + accent 描边）；指向它的全部继承 / 实现边合算另一处焦点。其余类盒一律 backend 档。</p>
       </div>
       <div class="card">
-        <div class="card-header"><span class="card-dot ink"></span><h3>Composition means it dies with the whole</h3></div>
-        <ul><li>OrderLine has no life outside an Order</li><li>Filled diamond sits at Order, the owner</li><li>Order also just references Customer — no shared lifecycle there</li></ul>
+        <p class="eyebrow">读法</p>
+        <div class="card-header"><span class="card-dot ink"></span><h3>箭头即语义：六种关系词</h3></div>
+        <ul>
+          <li>三角 = 继承 / 实现（实线 vs 虚线 5,4）</li>
+          <li>菱形 = 组合（实）/ 聚合（空），标在拥有方</li>
+          <li>开箭头 = 关联（带多重性）/ 依赖（虚线 4,3）</li>
+        </ul>
       </div>
       <div class="card">
-        <div class="card-header"><span class="card-dot muted"></span><h3>What's deliberately left out</h3></div>
-        <p>No getters or setters, no full attribute lists. Every member shown earns its place in the argument this diagram is making.</p>
+        <p class="eyebrow">口径</p>
+        <div class="card-header"><span class="card-dot muted"></span><h3>没有操作也没有继承就别用类图</h3></div>
+        <p>类图讲的是操作分格与类型化关系词汇——那是它比 ER 多说的话。故事是实体与基数就用 ER；getter / setter 是噪声，类图是论点不是头文件。</p>
       </div>
     </div>
 
-    <div class="footer">
-      <span>Payments domain · UML class diagram</span>
-      <span>example · diagram design</span>
-    </div>
+    <footer class="footer">
+      <span>支付域类图</span>
+    </footer>
   </div>
 </body>
 </html>
