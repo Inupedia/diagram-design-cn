@@ -22,18 +22,22 @@
 
 ```bash
 python3 tools/build_skill.py                 # 写出产物与 build-report.json
-python3 tools/build_skill.py --relock --all  # 复核全部 replace 文件对应的上游哈希
+python3 tools/build_skill.py --relock all  # 复核全部 replace 文件对应的上游哈希
 python3 tools/build_skill.py --strict        # 有未翻译 / 过期译文 / 补丁失败即退出 1
 python3 tools/build_gallery.py               # 重生成画廊 index.html
 ```
 
 ## 3. 跟进上游
 
+在本仓库对 Codex 说「更新到上游 diagram-design 最新版本」，也可显式调用 [`$diagram-design-cn:sync-upstream`](../.agents/skills/sync-upstream/SKILL.md)。已经安装开发依赖时用 `.venv/bin/python` 运行下面的命令。
+
 ```bash
-python3 tools/sync_upstream.py               # 拉 main，写 upstream/ + UPSTREAM.lock.json
-python3 tools/build_skill.py
-python3 tools/drift_report.py --markdown drift.md
+python3 tools/maintain_upstream.py prepare   # 同步镜像，打印需复核的差异
+python3 tools/maintain_upstream.py review    # 续做时重新查看，必要时加 --base-ref
+python3 tools/maintain_upstream.py finish    # 本地化完成后重建、同步 README 元数据和截图、验收
 ```
+
+`prepare` 可用 `--ref` 指定上游版本。需要 PR 正文时可用 `python3 tools/drift_report.py --markdown drift.md`。
 
 - 上游版本变化时 `overlay/release.json` 的 `cn_revision` 自动归 1。
 - `drift_report.py` 退出码 2 = 需要人工本地化；GitHub Actions 会开 **draft PR** 并打 `needs-localization`。
