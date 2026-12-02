@@ -28,7 +28,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
   <img src="./assets/readme/section-gallery.svg" width="100%" alt="成品画廊">
 </p>
 
-精选浅色标准档导出（点图进入[在线画廊](https://inupedia.github.io/diagram-design-cn/)对应条目）。完整 56 张见下方折叠区。
+精选浅色标准档导出（点图进入[在线画廊](https://inupedia.github.io/diagram-design-cn/)对应条目）。完整 56 张见下方折叠区，包括本次新增的数据包结构图和办事流程图。
 
 <table>
   <tr>
@@ -171,7 +171,7 @@ open skills/diagram-design-cn/assets/index.html
 
 - **中文排版与字体**：Noto Sans / Serif SC + Geist Mono；交付时按用字子集化内嵌
 - **统一质量门**：结构、几何、中文阅读检查一次跑完
-- **可持续同步**：`upstream/` 只读镜像，改动进 `overlay/`，版本形如 `2.6.192-cn.1`
+- **可持续同步**：`upstream/` 只读镜像，改动进 `overlay/`，版本格式为 `<上游版本>-cn.<修订>`
 
 也可重绘 draw.io / Mermaid / Excalidraw / PlantUML，并导出 SVG / PNG / PDF。
 

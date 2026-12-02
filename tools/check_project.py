@@ -6,10 +6,12 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 PUBLIC = Path(__file__).resolve().parent.parent
 ROOT = PUBLIC / "skills/diagram-design-cn"
 sys.path.insert(0, str(ROOT / "scripts"))
+from build_skill import version  # noqa: E402
 from check import verify  # noqa: E402
 from style_config import load_config  # noqa: E402
 from embed_fonts import EMBED_RE  # noqa: E402
@@ -52,6 +54,36 @@ def check_document_links(public):
                 errors.append(f"{name} 链接失效：{target}")
     return errors
 
+def check_readme_metadata(public: Path, expected_version: str, type_count: int) -> list[str]:
+    readme = (public / "README.md").read_text(encoding="utf-8")
+    errors = []
+    declared = re.findall(r"badge/types-(\d+)-|(?<!\d)(\d+)\s*种(?:图表)?类型", readme)
+    if not declared or any(int(badge or prose) != type_count for badge, prose in declared):
+        errors.append("README 类型计数与资源清单不同步")
+    version_badge = expected_version.replace("-", "--")
+    if f"/badge/version-{version_badge}-" not in readme or f'alt="version {expected_version}"' not in readme:
+        errors.append(f"README 版本徽章应为 {expected_version}")
+
+    expected_text = {
+        "hero.svg": {"type-count": f"{type_count} types", "release-version": expected_version},
+        "section-gallery.svg": {
+            "desc": f"{type_count} 种图表类型的成品示例，可进入在线画廊切换浅色、深色与讲解档。",
+            "gallery-heading": f"成品画廊 · {type_count} 种类型",
+        },
+    }
+    for filename, labels in expected_text.items():
+        path = public / "assets/readme" / filename
+        try:
+            svg = ET.parse(path).getroot()
+        except (OSError, ET.ParseError) as exc:
+            errors.append(f"README 插图 {filename} 读取失败：{exc}")
+            continue
+        for label, expected in labels.items():
+            if svg.findtext(f".//*[@id='{label}']") != expected:
+                errors.append(f"README 插图 {filename}（{label}）应显示「{expected}」")
+    return errors
+
+
 def structural_checks():
     errors = []
     warnings = []
@@ -73,11 +105,7 @@ def structural_checks():
     routed = set(re.findall(r"references/type-([\w-]+)\.md", entry))
     if routed != set(ids):
         errors.append(f"入口与资源清单类型不符：{sorted(routed ^ set(ids))}")
-    readme = PUBLIC / "README.md"
-    if readme.exists():
-        declared = re.findall(r"badge/types-(\d+)-|(?<!\d)(\d+)\s*种(?:图表)?类型", readme.read_text())
-        if any(int(a or b) != len(ids) for a, b in declared):
-            errors.append("README 类型计数与资源清单不同步")
+    errors.extend(check_readme_metadata(PUBLIC, version(), len(ids)))
     heading = re.search(r"类型路由（(\d+)）", entry)
     if not heading or int(heading[1]) != len(ids):
         errors.append("入口类型计数与资源清单不同步")
