@@ -32,6 +32,8 @@ ALLOW = [
     "verify-architecture-containment.py",
     "verify-architecture-delta.py",
     "verify-arc-diagram.py",
+    "verify-packet-structure.py",
+    "verify-procedure-chart.py",
     "verify-git-graph.py",
     "verify-event-modeling.py",
     "verify-steps.py",
@@ -58,6 +60,9 @@ SKIN_LOCKED = {
     "verify-contrast.py",
     "verify-skin-polarity.py",
 }
+
+# 数据包校验器绑定上游页面模板、字体和色板。中文示例由项目检查和 e2e 验证。
+UPSTREAM_FIXTURES = {"verify-packet-structure.py"}
 
 
 def link_tree(work: Path) -> None:
@@ -107,10 +112,12 @@ def main() -> int:
             if name in SKIN_LOCKED and not args.include_skin and not args.only:
                 print(f"SKIP {name}（色板写死，改用 --include-skin）")
                 continue
-            code, out = run_one(work, name)
+            use_upstream_fixtures = name in UPSTREAM_FIXTURES
+            code, out = run_one(ROOT / "upstream" if use_upstream_fixtures else work, name)
             skin = name in SKIN_LOCKED
             if code == 0:
-                print(f"OK   {name}")
+                suffix = "（上游示例）" if use_upstream_fixtures else ""
+                print(f"OK   {name}{suffix}")
             elif skin and not args.only:
                 warned.append(name)
                 print(f"WARN {name}（色板敏感失败，忽略）")

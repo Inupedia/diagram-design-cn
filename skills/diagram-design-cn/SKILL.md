@@ -1,16 +1,16 @@
 ---
 name: diagram-design-cn
-description: 生成、重绘或修改中文图表，默认输出内联 SVG 的独立 HTML，可导出 SVG/PNG/PDF。覆盖 54 种类型：架构（含包含作用域、变更对比）、IT 现状、流程图、时序、状态机（含生命周期）、ER、数据库 schema、UML 类图、事件建模、服务蓝图、需求追溯、步骤、时间线、Git 分支图、泳道、象限、雷达、极坐标、飞轮、嵌套、树（含块分解）、思维导图、组织架构、分层、爆炸轴测、轴测平面、维恩、金字塔/漏斗、矩形树图/马赛克、单元格图、热力图、柱状、哑铃、瀑布、折线（斜率/山脊/流图/凹凸）、甘特、进度网络、散点（气泡/蜂群/箱线）、数据栈全景、流程、奖章架构、数据流、数据平台集成与安全矩阵、桑基、鱼骨、Wardley、看板、用户旅程、部署、依赖（弧线图）、故事地图、SBGN；支持 Mermaid/draw.io/Excalidraw/PlantUML 重绘、中文字体内嵌、品牌样式与可选动效。不用于一般网页或应用界面开发。
+description: 生成、重绘或修改中文图表，默认输出内联 SVG 的独立 HTML，可导出 SVG/PNG/PDF。覆盖 56 种类型：架构（含包含作用域、变更对比）、IT 现状、流程图、时序、状态机（含生命周期）、ER、数据库 schema、UML 类图、事件建模、服务蓝图、需求追溯、步骤、时间线、Git 分支图、泳道、象限、雷达、极坐标、飞轮、嵌套、树（含块分解）、思维导图、组织架构、分层、爆炸轴测、轴测平面、维恩、金字塔/漏斗、矩形树图/马赛克、单元格图、热力图、柱状、哑铃、瀑布、折线（斜率/山脊/流图/凹凸）、甘特、进度网络、散点（气泡/蜂群/箱线）、数据栈全景、流程、奖章架构、数据流、数据平台集成与安全矩阵、桑基、鱼骨、Wardley、看板、用户旅程、部署、依赖（弧线图）、故事地图、SBGN、数据包结构图、办事流程图；支持 Mermaid/draw.io/Excalidraw/PlantUML 重绘、中文字体内嵌、品牌样式与可选动效。不用于一般网页或应用界面开发。
 license: MIT
 metadata:
-  version: "2.6.185-cn.2"
+  version: "2.6.192-cn.1"
 ---
 
 # 图表设计（中文版）
 
 用中文排版规则与共享样式生成白底、开箱即用的图表。默认交付自包含 HTML + 内联 SVG，零远程依赖；成稿内嵌中文字体子集，离线、换机打开都不变形。
 
-五十四种视觉类型（上游 52 种 + 思维导图、哑铃图）。语义模式描述行为，类型参考描述布局。
+五十六种视觉类型（上游 54 种 + 思维导图、哑铃图）。语义模式描述行为，类型参考描述布局。
 
 ---
 
@@ -40,7 +40,7 @@ metadata:
 
 ## 2. 何时使用
 
-读者从图中学到的比从文字、表格或列表中更多时使用（§3 的 54 种类型）。
+读者从图中学到的比从文字、表格或列表中更多时使用（§3 的 56 种类型）。
 
 **不适用：**
 
@@ -71,7 +71,7 @@ metadata:
 
 模式负责语义基元和更紧的预算，类型负责布局语法。只有用户要求或动效能实质澄清有序变化时才读 [animation.md](references/animation.md)；静态是默认。
 
-### 类型路由（54）
+### 类型路由（56）
 
 类型或变体名不在下表时，用 `python3 <技能目录>/scripts/catalog.py <名称>` 查询 [资源清单](references/catalog.json)，只载入匹配的参考。
 
@@ -131,6 +131,8 @@ metadata:
 | 生物过程的物种/过程二部图 | **SBGN 生物过程图** | [type-sbgn.md](references/type-sbgn.md) |
 | 需求、设计元素与测试以稳定 ID 相连，缺口显式标出 | **需求追溯** | [type-requirement-traceability.md](references/type-requirement-traceability.md) |
 | 跨有序阶段的命令、产生的事件与读模型 | **事件建模** | [type-event-modeling.md](references/type-event-modeling.md) |
+| 按绝对位偏移和位宽画固定宽度的报文或数据帧 | **数据包结构图** | [type-packet-structure.md](references/type-packet-structure.md) |
+| 追踪行政或业务手续中的人员动作、单据交接、等待、核验和归档 | **办事流程图** | [type-procedure-chart.md](references/type-procedure-chart.md) |
 
 经验法则：
 
@@ -254,7 +256,7 @@ UML、时序、状态机、泳道、轴测、桑基、Wardley 等有明确词汇
 | 旁注 | 2 |
 | 动效（可选） | 8 步、12 个标记项、同时 2 项，见 [animation.md](references/animation.md) |
 
-各类型自己的上限（生命线、泳道、系列、柱、阶段等）见 [layout-budget.md「复杂度预算」](references/layout-budget.md)，画前先查自己类型那一行。超出就拆成总览 + 细节。预算用于判断清晰度，不是静默删内容的授权：详尽请求优先完整表达，空间不足时提出拆图。
+各类型自己的上限（生命线、泳道、系列、柱、阶段等）见 [layout-budget.md「复杂度预算」](references/layout-budget.md)，画前先查自己类型那一行。SBGN 与办事流程图分别用各自的预算替代通用节点与箭头上限。超出就拆成总览 + 细节。预算用于判断清晰度，不是静默删内容的授权：详尽请求优先完整表达，空间不足时提出拆图。
 
 用户点名平台、固定尺寸、投屏或打印时读 [output-spec.md](references/output-spec.md)，按预设重排；目标 viewBox 与安全区覆盖默认宽度规则。不按比例缩字号凑框。
 
@@ -389,3 +391,18 @@ python3 <技能目录>/scripts/export.py 图.html --format svg|png|pdf -o 输出
 ### MCP
 
 `scripts/mcp_server.py` 以 stdio 提供 `check`（含中文规则提示）、`render`、`export` 三个工具，供支持 MCP 的客户端调用；配置见 [export.md](references/export.md)。
+
+---
+
+## 13. 反馈技能问题
+
+已发布脚本报错、导入导出异常、文档与实现冲突，或明确缺少某项能力时，可以起草 GitHub issue。先复核复现步骤，选定对应仓库。中文示例、排版与覆盖层问题报到 [diagram-design-cn Issues](https://github.com/Inupedia/diagram-design-cn/issues)。确认属于上游的问题时，从技能目录用以下命令起草：
+
+```sh
+python3 scripts/report_issue.py bug --title "<摘要>" --area "<领域>" --what "<现象>" --steps "<复现步骤>" --host "<使用的智能体>"
+python3 scripts/report_issue.py feature --title "<摘要>" --show "<想展示的内容>" --scope "<范围>"
+```
+
+用 `--help` 查看选项。Bug 可附 `--log <文件>`（`--log -` 从 stdin 读），或用 `--file <图表>` 提供文件名。脚本会处理可识别的路径、邮箱、疑似密钥和 IP，绘图文件只取文件名。可用 GitHub CLI 时，脚本会用标题关键词搜索可能重复的公开 issue。提供日志前先核对可披露范围，发布前展示草稿和脱敏统计并取得用户确认。明确请求提交后才为上游命令加 `--submit`。缺少已登录的 GitHub CLI 时，脚本会给出预填链接。
+
+每个具体问题单独反馈。疑似上游安全问题用 [GitHub 私有安全通报表单](https://github.com/cathrynlavery/diagram-design/security/advisories/new)。

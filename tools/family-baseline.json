@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-05",
+  "updated": "2026-12-02",
   "findings": [
     {
       "cohort": "标准+dark",
@@ -24,6 +24,54 @@
       "value": "1200",
       "mode": "1000",
       "reason": "架构变更对比的专用宽画布；references/type-architecture.md 明确规定 1200×680。"
+    },
+    {
+      "cohort": "标准+dark",
+      "file": "example-packet-structure.html",
+      "dim": "viewBox.width",
+      "value": "1200",
+      "mode": "1000",
+      "reason": "数据包结构图采用 1200 宽的位标尺画布，字段按绝对位偏移与位宽定位。"
+    },
+    {
+      "cohort": "标准+dark",
+      "file": "example-packet-structure-dark.html",
+      "dim": "viewBox.width",
+      "value": "1200",
+      "mode": "1000",
+      "reason": "数据包结构图采用 1200 宽的位标尺画布，字段按绝对位偏移与位宽定位。"
+    },
+    {
+      "cohort": "full",
+      "file": "example-packet-structure-full.html",
+      "dim": "viewBox.width",
+      "value": "1200",
+      "mode": "1000",
+      "reason": "数据包结构图采用 1200 宽的位标尺画布，字段按绝对位偏移与位宽定位。"
+    },
+    {
+      "cohort": "标准+dark",
+      "file": "example-procedure-chart.html",
+      "dim": "viewBox.width",
+      "value": "1120",
+      "mode": "1000",
+      "reason": "办事流程图沿用上游 1120 宽的人员与单据网格，三档共用坐标，保留同列轨道和交接标签间距。"
+    },
+    {
+      "cohort": "标准+dark",
+      "file": "example-procedure-chart-dark.html",
+      "dim": "viewBox.width",
+      "value": "1120",
+      "mode": "1000",
+      "reason": "办事流程图沿用上游 1120 宽的人员与单据网格，三档共用坐标，保留同列轨道和交接标签间距。"
+    },
+    {
+      "cohort": "full",
+      "file": "example-procedure-chart-full.html",
+      "dim": "viewBox.width",
+      "value": "1120",
+      "mode": "1000",
+      "reason": "办事流程图沿用上游 1120 宽的人员与单据网格，三档共用坐标，保留同列轨道和交接标签间距。"
     }
   ]
 }

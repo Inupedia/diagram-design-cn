@@ -4,13 +4,13 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1d4ed8.svg" alt="MIT License"></a>
-  <a href="#成品画廊"><img src="https://img.shields.io/badge/types-54-0f766e.svg" alt="54 diagram types"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.6.185--cn.2-1c2436.svg" alt="version 2.6.185-cn.2"></a>
+  <a href="#成品画廊"><img src="https://img.shields.io/badge/types-56-0f766e.svg" alt="56 diagram types"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.6.192--cn.1-1c2436.svg" alt="version 2.6.192-cn.1"></a>
   <a href="https://inupedia.github.io/diagram-design-cn/"><img src="https://img.shields.io/badge/gallery-online-1d4ed8.svg" alt="online gallery"></a>
   <a href="https://github.com/Inupedia/diagram-design-cn/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/Inupedia/diagram-design-cn/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
 </p>
 
-用中文描述系统、流程或数据，编码智能体按规范产出**单文件 HTML 图表**（内联 SVG）：中文排版、字体内嵌、断网可开。覆盖架构、流程、时序、状态、ER / schema、旅程、甘特、Wardley、柱线散点等 **54** 种类型；每种含标准 / 深色 / 讲解三档。
+用中文描述系统、流程或数据，编码智能体按规范产出**单文件 HTML 图表**（内联 SVG）：中文排版、字体内嵌、断网可开。覆盖架构、流程、时序、状态、ER / schema、旅程、甘特、Wardley、柱线散点等 **56** 种类型；每种含标准 / 深色 / 讲解三档。
 
 ```bash
 npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-design-cn
@@ -28,7 +28,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
   <img src="./assets/readme/section-gallery.svg" width="100%" alt="成品画廊">
 </p>
 
-精选浅色标准档导出（点图进入[在线画廊](https://inupedia.github.io/diagram-design-cn/)对应条目）。完整 54 张见下方折叠区。
+精选浅色标准档导出（点图进入[在线画廊](https://inupedia.github.io/diagram-design-cn/)对应条目）。完整 56 张见下方折叠区。
 
 <table>
   <tr>
@@ -49,7 +49,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
 </table>
 
 <details>
-<summary><strong>展开全部 54 种类型缩略图</strong></summary>
+<summary><strong>展开全部 56 种类型缩略图</strong></summary>
 
 <br>
 
@@ -144,6 +144,10 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
     <td><a href="https://inupedia.github.io/diagram-design-cn/#dp-integration"><img src="screenshots/dp-integration.png" alt="数据平台集成拓扑" width="420"></a></td>
     <td><a href="https://inupedia.github.io/diagram-design-cn/#dp-security-matrix"><img src="screenshots/dp-security-matrix.png" alt="平台访问矩阵" width="420"></a></td>
   </tr>
+  <tr>
+    <td><a href="https://inupedia.github.io/diagram-design-cn/#packet-structure"><img src="screenshots/packet-structure.png" alt="每个字段都有固定的位范围" width="420"></a></td>
+    <td><a href="https://inupedia.github.io/diagram-design-cn/#procedure-chart"><img src="screenshots/procedure-chart.png" alt="一张报销单等了一天才审核" width="420"></a></td>
+  </tr>
 </table>
 
 </details>
@@ -167,7 +171,7 @@ open skills/diagram-design-cn/assets/index.html
 
 - **中文排版与字体**：Noto Sans / Serif SC + Geist Mono；交付时按用字子集化内嵌
 - **统一质量门**：结构、几何、中文阅读检查一次跑完
-- **可持续同步**：`upstream/` 只读镜像，改动进 `overlay/`，版本形如 `2.6.185-cn.2`
+- **可持续同步**：`upstream/` 只读镜像，改动进 `overlay/`，版本形如 `2.6.192-cn.1`
 
 也可重绘 draw.io / Mermaid / Excalidraw / PlantUML，并导出 SVG / PNG / PDF。
 

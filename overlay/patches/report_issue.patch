@@ -1,0 +1,12 @@
+diff --git a/scripts/report_issue.py b/scripts/report_issue.py
+--- a/scripts/report_issue.py
++++ b/scripts/report_issue.py
+@@ -187,3 +187,7 @@
+                 continue
+-            if isinstance(data, dict) and data.get("name") == "diagram-design" and data.get("version"):
++            if (
++                isinstance(data, dict)
++                and data.get("name") in {"diagram-design", "diagram-design-cn"}
++                and data.get("version")
++            ):
+                 return str(data["version"])

@@ -21,7 +21,9 @@ class ResourceTests(unittest.TestCase):
     def test_supported_variant_routes_are_discoverable(self):
         self.assertEqual(catalog.search("蜂群")[0]["id"], "scatter")
         self.assertTrue(catalog.search("beeswarm"))
-        self.assertEqual(len(catalog.search("")), 54)
+        self.assertEqual(catalog.search("报文结构")[0]["id"], "packet-structure")
+        self.assertEqual(catalog.search("单据流转")[0]["id"], "procedure-chart")
+        self.assertEqual(len(catalog.search("")), 56)
 
     def test_source_changes_invalidate_thumbnail_cache(self):
         with tempfile.TemporaryDirectory() as d:

@@ -1,20 +1,20 @@
 {
-  "version": "2.6.185-cn.2",
+  "version": "2.6.192-cn.1",
   "upstream": {
     "repository": "https://github.com/cathrynlavery/diagram-design",
-    "commit": "c2ca51da4add9bb0ab0e4f3acecb96567cfb93b2",
-    "version": "2.6.185",
-    "committed_at": "2026-12-01T00:50:40Z",
-    "previous_commit": null,
-    "previous_version": null
+    "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
+    "version": "2.6.192",
+    "committed_at": "2026-12-01T23:45:53Z",
+    "previous_commit": "c2ca51da4add9bb0ab0e4f3acecb96567cfb93b2",
+    "previous_version": "2.6.185"
   },
   "counts": {
-    "upstream": 327,
-    "passthrough": 10,
-    "replaced": 317,
+    "upstream": 336,
+    "passthrough": 11,
+    "replaced": 325,
     "added": 54,
     "dropped": 0,
-    "patches": 3
+    "patches": 4
   },
   "patches": [
     {
@@ -28,6 +28,13 @@
       "patch": "mcp_server.patch",
       "targets": [
         "scripts/mcp_server.py"
+      ],
+      "ok": true
+    },
+    {
+      "patch": "report_issue.patch",
+      "targets": [
+        "scripts/report_issue.py"
       ],
       "ok": true
     },

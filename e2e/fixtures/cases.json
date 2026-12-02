@@ -10,7 +10,9 @@
     {"id": "git-graph", "file": "assets/example-git-graph.html", "kind": "system"},
     {"id": "service-blueprint", "file": "assets/example-service-blueprint.html", "kind": "flow"},
     {"id": "event-modeling", "file": "assets/example-event-modeling.html", "kind": "system"},
-    {"id": "mindmap", "file": "assets/example-mindmap.html", "kind": "system"}
+    {"id": "mindmap", "file": "assets/example-mindmap.html", "kind": "system"},
+    {"id": "packet-structure", "file": "assets/example-packet-structure.html", "kind": "system"},
+    {"id": "procedure-chart", "file": "assets/example-procedure-chart-full.html", "kind": "flow"}
   ],
   "viewports": [360, 1280, 1920],
   "exports": ["svg", "png", "pdf"]

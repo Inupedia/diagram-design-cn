@@ -63,6 +63,20 @@
       "variants": []
     },
     {
+      "id": "procedure-chart",
+      "name": "办事流程图（Procedure chart）",
+      "group": "系统与流程",
+      "reference": "references/type-procedure-chart.md",
+      "example": "assets/example-procedure-chart.html",
+      "aliases": [
+        "办事流程图",
+        "procedure-chart",
+        "单据流转",
+        "报销流程"
+      ],
+      "variants": []
+    },
+    {
       "id": "sequence",
       "name": "时序图（Sequence）",
       "group": "系统与流程",
@@ -128,6 +142,20 @@
       "aliases": [
         "数据库 schema（物理模型）",
         "db-schema"
+      ],
+      "variants": []
+    },
+    {
+      "id": "packet-structure",
+      "name": "数据包结构图（Packet structure）",
+      "group": "系统与流程",
+      "reference": "references/type-packet-structure.md",
+      "example": "assets/example-packet-structure.html",
+      "aliases": [
+        "数据包结构图",
+        "packet-structure",
+        "报文结构",
+        "位字段"
       ],
       "variants": []
     },
