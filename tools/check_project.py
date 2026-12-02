@@ -57,12 +57,9 @@ def check_document_links(public):
 def check_readme_metadata(public: Path, expected_version: str, type_count: int) -> list[str]:
     readme = (public / "README.md").read_text(encoding="utf-8")
     errors = []
-    declared = re.findall(r"badge/types-(\d+)-|(?<!\d)(\d+)\s*种(?:图表)?类型", readme)
-    if not declared or any(int(badge or prose) != type_count for badge, prose in declared):
+    declared = re.findall(r"画廊收录 (\d+) 种图表类型", readme)
+    if declared != [str(type_count)]:
         errors.append("README 类型计数与资源清单不同步")
-    version_badge = expected_version.replace("-", "--")
-    if f"/badge/version-{version_badge}-" not in readme or f'alt="version {expected_version}"' not in readme:
-        errors.append(f"README 版本徽章应为 {expected_version}")
 
     expected_text = {
         "hero.svg": {"type-count": f"{type_count} types", "release-version": expected_version},

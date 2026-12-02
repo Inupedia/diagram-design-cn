@@ -73,12 +73,7 @@ def sync_readme() -> None:
     count = str(len(catalog["types"]))
     updates = {
         "README.md": [
-            (r"(?<=/badge/version-)[\d.]+--cn\.\d+(?=-)", version.replace("-", "--")),
-            (r'(?<=alt="version )[\d.]+-cn\.\d+(?=")', version),
-            (r"(?<=/badge/types-)\d+(?=-)", count),
-            (r'(?<=alt=")\d+(?= diagram types")', count),
-            (r"\d+(?=(?:\*\*)?\s+种(?:图表)?类型)", count),
-            (r"(?<=完整 )\d+(?= 张)", count),
+            (r"(?<=画廊收录 )\d+(?= 种图表类型)", count),
         ],
         "assets/readme/hero.svg": [
             (r'(<text id="type-count"[^>]*>)\d+( types</text>)', rf"\g<1>{count}\g<2>"),
@@ -97,8 +92,8 @@ def sync_readme() -> None:
         text = before.decode(encoding)
         for pattern, value in substitutions:
             text, matches = re.subn(pattern, value, text)
-            if not matches:
-                raise ValueError(f"{relative} 缺少版本或类型数标记：{pattern}")
+            if matches != 1:
+                raise ValueError(f"{relative} 应有且仅有一处版本或类型数标记：{pattern}")
         after = text.encode(encoding)
         if after != before:
             rendered[path] = after
