@@ -1,5 +1,6 @@
 """仓库检查只读取项目文档，不扫描已忽略的依赖目录。"""
 
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -9,6 +10,58 @@ import unittest
 PUBLIC = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PUBLIC / "tools"))
 import check_project
+import drift_report
+
+
+class UpstreamLocalizationTests(unittest.TestCase):
+    def test_new_skill_prompts_and_commands_require_localization(self):
+        policy = json.loads((PUBLIC / "overlay/policy.json").read_text(encoding="utf-8"))
+        for path in (
+            "skills/diagram-design/prompts/redraw.md",
+            "skills/diagram-design/commands/render.md",
+        ):
+            with self.subTest(path=path):
+                action, manual = drift_report.classify(path, "新增", policy, {})
+                self.assertTrue(manual)
+                self.assertIn("需本地化", action)
+        _, manual = drift_report.classify("skills/diagram-design/scripts/render.py", "新增", policy, {})
+        self.assertFalse(manual)
+
+    def test_drift_report_classifies_chinese_adaptation_domains(self):
+        cases = {
+            ("skills/diagram-design/SKILL.md", True): "design-protected",
+            ("skills/diagram-design/references/style-guide.md", True): "design-protected",
+            ("skills/diagram-design/assets/template.html", True): "design-protected",
+            ("skills/diagram-design/references/type-architecture.md", True): "type-reference",
+            ("skills/diagram-design/assets/example-flowchart.html", True): "example-asset",
+            ("commands/diagram.md", True): "command-prompt",
+            ("skills/diagram-design/scripts/self_check.py", True): "script-or-patch",
+            ("skills/diagram-design/scripts/render.py", False): "auto-inherit",
+        }
+        for (path, manual), expected in cases.items():
+            with self.subTest(path=path):
+                self.assertEqual(drift_report.adaptation_domain(path, manual), expected)
+
+    def test_chinese_design_contract_and_palette_invariants(self):
+        contract = PUBLIC / "overlay/add/references/chinese-visual-design.md"
+        self.assertTrue(contract.is_file())
+        self.assertIn("chinese-visual-design.md", (PUBLIC / "overlay/replace/SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn("chinese-visual-design.md", (PUBLIC / ".agents/skills/sync-upstream/SKILL.md").read_text(encoding="utf-8"))
+        default_style = json.loads((PUBLIC / "overlay/add/styles/default.json").read_text(encoding="utf-8"))
+        self.assertEqual(default_style["typography"]["title"]["stack"], "sans")
+        self.assertEqual(default_style["typography"]["title"]["weight"], 600)
+        self.assertEqual(default_style["typography"]["arrow-label-text"]["tracking"], "0")
+        sys.path.insert(0, str(PUBLIC / "overlay/add/scripts"))
+        import reskin
+        colors = default_style["colors"]
+        bg_l = reskin.parse_color(colors["paper"])[1]
+        bg_d = reskin.parse_color(colors["dark-bg"])[1]
+        for role in ("ink", "muted", "soft", "accent", "link"):
+            ratio = reskin.contrast(reskin.parse_color(colors[role])[1], bg_l)
+            self.assertGreaterEqual(ratio, 4.5, f"浅色 {role} 对比度不足 4.5:1 ({ratio:.2f})")
+        for role in ("paper-dark", "muted-dark", "soft-dark", "accent-dark", "link-dark"):
+            ratio = reskin.contrast(reskin.parse_color(colors[role])[1], bg_d)
+            self.assertGreaterEqual(ratio, 4.5, f"深色 {role} 对比度不足 4.5:1 ({ratio:.2f})")
 
 
 class ProjectDocumentTests(unittest.TestCase):

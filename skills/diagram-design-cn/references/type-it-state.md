@@ -173,9 +173,9 @@ corridor_x = dst_cx                                  # 跨分区路由的走廊 
 
 ```svg
 <rect x="0" y="{footer_y}" width="984" height="56"
-      fill="rgba(28,36,54,0.03)" stroke="rgba(28,36,54,0.18)" stroke-width="0.8" rx="8"/>
-<text x="56" y="{footer_y+24}" font-size="14" font-weight="600" fill="#1c2436">{name}</text>
-<text x="56" y="{footer_y+40}" font-size="12" fill="#5a6478">{sub}</text>
+      fill="rgba(20,23,31,0.03)" stroke="rgba(20,23,31,0.18)" stroke-width="0.8" rx="8"/>
+<text x="56" y="{footer_y+24}" font-size="14" font-weight="600" fill="#14171f">{name}</text>
+<text x="56" y="{footer_y+40}" font-size="12" fill="#525866">{sub}</text>
 ```
 
 底条是层内全体共享的服务。**不发任何连线。** 视觉上垫在分区下方，读者一眼扫到横切关切。
@@ -231,9 +231,9 @@ corridor_x = dst_cx                                  # 跨分区路由的走廊 
 
 ```svg
 <defs>
-  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a6478"/></marker>
-  <marker id="arrow-link"   markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"/></marker>
-  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"/></marker>
+  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#525866"/></marker>
+  <marker id="arrow-link"   markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
 </defs>
 ```
 
@@ -311,7 +311,7 @@ corridor_x = dst_cx                                  # 跨分区路由的走廊 
 | 一切 `ink@X`（分区底 0.02 / 分区框 0.10 / 组件描边 0.40 / 图例线） | `ink @ X` | 深色基 `@X`（**α 不动**） |
 | focal 填充 / 描边 | `accent @ 0.08` / `accent` | 深色基 `@0.10`（提档）/ 深色 accent |
 | external 描边 | `muted`（虚线） | `muted` 深色档（虚线） |
-| 标签遮罩 / 白底节点填充 | `paper` | `#0a0e18` 纸面同色（描边成型） |
+| 标签遮罩 / 白底节点填充 | `paper` | `#0c0e14` 纸面同色（描边成型） |
 | 语义色组件（如 SQL Server 幸存系统） | `sem-*` 浅档 | 语义色深浅两档恒定（sem-governance `#7a8c47` 两档同值） |
 
 ---

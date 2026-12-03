@@ -1,14 +1,91 @@
 ---
 name: sync-upstream
-description: 同步 diagram-design-cn 仓库到最新上游 diagram-design 或指定 ref，更新中文覆盖、README 插图和画廊并跑验收。用于维护本仓库的上游更新。
+description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 ref，自动完成增量分层分析、提示词语义合并、深度汉化、中文现代设计适配、示例重绘、构建及多维质量验证。用于本仓库的上游长期维护。
 ---
 
-# 同步上游
+# 同步上游（`sync-upstream`）
 
-在仓库根目录运行命令。用 `.venv/bin/python`，没有则用 `python3`。缺依赖时建 `.venv`，安装 `requirements-dev.txt`，再运行 `python -m playwright install chromium`。
+在仓库根目录执行。优先使用 `.venv/bin/python`，不存在时用 `python3`；缺依赖时创建 `.venv`、安装 `requirements-dev.txt` 并执行 `python -m playwright install chromium`。**严格遵守三条铁律**：不手改 `upstream/`、不手改 `skills/diagram-design-cn/`、禁止 force push。
 
-1. 查 `git status --short --branch`。续做已有同步就运行 `python3 tools/maintain_upstream.py review`，按需加 `--base-ref <同步前提交>`。全新同步保留用户在做的改动，必要时用独立 worktree。运行 `python3 tools/maintain_upstream.py prepare`。默认跟上游 main，用户指定版本则加 `--ref <ref>`。无更新即结束。有更新时用 `git switch -c codex/upstream-<版本>` 在本地同步分支继续。
-2. 先看 `upstream/CHANGELOG.md` 的增量，再读 `review` 列出的差异。用 `git diff -- upstream/<路径>` 查看修改，新增文件直接读；有中文内容才看 [本地化规范](../../../docs/localization-guide.md)。修改 `overlay/`，已有补丁检查语义，修改后按已复核路径执行 `python3 tools/build_skill.py --relock <技能内路径> ...`，包括已核对的上游画廊变更。镜像由同步脚本维护，技能产物由构建维护。
-3. 类型增减时补齐类型路由、catalog、三档样例和 README 缩略图清单，并更新相关计数断言。只读新增类型的参考和示例。更新 `CHANGELOG.md`。同一上游版本下若镜像内容变化并需区分中文版产物，递增中文修订号。
-4. 执行 `python3 tools/maintain_upstream.py finish`，由脚本重建技能、画廊、README 版本与类型数、变更的缩略图，并跑完整验收。失败时先修报出的步骤，再重跑该步骤或 finish。只读取失败摘要，历史样式偏差按维护手册的 CI 范围处理。
-5. 检查 `git diff --check` 和变更摘要，提交本地分支并报告版本、提交和验收结果。推送、开 PR 或发布按用户授权执行。
+---
+
+## 1. 环境检查与拉取上游增量
+
+1. 检查 `git status --short --branch`：
+   - 若正在续做未完成的同步：执行 `python3 tools/maintain_upstream.py review --base-ref <同步前提交>`（改动在工作区取 `HEAD`；已提交在同步分支则取与 `main` 的共同基点 `git merge-base main HEAD`）。
+   - 若为全新同步且工作区有未提交改动：保留用户工作，必要时使用独立 worktree。
+2. 执行 `python3 tools/maintain_upstream.py prepare`（默认跟踪上游 `main`；用户指定版本或提交时加 `--ref <ref>`，离线目录调试时加 `--source <目录>`）。
+   - 若输出「已是最新」且无待续做同步，直接汇报并结束。
+   - 若有上游更新，使用 `git switch -c sync/upstream-<版本>`（或在已有同步分支继续）开展后续本地化工作。
+
+---
+
+## 2. 增量分层研判（先读契约，再看差异）
+
+动任何文件之前，先读取两份长期契约：
+- [中文图表视觉设计契约](../../../overlay/add/references/chinese-visual-design.md)（保护中文审美、构图自由与去 Visio 规则）
+- [本地化规范](../../../docs/localization-guide.md)（双层主权与提示词语义合并矩阵）
+
+再审阅本次增量：
+- 查看 `upstream/CHANGELOG.md` 增量与 `maintain_upstream.py review` 输出的**域分类清单**（`[design-protected]` / `[type-reference]` / `[example-asset]` / `[command-prompt]` / `[script-or-patch]`）。
+- 对修改项执行 `git diff <同步前提交> -- upstream/<路径>` 逐段核对；对新增项直接通读上游原文。
+
+---
+
+## 3. 提示词语义合并（非机械翻译）
+
+逐项处理清单，所有改动只落 `overlay/`（`replace/`、`add/`、`patches/`、`strings/`）及仓库级中文命令/文档：
+
+- **`[design-protected]`（`SKILL.md`、`style-guide.md`、`primitives-core.md`、`template*.html` 等）**：
+  - **继承**：新语义模式、几何/连线硬规则、工具参数、导入导出与 MCP 能力、无障碍与安全门禁。
+  - **保护**：严禁把上游默认色板、衬线标题、Google Fonts、宽中文字符间距、强制角落微标签或冗余图例倒灌进中文版；发现冲突时按中文设计契约写成清晰可执行规则。
+  - **提示词卫生**：核对「触发条件 → 读哪些参考 → 执行动作 → 验收门」，保持渐进式加载与 `SKILL.md` 字节上限，杜绝跨文件规则自相矛盾或机械重复。
+- **`[type-reference]`（`type-*.md`、`semantic-patterns.md`、`import-*.md` 等）**：
+  - 完整继承上游新增的类型能力、数学公式、几何校验与边界条件；
+  - 将面向读者的构图指引、节点形态、文案示例适配为现代中文视觉语言（自然字距、短语化中文、鼓励内容驱动构图而非机械套模板）。
+- **`[command-prompt]`（`commands/*.md`、`prompts/*.md`）**：
+  - 对齐中文版运行时入口（`check.py`、`embed_fonts.py`、`export.py`、`cjk_metrics.py`、`reading_check.py`、`content_check.py`）。
+- **`[script-or-patch]`**：
+  - 确认 `overlay/patches/*.patch` 全部应用成功且语义仍成立；若上游脚本重构导致补丁失效，最小化调整补丁并把中文逻辑保持在 `overlay/add/scripts/cn_hooks.py`。
+
+---
+
+## 4. 深度汉化、现代示例适配与 `--relock`
+
+- **`[example-asset]`**：
+  - 不要把上游英文老式示例机械翻成中文。按 `chinese-visual-design.md` 适配为年轻、现代、精致的中文业务场景（清晰主线、轻表面层级、自然字距、无冗余角落微标签），并保持 `std` / `dark` / `full` 三档几何同构与 `styles/default.json` 闭集色值。
+  - 若上游新增或删除图表类型：同步更新 `overlay/add/references/catalog.json`、`overlay/replace/SKILL.md` 类型路由、三档示例、`tools/screenshots.py` 清单及相关计数测试。
+- **锁定复核**：确认每个被上游修改的 `overlay/replace/` 文件都已完成语义合并后，逐路径执行：
+  ```bash
+  python3 tools/build_skill.py --relock <技能内相对路径> ...
+  ```
+- 若上游画廊模板或元数据变化，同步核对 `tools/gallery_template.html` 与 `tools/build_gallery.py`。
+- 更新 `CHANGELOG.md`（若上游版本未变但中文层升级，递增 `overlay/release.json` 的 `cn_revision`）。
+
+---
+
+## 5. 构建、真实渲染与多维验收
+
+1. 运行全量重建与自动化门禁：
+   ```bash
+   python3 tools/maintain_upstream.py finish
+   ```
+   该命令自动完成：`build_skill.py --strict` → `build_gallery.py` → `sync_readme` → `screenshots.py` → 完整 8 项验证（上游镜像校验、字宽表校验、产物可复现校验、画廊一致校验、260+ HTML 项目结构检查、pytest 单元测试、上游几何/专项校验器、Playwright 离线 e2e 渲染）。
+2. **真实视觉与阅读验收（不可跳过）**：
+   - 对本次新增或重绘的示例，导出 PNG 并实际打开目视审查（`export.py <图.html> --format png --scale 1 -o /tmp/preview.png`），同时运行 `reading_check.py` 检查最窄目标宽度（如 360px）的中文实际渲染字号与横向滚动。
+   - 按 `chinese-visual-design.md` 执行**两遍检查**：
+     - 第一遍：标题结论、视觉重心、主路径清晰度、是否摆脱政企 PPT / Visio 机械感；
+     - 第二遍：中文字号与断行、标签净空、对比度、导出图自明性。
+   - 发现视觉缺陷必须先改图再重跑 `maintain_upstream.py finish`。
+
+---
+
+## 6. 提交与交付报告
+
+1. 运行 `git diff --check` 与 `git status --short`，确认工作区无残留临时文件、无格式错误。
+2. 在本地同步分支提交，并在报告中清晰列出：
+   - 上游版本变化（`旧版 → 新版`）与中文版构建号；
+   - 继承的上游核心技术能力；
+   - 保护与适配的中文设计项（提示词语义合并、示例重绘、视觉检查结论）；
+   - 自动化门禁与目视渲染验收结果。
+3. 推送、开 PR 或发版仅在用户明确授权后执行，绝不 force push。

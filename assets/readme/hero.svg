@@ -34,7 +34,7 @@
       <circle cx="148" cy="273" r="2.5" fill="#8992a6"/>
       <text x="164" y="278">std / dark / full</text>
       <circle cx="318" cy="273" r="2.5" fill="#8992a6"/>
-      <text id="release-version" x="334" y="278">2.6.192-cn.1</text>
+      <text id="release-version" x="334" y="278">2.6.192-cn.2</text>
       <circle cx="468" cy="273" r="2.5" fill="#8992a6"/>
       <text x="484" y="278">MIT</text>
     </g>

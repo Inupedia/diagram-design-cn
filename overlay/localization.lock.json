@@ -29,7 +29,7 @@
   },
   "assets/example-architecture-dark.html": {
     "upstream_sha256": "b471f857f2d8745705925ee49659d8506de291c3a7b3761a3fb47a0394b9c8df",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/example-architecture-delta-dark.html": {
     "upstream_sha256": "d3f0984c7ff145656bb400ff294e9595d7f5f1209d156edbb5e5676e8ee199b9",
@@ -45,11 +45,11 @@
   },
   "assets/example-architecture-full.html": {
     "upstream_sha256": "6c3951cbb3cdb94b1825efbfabbf5dda996c20106f00fa1d06511d58792b0248",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/example-architecture.html": {
     "upstream_sha256": "a9e8b59854d31e70288abba522509494f82a319bc684c3694e08e67dfc990bc5",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/example-axonometric-plan-campus-animated.html": {
     "upstream_sha256": "72420915d79afb6daaa6f6215ac08754b4d2dc02b8c844cb5e25b52771002350",
@@ -113,15 +113,15 @@
   },
   "assets/example-bar-dark.html": {
     "upstream_sha256": "fb96534eff0910a006dabca940d71aeb1019076abfbe9a020758747c2e2cbb0a",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/example-bar-full.html": {
     "upstream_sha256": "ac8eff087cc5f2f04cffda1cb63b4e95641e9b05ca151a580e4df0016ddd08e1",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/example-bar.html": {
     "upstream_sha256": "b82fea59d393f0754f1543cf1e8d9189542fb93cf458bcd256a0c56fa060461b",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/example-beeswarm-dark.html": {
     "upstream_sha256": "597cf05ad582eb0dbe8040949c6f164096ce84631e6d3ba85d5fbf778d2b1dc7",
@@ -369,15 +369,15 @@
   },
   "assets/example-flowchart-dark.html": {
     "upstream_sha256": "9b69415f880744d1c3dff23cf1dfa6bfbcc3bf38178456ce6668a74b783647ef",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/example-flowchart-full.html": {
     "upstream_sha256": "68bdada8201f46df8c76aa27be10194bc8d870a683696d400435817a19f0b696",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/example-flowchart.html": {
     "upstream_sha256": "f9c92596d77b010417b78f710ae96cf161395831ad8e51153caa41fa4a31446c",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/example-gantt-dark.html": {
     "upstream_sha256": "777c051f19001dbfdf9ced01d836622bda2ee5ad9d2d753012cd6f23fdde70d4",
@@ -989,15 +989,15 @@
   },
   "assets/template-dark.html": {
     "upstream_sha256": "98428c8de2c4fe8e799d7110606421effb876e2e788f8639140854c1033d82d5",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/template-full.html": {
     "upstream_sha256": "bfe0aa003eb264f4a2b6f10c540d9d7a53950574ed0f5dba2af3cac61fc2f52a",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/template-motion.html": {
     "upstream_sha256": "0dc228e58e5810fe99d80b0895515bb9a7f129ced1de2960d343f1e9539d5359",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "assets/template-terminal.html": {
     "upstream_sha256": "d449b50f439214cef9025b91f7ad4d8f786c0f329496aa95b5ea864c1586708d",
@@ -1005,7 +1005,7 @@
   },
   "assets/template.html": {
     "upstream_sha256": "f6978a9d50dd286f32ab149bcf505261b9fc331df7320071f87509a285dee7f4",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "references/animation.md": {
     "upstream_sha256": "32c42b24832bfea8a5ee8a7e44b2fec0a9243bb7b8afe408caa379ad5f74774a",
@@ -1045,11 +1045,11 @@
   },
   "references/onboarding.md": {
     "upstream_sha256": "9bce76eaa8a5111967fe614133ced2f583cbd33ac9b6494758e3061466428c7f",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "references/output-spec.md": {
     "upstream_sha256": "c4f47cbe340cd6020ced888c1bf1a96a91c975b78fe4704564ff89bfa6667d24",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "references/primitive-annotation.md": {
     "upstream_sha256": "c4cab11c4660375856a8bea668922b07932199dc26a695ebcf95c5a23ba03ec5",
@@ -1081,7 +1081,7 @@
   },
   "references/style-guide.md": {
     "upstream_sha256": "320881ec802004384c09ce4f4f087b9242d926b08071d6b908160e14c707d155",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "references/type-architecture-delta.md": {
     "upstream_sha256": "e5813f26e1fb924863efe70db36f112e1b9570e47335d7f6fa6e46473136e4e5",
@@ -1097,7 +1097,7 @@
   },
   "references/type-bar.md": {
     "upstream_sha256": "0e4d2c7b1df4b1c7a1c47c27db1d298f810bc73f4eb30186eda9827518d38f5b",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "references/type-data-flow.md": {
     "upstream_sha256": "ad1cd8358c9360663200f5100a199e57e43a4e6702982752220ad423127941e8",
@@ -1217,7 +1217,7 @@
   },
   "references/type-quadrant.md": {
     "upstream_sha256": "eb7d542ddac72e2e1a75cb7ca64ddb67901283859413a133a332137e7fb9e5b1",
-    "upstream_version": "2.6.185"
+    "upstream_version": "2.6.192"
   },
   "references/type-radar.md": {
     "upstream_sha256": "49c66e7921e1fd7575cf879852c41aa86e0db7f98b0c8105e3103202af49f563",

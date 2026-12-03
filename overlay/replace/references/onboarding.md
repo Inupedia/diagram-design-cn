@@ -97,7 +97,7 @@ agent-browser navigate https://example.com --screenshot out.png --html out.html
 
 读取以下元素渲染后的 `font-family` 栈：
 
-- `<h1>` → `serif` 栈（`title` 角色）
+- `<h1>` → `title` 角色的字体栈（默认 `sans`）
 - `<body>` → `sans` 栈（`node-name` 角色）
 - `<code>`、`<pre>` 或任何等宽样式的元素 → `mono` 栈（`sublabel-tech` 角色）
 
@@ -153,9 +153,9 @@ agent-browser navigate https://example.com --screenshot out.png --html out.html
    "schema": 1,
    "name": "某某科技",
    "colors": {
--    "accent": "#1d4ed8",
+-    "accent": "#4f46e5",
 +    "accent": "#c73a2b",
--    "ink": "#1c2436"
+-    "ink": "#14171f"
 +    "ink": "#111827"
    }
  }
@@ -370,7 +370,7 @@ agent-browser navigate https://example.com --screenshot out.png --html out.html
 用户要求换成指定字体（品牌字体、手头的字体文件）时按此执行；也是 [style-guide.md](style-guide.md) 字体一节所指的流程。
 
 1. 字体来源可以是已装字体、用户给的文件，或用户指定的下载来源；不确定就说明。用 `python3 <技能目录>/scripts/embed_fonts.py --inspect-font 字体文件` 读出内部 family、字重和合集索引，**不凭文件名或下载元数据猜 family**。文件在手就不必安装到系统。
-2. 按用途接入 sans（正文 / 节点）、serif（标题 / 旁注）或 mono（技术串）；只换所选栈的首位，保留 CJK 与系统回退。拉丁品牌字体可以放到首位，缺的中文字形由内嵌的思源字体回退。用户已说「通篇 / 只正文 / 只标题」时照做；作用范围会影响结果又无法推断时才问。
+2. 按用途接入 sans（默认标题 / 正文 / 节点）、serif（编辑旁注）或 mono（技术串）；只换所选栈的首位，保留 CJK 与系统回退。标题单独指定字形时，在成品按 `title` 角色应用，存入档案时明确约定可用的栈与角色覆盖范围。拉丁品牌字体可以放到首位，缺的中文字形由内嵌的思源字体回退。
 3. 现有成品先改 `:root` 里对应的栈，再运行：
 
    ```bash

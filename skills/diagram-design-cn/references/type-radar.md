@@ -44,7 +44,7 @@ y = cy + (v / S) · R · sin(angle)
 
 ```svg
 <polygon points="500,96 622,201 585,356 415,356 363,196"
-         fill="rgba(29,78,216,0.18)" stroke="#1d4ed8" stroke-width="1.8"/>
+         fill="rgba(79,70,229,0.18)" stroke="#4f46e5" stroke-width="1.8"/>
 ```
 
 每个顶点 = `圆心 + (v/10) · (外环点 − 圆心)`，四舍五入到像素。

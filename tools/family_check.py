@@ -55,8 +55,7 @@ FULL_DIMS = ("footer.margin-top", "cards.margin-top")  # 页脚/卡区元素只�
 
 # 方向已定的维度不走多数派，直接量目标值——否则快照会把「已迁移的少数派」
 # 错标成问题侧（h1 下距 3rem 是新档时多数派还是 1.5rem 存量）。目标值来源：
-# style-guide 角色表（eyebrow-text 12px）与「容器对齐与画布基线」节（3rem / full 层间档），
-# 规矩定稿升级时同步改这里。
+# 此表保留已有样例的版式基准，无衬线标题按下方新版规则检查。
 TARGETS = {
     ("标准+dark", "eyebrow.font-size"): "0.75rem",
     ("full", "eyebrow.font-size"): "0.75rem",
@@ -65,13 +64,25 @@ TARGETS = {
     ("full", "footer.margin-top"): "1rem",
     ("full", "cards.margin-top"): "2rem",
 }
+SANS_TITLE_LAYOUT = {
+    "h1.font-size": "clamp(1.75rem, 1.5rem + 1vw, 2.25rem)",
+    "frame.padding-left": "<缺>",
+}
 
 # —— 间距锚（style-guide「容器对齐与画布基线」节：分隔线距内容底 56）——
 # 图例分隔线（全宽发丝横线）应距其上方最下内容底 56（±4 容差，文字底按基线+3 估）。
 # 「内容」不含发丝级网格/刻度（宽 ≤0.8 的细线全视为 chrome——gantt 周刻度、
 # 折线/柱状网格都在此类），轴线与数据连线（宽 ≥1）算内容。
-HAIRLINE_STROKES = ("rgba(41,49,79,0.10)", "rgba(224,228,255,0.10)", "rgba(224,228,255,0.12)")
-AXIS_STROKES = ("rgba(41,49,79,0.30)", "rgba(224,228,255,0.30)")  # 坐标轴 = chrome，不算内容
+HAIRLINE_STROKES = (
+    "rgba(20,23,31,0.10)", "rgba(236,238,244,0.10)", "rgba(236,238,244,0.12)",
+    "rgba(28,36,54,0.10)", "rgba(228,232,240,0.10)", "rgba(228,232,240,0.12)",
+    "rgba(41,49,79,0.10)", "rgba(224,228,255,0.10)", "rgba(224,228,255,0.12)",
+)
+AXIS_STROKES = (
+    "rgba(20,23,31,0.30)", "rgba(236,238,244,0.30)",
+    "rgba(28,36,54,0.30)", "rgba(228,232,240,0.30)",
+    "rgba(41,49,79,0.30)", "rgba(224,228,255,0.30)",
+)  # 坐标轴 = chrome，不算内容
 GAP_TARGET, GAP_TOL = 56.0, 4.0
 
 
@@ -205,7 +216,9 @@ def fingerprint(path: Path) -> dict[str, str]:
     return {
         "eyebrow.font-size": prop(eyebrow.group(1), "font-size") if eyebrow else "<缺>",
         "eyebrow.margin-bottom": prop(eyebrow.group(1), "margin-bottom") if eyebrow else "<缺>",
+        "h1.font-family": prop(h1.group(1), "font-family") if h1 else "<缺>",
         "h1.font-size": prop(h1.group(1), "font-size") if h1 else "<缺>",
+        "h1.font-weight": prop(h1.group(1), "font-weight") if h1 else "<缺>",
         "h1.margin-bottom": prop(h1.group(1), "margin-bottom") if h1 else "<缺>",
         "frame.padding-left": prop(frame.group(1), "padding-left") if frame else "<缺>",
         "footer.margin-top": prop(footer.group(1), "margin-top") if footer else "<缺>",
@@ -237,15 +250,20 @@ def scan() -> list[dict]:
             mode, _ = values.most_common(1)[0]
             target = TARGETS.get((cohort, dim))
             for f in cohort_files:
+                figure = prints[f]
                 ruler = target if target is not None else mode
-                # 页面带可见副题时（与 full 版式同一条）：h1→副题 1.5rem、副题→图 4rem
-                if (dim == "h1.margin-bottom" and cohort == "标准+dark"
-                        and prints[f]["has_subtitle"] == "有"):
+                subtitle = figure["has_subtitle"] == "有"
+                sans_title = figure["h1.font-family"] == "var(--font-sans)" and figure["h1.font-weight"] == "600"
+                if sans_title:
+                    ruler = SANS_TITLE_LAYOUT.get(dim, ruler)
+                    if dim == "h1.margin-bottom":
+                        ruler = "0.5rem" if subtitle else "1.5rem"
+                elif dim == "h1.margin-bottom" and cohort == "标准+dark" and subtitle:
                     ruler = "1.5rem"
-                if prints[f][dim] != ruler:
+                if figure[dim] != ruler:
                     findings.append({
                         "cohort": cohort, "file": f.name, "dim": dim,
-                        "value": prints[f][dim], "mode": ruler,
+                        "value": figure[dim], "mode": ruler,
                     })
 
     # 间距锚：图例分隔线距最下内容底 56（style-guide 容器对齐节）

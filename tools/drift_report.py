@@ -42,6 +42,45 @@ def patched_targets() -> dict[str, str]:
     return targets
 
 
+DESIGN_PROTECTED_FILES = {
+    "SKILL.md",
+    "references/style-guide.md",
+    "references/primitives-core.md",
+    "references/onboarding.md",
+    "references/output-spec.md",
+    "references/layout-budget.md",
+}
+
+DOMAIN_LABELS = {
+    "design-protected": "设计敏感（须语义合并，保护中文设计契约）",
+    "type-reference": "类型规范（继承技术能力，适配中文视觉）",
+    "example-asset": "示例资产（按现代中文设计重绘/适配，保三档同构）",
+    "command-prompt": "命令/提示词（对齐中文入口与验收链）",
+    "script-or-patch": "脚本/补丁（核验补丁语义与上游脚本兼容）",
+    "auto-inherit": "自动继承",
+}
+
+
+def adaptation_domain(rel: str, manual: bool) -> str:
+    """将上游变更路径归入中文适配域，供 sync-upstream 区分语义合并策略。"""
+    if not manual:
+        return "auto-inherit"
+    if rel.startswith(("commands/", "prompts/")):
+        return "command-prompt"
+    if not rel.startswith(SKILL_PREFIX):
+        return "script-or-patch"
+    skill_rel = rel[len(SKILL_PREFIX):]
+    if skill_rel in DESIGN_PROTECTED_FILES or skill_rel.startswith("assets/template"):
+        return "design-protected"
+    if skill_rel.startswith(("commands/", "prompts/")):
+        return "command-prompt"
+    if skill_rel.startswith("references/"):
+        return "type-reference"
+    if skill_rel.startswith("assets/"):
+        return "example-asset"
+    return "script-or-patch"
+
+
 def classify(rel: str, status: str, policy: dict, patches: dict[str, str]) -> tuple[str, bool]:
     """返回 (处理方式, 是否需要人工)。rel 是镜像内路径。"""
     if not rel.startswith(SKILL_PREFIX):
@@ -49,7 +88,9 @@ def classify(rel: str, status: str, policy: dict, patches: dict[str, str]) -> tu
             return "仓库级校验脚本，CI 自动采用", False
         if rel.startswith(("commands/", "prompts/")):
             mine = ROOT / rel
-            return ("根目录有中文版，需对照更新" if mine.exists() else "新命令，需新增中文版"), True
+            if status == "删除":
+                return "上游命令或提示词已删除，复核中文版是否仍有入口或用途", True
+            return ("根目录有中文版，按本地化规范更新提示词" if mine.exists() else "按本地化规范新增中文命令或提示词"), True
         return "参考资料（ADR、变更日志、许可），按需同步说明", False
     skill_rel = rel[len(SKILL_PREFIX):]
     replaced = (OVERLAY / "replace" / skill_rel).exists()
@@ -102,7 +143,15 @@ def report(base_ref: str) -> dict:
         else:
             continue
         action, manual = classify(rel, status, policy, patches)
-        changes.append({"path": rel, "status": status, "action": action, "manual": manual})
+        domain = adaptation_domain(rel, manual)
+        changes.append({
+            "path": rel,
+            "status": status,
+            "action": action,
+            "manual": manual,
+            "domain": domain,
+            "domain_label": DOMAIN_LABELS[domain],
+        })
     build = read_json(ROOT / "build-report.json", {})
     problems = build_problems(build)
     hard = [p for p in problems if p.startswith(("补丁失败", "add/ 同名冲突", "孤儿译文"))]
@@ -131,7 +180,10 @@ def markdown(data: dict) -> str:
     if data["hard_conflicts"]:
         lines += ["### 冲突（合并前必须处理）", ""] + [f"- {p}" for p in data["hard_conflicts"]] + [""]
     lines += [f"### 需要人工本地化（{len(manual)}）", ""]
-    lines += [f"- [ ] `{c['path']}`（{c['status']}）：{c['action']}" for c in manual] or ["无"]
+    lines += [
+        f"- [ ] `{c['path']}`（{c['status']}｜{c['domain']}）：{c['action']}"
+        for c in manual
+    ] or ["无"]
     lines += ["", f"### 自动继承（{len(auto)}）", ""]
     if auto:
         lines += ["<details><summary>展开</summary>", ""]
@@ -147,9 +199,9 @@ def markdown(data: dict) -> str:
         "",
         "### 处理步骤",
         "",
-        "1. 对每个「已有中文替换」的文件：`git diff <旧提交> <新提交> -- skills/diagram-design/<路径>`（在上游仓库）查看改动，更新 `overlay/replace/` 中的译文。",
-        "2. 更新后运行 `python3 tools/build_skill.py --relock <路径>`，再 `python3 tools/build_skill.py --strict`。",
-        "3. 运行 `python3 tools/check_project.py` 与 `pytest`，确认全部通过后把 PR 转为可评审并合并。",
+        "1. 用仓库内置的 `diagram-design-cn:sync-upstream` 续做。按 `docs/localization-guide.md` 复核提示词的触发条件、执行动作与验收；样例按 `overlay/add/references/chinese-visual-design.md` 改写和渲染。",
+        "2. 在上游仓库用 `git diff <旧提交> <新提交> -- skills/diagram-design/<路径>` 查看差异。更新中文覆盖后，按已复核的路径运行 `python3 tools/build_skill.py --relock <路径>`。",
+        "3. 运行 `python3 tools/maintain_upstream.py finish` 重建并验收，确认通过后把 PR 转为可评审。",
     ]
     return "\n".join(lines) + "\n"
 

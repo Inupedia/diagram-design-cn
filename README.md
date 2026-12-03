@@ -26,12 +26,12 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
 
 <table>
   <tr>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#architecture"><img src="screenshots/architecture.png" alt="AI 客服平台 · 生产架构" width="100%"><br><strong>架构图</strong></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#architecture"><img src="screenshots/architecture.png" alt="一条 AI 客服请求怎么走？" width="100%"><br><strong>架构图</strong></a></td>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#flowchart"><img src="screenshots/flowchart.png" alt="线上告警怎么处置？" width="100%"><br><strong>流程图</strong></a></td>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#sequence"><img src="screenshots/sequence.png" alt="扫码点单链路 · 从提单到取餐码" width="100%"><br><strong>时序图</strong></a></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#bar"><img src="screenshots/bar.png" alt="2026 H1 各渠道新增用户" width="100%"><br><strong>柱状图</strong></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#bar"><img src="screenshots/bar.png" alt="2026 年上半年各渠道新增用户" width="100%"><br><strong>柱状图</strong></a></td>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#packet-structure"><img src="screenshots/packet-structure.png" alt="数据包结构 · 每个字段都有固定的位范围" width="100%"><br><strong>包结构图</strong></a></td>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded"><img src="screenshots/exploded.png" alt="应用三层结构：一个产品的拆解" width="100%"><br><strong>爆炸图</strong></a></td>
   </tr>

@@ -166,8 +166,8 @@ class WorkflowTests(unittest.TestCase):
         p = self.file(
             map_colors(
                 self.source,
-                lambda v: v.replace("#1d4ed8", "#9b1c1c").replace(
-                    "29,78,216", "155,28,28"
+                lambda v: v.replace("#4f46e5", "#9b1c1c").replace(
+                    "79,70,229", "155,28,28"
                 ),
             )
         )
@@ -175,7 +175,7 @@ class WorkflowTests(unittest.TestCase):
         guide.write_text(
             (SKILL / "references/style-guide.md")
             .read_text()
-            .replace("#1d4ed8", "#9b1c1c")
+            .replace("#4f46e5", "#9b1c1c")
         )
         target = self.dir / "brand-red.html"
         self.cli("reskin.py", "--skin", "zhongguohong", p, "-o", target, ok=False)

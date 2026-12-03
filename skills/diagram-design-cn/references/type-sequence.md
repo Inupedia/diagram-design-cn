@@ -30,7 +30,7 @@
 
 ```svg
 <marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-  <polyline points="0 0, 8 3, 0 6" fill="none" stroke="#5a6478" stroke-width="1.2"/>
+  <polyline points="0 0, 8 3, 0 6" fill="none" stroke="#525866" stroke-width="1.2"/>
 </marker>
 ```
 
@@ -57,11 +57,11 @@
 ```svg
 <!-- 片段框：淡墨水洗 + 发丝线。标签页在左上角。 -->
 <rect x="X" y="Y" width="W" height="H" rx="4"
-      fill="rgba(28,36,54,0.02)" stroke="rgba(28,36,54,0.22)" stroke-width="1"/>
+      fill="rgba(20,23,31,0.02)" stroke="rgba(20,23,31,0.22)" stroke-width="1"/>
 <!-- 操作符标签页 -->
 <rect x="X" y="Y" width="40" height="16" rx="2"
-      fill="#ffffff" stroke="rgba(28,36,54,0.22)" stroke-width="1"/>
-<text x="X+20" y="Y+12" fill="#5a6478" font-size="8"
+      fill="#ffffff" stroke="rgba(20,23,31,0.22)" stroke-width="1"/>
+<text x="X+20" y="Y+12" fill="#525866" font-size="8"
       font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle"
       letter-spacing="0.12em">ALT</text>
 ```
@@ -80,12 +80,12 @@
 
 ```svg
 <!-- 守卫：框内左对齐，mono -->
-<text x="X+12" y="GUARD_Y" fill="#5a6478" font-size="8"
+<text x="X+12" y="GUARD_Y" fill="#525866" font-size="8"
       font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.04em">[token valid]</text>
 
 <!-- alt 区域分隔线 -->
 <line x1="X+8" y1="DIV_Y" x2="X+W-8" y2="DIV_Y"
-      stroke="rgba(28,36,54,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      stroke="rgba(20,23,31,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
 ```
 
 ### 片段布局规则
@@ -118,7 +118,7 @@
 
 ```svg
 <line x1="CX" y1="TOP" x2="CX" y2="BOTTOM"
-      stroke="rgba(28,36,54,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+      stroke="rgba(20,23,31,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
 ```
 
 （中文示例用虚线闭集的 `4,3`。）
@@ -127,7 +127,7 @@
 
 ```svg
 <rect x="CX-4" y="TOP" width="8" height="H"
-      fill="rgba(28,36,54,0.06)" stroke="#5a6478" stroke-width="0.8"/>
+      fill="rgba(20,23,31,0.06)" stroke="#525866" stroke-width="0.8"/>
 ```
 
 ## 中文补充：消息标签

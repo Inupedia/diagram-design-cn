@@ -44,7 +44,9 @@ def review(base_ref: str) -> None:
         f" · {len(data['changes'])} 个上游文件变更，{len(manual)} 个待复核"
     )
     for item in manual:
-        print(f"  {item['status']} {item['path']} · {item['action']}")
+        domain = item.get("domain", "")
+        tag = f"[{domain}] " if domain else ""
+        print(f"  {tag}{item['status']} {item['path']} · {item['action']}")
     listed = {item["path"] for item in manual}
     for problem in data["build_problems"]:
         kind, _, relative = problem.partition("：")

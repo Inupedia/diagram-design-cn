@@ -214,19 +214,19 @@ eyebrow 格式「图内容语境 · 图类型」（本类型如「数据平台 �
 
 | Token | 浅色 | 深色 |
 |---|---|---|
-| 纸面 | `paper #ffffff` | `paper #0a0e18` |
-| 墨色 / muted / soft | `ink #1c2436` / `muted #5a6478` / `soft #8992a6` | `ink #e4e8f0` / `muted #9aa3bd` / `soft #7a829c` |
-| accent | `accent #1d4ed8` | `accent #8ba3ff` |
+| 纸面 | `paper #ffffff` | `paper #0c0e14` |
+| 墨色 / muted / soft | `ink #14171f` / `muted #525866` / `soft #687082` | `ink #eceef4` / `muted #9ca3b5` / `soft #7c8499` |
+| accent | `accent #4f46e5` | `accent #818cf8` |
 | 表头 / 行描边 | `ink @ 0.12` | `ink 深色基 @ 0.12` |
 | full 填充 | `ink @ 0.08` | `ink 深色基 @ 0.08` |
 | rw / none 填充 | `paper` | `paper`（同纸色） |
 | read 填充 | `muted @ 0.08` | `muted 深色基 @ 0.08` |
 | 焦点填充 / 描边 | `accent @ 0.08` / `accent` | `accent 深色基 @ 0.10`（焦点提档）/ `accent` |
-| **角色横幅** | `ink` 实色 + 白字 | **对称反转**：填 `ink` 深色基（#e4e8f0）亮块、字反转深字（角色名与组代码 `paper` #0a0e18，组代码 0.85 不动） |
+| **角色横幅** | `ink` 实色 + 白字 | **对称反转**：填 `ink` 深色基（#eceef4）亮块、字反转深字（角色名与组代码 `paper` #0c0e14，组代码 0.85 不动） |
 | hint / 图例文字 | `muted` | `muted` 深色基 |
 | 自定义色 | `C` | `C 的深色对应值`（style-guide 对应角色深色列） |
 
-横幅是本类型特有的「ink 实色表面」用例——深色档不保留深块（对深纸仅 1.52:1，过不了图形 3:1 门），按用户拍板走对称反转：深字对 #e4e8f0 15.4:1、块对深纸 15.4:1，全过。
+横幅是本类型特有的「ink 实色表面」用例——深色档不保留深块（对深纸仅 1.52:1，过不了图形 3:1 门），按用户拍板走对称反转：深字对 #eceef4 15.4:1、块对深纸 15.4:1，全过。
 
 ---
 

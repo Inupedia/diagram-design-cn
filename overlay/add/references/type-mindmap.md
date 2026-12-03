@@ -17,7 +17,7 @@
 
 ```svg
 <!-- 根胶囊 -->
-<rect x="0" y="300" width="160" height="56" rx="28" fill="#1c2436"/>
+<rect x="0" y="300" width="160" height="56" rx="28" fill="#14171f"/>
 <text x="80" y="333" fill="#ffffff" font-size="14" font-weight="600" ...>账号运营</text>
 <!-- 一级支连线（S 曲，线宽 2）+ 支名（支色） -->
 <path d="M 160,328 C 214,328 214,72 268,72" fill="none" stroke="#3ba272" stroke-width="2"/>
@@ -27,7 +27,7 @@
 
 ## 深色档
 
-照抄 [`assets/example-mindmap-dark.html`](../assets/example-mindmap-dark.html)：对称换基——纸 `#0a0e18`、ink 文字与胶囊换深色基（`#e4e8f0`）、胶囊反白字换深底；分支色取系列色板深色档（翠绿 `#5fbf93` 等，色相恒定）；线宽与几何不动。
+照抄 [`assets/example-mindmap-dark.html`](../assets/example-mindmap-dark.html)：对称换基——纸 `#0c0e14`、ink 文字与胶囊换深色基（`#eceef4`）、胶囊反白字换深底；分支色取系列色板深色档（翠绿 `#5fbf93` 等，色相恒定）；线宽与几何不动。
 
 ## 反模式
 

@@ -2,6 +2,8 @@
   "localize": [
     "SKILL.md",
     "references/*.md",
+    "commands/*.md",
+    "prompts/*.md",
     "assets/*.html"
   ],
   "allow_english": []

@@ -1,6 +1,6 @@
 # 样式指南
 
-色板、字体、字距、描边、间距的唯一事实来源，产出时色值以此为准。各类型文档（`type-*.md`）与 SKILL.md 一律按**语义角色**称呼颜色（写 `accent`，不写具体十六进制值）。想换整套视觉皮肤，改这里，或者跑 [`onboarding.md`](onboarding.md)，之后新出的图都会继承新皮肤，不必动任何类型逻辑。
+色板、字体、字距、描边、间距的唯一事实来源，产出时色值以此为准。各类型文档（`type-*.md`）与 SKILL.md 一律按**语义角色**称呼颜色（写 `accent`，不写具体十六进制值）。标题、文案与视觉主线按[中文图表的视觉设计](chinese-visual-design.md)组织。想换整套视觉皮肤，按 [`onboarding.md`](onboarding.md) 配置品牌档案。
 
 排版层为中文优先：字体栈、字号下限、字距、混排规则全部按 CJK 设计。
 
@@ -27,8 +27,8 @@
 
 | 栈 | 首选（随包分发） | 缺字体时 |
 |---|---|---|
-| serif（标题、旁注） | Noto Serif SC / 思源宋体 | 宋体（Songti SC / SimSun）兜底 |
-| sans（节点、正文） | Noto Sans SC / 思源黑体 | 苹方 / 冬青黑体 / 微软雅黑 / system-ui |
+| serif（编辑旁注、指定的标题风格） | Noto Serif SC / 思源宋体 | 宋体（Songti SC / SimSun）兜底 |
+| sans（默认标题、节点、正文） | Noto Sans SC / 思源黑体 | 苹方 / 冬青黑体 / 微软雅黑 / system-ui |
 | mono（技术标签） | Geist Mono（只含拉丁字形） | 汉字回落 Noto Sans SC，再退系统等宽 |
 
 三栈首选字体都随包分发在 `fonts/`（Noto Sans SC 400/500/600、Noto Serif SC 400/600、Geist Mono 400/500/600 的 woff2 子集），均为 SIL OFL，可免费商用，许可证见 `fonts/OFL-NotoSC.txt` 与 `fonts/OFL-GeistMono.txt`。栈首都是随包字体，所以不指定自定义字体时，任何机器上的内嵌与渲染结果一致。
@@ -57,23 +57,23 @@ HTML 引用三栈变量；SVG 内写对应角色的完整字面栈（`font-famil
 
 | 角色 | 字体栈 | 字号 | 字重 | 字距 | 用途 |
 |---|---|---|---|---|---|
-| `title` | serif | 1.75rem | 400 | 0 | 页面 H1 |
+| `title` | sans | 1.75rem | 600 | 0 | 页面 H1 |
 | `node-name` | sans | 14px | 600 | 0 | 节点名（含汉字与混排） |
 | `sublabel-tech` | mono | 9px | 400 | 0.04em | 纯拉丁技术串：协议、端口、URL |
 | `sublabel-text` | sans | 12px | 400 | 0 | 中文子标签 |
 | `eyebrow-tech` | mono | 7–8px | 500 | 0.18em + uppercase | 拉丁眉题（PROD、API） |
-| `eyebrow-text` | sans | 12px | 500 | 0.3em | 中文眉题（生产环境、核心区） |
+| `eyebrow-text` | sans | 12px | 500 | 0.04em | 短图内角标（核心区等） |
 | `arrow-label-tech` | mono | 8px | 400 | 0.06em | 拉丁箭头标签 |
-| `arrow-label-text` | sans | 12px；短嵌线标签 10px | 500 | 0.12em | 中文箭头标签 |
+| `arrow-label-text` | sans | 12px；短嵌线标签 10px | 500 | 0 | 中文箭头标签 |
 | `callout` | serif | 16px | 400 | 0 | 旁注（少用；中文无斜体，不伪斜） |
 | `legend` | sans | 10px | 400 | 0 | 图例项文字 |
 | `legend-label` | mono | 10px | 400 | 0.1em | 图例标签（「图例」、图例行类目） |
 
 字重梯子即上表三档（400 正文 / 500 标签与眉题 / 600 节点名）+ 一个类型级档：**700 仅用于数据类型芯片码字**（LS/DB/TB/FL/WB，mono 7px 反白压色块，见 [type-data-flow.md](type-data-flow.md) §8）与终端皮肤页面标题（mono 加粗）。别处不用 700。
 
-**含汉字 → 用 `*-text` 行；纯 ASCII → 用 `*-tech` 行。** `letter-spacing` 的原理：0.18em 是给大写拉丁字母的视觉节奏；汉字方块字形自带密度，要么 0（正文），要么放大到 0.3em 制造疏朗的眉题感，中间值最难看。
+**含汉字 → 用 `*-text` 行；纯技术串 → 用 `*-tech` 行。** 页面眉题只在有时间、范围或环境信息时加入，使用 12px / 500 / 自然字距。图内短角标如需和节点区分，采用 `eyebrow-text` 或类型规范给出的字距。
 
-**承重规则**：mono 只给*技术*内容（端口、命令、URL、字段类型）。名字用 sans，页面标题用 serif。不要把 JetBrains Mono 之类当成通用「开发者字体」铺满全图。
+**承重规则**：mono 用于端口、命令、URL、数值和字段类型等内容。名字与默认页面标题用 sans，编辑旁注可用 serif。
 
 ## 字号下限（硬规则）
 
@@ -104,7 +104,9 @@ python3 <技能目录>/scripts/cjk_metrics.py "build #4821" --role mono --size 1
 
 上游为韩文（Hangul）、繁体中文、西里尔文写了各自的字体扩展栈。中文版的规则同样适用于这些文字：宽字符 1em 的逐字预算不变；韩文、繁体在 sans 栈里于 `'Noto Sans SC'` 之后补本文字的系统字体（如 `'Apple SD Gothic Neo'`、`'Malgun Gothic'`，或 `'PingFang TC'`、`'Microsoft JhengHei'`），汉字类文字同守 ≥ 10px 下限与 `*-text` 换档；西里尔文在 Geist Mono 中有字形，可沿用 `*-tech` 行。读者要对照实物核对的标签（机柜号、端口图）保留原样印刷字符串，不音译、不改大小写。
 
-## 图例条（底部横条）
+## 图例条（底部横条，按需出现）
+
+节点与连线已自明时可省略图例条；仅当颜色、线型或符号编码存在歧义时添加精简底部横条：
 
 - 标签「图例」：`legend-label` 角色，与图例项**同一基线**；标签 → 首个元素 72px。
 - 图例项：`legend` 角色；色块 16×12（块底 = 基线 +2，即 y = 基线 −10）；块 → 文字 8px；线样长 28、y = 基线 −4，带对应箭头 marker。样块填充与线宽**与图内实物一致**（复刻芯片按芯片实际尺寸）。
@@ -123,10 +125,10 @@ python3 <技能目录>/scripts/cjk_metrics.py "build #4821" --role mono --size 1
 
 **容器四件套**——标题与图表同线，画图零对齐计算：
 
-1. `.frame { max-width: 1200px; width: 100%; padding-left: 4% }`——容器统一缩进 = 标题线；
+1. `.frame { max-width: 1200px; width: 100%; min-width: 0 }`，页面边距统一给父层；
 2. `svg { width: 100% }`——画布铺满容器内容区，左缘即标题线；
 3. **SVG 内容 x=0 起排**——眉题 / h1 不写任何 margin-left，三层一线（标题、图内容、图例区）由容器保证；
-4. `svg { overflow: visible }`——描边贴边不被裁。
+4. 图表需要保留显示宽度时，用独立的 `.diagram-container` 承担横向滚动。留出描边所需的内侧空间，并复核打印版的完整性。
 
 **画布基线**：
 
@@ -141,14 +143,14 @@ python3 <技能目录>/scripts/cjk_metrics.py "build #4821" --role mono --size 1
 
 **标准页内间距**：
 
-- h1 → 图表 **3rem**；带可见副题时沿用讲解版同款（h1 → 副题 1.5rem、副题 → 图 4rem），不另立档。
+- h1 → 图表默认 **1.5rem**；带可见副题时，h1 → 副题默认 **0.5rem**，副题 → 图表默认 **2rem**。
 - **图表 → 图例横条 = 图内最下内容元素的底 + 56**：分区图量分区底，带轴图表量轴下刻度标签底——轴线与发丝网格是框架装饰、不算内容；画布底部余量可收到约 10 单位。
 - 图例口径注右锚 x=1000（`text-anchor="end"`）。
 
 **讲解版（full）页面级版式**（三层结构 = 标题组 → 图表 → 卡片区 → 页脚；画布紧、页面松，允许滚动，不强制一屏）：
 
-- 层间：副题 → 图表 4rem；图表 → 卡片区 2rem；卡片区 → 页脚 1rem + padding-top 1.5rem。组内：h1 → 副题 1.5rem；卡内 padding 1.25rem、卡距 1rem；页面四周 3rem / 2rem。
-- 讲解版的 `.frame` **无 padding-left**（页面四周 3rem / 2rem 已承担缩进），svg width 100% / 内容 x=0 / overflow visible 三件同标准版。
+- 图表 → 卡片区默认 2rem，卡片区 → 页脚 1rem + padding-top 1.5rem。卡内 padding 1.25rem、卡距 1rem。桌面默认页面边距 3rem / 2rem，窄屏可收至 1.5rem / 1rem。
+- 讲解版沿用标准版的标题、图表和页面对齐方式。
 - 无图框：`.diagram-container { overflow-x: auto; padding: 2px 0; }`——**padding 2px 必须有**：overflow-x:auto 会把容器变成纵向裁剪上下文，吃掉 svg overflow:visible 的贴边描边。
 - 三张卡片写图内真实数据 + 绘制要点——**卡片是对 Agent 的重复强调**：讲解版是带讲解的完整页，焦点 / 读法 / 口径三卡把这张图的绘制决策在成品里再讲一遍，与类型文档同一套话。
 - 页脚只放图题，不带落款年月（次月即过时）；图题内的数据期间（如「2026 H1」）是口径，保留。`:root` 九角色令牌。
@@ -176,14 +178,14 @@ python3 <技能目录>/scripts/cjk_metrics.py "build #4821" --role mono --size 1
 
 | 角色 | 用途 | 默认值（浅色） | 深色档 |
 |---|---|---|---|
-| `paper` | 页面背景、节点底 | `#ffffff` | `#0a0e18` |
-| `paper-2` | 容器底（少用）；深色下与纸面同色 | `#eef1f6` | `#0a0e18` |
-| `ink` | 主文本、主描边 | `#1c2436` | `#e4e8f0` |
-| `muted` | 次文本、默认箭头 | `#5a6478` | `#9aa3bd` |
-| `soft` | 子标签、边界标签 | `#8992a6` | `#7a829c` |
-| `rule` | 发丝线 | `rgba(28,36,54,0.10)` | `rgba(228,232,240,0.12)` |
-| `accent` | 焦点，≤ 2 处 | `#1d4ed8` | `#8ba3ff` |
-| `accent-tint` | 焦点底色 | `rgba(29,78,216,0.08)` | `rgba(139,163,255,0.10)` |
+| `paper` | 页面背景、节点底 | `#ffffff` | `#0c0e14` |
+| `paper-2` | 容器底（少用）；深色下与纸面同色 | `#f6f7f9` | `#0c0e14` |
+| `ink` | 主文本、主描边 | `#14171f` | `#eceef4` |
+| `muted` | 次文本、默认箭头 | `#525866` | `#9ca3b5` |
+| `soft` | 子标签、边界标签 | `#687082` | `#7c8499` |
+| `rule` | 发丝线 | `rgba(20,23,31,0.10)` | `rgba(236,238,244,0.12)` |
+| `accent` | 焦点，≤ 2 处 | `#4f46e5` | `#818cf8` |
+| `accent-tint` | 焦点底色 | `rgba(79,70,229,0.08)` | `rgba(129,140,248,0.10)` |
 | `link` | HTTP/API 调用、对外消费线 | `#0f766e`（青） | `#2dd4bf` |
 
 上表与 [default.json](../styles/default.json) 的 `colors` 一一对应：深色档列依次是 `dark-bg`、`paper-2-dark`、`paper-dark`、`muted-dark`、`soft-dark`、`rule-dark`、`accent-dark`、`accent-tint-dark`、`link-dark`。上游默认皮肤里的 `ink-strong`、`rule-solid` 两个角色中文版不设：焦点底上的文字用 `ink`，强分隔线用 `ink` 的 α 梯子档。
@@ -202,13 +204,13 @@ python3 <技能目录>/scripts/cjk_metrics.py "build #4821" --role mono --size 1
 - **一个令牌承担多种角色，就要逐一过门。** `accent` 在一处是描边、在另一处是标签文字，那就按 4.5:1 要求，而不是只按描边的 3:1。不要因为某个令牌「通常不是文字」就默认它不是。
 - **半透明色先合成再量。** `rgba()` 的填充或描边先叠到 `paper` 上再计算对比度；满色能过的值，到 0.5 透明度可能不过。
 - **`paper` 以外的表面会吃掉对比度。** 在 `accent-tint` 盒内或 `paper-2` 上，所有比值都会下降；放在那里的文字按那个表面量，不按 `paper` 量。
-- **当前默认值**（对 `#ffffff`）：`ink` 12.75:1、`muted` 6.37:1、`accent` 6.76:1、`link` 4.84:1、`soft` 3.0:1；深色档（对 `#0a0e18`）：`ink` 15.38:1、`muted` 8.38:1、`accent` 7.19:1、`link` 8.19:1、`soft` 4.93:1。
-- **浅色 `soft` 只有 3.0:1，达不到普通文字门槛**：只用于大字、非文字标记或确实可以不读的辅助信息；承载信息的小字用 `muted`。
+- **当前默认值**（对 `#ffffff`）：`ink` 17.92:1、`muted` 7.13:1、`accent` 6.29:1、`link` 5.47:1、`soft` 4.97:1；深色档（对 `#0c0e14`）：`ink` 16.63:1、`muted` 7.64:1、`accent` 6.47:1、`link` 10.36:1、`soft` 5.16:1。全部文字角色在浅深两档均满足 ≥ 4.5:1。
+- **叠加底色仍须复核**：放到 `accent-tint`（如焦点盒内，`accent` 5.58:1）或 `paper-2` 上时，按实际底色计算对比度。
 - 机器检查范围：`style_config.py` 加载样式时要求 `ink`、`muted` 对纸面 ≥ 4.5:1，`accent` 对纸面 ≥ 3:1 且不与文本角色撞色；`reskin.py` 的皮肤门要求 `ink` 对 `paper` ≥ 4.5:1。其余角色和整图对比度需要你自己按上表评估。
 
 ### 深色换档规则（浅 → 深）
 
-浅色 **ink 基**的 `rgba(28,36,54, X)` → 深色 `rgba(228,232,240, X)`，**α 不动**；`muted` / `soft` / `accent` 换上表深色档值；深色纸面 `#0a0e18`，backend 节点填充与纸面同色（描边成型，不再用 paper-2 垫底）；箭头标签遮罩、掩膜 rect 跟随纸面换档；焦点 tint 提一档（0.08 → 0.10）。深色档锚点：[`assets/example-architecture-dark.html`](../assets/example-architecture-dark.html) 等 `-dark` 示例（architecture / bar / data-flow / dp-integration）。
+浅色 **ink 基**的 `rgba(20,23,31, X)` → 深色 `rgba(236,238,244, X)`，**α 不动**；`muted` / `soft` / `accent` 换上表深色档值；深色纸面 `#0c0e14`，backend 节点填充与纸面同色（描边成型，不再用 paper-2 垫底）；箭头标签遮罩、掩膜 rect 跟随纸面换档；焦点 tint 提一档（0.08 → 0.10）。深色档锚点：[`assets/example-architecture-dark.html`](../assets/example-architecture-dark.html) 等 `-dark` 示例（architecture / bar / data-flow / dp-integration）。
 
 **深色是可选变体**：用户点名深色 / 暗色 / 夜间模式，或投放目标本身是深色站点 / 深色幻灯时启用，模板用 [`assets/template-dark.html`](../assets/template-dark.html)。默认仍是浅色。对比度契约两档同守。
 
@@ -283,8 +285,8 @@ python3 <技能目录>/scripts/cjk_metrics.py "build #4821" --role mono --size 1
 | `terminal-ink` | `#f5f5f5` | 主文本、主描边 |
 | `terminal-muted` | `#9a9a9a` | 次文本、子标签、环描边 |
 | `terminal-soft` | `#5c5c5c` | 三级——非活动圆点、辐条 |
-| `terminal-accent` | `#8ba3ff` | 唯一 accent——焦点站、提示符、活动圆点（即默认 `accent-dark`，对 `#141414` 6.85:1） |
-| `terminal-accent-tint` | `rgba(139,163,255,0.12)` | accent 边框盒的填充 |
+| `terminal-accent` | `#818cf8` | 唯一 accent——焦点站、提示符、活动圆点（即默认 `accent-dark`，对 `#141414` 6.85:1） |
+| `terminal-accent-tint` | `rgba(129,140,248,0.12)` | accent 边框盒的填充 |
 
 七个灰阶即 `default.json` 的 `terminal_neutrals`，不吃换肤；非终端文件出现这些灰阶会被质量门拦下。
 
@@ -332,11 +334,11 @@ python3 <技能目录>/scripts/cjk_metrics.py "build #4821" --role mono --size 1
 1. **对比度**：所有文字令牌（`ink`、`muted`、`link`、`accent`，以及用作信息文字的 `soft`）在两档里对 `paper` 达 4.5:1，见上文「对比度契约」。
 2. **一个 accent**：换肤时 accent 只有一个。两个 accent 会抹掉焦点信号。
 3. **无彩虹**：品牌给 8 色也只取 paper / ink / accent 三色，其余降为 muted 变体。
-4. **三栈纪律**：换字体只能换栈内的字体名（如 Noto Sans SC → HarmonyOS Sans SC），不能破坏 serif / sans / mono 三栈结构，不能删 CJK 与系统兜底。即便品牌字体全是无衬线，标题与旁注也保留 serif——这层对比是承重的。
+4. **三栈纪律**：换字体时保留 serif / sans / mono 三栈及其 CJK、系统兜底。用户指定标题字体时按 `title` 角色应用，明确记录品牌档案中覆盖的栈或角色。
 5. **默认纯白、容器靠描边**：默认页面背景 `#ffffff`；backend 节点同纸色，靠 `ink @ 0.40` 描边成型（store 用 `muted @ 0.60`）——层级来自描边深浅与梯子填充，不靠底色对比。分区不上底色：遮罩才能统一纸色；若某皮肤给容器上底色，遮罩色必须跟随垫底色。
 6. **点状纹理可选、非默认**：22×22 点阵（ink @ 10%）是可选项，默认无纹理。
 7. **容器默认无框**：图直接放在页面纸上，不加二级容器底色或边框。带框变体（`paper-2` 底 + `rule` 边 + 8px 圆角 + 内边距）只在卡片密集的版式里选用。
 
 ### 对比度验证范围
 
-普通信息文字按实际背景评估，要求 4.5:1；关键图形要求 3:1。`soft` 在浅色纸面上约 3:1，不能因为「辅助」或「三级」就把信息文字当作 AA 豁免。ink / muted 的令牌合同与质量门绿灯不等于整图 WCAG 合规；既有 soft 信息标签需逐类评估，未评估前不作整图合规承诺。
+普通信息文字按实际背景评估，要求 4.5:1；关键图形要求 3:1。默认色板的所有文字令牌在 `paper` / `dark-bg` 上均达到 4.5:1 以上，但置于半透明色块或自定义品牌底色上时仍须按实际背景复核；质量门绿灯不替代整图可读性检查。

@@ -7,11 +7,11 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --color-paper:   #0a0e18;
-      --color-ink:     #e4e8f0;
-      --color-muted:   #9aa3bd;
-      --color-soft:    #8992a6;
-      --color-accent:  #8ba3ff;
+      --color-paper:   #0c0e14;
+      --color-ink:     #eceef4;
+      --color-muted:   #9ca3b5;
+      --color-soft:    #687082;
+      --color-accent:  #818cf8;
       --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -61,7 +61,7 @@
     <svg viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-venn-dark-title example-venn-dark-desc">
       <title id="example-venn-dark-title">数据团队成员画像</title>
       <desc id="example-venn-dark-desc">维恩图：工程、分析、业务三个能力集合交叠，三环共同交出的甜点位是数据产品负责人（焦点）。</desc>
-        <rect width="100%" height="100%" fill="#0a0e18"/>
+        <rect width="100%" height="100%" fill="#0c0e14"/>
 
       <defs>
         <!-- 链式裁剪隔离三环公共区：裁到工程，再裁到分析，最后用业务圆填色 -->
@@ -74,30 +74,30 @@
       </defs>
 
       <!-- 三个集合圆（描边分档 ink / muted / soft；极低淡染在交叠区自然叠深） -->
-      <circle cx="500" cy="140" r="140" fill="rgba(228,232,240,0.05)"   stroke="#e4e8f0" stroke-width="1"/>
-      <circle cx="428" cy="280" r="140" fill="rgba(154,163,189,0.05)"  stroke="#9aa3bd" stroke-width="1"/>
-      <circle cx="572" cy="280" r="140" fill="rgba(154,163,189,0.05)" stroke="#8992a6" stroke-width="1"/>
+      <circle cx="500" cy="140" r="140" fill="rgba(236,238,244,0.05)"   stroke="#eceef4" stroke-width="1"/>
+      <circle cx="428" cy="280" r="140" fill="rgba(156,163,181,0.05)"  stroke="#9ca3b5" stroke-width="1"/>
+      <circle cx="572" cy="280" r="140" fill="rgba(156,163,181,0.05)" stroke="#687082" stroke-width="1"/>
 
       <!-- 焦点：三环公共区填 ink 实色，标签反白 -->
       <g clip-path="url(#clip-eng)">
         <g clip-path="url(#clip-ana)">
-          <circle cx="572" cy="280" r="140" fill="#e4e8f0"/>
+          <circle cx="572" cy="280" r="140" fill="#eceef4"/>
         </g>
       </g>
 
       <!-- 集合名：放在各圆专属耳叶（不与其他圆交叠）内，整体收在圆内、距描边留边距 -->
-      <text x="500" y="56" fill="#e4e8f0" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">工程</text>
-      <text x="500" y="72" fill="#9aa3bd" font-size="10" letter-spacing="0.14em" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">写代码 · 建管道</text>
+      <text x="500" y="56" fill="#eceef4" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">工程</text>
+      <text x="500" y="72" fill="#9ca3b5" font-size="10" letter-spacing="0.14em" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">写代码 · 建管道</text>
 
-      <text x="382" y="340" fill="#e4e8f0" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">分析</text>
-      <text x="382" y="356" fill="#9aa3bd" font-size="10" letter-spacing="0.14em" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">看数据 · 讲证据</text>
+      <text x="382" y="340" fill="#eceef4" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">分析</text>
+      <text x="382" y="356" fill="#9ca3b5" font-size="10" letter-spacing="0.14em" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">看数据 · 讲证据</text>
 
-      <text x="618" y="340" fill="#e4e8f0" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">业务</text>
-      <text x="618" y="356" fill="#9aa3bd" font-size="10" letter-spacing="0.14em" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">提需求 · 定价值</text>
+      <text x="618" y="340" fill="#eceef4" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">业务</text>
+      <text x="618" y="356" fill="#9ca3b5" font-size="10" letter-spacing="0.14em" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">提需求 · 定价值</text>
 
       <!-- 焦点标签：ink 实色底上反白 -->
-      <text x="500" y="228" fill="#0a0e18" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">数据产品负责人</text>
-      <text x="500" y="244" fill="rgba(10,14,24,0.72)" font-size="10" letter-spacing="0.14em" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">三环交汇的甜点位</text>
+      <text x="500" y="228" fill="#0c0e14" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">数据产品负责人</text>
+      <text x="500" y="244" fill="rgba(12,14,20,0.72)" font-size="10" letter-spacing="0.14em" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">三环交汇的甜点位</text>
     </svg>
   </div>
 </body>

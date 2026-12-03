@@ -46,7 +46,7 @@
    data-proc-step="4" data-proc-at="564 334" data-proc-column="approver"
    data-proc-artifact="EXP-001-A1" data-proc-elapsed-min="10">
   <polygon data-role="mark" points="564,324 574,334 564,344 554,334"
-           fill="#ffffff" stroke="#5a6478" stroke-width="1.2"/>
+           fill="#ffffff" stroke="#525866" stroke-width="1.2"/>
   <text data-proc-label="comment" x="584" y="335" font-size="10"
         font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">报销单已审核</text>
   <text x="584" y="347"><tspan data-proc-label="meta">EXP-001-07 · 10 min</tspan></text>
@@ -55,7 +55,7 @@
 <path data-proc-connector="handoff" data-proc-connector-id="EXP-H1"
       data-from="EXP-001-04" data-to="EXP-001-05" data-proc-artifact="EXP-001-A1"
       d="M 324,208 V 224 Q 324,232 332,232 H 556 Q 564,232 564,240 V 256"
-      fill="none" stroke="#5a6478" stroke-width="1.2" marker-end="url(#arrow)"/>
+      fill="none" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow)"/>
 ```
 
 ## 机器可读契约

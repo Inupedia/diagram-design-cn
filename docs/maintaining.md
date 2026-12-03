@@ -43,7 +43,7 @@ python3 tools/maintain_upstream.py finish    # 本地化完成后重建、同步
 - `drift_report.py` 退出码 2 = 需要人工本地化；GitHub Actions 会开 **draft PR** 并打 `needs-localization`。
 - 工作流：`.github/workflows/upstream-sync.yml`（每周一 + 手动）。配置 `SYNC_TOKEN` 后 PR 上才会跑 CI。
 
-处理冲突时：对「已有中文替换」的文件，在上游克隆里 `git diff <旧> <新> -- skills/diagram-design/<路径>`，把新增规则吸进 `overlay/replace/`，再 `--relock` 该路径。
+在本仓库使用同步技能即可让 Codex 完成差异复核、中文提示词改写、受影响样例更新和最终验收。同步技能每次按[本地化规范](localization-guide.md)与[中文视觉设计](../overlay/add/references/chinese-visual-design.md)执行。已有中文替换的文件逐路径核对上游变更，改好后再 `--relock`。
 
 ## 4. 版本号
 

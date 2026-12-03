@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2.6.192-cn.2 — 2026-12-03
+
+- 建立独立的《中文图表视觉设计契约》（`references/chinese-visual-design.md`）：提炼现代中文构图骨架、微表面层级、去 Visio 化节点表达、自然字距（`0`–`0.04em`）与按需图例策略，鼓励内容驱动构图而非机械套模板。
+- 升级现代中文默认色板（`styles/default.json`）：纯净中性墨 `#14171f` + 轻表面 `#f6f7f9` + 现代靛蓝焦点 `#4f46e5` + 暗黑曜石底 `#0c0e14`，浅深两档全部文字角色（含 `soft`）均达 WCAG AA ≥ 4.5:1，并同步迁移全画廊默认色。
+- 重绘架构图、流程图、分层堆叠图与柱状图四组旗舰示例（标准 / 深色 / 讲解三档同构），升级 `SKILL.md`、`style-guide.md`、`primitives-core.md` 及重点类型提示词，消除跨文件规则冲突。
+- 升级 `sync-upstream` Skill、`docs/localization-guide.md` 与 `tools/drift_report.py`：引入双层主权模型与 6 类中文适配域（`design-protected` / `type-reference` / `example-asset` 等），支持上游增量语义合并与设计契约长期保护。
+
 ## 2.6.192-cn.1 — 2026-12-02
 
 - 同步上游 [2.6.192](https://github.com/cathrynlavery/diagram-design/commit/8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6)，继承弧线图与动效校验修复。

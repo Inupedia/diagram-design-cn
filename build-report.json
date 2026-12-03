@@ -1,5 +1,5 @@
 {
-  "version": "2.6.192-cn.1",
+  "version": "2.6.192-cn.2",
   "upstream": {
     "repository": "https://github.com/cathrynlavery/diagram-design",
     "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
@@ -12,7 +12,7 @@
     "upstream": 336,
     "passthrough": 11,
     "replaced": 325,
-    "added": 54,
+    "added": 55,
     "dropped": 0,
     "patches": 4
   },

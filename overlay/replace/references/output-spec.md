@@ -99,7 +99,7 @@ svg { width: 100%; min-width: 1000px; display: block; }
 
 | 角色 | standard | presentation | print |
 |---|---|---|---|
-| 页面标题（serif 400） | 28 | 40 | 32 |
+| 页面标题（sans 600） | 28 | 40 | 32 |
 | 节点名（sans 600） | 14 | 18 | 14 |
 | 子标签 · 中文（sans） | 12 | 14 | 12 |
 | 子标签 · 拉丁技术串（mono） | 9 | 12 | 9 |

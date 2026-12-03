@@ -109,7 +109,7 @@ chevron_cx(C)      = (x_boundaries[i] + x_boundaries[i+1]) / 2
 - 中间：`(x0,0) (x1-12,0) (x1,14) (x1-12,28) (x0,28) (x0+12,14)`
 - 末（最右）：`(x0,0) (effective_w,0) (effective_w,28) (x0,28) (x0+12,14)`
 
-填充交替 `ink` / `muted`（浅色档）；深色档**实色反转**：`#e4e8f0` / `#9aa3bd` 交替亮块、标签反转深字 `#0a0e18`（同 dp-security-matrix 横幅拍板）。浅色标签纸色——纯拉丁走 eyebrow 规格（mono 7–8px · 0.18em + uppercase）；**中文 sans 12px**（竖排条上随条旋转 −90°）。`text-anchor="middle"`、居中 `chevron_cx, 18`。
+填充交替 `ink` / `muted`（浅色档）；深色档**实色反转**：`#eceef4` / `#9ca3b5` 交替亮块、标签反转深字 `#0c0e14`（同 dp-security-matrix 横幅拍板）。浅色标签纸色——纯拉丁走 eyebrow 规格（mono 7–8px · 0.18em + uppercase）；**中文 sans 12px**（竖排条上随条旋转 −90°）。`text-anchor="middle"`、居中 `chevron_cx, 18`。
 
 **颜色覆盖**（逐 chevron，横竖皆可）：可选 `color: "#hex"` 替换该 chevron 的交替填充。用来给与自定义色组件配对的阶段做旗（身份条用 `sem-security` 时「安全」chevron 同色）。规则：
 
@@ -248,10 +248,10 @@ line           = x0 → effective_w    # 与横幅 / 分区 / 底栏共享左右
 
 ```svg
 <defs>
-  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a6478"/></marker>
-  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"/></marker>
-  <marker id="arrow-sm"     markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#5a6478"/></marker>
-  <marker id="arrow-dim"    markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgba(28,36,54,0.40)"/></marker>
+  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#525866"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
+  <marker id="arrow-sm"     markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#525866"/></marker>
+  <marker id="arrow-dim"    markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgba(20,23,31,0.40)"/></marker>
 </defs>
 ```
 
@@ -382,16 +382,16 @@ entry_y(k) = target.cy - ((N - 1) / 2 - k) * 16     # 16px 等距、以中线对
 
 | Token | 浅色 | 深色 |
 |---|---|---|
-| 纸面 | `paper` | `#0a0e18`（style-guide 深色列） |
+| 纸面 | `paper` | `#0c0e14`（style-guide 深色列） |
 | 墨色 / muted | `ink` / `muted` | 深色列反转值 |
-| chevron 深填充 | `ink` | `#e4e8f0` 实色亮块 |
-| chevron 浅填充 | `muted` | `#9aa3bd` 实色亮块 |
-| chevron 标签 | 纸色 | **反转深字 `#0a0e18`**（实色反转、逐色翻：ink 位 15.4:1、muted 位 8.38:1 双门过——ink 位同 dp-security-matrix 横幅拍板，muted 位 2026-08-22 拍板；淡染块对深纸过不了图形 3:1 门，不用） |
+| chevron 深填充 | `ink` | `#eceef4` 实色亮块 |
+| chevron 浅填充 | `muted` | `#9ca3b5` 实色亮块 |
+| chevron 标签 | 纸色 | **反转深字 `#0c0e14`**（实色反转、逐色翻：ink 位 15.4:1、muted 位 8.38:1 双门过——ink 位同 dp-security-matrix 横幅拍板，muted 位 2026-08-22 拍板；淡染块对深纸过不了图形 3:1 门，不用） |
 | 一切 `ink@X` 描边 / 淡填充（源区、集群、横切条、角标框、图例线） | `ink@X` | 深色基 `@X`（对称换基、α 不动） |
-| 节点填充 | 白 | `#0a0e18` 纸面同色（描边成型） |
+| 节点填充 | 白 | `#0c0e14` 纸面同色（描边成型） |
 | 节点描边 | `ink@0.40` | 深色基 `@0.40` |
-| 焦点填充 / 描边 | `accent@0.08` / `accent` | 深色基 `@0.10`（提档）/ 深色 accent `#8ba3ff` |
-| primary 连线 / 箭头 | `accent` | `#8ba3ff` |
+| 焦点填充 / 描边 | `accent@0.08` / `accent` | 深色基 `@0.10`（提档）/ 深色 accent `#818cf8` |
+| primary 连线 / 箭头 | `accent` | `#818cf8` |
 
 ### 6.1 阶段带色板
 

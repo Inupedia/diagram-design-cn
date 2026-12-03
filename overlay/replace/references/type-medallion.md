@@ -195,8 +195,8 @@ example 标题 at 360，行 0 at 378，行 1 at 396
 
 ```svg
 <defs>
-  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a6478"/></marker>
-  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"/></marker>
+  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#525866"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
   <!-- 每个在用的自定义层色声明一支箭头，命名 arrow-{语义} -->
   <marker id="arrow-yellow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c9a23a"/></marker>
 </defs>
@@ -271,7 +271,7 @@ example 标题 at 360，行 0 at 378，行 1 at 396
 
 | 元素 | 浅色 | 深色 |
 |---|---|---|
-| 纸面 / 卡片底 / 路径卡底 | `paper` | `#0a0e18`（卡与纸面同色，描边成型） |
+| 纸面 / 卡片底 / 路径卡底 | `paper` | `#0c0e14`（卡与纸面同色，描边成型） |
 | 层名 / 字段标签 / 路径标题 | `ink` | `ink` 深色档 |
 | bucket / 字段值 / example 值 / 弧标签 / 副标 | `muted` | `muted` 深色档 |
 | outer / cold 描边与色带 | `muted @ 0.60 / 0.10 / 0.18` | `muted` 深基同 α |

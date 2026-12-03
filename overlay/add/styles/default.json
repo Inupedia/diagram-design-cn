@@ -2,17 +2,17 @@
   "schema": 1,
   "colors": {
     "paper": "#ffffff",
-    "paper-2": "#eef1f6",
-    "ink": "#1c2436",
-    "muted": "#5a6478",
-    "soft": "#8992a6",
-    "accent": "#1d4ed8",
+    "paper-2": "#f6f7f9",
+    "ink": "#14171f",
+    "muted": "#525866",
+    "soft": "#687082",
+    "accent": "#4f46e5",
     "link": "#0f766e",
-    "paper-dark": "#e4e8f0",
-    "dark-bg": "#0a0e18",
-    "muted-dark": "#9aa3bd",
-    "soft-dark": "#7a829c",
-    "accent-dark": "#8ba3ff",
+    "paper-dark": "#eceef4",
+    "dark-bg": "#0c0e14",
+    "muted-dark": "#9ca3b5",
+    "soft-dark": "#7c8499",
+    "accent-dark": "#818cf8",
     "link-dark": "#2dd4bf",
     "series-1": "#3ba272",
     "series-2": "#ed7d31",
@@ -24,11 +24,11 @@
     "series-3-dark": "#e78c88",
     "series-4-dark": "#8498dc",
     "series-5-dark": "#b795cf",
-    "paper-2-dark": "#0a0e18",
-    "rule": "rgba(28,36,54,0.10)",
-    "rule-dark": "rgba(228,232,240,0.12)",
-    "accent-tint": "rgba(29,78,216,0.08)",
-    "accent-tint-dark": "rgba(139,163,255,0.10)"
+    "paper-2-dark": "#0c0e14",
+    "rule": "rgba(20,23,31,0.10)",
+    "rule-dark": "rgba(236,238,244,0.12)",
+    "accent-tint": "rgba(79,70,229,0.08)",
+    "accent-tint-dark": "rgba(129,140,248,0.10)"
   },
   "fonts": {
     "sans": "'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif",
@@ -111,11 +111,11 @@
   ],
   "typography": {
     "title": {
-      "stack": "serif",
+      "stack": "sans",
       "sizes": [
         "1.75rem"
       ],
-      "weight": 400,
+      "weight": 600,
       "tracking": "0",
       "uppercase": false
     },
@@ -161,7 +161,7 @@
         "12px"
       ],
       "weight": 500,
-      "tracking": "0.3em",
+      "tracking": "0.04em",
       "uppercase": false
     },
     "arrow-label-tech": {
@@ -180,7 +180,7 @@
         "10px"
       ],
       "weight": 500,
-      "tracking": "0.12em",
+      "tracking": "0",
       "uppercase": false
     },
     "callout": {

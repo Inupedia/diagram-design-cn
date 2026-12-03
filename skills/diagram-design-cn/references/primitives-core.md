@@ -79,29 +79,26 @@
 
 6. **标签遮罩不得与在它之后绘制的节点重叠。** 比较两者的边界时，先计入受支持的组与元素 `translate()` 偏移，在同一张画布坐标里比，而不是在各自的面板局部坐标里比。规则 2 让标签离开自己的连线；这一条让它离开盒子。节点画在标签之后，遮罩一旦部分落进节点，就会被节点填充盖住，文字只剩一截压在节点边框上。把标签放在连线穿过空白画布的那一段——对于从节点右边离开的连线，遮罩要在越过节点的 `x + width` 之后才开始。完全*位于*节点内部的遮罩是徽章芯片，没问题；与分区容器重叠的遮罩也没问题，因为分区先画。在技能目录里用 `python3 scripts/check.py <文件>` 检查（几何部分由 `verify_geometry.py` 完成）。
 
-## 节点盒——完整写法
+## 节点盒——现代写法（排版为主，角标按需）
+
+默认以**中文标题 + 简洁副标**构成清晰层级，不再强求每个盒子左上角都贴微型方框标签；仅当同图存在多种易混淆的异构角色时，才按需增加极简类型角标或语义图标。
 
 ```svg
 <!-- 1. 不透明纸色遮罩——防止箭头从半透明填充里透出来 -->
-<rect x="X" y="Y" width="W" height="H" rx="6" fill="{paper}"/>
-<!-- 2. 样式盒 -->
-<rect x="X" y="Y" width="W" height="H" rx="6" fill="FILL" stroke="STROKE" stroke-width="1"/>
-<!-- 3. 矩形类型标签（rx=2，不是胶囊）——拉丁短码用 mono 眉题 -->
-<rect x="X+8" y="Y+6" width="28" height="12" rx="2" fill="transparent" stroke="STROKE@0.40" stroke-width="0.8"/>
-<text x="X+22" y="Y+15" fill="STROKE@0.8" font-size="7"
-      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
-      text-anchor="middle" letter-spacing="0.08em">API</text>
-<!-- 4. 节点名（node-name 角色，sans：给人读的名字） -->
-<text x="CX" y="CY+2" fill="{ink}" font-size="14" font-weight="600"
+<rect x="X" y="Y" width="W" height="H" rx="8" fill="{paper}"/>
+<!-- 2. 样式盒（焦点节点可加 1.5px accent 描边或左侧 3px accent 强调条） -->
+<rect x="X" y="Y" width="W" height="H" rx="8" fill="FILL" stroke="STROKE" stroke-width="1"/>
+<!-- 3. 节点名（node-name 角色，sans 600） -->
+<text x="CX" y="CY-4" fill="{ink}" font-size="14" font-weight="600"
       font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
       text-anchor="middle">订单服务</text>
-<!-- 5. 技术子标签（sublabel-tech 角色，mono：纯拉丁技术串） -->
-<text x="CX" y="CY+18" fill="{muted}" font-size="9"
-      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
-      text-anchor="middle">grpc:8443</text>
+<!-- 4. 中文副标签（sublabel-text，sans 12px）或纯拉丁技术串（sublabel-tech，mono 9px） -->
+<text x="CX" y="CY+16" fill="{muted}" font-size="12"
+      font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+      text-anchor="middle">校验库存 · 创建主单</text>
 ```
 
-子标签是中文说明而不是技术值时，换 `sublabel-text` 角色：sans 栈、12px、不加字距，盒高相应加大。类型标签里要放汉字（如「核心」）时同理改用 sans 12px / 500，标签框按 `cjk_metrics.py` 量宽。
+需要显式标注异构角色时，可在顶部或左侧增加克制角标（纯拉丁短码用 mono 7–8px，中文用 sans 10–12px / 500、自然字距），并预留充足内边距，不挤占节点名空间。
 
 ## 箭头标签——永远带遮罩，永远留间隙
 
@@ -114,11 +111,11 @@
       font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
       text-anchor="middle" letter-spacing="0.06em">WRITE</text>
 
-<!-- 中文标签：12px sans 500，遮罩高 16，宽按预算取整到 4；底边距描边 6px。 -->
-<rect x="MID_X-28" y="ARROW_Y-22" width="56" height="16" rx="2" fill="{paper}"/>
+<!-- 中文标签：12px sans 500，自然字距，遮罩高 16，宽按预算取整到 4；底边距描边 6px。 -->
+<rect x="MID_X-24" y="ARROW_Y-22" width="48" height="16" rx="2" fill="{paper}"/>
 <text x="MID_X" y="ARROW_Y-10" fill="{muted}" font-size="12" font-weight="500"
       font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
-      text-anchor="middle" letter-spacing="0.12em">写入</text>
+      text-anchor="middle">写入</text>
 ```
 
 规则：
@@ -131,9 +128,9 @@
 
 **字体替换与宽度。** 不要凭感觉估每字宽度——用 `style-guide.md` 的逐字预算，或直接量：`python3 scripts/cjk_metrics.py "写入" --size 12 --weight 500 --tracking 0.12`。一次实际产出把 mono 标签按约 0.47em/字定宽，结果被裁了两次；随包的 Geist Mono 与常见的替代等宽字体（Menlo、Courier New、Monaco）都约 0.60em。中文版不加载远程字体，`rsvg` / `inkscape` 预览与浏览器一样只用本机或内嵌字体，所以用 `python3 scripts/check.py <文件>` 检查：其中 `verify_geometry.py` 核对遮罩与之后绘制的节点（不查文字是否放得下），`self_check.py` 核对文字是否超出所在的可见盒子，但不查箭头标签遮罩——遮罩上的宽度预算由你自己把关。
 
-## 图例——底部横条
+## 图例——底部横条（按需添加）
 
-**绝不把图例放在图区内。** 放在所有节点之后，作为一条横条，上方一条发丝分隔线：
+节点与连线已自明时可省略图例；存在颜色、线型或符号歧义时，放在所有节点之后作为底部横条，**绝不浮在图区内**：
 
 ```svg
 <line x1="0" y1="LEGEND_Y-18" x2="1000" y2="LEGEND_Y-18"

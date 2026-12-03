@@ -10,13 +10,13 @@
     --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
     --font-mono: 'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
     --paper: #ffffff;
-    --paper-2: #eef1f6;
-    --ink: #1c2436;
-    --muted: #5a6478;
-    --soft: #8992a6;
-    --rule: rgba(28,36,54,0.10);
-    --accent: #1d4ed8;
-    --accent-tint: rgba(29,78,216,0.08);
+    --paper-2: #f6f7f9;
+    --ink: #14171f;
+    --muted: #525866;
+    --soft: #687082;
+    --rule: rgba(20,23,31,0.10);
+    --accent: #4f46e5;
+    --accent-tint: rgba(79,70,229,0.08);
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -28,7 +28,7 @@
     flex-direction: column;
     overflow: hidden;
     background:
-      radial-gradient(1100px 480px at 8% -12%, rgba(29,78,216,0.08), transparent 55%),
+      radial-gradient(1100px 480px at 8% -12%, rgba(79,70,229,0.08), transparent 55%),
       radial-gradient(900px 420px at 100% 0%, rgba(15,118,110,0.05), transparent 50%),
       var(--paper-2);
   }
@@ -222,7 +222,7 @@
   .list a:hover { background: var(--paper-2); }
   .list a.active {
     background: var(--accent-tint);
-    border-color: rgba(29,78,216,0.18);
+    border-color: rgba(79,70,229,0.18);
   }
 
   .viewer {
@@ -234,7 +234,7 @@
     border-left: 0;
     border-radius: 0 14px 14px 0;
     background: var(--paper);
-    box-shadow: 0 18px 50px rgba(28,36,54,0.08);
+    box-shadow: 0 18px 50px rgba(20,23,31,0.08);
     padding: 0.85rem 1rem 1rem;
   }
   .bar {
@@ -266,7 +266,7 @@
     background: var(--accent-tint);
     color: var(--accent);
   }
-  .seg button:disabled { color: rgba(28,36,54,0.20); cursor: default; }
+  .seg button:disabled { color: rgba(20,23,31,0.20); cursor: default; }
   .seg button:active:not(:disabled) { transform: translateY(1px); }
   .src {
     font-size: 12px;
@@ -362,7 +362,7 @@
 <section id="panel-0" role="tabpanel" aria-labelledby="tab-0" data-g="0">
 <h2>系统与流程<span data-n="28">28</span></h2>
 <ul>
-<li><a href="example-architecture.html" target="_blank" rel="noopener" title="架构图：用户网站请求经 API 网关进入对话 Agent（焦点），Agent 调用外部 LLM API、写入 Postgres 并读写 Redis 缓存。" data-base="architecture" data-h="648" data-full-h="1464" data-dark="example-architecture-dark.html" data-full="example-architecture-full.html"><b>架构图</b><small>AI 客服平台 · 生产架构</small></a></li>
+<li><a href="example-architecture.html" target="_blank" rel="noopener" title="架构图：用户网站请求经 API 网关进入对话编排 Agent（焦点核心），Agent 调用外部大语言模型 API 生成回复，同时写入 Postgres 主库并读写 Redis 会话缓存。" data-base="architecture" data-h="648" data-full-h="1464" data-dark="example-architecture-dark.html" data-full="example-architecture-full.html"><b>生产环境</b><small>AI 客服请求如何完成检索与生成？</small></a></li>
 <li><a href="example-architecture-delta.html" target="_blank" rel="noopener" title="架构变更对比：持久化订单队列取代老派单器，订单服务从 v1 升到 v2，履约 worker 换位置不改实现，用户端小程序与订单库保持不变——两张快照之间共七处组件与关系变更。" data-base="architecture-delta" data-h="1016" data-full-h="1840" data-dark="example-architecture-delta-dark.html" data-full="example-architecture-delta-full.html"><b>变更对比</b><small>订单履约：改造前与改造后</small></a></li>
 <li><a href="example-data-flow.html" target="_blank" rel="noopener" title="数据流图：管理员、工程师、分析师、使用者四条角色道，采集、存储、加工、分析、发布五个步骤；焦点为分析步骤的探索建模节点与工程师向分析师的匿名数据交接；权限管控节点锈红标注治理关注点。" data-base="data-flow" data-h="968" data-full-h="1792" data-dark="example-data-flow-dark.html" data-full="example-data-flow-full.html"><b>数据流图</b><small>数据平台 · 谁在哪个阶段碰数据</small></a></li>
 <li><a href="example-db-schema.html" target="_blank" rel="noopener" title="物理 schema：public 四表加 billing.invoices，列级外键、SQL 类型、约束芯片与索引区；订单删除时订单项级联删除，其余外键 RESTRICT" data-base="db-schema" data-h="832" data-full-h="1656" data-dark="example-db-schema-dark.html" data-full="example-db-schema-full.html"><b>数据库 schema</b><small>电商数据库 · 订单子系统</small></a></li>
@@ -371,10 +371,10 @@
 <li><a href="example-er.html" target="_blank" rel="noopener" title="实体关系图：作者撰写多篇文章，文章为聚合根（焦点强调），通过文章标签联表与标签多对多关联。" data-base="er" data-h="648" data-full-h="1464" data-dark="example-er-dark.html" data-full="example-er-full.html"><b>实体关系图</b><small>内容平台 · 数据模型</small></a></li>
 <li><a href="example-event-modeling.html" target="_blank" rel="noopener" title="三个按场景顺序排列的阶段：锁座、支付（焦点）、出票。每个阶段由一条命令产生一个过去时的事件，事件再投影为一个读模型：选定座位并锁座产生座位已锁定，投影为场次座位图；支付订单产生订单已支付，投影为我的订单列表；出具电子票产生电子票已出具，投影为取票码页面。" data-base="event-modeling" data-h="1064" data-full-h="1880" data-dark="example-event-modeling-dark.html" data-full="example-event-modeling-full.html"><b>示意场景</b><small>电影票选座下单：从命令到读模型</small></a></li>
 <li><a href="example-fishbone.html" target="_blank" rel="noopener" title="一次查询 p99 延迟 4 倍事故的根因分析：发布、数据、运行时、可观测、值班五类候选原因，订单表缺索引在数据类下实锤为根因" data-base="fishbone" data-h="784" data-full-h="1608" data-dark="example-fishbone-dark.html" data-full="example-fishbone-full.html"><b>鱼骨图</b><small>查询 p99 延迟事故 · 根因分析</small></a></li>
-<li><a href="example-flowchart.html" target="_blank" rel="noopener" title="流程图：线上告警后值班确认影响面——核心链路受损且能在 30 分钟内修复时走热修验证（焦点主路径）；链路完好则观察跟进，短时间修不完则立即回滚。" data-base="flowchart" data-h="880" data-full-h="1696" data-dark="example-flowchart-dark.html" data-full="example-flowchart-full.html"><b>流程图</b><small>线上告警怎么处置？</small></a></li>
+<li><a href="example-flowchart.html" target="_blank" rel="noopener" title="流程图：线上告警触发后先由值班定级确认影响面；若核心链路受损且能在 30 分钟内修复，沿主轨进入热修并验证；若核心链路未受损则观察跟进，超时无法修复则立即回滚。" data-base="flowchart" data-h="648" data-full-h="1464" data-dark="example-flowchart-dark.html" data-full="example-flowchart-full.html"><b>决策轨道</b><small>线上告警如何在 30 分钟内定级处置？</small></a></li>
 <li><a href="example-git-graph.html" target="_blank" rel="noopener" title="main 在最上方。优惠券功能分支合入 main，main 再前进一个提交后切出 release/2.4，发布 v2.4.0；线上支付超时由 hotfix/2.4.1 修复并合回 release/2.4，打标签 v2.4.1，最后 release/2.4 合回 main。" data-base="git-graph" data-h="1064" data-full-h="1880" data-dark="example-git-graph-dark.html" data-full="example-git-graph-full.html"><b>Git 分支图</b><small>2.4 版本发版分支：功能合入、切发布、热修复回流</small></a></li>
 <li><a href="example-kanban.html" target="_blank" rel="noopener" title="按状态盘点在制工作：待办 3、进行中 4/3 超限、评审 2/3、已完成 2，其中商户标签回刷受阻" data-base="kanban" data-h="784" data-full-h="1608" data-dark="example-kanban-dark.html" data-full="example-kanban-full.html"><b>看板</b><small>数据平台迭代看板 · 2026 W36</small></a></li>
-<li><a href="example-layers.html" target="_blank" rel="noopener" title="层级堆叠：从上到下依次是界面层、智能体框架（焦点强调层）、提示词层、SDK 客户端、模型权重层；左侧竖向标尺指示越往上越抽象。" data-base="layers" data-h="736" data-full-h="1560" data-dark="example-layers-dark.html" data-full="example-layers-full.html"><b>层级堆叠</b><small>AI 应用技术栈 · 差异化到底发生在哪一层</small></a></li>
+<li><a href="example-layers.html" target="_blank" rel="noopener" title="模块化分层图：从上到下分为 L5 界面交互层、L4 智能体框架层（焦点差异化层）、L3 提示词工程层、L2 SDK 与网关层、L1 基础模型层；每层列出核心能力模块，左侧标尺指示越向上抽象程度越高。" data-base="layers" data-h="832" data-full-h="1656" data-dark="example-layers-dark.html" data-full="example-layers-full.html"><b>五层能力模型</b><small>产品的差异化主要落在智能体框架层</small></a></li>
 <li><a href="example-mindmap.html" target="_blank" rel="noopener" title="思维导图：账号运营展开为内容策划、流量获取、粉丝互动、商业变现、数据复盘五支，每支两组、每组两词，三级曲线放射。" data-base="mindmap" data-h="1016" data-full-h="1840" data-dark="example-mindmap-dark.html" data-full="example-mindmap-full.html"><b>思维导图</b><small>短视频账号运营</small></a></li>
 <li><a href="example-nested.html" target="_blank" rel="noopener" title="嵌套图：数据访问边界从外向内逐层收窄——全公司之内是业务域，业务域之内是项目，项目内是生产环境，最内层的机密数据（焦点）只对项目维护者开放写入。" data-base="nested" data-h="784" data-full-h="1608" data-dark="example-nested-dark.html" data-full="example-nested-full.html"><b>嵌套图</b><small>数据访问边界</small></a></li>
 <li><a href="example-org-chart.html" target="_blank" rel="noopener" title="组织架构图：研发负责人是统一入口（焦点），下设前端、产品、后端、测试四个小组和六个专席角色；虚线条列出当前的人员与接入缺口。" data-base="org-chart" data-h="928" data-full-h="1744" data-dark="example-org-chart-dark.html" data-full="example-org-chart-full.html"><b>组织架构图</b><small>研发部责任图 · 谁拥有什么</small></a></li>
@@ -411,7 +411,7 @@
 <h2>数据图表<span data-n="13">13</span></h2>
 <ul>
 <li><a href="example-axonometric-plan.html" target="_blank" rel="noopener" title="轴测平面图：三层办公区含开放办公区、会议室、茶水间、前台与电话亭，会议室为焦点房间。" data-base="axonometric-plan" data-h="752" data-full-h="1568" data-dark="example-axonometric-plan-dark.html" data-full="example-axonometric-plan-full.html"><b>轴测平面图</b><small>三层办公区：团队真正落座的地方</small></a></li>
-<li><a href="example-bar.html" target="_blank" rel="noopener" title="柱状图：六个获客渠道按新增用户数比较，内容营销以 5.2 万居首，是本季度的增长焦点；应用商店 2.4 万、搜索引擎 3.6 万、合作渠道 1.6 万、邮件召回 0.8 万、线下活动 2.0 万。" data-base="bar" data-h="832" data-full-h="1656" data-dark="example-bar-dark.html" data-full="example-bar-full.html"><b>柱状图</b><small>2026 H1 各渠道新增用户</small></a></li>
+<li><a href="example-bar.html" target="_blank" rel="noopener" title="柱状图（按降序排列）：2026 年上半年总新增 15.6 万人，内容营销以 5.2 万人（占比 33.3%）居首，其次是搜索引擎 3.6 万、应用商店 2.4 万、线下活动 2.0 万、合作渠道 1.6 万、邮件召回 0.8 万。" data-base="bar" data-h="784" data-full-h="1608" data-dark="example-bar-dark.html" data-full="example-bar-full.html"><b>获客渠道分析</b><small>内容营销贡献了三分之一的新增用户</small></a></li>
 <li><a href="example-dumbbell.html" target="_blank" rel="noopener" title="哑铃图比较六类自助流程改版前后的首次完成率：权限调整 47% 到 82%、账号找回 42% 到 68%、退款申请 34% 到 57%、工单升级 55% 到 73%、新成员接入 31% 到 44%、账单查询 64% 到 61%。示意数据，按变化绝对值降序。" data-base="dumbbell" data-h="880" data-full-h="1696" data-dark="example-dumbbell-dark.html" data-full="example-dumbbell-full.html"><b>哑铃图</b><small>改版后，哪些自助流程更容易一次完成？</small></a></li>
 <li><a href="example-exploded.html" target="_blank" rel="noopener" title="爆炸轴测视图：数据层在底、逻辑层居中、界面层在顶，逻辑层为焦点层。" data-base="exploded" data-h="872" data-full-h="1696" data-dark="example-exploded-dark.html" data-full="example-exploded-full.html"><b>爆炸轴测图</b><small>应用三层结构：一个产品的拆解</small></a></li>
 <li><a href="example-heatmap.html" target="_blank" rel="noopener" title="五个服务在六个双周迭代里的 CI 流水线失败率热力图：支付在迭代 4 因发版回归飙到 47%（焦点格），迭代 6 恢复到 4%；结算基线最高，迭代 3 时 9%" data-base="heatmap" data-h="736" data-full-h="1560" data-dark="example-heatmap-dark.html" data-full="example-heatmap-full.html"><b>热力图</b><small>支付在迭代 4 出的事故</small></a></li>

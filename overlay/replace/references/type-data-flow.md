@@ -160,8 +160,8 @@ data chip OUT      rect 20×10 @ (node_x+100, node_y+66)，rx=2      # 出载荷
 
 ```svg
 <defs>
-  <marker id="arr-muted"  markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5a6478"/></marker>
-  <marker id="arr-accent" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+  <marker id="arr-muted"  markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#525866"/></marker>
+  <marker id="arr-accent" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4f46e5"/></marker>
   <marker id="arr-link"   markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker>
 </defs>
 ```
@@ -227,8 +227,8 @@ data chip OUT      rect 20×10 @ (node_x+100, node_y+66)，rx=2      # 出载荷
 
 **对称换基，α 一律不动**（全套现值照抄 [`assets/example-data-flow-dark.html`](../assets/example-data-flow-dark.html)）：
 
-- 纸 → `#0a0e18`（页面底 / 行容器上节点底 / 标注遮罩同色成型）；ink 基 → `#e4e8f0` 基（`rgba(228,232,240,X)` 各档）；muted → `#9aa3bd`（连接线 `rgba(154,163,189,0.60)`）；soft → `#7a829c`；accent → `#8ba3ff`（焦点 tint 档浅 0.08 → 深 **0.10**，芯片档 0.20 不动）；link 深色档 `#2dd4bf`（青）。
-- 系列芯片换深色档（翠绿 `#5fbf93` 等，见 style-guide 系列表深色列），芯片内文字**深字**（`#0a0e18`）。
+- 纸 → `#0c0e14`（页面底 / 行容器上节点底 / 标注遮罩同色成型）；ink 基 → `#eceef4` 基（`rgba(236,238,244,X)` 各档）；muted → `#9ca3b5`（连接线 `rgba(156,163,181,0.60)`）；soft → `#7c8499`；accent → `#818cf8`（焦点 tint 档浅 0.08 → 深 **0.10**，芯片档 0.20 不动）；link 深色档 `#2dd4bf`（青）。
+- 系列芯片换深色档（翠绿 `#5fbf93` 等，见 style-guide 系列表深色列），芯片内文字**深字**（`#0c0e14`）。
 - 自定义配色（§4）换对应语义色**深色档**基（如 `sem-security` 深色基 `#bf6561`），α 档不变；深色是 opt-in——用户点名才启用。
 
 ---
@@ -267,7 +267,7 @@ data chip OUT      rect 20×10 @ (node_x+100, node_y+66)，rx=2      # 出载荷
 | `FL` | `series-3`（绛红） | 文件 / 报表 / 导出 |
 | `LS` | `series-1`（翠绿） | 实时流 / 事件 / 任务单 |
 
-芯片内文字：mono 7px · 700——浅色档白字，深色档深字（`#0a0e18`，见 §6）。
+芯片内文字：mono 7px · 700——浅色档白字，深色档深字（`#0c0e14`，见 §6）。
 
 芯片直映 style-guide 系列色（「不回填非图表类型」的唯一例外，见 style-guide 系列色板节）。映射锚点取惯例——蓝=库、绿=流，其余为任意但**全库恒定**的分配；调整映射必须同步图例与本目录的 process 侧。
 
