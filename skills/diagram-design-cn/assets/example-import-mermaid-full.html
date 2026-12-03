@@ -39,17 +39,17 @@
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
       margin-bottom: 1.5rem;
     }
@@ -112,9 +112,9 @@
 
       <!-- 分区：源里的两个 subgraph（先画分区，再画线，最后画盒） -->
       <rect x="0" y="0" width="200" height="272" rx="8" fill="none" stroke="rgba(20,23,31,0.10)" stroke-width="1"/>
-      <text x="16" y="24" fill="#525866" font-size="10" font-weight="500" letter-spacing="0.3em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">接入层</text>
+      <text x="16" y="24" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">接入层</text>
       <rect x="320" y="0" width="640" height="440" rx="8" fill="none" stroke="rgba(20,23,31,0.10)" stroke-width="1"/>
-      <text x="336" y="24" fill="#525866" font-size="10" font-weight="500" letter-spacing="0.3em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心服务</text>
+      <text x="336" y="24" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心服务</text>
 
       <!-- 连接线（画在盒子下层）；自环与回退 = 虚线 4,3 -->
       <path d="M 180,96 H 360" fill="none" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow)"/>
@@ -127,20 +127,20 @@
 
       <!-- 连接线标签：统一中文 sans 10px · 500 · 0.12em，白底遮罩骑线 -->
       <rect x="534" y="104" width="44" height="16" rx="2" fill="#ffffff"/>
-      <text x="556" y="116" fill="#4f46e5" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">验证</text>
+      <text x="556" y="116" fill="#4f46e5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">验证</text>
 
       <rect x="240" y="88" width="44" height="16" rx="2" fill="#ffffff"/>
-      <text x="262" y="100" fill="#525866" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">请求</text>
+      <text x="262" y="100" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">请求</text>
       <rect x="240" y="216" width="44" height="16" rx="2" fill="#ffffff"/>
-      <text x="262" y="228" fill="#525866" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">请求</text>
+      <text x="262" y="228" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">请求</text>
       <rect x="420" y="24" width="48" height="16" rx="2" fill="#ffffff"/>
-      <text x="444" y="36" fill="#525866" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">重试</text>
+      <text x="444" y="36" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">重试</text>
       <rect x="824" y="176" width="32" height="16" rx="2" fill="#ffffff"/>
-      <text x="840" y="188" fill="#525866" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">是</text>
+      <text x="840" y="188" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">是</text>
       <rect x="580" y="216" width="32" height="16" rx="2" fill="#ffffff"/>
-      <text x="596" y="228" fill="#525866" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">否</text>
+      <text x="596" y="228" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">否</text>
       <rect x="764" y="320" width="32" height="16" rx="2" fill="#ffffff"/>
-      <text x="780" y="332" fill="#525866" font-size="10" font-weight="500" letter-spacing="0.12em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">写入</text>
+      <text x="780" y="332" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">写入</text>
 
       <!-- 节点（6 个 = 7 可画 − 1 个未连接备注，丢弃已进保真台账） -->
       <rect x="20" y="68" width="160" height="56" rx="6" fill="rgba(82,88,102,0.08)" stroke="#687082" stroke-width="1"/>

@@ -63,6 +63,32 @@ class UpstreamLocalizationTests(unittest.TestCase):
             ratio = reskin.contrast(reskin.parse_color(colors[role])[1], bg_d)
             self.assertGreaterEqual(ratio, 4.5, f"深色 {role} 对比度不足 4.5:1 ({ratio:.2f})")
 
+    def test_eval_regression_suite_and_craft_heuristics(self):
+        import eval_diagram
+        suite = json.loads((PUBLIC / "evals/regression-prompts.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(suite["cases"]), 6)
+        for case in suite["cases"]:
+            self.assertTrue(case["prompt"] and case["must_include"] and case["visual_expectations"])
+        # Verify stretched Chinese tracking is flagged and modern redesigned example passes cleanly
+        bad_html = '<svg><text letter-spacing="0.3em">生产环境</text></svg>'
+        errs, _ = eval_diagram.craft_checks(bad_html)
+        self.assertTrue(any("中文大字距" in e for e in errs))
+        for slug in ("architecture", "flowchart", "layers", "bar", "high-level", "swimlane", "steps", "timeline", "sequence"):
+            res = eval_diagram.evaluate_file(PUBLIC / f"skills/diagram-design-cn/assets/example-{slug}.html")
+            self.assertTrue(res["passed"], f"example-{slug}.html failed eval: {res}")
+            self.assertEqual(res["craft_notes"], [], f"example-{slug}.html has craft notes: {res['craft_notes']}")
+        # 全画廊非皮肤/非终端页不得出现中文大字距或旧版衬线 H1
+        for path in sorted((PUBLIC / "skills/diagram-design-cn/assets").glob("example-*.html")):
+            if any(k in path.name for k in ("xinzhongshi", "zhongguohong", "terminal")):
+                continue
+            html = path.read_text(encoding="utf-8")
+            errs, notes = eval_diagram.craft_checks(html)
+            self.assertEqual(errs, [], f"{path.name} 存在中文审美错误：{errs}")
+            self.assertFalse(
+                any("--font-serif" in n for n in notes),
+                f"{path.name} 仍使用旧版衬线 H1",
+            )
+
 
 class ProjectDocumentTests(unittest.TestCase):
     def setUp(self):

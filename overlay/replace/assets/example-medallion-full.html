@@ -49,17 +49,17 @@ dark: false
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
       margin-bottom: 1.5rem;
     }
@@ -128,10 +128,10 @@ dark: false
       <path d="M 86,80 C 86,0 274,0 274,80"   fill="none" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow)"/>
 
             <!-- 弧内标签 -->
-            <text x="180" y="50" fill="#525866" font-size="12" font-weight="500" letter-spacing="0.12em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">去 PII</text>
-            <text x="368" y="50" fill="#c9a23a" font-size="12" font-weight="500" letter-spacing="0.12em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">清洗加权</text>
-            <text x="556" y="50" fill="#4f46e5" font-size="12" font-weight="500" letter-spacing="0.12em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">汇聚</text>
-            <text x="744" y="50" fill="#525866" font-size="12" font-weight="500" letter-spacing="0.12em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">归档</text>
+            <text x="180" y="50" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">去 PII</text>
+            <text x="368" y="50" fill="#c9a23a" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">清洗加权</text>
+            <text x="556" y="50" fill="#4f46e5" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">汇聚</text>
+            <text x="744" y="50" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">归档</text>
 
             <!-- 层卡 1：原始（outer） -->
             <g>
@@ -227,14 +227,14 @@ dark: false
             <g>
               <rect x="0" y="504" width="460" height="56" rx="6" fill="#ffffff" stroke="rgba(20,23,31,0.20)" stroke-width="1"/>
               <rect x="8" y="510" width="76" height="18" rx="2" fill="none" stroke="rgba(20,23,31,0.30)" stroke-width="0.8"/>
-              <text x="46" y="523" fill="#14171f" font-size="12" font-weight="500" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">SQL 路径</text>
+              <text x="46" y="523" fill="#14171f" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">SQL 路径</text>
               <text x="96" y="526" fill="#14171f" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Trino INSERT INTO … SELECT</text>
               <text x="96" y="544" fill="#525866" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">过滤 · 整形 · 关联 · 聚合——集合式变换</text>
             </g>
             <g>
               <rect x="476" y="504" width="460" height="56" rx="6" fill="#ffffff" stroke="rgba(20,23,31,0.20)" stroke-width="1"/>
               <rect x="484" y="510" width="100" height="18" rx="2" fill="none" stroke="rgba(20,23,31,0.30)" stroke-width="0.8"/>
-              <text x="534" y="523" fill="#14171f" font-size="12" font-weight="500" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">笔记本路径</text>
+              <text x="534" y="523" fill="#14171f" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">笔记本路径</text>
               <text x="596" y="526" fill="#14171f" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">DuckDB + Python/R · JupyterHub</text>
               <text x="596" y="544" fill="#525866" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">统计 · ML · 交互分析——逐行迭代</text>
             </g>

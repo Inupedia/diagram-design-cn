@@ -39,17 +39,17 @@
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
       margin-bottom: 1.5rem;
     }
@@ -92,9 +92,9 @@
     <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-sankey-full-title example-sankey-full-desc">
 <title id="example-sankey-full-title">流水线算力 · 一个月的构建分钟 · 桑基图</title>
 <desc id="example-sankey-full-desc">12,000 月度流水线分钟拆进单元测试、端到端、构建、静态检查四个阶段，再汇入通过、失败、抖动重跑三种结果，抖动重跑路径是唯一焦点流</desc>
-  <text x="126" y="28" fill="#525866" font-size="12" font-weight="500" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">预算</text>
-  <text x="506" y="28" fill="#525866" font-size="12" font-weight="500" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">测试阶段</text>
-  <text x="886" y="28" fill="#525866" font-size="12" font-weight="500" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">结果</text>
+  <text x="126" y="28" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">预算</text>
+  <text x="506" y="28" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">测试阶段</text>
+  <text x="886" y="28" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">结果</text>
   <!-- 带：列1→列2 -->
   <path d="M132,72 C316,72 316,72 500,72 L500,176 C316,176 316,176 132,176 Z" fill="rgba(82,88,102,0.18)"/>
   <path d="M132,176 C316,176 316,208 500,208 L500,288 C316,288 316,256 132,256 Z" fill="rgba(82,88,102,0.18)"/>

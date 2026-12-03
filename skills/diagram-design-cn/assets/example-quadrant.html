@@ -27,29 +27,39 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
   
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+      .scroll-hint { display: block; color: var(--color-muted); font-size: 0.75rem; margin: 0 0 0.5rem; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -57,6 +67,8 @@
     <p class="eyebrow">象限图</p>
     <h1>团队 AI 自动化机会 · 2026 H2</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-quadrant-title example-quadrant-desc">
       <title id="example-quadrant-title">团队 AI 自动化机会象限</title>
       <desc id="example-quadrant-desc">象限图：横轴为工作量（左低右高），纵轴为影响力（下低上高），八个 AI 自动化候选项目按两个维度定位，代码评审助手是优先启动项。</desc>
@@ -71,24 +83,24 @@
         <line x1="80" y1="232" x2="920" y2="232" stroke="rgba(20,23,31,0.30)" stroke-width="1" marker-end="url(#arrow-ink)"/>
         <text x="500" y="0" fill="#14171f" font-size="10" font-weight="500"
               font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
-              text-anchor="middle" letter-spacing="0.3em">影响力</text>
+              text-anchor="middle">影响力</text>
         <text x="932" y="232" fill="#14171f" font-size="10" font-weight="500"
               font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
-              text-anchor="start" letter-spacing="0.3em" dominant-baseline="middle">工作量</text>
+              text-anchor="start" dominant-baseline="middle">工作量</text>
 
         <!-- 四角动作词 -->
         <text x="488" y="52" fill="#687082" font-size="10" font-weight="500"
               font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
-              text-anchor="end" letter-spacing="0.3em">优先做</text>
+              text-anchor="end">优先做</text>
         <text x="512" y="52" fill="#687082" font-size="10" font-weight="500"
               font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
-              text-anchor="start" letter-spacing="0.3em">重点投入</text>
+              text-anchor="start">重点投入</text>
         <text x="488" y="412" fill="#687082" font-size="10" font-weight="500"
               font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
-              text-anchor="end" letter-spacing="0.3em">顺手做</text>
+              text-anchor="end">顺手做</text>
         <text x="512" y="412" fill="#687082" font-size="10" font-weight="500"
               font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
-              text-anchor="start" letter-spacing="0.3em">暂缓</text>
+              text-anchor="start">暂缓</text>
 
         <!-- 条目：圆点 + 标签（不压轴线）；焦点 = 右上"先做"项 -->
         <circle cx="296" cy="68" r="8" fill="rgba(79,70,229,0.12)"/>
@@ -126,6 +138,7 @@
         <circle cx="196" cy="486" r="4" fill="#14171f"/>
         <text x="208" y="490" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">常规机会</text>
       </svg>
+    </div>
   </div>
 </body>
 </html>

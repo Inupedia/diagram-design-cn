@@ -27,29 +27,39 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
   
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+      .scroll-hint { display: block; color: var(--color-muted); font-size: 0.75rem; margin: 0 0 0.5rem; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -57,6 +67,8 @@
     <p class="eyebrow">广告投放 · 散点图</p>
     <h1>广告计划：展示量 × 转化率</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-scatter-dark-title example-scatter-dark-desc">
       <title id="example-scatter-dark-title">广告计划：展示量 × 转化率</title>
       <desc id="example-scatter-dark-desc">散点图：三十个广告计划按展示量与转化率分布，整体呈温和正相关；投放 A-17 以中低展示量拿到约 4% 转化率，是显著超绩效的离群焦点。</desc>
@@ -93,7 +105,7 @@
 
       <!-- 轴名（极简：轴端一个词 + 单位） -->
       <text x="1000" y="432" fill="#9ca3b5" font-size="12" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">展示量（万次）</text>
-      <text transform="rotate(-90 12 200)" x="12" y="200" fill="#9ca3b5" font-size="12" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">转化率（%）</text>
+      <text transform="rotate(-90 12 200)" x="12" y="200" fill="#9ca3b5" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">转化率（%）</text>
 
       <!-- 趋势线（温和正相关，虚线） -->
       <line x1="74" y1="364" x2="957" y2="108" stroke="rgba(236,238,244,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
@@ -148,6 +160,7 @@
       <line x1="289" y1="506" x2="317" y2="506" stroke="rgba(236,238,244,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
       <text x="325" y="510" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">趋势</text>
     </svg>
+    </div>
   </div>
 </body>
 </html>

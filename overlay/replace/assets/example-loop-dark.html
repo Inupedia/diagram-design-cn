@@ -27,29 +27,39 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
   
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+      .scroll-hint { display: block; color: var(--color-muted); font-size: 0.75rem; margin: 0 0 0.5rem; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -57,6 +67,8 @@
     <p class="eyebrow">产品增长 · 飞轮图</p>
     <h1>开发者工具的增长飞轮</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-loop-dark-title example-loop-dark-desc">
       <title id="example-loop-dark-title">开发者工具的增长飞轮</title>
       <desc id="example-loop-dark-desc">飞轮图：免费产品、内容触达、注册激活、付费转化、收入再投入、产品变好六个环节顺时针循环，每一圈都把沉淀写回中间的社区知识库。</desc>
@@ -85,7 +97,7 @@
 
         <!-- 辐条标签（少而精）：遮罩 + 净空 -->
         <rect x="462" y="126" width="36" height="12" rx="2" fill="#0c0e14"/>
-        <text x="480" y="136" fill="#7c8499" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" letter-spacing="0.12em">写入</text>
+        <text x="480" y="136" fill="#7c8499" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">写入</text>
 
         <!-- 站点 0（顶部）：免费产品 -->
         <rect x="400" y="0" width="160" height="64" rx="6" fill="#0c0e14"/>
@@ -144,6 +156,7 @@
         <rect x="492" y="608" width="16" height="12" rx="2" fill="#eceef4"/>
         <text x="516" y="618" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">共享积累</text>
       </svg>
+    </div>
   </div>
 </body>
 </html>

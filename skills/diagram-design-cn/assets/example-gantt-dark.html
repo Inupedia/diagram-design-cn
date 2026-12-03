@@ -27,29 +27,39 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
   
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+      .scroll-hint { display: block; color: var(--color-muted); font-size: 0.75rem; margin: 0 0 0.5rem; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -57,6 +67,8 @@
     <p class="eyebrow">项目排期 · 甘特图</p>
     <h1>App 2.0 重构 · 十二周排期</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-gantt-dark-title example-gantt-dark-desc">
       <title id="example-gantt-dark-title">App 2.0 重构十二周排期甘特图</title>
       <desc id="example-gantt-dark-desc">甘特图：十二周排期（9–11 月）分三个阶段——设计（设计稿、设计评审）、开发（前端重构为焦点任务、接口联调）、发布（灰度放量、全量发布）。任务名列与时间轴以轴线分隔，按月分刻度。</desc>
@@ -93,9 +105,9 @@
         <text x="818" y="16" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">11 月</text>
 
         <!-- 阶段 eyebrow（左列，与任务名左对齐；中文：sans 10px · 0.3em） -->
-        <text x="8" y="52" fill="#9ca3b5" font-size="10" font-weight="500" letter-spacing="0.3em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">阶段一 · 设计</text>
-        <text x="8" y="164" fill="#9ca3b5" font-size="10" font-weight="500" letter-spacing="0.3em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">阶段二 · 开发</text>
-        <text x="8" y="276" fill="#9ca3b5" font-size="10" font-weight="500" letter-spacing="0.3em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">阶段三 · 发布</text>
+        <text x="8" y="52" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">阶段一 · 设计</text>
+        <text x="8" y="164" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">阶段二 · 开发</text>
+        <text x="8" y="276" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">阶段三 · 发布</text>
 
         <!-- 阶段一 -->
         <rect x="0" y="56" width="188" height="24" fill="rgba(156,163,181,0.08)"/>
@@ -135,6 +147,7 @@
         <rect x="184" y="420" width="16" height="12" rx="2" fill="rgba(156,163,181,0.15)" stroke="#9ca3b5" stroke-width="1"/>
         <text x="208" y="430" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">常规任务</text>
       </svg>
+    </div>
   </div>
 </body>
 </html>

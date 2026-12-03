@@ -25,24 +25,24 @@
       justify-content: center;
       padding: 3rem 0;
     }
-    .frame { max-width: 1240px; width: 100%; padding-left: 4%; padding-right: 4%; }
+    .frame { max-width: 1240px; width: 100%; min-width: 0; padding-right: 4%; }
     .diagram-container { width: 100%; overflow-x: auto; }
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
     svg { width: 100%; min-width: 1120px; display: block; }
     @media print {
@@ -70,13 +70,13 @@
           <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
           <g data-role="columns">
             <rect data-proc-column="personnel" data-proc-column-id="personnel" data-proc-column-label="人员" x="64" y="64" width="232" height="576" fill="rgba(236,238,244,0.03)"/>
-            <text x="76" y="84" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.18em">人员</text>
+            <text x="76" y="84" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">人员</text>
             <rect data-proc-column="element" data-proc-column-id="requester" data-proc-column-label="申请人" x="296" y="64" width="240" height="576" fill="none"/>
-            <text x="308" y="84" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.18em">申请人</text>
+            <text x="308" y="84" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">申请人</text>
             <rect data-proc-column="element" data-proc-column-id="approver" data-proc-column-label="审核员" x="536" y="64" width="240" height="576" fill="rgba(236,238,244,0.03)"/>
-            <text x="548" y="84" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.18em">审核员</text>
+            <text x="548" y="84" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">审核员</text>
             <rect data-proc-column="element" data-proc-column-id="finance" data-proc-column-label="财务室" x="776" y="64" width="320" height="576" fill="none"/>
-            <text x="788" y="84" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.18em">财务室</text>
+            <text x="788" y="84" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">财务室</text>
             <line x1="296" y1="64" x2="296" y2="640" stroke="rgba(236,238,244,0.10)" stroke-width="0.8"/>
             <line x1="536" y1="64" x2="536" y2="640" stroke="rgba(236,238,244,0.10)" stroke-width="0.8"/>
             <line x1="776" y1="64" x2="776" y2="640" stroke="rgba(236,238,244,0.10)" stroke-width="0.8"/>
@@ -206,7 +206,7 @@
             </g>
           </g>
           <g data-role="artifacts">
-            <text x="24" y="660" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.18em">单据清单</text>
+            <text x="24" y="660" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">单据清单</text>
             <g data-proc-kind="artifact" data-block-id="EXP-001-A1" data-block-parent="EXP-001" data-block-name="费用报销单" data-proc-copies="1" data-proc-source="requester" data-proc-disposition="file">
               <text data-proc-label="artifact" x="24" y="676" fill="#eceef4" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">EXP-001-A1 费用报销单 · 1 copy · source requester · filed</text>
             </g>
@@ -216,7 +216,7 @@
           </g>
           <g data-role="legend">
             <line x1="24" y1="704" x2="1096" y2="704" stroke="rgba(236,238,244,0.10)" stroke-width="0.8"/>
-            <text x="24" y="720" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.18em">图例 · AFMAN 38-102 图 11.4</text>
+            <text x="24" y="720" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">图例 · AFMAN 38-102 图 11.4</text>
             <text x="1096" y="720" fill="#9ca3b5" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="end">人员列使用操作、核验、转交三种符号 · 菱形表示核验</text>
             <g data-proc-legend="origination" data-proc-at="36 740">
               <rect data-role="mark" x="28" y="732" width="16" height="16" fill="#0c0e14" stroke="#9ca3b5" stroke-width="1.2"/>

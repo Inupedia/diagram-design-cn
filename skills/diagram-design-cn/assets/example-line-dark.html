@@ -27,29 +27,39 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
   
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+      .scroll-hint { display: block; color: var(--color-muted); font-size: 0.75rem; margin: 0 0 0.5rem; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -57,6 +67,8 @@
     <p class="eyebrow">用户运营 · 折线图</p>
     <h1>近 12 周活跃用户趋势</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-line-dark-title example-line-dark-desc">
       <title id="example-line-dark-title">近 12 周活跃用户趋势</title>
       <desc id="example-line-dark-desc">折线图：十二周内三条用户曲线——付费版（焦点）从 1.2 万稳步涨到 4.4 万，总活跃从 7.2 万涨到 10.6 万，试用版在 4 万到 5 万间徘徊；付费版是增长主线。</desc>
@@ -85,7 +97,7 @@
       <text x="48" y="24"  fill="#9ca3b5" font-size="9" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace">12</text>
 
       <!-- y 轴竖排标题：单位并入标题，刻度保持裸数字 -->
-      <text transform="rotate(-90 12 190)" x="12" y="190" fill="#9ca3b5" font-size="12" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">每周活跃用户（万）</text>
+      <text transform="rotate(-90 12 190)" x="12" y="190" fill="#9ca3b5" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">每周活跃用户（万）</text>
 
       <!-- 非焦点系列：只画线，不画点 -->
       <polyline points="80,164 160,155 240,146 320,140 400,128 480,122 560,110 640,104 720,95 800,86 880,74 960,62"
@@ -143,6 +155,7 @@
 
       <text x="1000" y="478" text-anchor="end" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">顶点圆点只属于焦点系列</text>
     </svg>
+    </div>
   </div>
 </body>
 </html>

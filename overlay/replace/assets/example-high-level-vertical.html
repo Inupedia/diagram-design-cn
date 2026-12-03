@@ -27,25 +27,25 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
@@ -57,6 +57,8 @@
     <p class="eyebrow">数据栈全景图</p>
     <h1>K8s 数据栈全景 · 竖排编排</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-high-level-vertical-title example-high-level-vertical-desc">
 <title id="example-high-level-vertical-title">K8s 数据栈全景 · 竖排编排 · 数据栈全景图</title>
 <desc id="example-high-level-vertical-desc">数据栈全景图的竖排编排变体：五段阶段横幅下，调度与安全以竖排 chevron 挂右侧条、可观测横贯底部；外部源汇入 NiFi 与 DataX 采集，写入 MinIO 对象存储（焦点枢纽），Notebook 加工后交 Superset，Trino 对湖做联邦查询；竖条与节点的配对看标签不看纵向对齐</desc>
@@ -166,6 +168,7 @@
   <text x="672" y="498" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">调度触发</text>
   <text x="1000" y="498" font-size="10" fill="#525866" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">竖条配对看标签，不看 y 对齐</text>
 </svg>
+    </div>
   </div>
 </body>
 </html>

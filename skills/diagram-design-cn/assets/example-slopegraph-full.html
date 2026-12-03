@@ -39,17 +39,17 @@
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
       margin-bottom: 1.5rem;
     }
@@ -95,9 +95,9 @@
   <!-- 两轴同一 100–550ms 刻度——这是斜率图的全部主张；无网格线，轴即刻度 -->
   <line x1="320" y1="40" x2="320" y2="420" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
   <line x1="680" y1="40" x2="680" y2="420" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-  <text x="320" y="440" fill="#525866" font-size="12" font-weight="500" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">改造前</text>
-  <text x="680" y="440" fill="#525866" font-size="12" font-weight="500" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">改造后</text>
-  <text transform="rotate(-90 12 230)" x="12" y="230" fill="#525866" font-size="12" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">P95 响应时间（ms）</text>
+  <text x="320" y="440" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">改造前</text>
+  <text x="680" y="440" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">改造后</text>
+  <text transform="rotate(-90 12 230)" x="12" y="230" fill="#525866" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">P95 响应时间（ms）</text>
   <!-- 系列：ink 透明度坡道（改造前越慢色越重）+ 唯一 accent 焦点；两端都画圆点 -->
   <line x1="320" y1="72.1" x2="680" y2="328.8" stroke="rgba(20,23,31,0.60)" stroke-width="1.2"/>
   <circle cx="320" cy="72.1" r="3" fill="rgba(20,23,31,0.60)"/>

@@ -39,17 +39,17 @@
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
       margin-bottom: 1.5rem;
     }
@@ -136,7 +136,7 @@
 
             <!-- 轴名（极简：轴端一个词 + 单位） -->
             <text x="1000" y="432" fill="#525866" font-size="12" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">展示量（万次）</text>
-            <text transform="rotate(-90 12 200)" x="12" y="200" fill="#525866" font-size="12" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">转化率（%）</text>
+            <text transform="rotate(-90 12 200)" x="12" y="200" fill="#525866" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">转化率（%）</text>
 
             <!-- 趋势线（温和正相关，虚线） -->
             <line x1="74" y1="364" x2="957" y2="108" stroke="rgba(20,23,31,0.30)" stroke-width="1" stroke-dasharray="4,3"/>

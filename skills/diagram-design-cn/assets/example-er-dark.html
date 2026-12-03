@@ -27,29 +27,39 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
   
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+      .scroll-hint { display: block; color: var(--color-muted); font-size: 0.75rem; margin: 0 0 0.5rem; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -57,6 +67,8 @@
     <p class="eyebrow">内容平台 · 实体关系图</p>
     <h1>内容平台 · 数据模型</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-er-dark-title example-er-dark-desc">
       <title id="example-er-dark-title">内容平台数据模型实体关系图（深色）</title>
       <desc id="example-er-dark-desc">实体关系图：作者撰写多篇文章，文章为聚合根（焦点强调），通过文章标签联表与标签多对多关联。</desc>
@@ -95,10 +107,10 @@
 
         <!-- 关系动词：中文 sans 10px，paper 遮罩 -->
         <rect x="252" y="98" width="40" height="16" rx="2" fill="#0c0e14"/>
-        <text x="272" y="110" fill="#9ca3b5" font-size="12" font-weight="500" text-anchor="middle" letter-spacing="0.1em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">撰写</text>
+        <text x="272" y="110" fill="#9ca3b5" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">撰写</text>
 
         <rect x="666" y="178" width="40" height="16" rx="2" fill="#0c0e14"/>
-        <text x="686" y="190" fill="#9ca3b5" font-size="12" font-weight="500" text-anchor="middle" letter-spacing="0.1em" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">打标</text>
+        <text x="686" y="190" fill="#9ca3b5" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">打标</text>
 
         <!-- 实体：作者 -->
         <rect x="0" y="40" width="200" height="160" rx="6" fill="#0c0e14" stroke="rgba(236,238,244,0.40)" stroke-width="1"/>
@@ -124,7 +136,7 @@
         <rect x="372" y="32" width="240" height="8" fill="rgba(129,140,248,0.12)"/>
         <line x1="372" y1="40" x2="612" y2="40" stroke="rgba(129,140,248,0.40)" stroke-width="1"/>
         <text x="388" y="15" fill="#818cf8" font-size="7" font-weight="500" letter-spacing="0.18em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">ENTITY</text>
-        <text x="424" y="15" fill="#818cf8" font-size="10" font-weight="500" letter-spacing="0.18em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">· 聚合根</text>
+        <text x="424" y="15" fill="#818cf8" font-size="10" font-weight="500" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">· 聚合根</text>
         <text x="388" y="32" fill="#eceef4" font-size="13" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">文章</text>
         <text x="388" y="60" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace"># id</text>
         <text x="572" y="60" fill="#9ca3b5" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="end">uuid</text>
@@ -191,6 +203,7 @@
         <text x="546" y="330" fill="#9ca3b5" font-size="10" font-weight="600" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">1 / N</text>
         <text x="574" y="330" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">基数</text>
       </svg>
+    </div>
   </div>
 </body>
 </html>

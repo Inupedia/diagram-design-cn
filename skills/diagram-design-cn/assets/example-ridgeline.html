@@ -27,25 +27,25 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
@@ -57,10 +57,12 @@
     <p class="eyebrow">山脊图</p>
     <h1>结账慢有两种慢法</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-ridgeline-title example-ridgeline-desc">
 <title id="example-ridgeline-title">结账慢有两种慢法 · 山脊图</title>
 <desc id="example-ridgeline-desc">五个服务一周请求时延分布的山脊图：每脊是落在 40ms 桶里的请求占比，共用同一振幅刻度；结账接口在 300ms 外拖着其他四个都没有的第二峰</desc>
-  <text transform="rotate(-90 12 264)" x="12" y="264" fill="#525866" font-size="12" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">请求占比（%）</text>
+  <text transform="rotate(-90 12 264)" x="12" y="264" fill="#525866" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">请求占比（%）</text>
   <!-- 每脊一条基线（0 请求所在处，不能挪）、行距 56 -->
   <line x1="320" y1="152" x2="680" y2="152" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
   <line x1="320" y1="208" x2="680" y2="208" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
@@ -101,6 +103,7 @@
   <text x="384" y="498" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">其余服务 · 面积即占比</text>
   <text x="1000" y="498" font-size="10" fill="#525866" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">各脊同一振幅 · 不逐脊归一</text>
 </svg>
+    </div>
   </div>
 </body>
 </html>

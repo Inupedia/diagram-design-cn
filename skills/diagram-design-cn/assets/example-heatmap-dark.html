@@ -27,25 +27,25 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
@@ -57,12 +57,14 @@
     <p class="eyebrow">热力图</p>
     <h1>支付在迭代 4 出的事故</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-heatmap-dark-title example-heatmap-dark-desc">
 <title id="example-heatmap-dark-title">支付在迭代 4 出的事故 · 热力图</title>
 <desc id="example-heatmap-dark-desc">五个服务在六个双周迭代里的 CI 流水线失败率热力图：支付在迭代 4 因发版回归飙到 47%（焦点格），迭代 6 恢复到 4%；结算基线最高，迭代 3 时 9%</desc>
   <!-- 值坡道 = ink α 九档（1..9% 逐档）；≥0.40 档格内数值换纸色；焦点格不入坡道 -->
-  <text transform="rotate(-90 12 212)" x="12" y="212" fill="#9ca3b5" font-size="12" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">服务</text>
-  <text x="518" y="20" fill="#9ca3b5" font-size="12" font-weight="500" letter-spacing="0.3em" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">迭代（双周）</text>
+  <text transform="rotate(-90 12 212)" x="12" y="212" fill="#9ca3b5" font-size="12" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">服务</text>
+  <text x="518" y="20" fill="#9ca3b5" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">迭代（双周）</text>
   <text x="218" y="48" fill="#9ca3b5" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">迭代 1</text>
   <text x="338" y="48" fill="#9ca3b5" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">迭代 2</text>
   <text x="458" y="48" fill="#9ca3b5" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">迭代 3</text>
@@ -149,6 +151,7 @@
   <text x="264" y="434" font-size="10" fill="#9ca3b5" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">支付 · 迭代 4 = 47%（焦点，不入坡道）</text>
   <text x="1000" y="434" font-size="10" fill="#9ca3b5" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">行 = 服务 · 列 = 双周迭代 · 色深 = CI 失败率（1–9%）· 示意数据</text>
 </svg>
+    </div>
   </div>
 </body>
 </html>

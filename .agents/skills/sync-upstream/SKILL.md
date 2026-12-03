@@ -71,8 +71,13 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
    python3 tools/maintain_upstream.py finish
    ```
    该命令自动完成：`build_skill.py --strict` → `build_gallery.py` → `sync_readme` → `screenshots.py` → 完整 8 项验证（上游镜像校验、字宽表校验、产物可复现校验、画廊一致校验、260+ HTML 项目结构检查、pytest 单元测试、上游几何/专项校验器、Playwright 离线 e2e 渲染）。
-2. **真实视觉与阅读验收（不可跳过）**：
-   - 对本次新增或重绘的示例，导出 PNG 并实际打开目视审查（`export.py <图.html> --format png --scale 1 -o /tmp/preview.png`），同时运行 `reading_check.py` 检查最窄目标宽度（如 360px）的中文实际渲染字号与横向滚动。
+2. **真实视觉与回归题库验收（不可跳过）**：
+   - 对本次新增或重绘的示例运行多维评分脚本：
+     ```bash
+     python3 tools/eval_diagram.py skills/diagram-design-cn/assets/example-<类型>.html --mobile
+     ```
+   - 导出 PNG 并实际打开目视审查（`export.py <图.html> --format png --scale 1 -o /tmp/preview.png`）。
+   - 当本次同步触及 `[design-protected]` 或重点类型规范时，从 [回归题库](../../../evals/regression-prompts.json) 抽跑固定中文业务题并补充 1–2 道新题，确认生成能力与审美未退化。
    - 按 `chinese-visual-design.md` 执行**两遍检查**：
      - 第一遍：标题结论、视觉重心、主路径清晰度、是否摆脱政企 PPT / Visio 机械感；
      - 第二遍：中文字号与断行、标签净空、对比度、导出图自明性。

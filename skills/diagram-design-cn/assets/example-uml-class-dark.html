@@ -27,25 +27,25 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
@@ -57,6 +57,8 @@
     <p class="eyebrow">UML 类图</p>
     <h1>支付域 · 类图</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-uml-class-dark-title example-uml-class-dark-desc">
 <title id="example-uml-class-dark-title">支付域 · 类图 · UML 类图</title>
 <desc id="example-uml-class-dark-desc">支付域的类图：Card 与 BankTransfer 实现 PaymentMethod 接口，PaymentService 依赖该接口，Order 组合 OrderLine 并关联 Customer，六种 UML 关系词在图例全列</desc>
@@ -138,7 +140,7 @@
   <text x="636" y="500" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- email: String</text>
   <!-- 图例：关系词全表（本类型图例即语法参考，六种全列） -->
   <line x1="0" y1="600" x2="1000" y2="600" stroke="rgba(236,238,244,0.10)" stroke-width="0.8"/>
-  <text x="0" y="618" font-size="10" fill="#9ca3b5" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">图例 · 关系</text>
+  <text x="0" y="618" font-size="10" fill="#9ca3b5" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">图例 · 关系</text>
   <line x1="72" y1="614" x2="100" y2="614" stroke="#eceef4" stroke-width="1" marker-end="url(#example-uml-class-triangle)"/>
   <text x="108" y="618" font-size="10" fill="#9ca3b5" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">继承</text>
   <line x1="176" y1="614" x2="204" y2="614" stroke="#eceef4" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#example-uml-class-triangle)"/>
@@ -153,6 +155,7 @@
   <text x="708" y="618" font-size="10" fill="#9ca3b5" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">依赖 · 使用</text>
   <text x="1000" y="618" font-size="10" fill="#9ca3b5" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">菱形标在拥有方一端</text>
 </svg>
+    </div>
   </div>
 </body>
 </html>

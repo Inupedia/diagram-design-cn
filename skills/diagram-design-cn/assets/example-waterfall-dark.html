@@ -27,29 +27,39 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
 
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+      .scroll-hint { display: block; color: var(--color-muted); font-size: 0.75rem; margin: 0 0 0.5rem; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -57,13 +67,15 @@
     <p class="eyebrow">瀑布图</p>
     <h1>云成本预算桥 · 2025 → 2026</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-waterfall-dark-title example-waterfall-dark-desc">
       <title id="example-waterfall-dark-title">云成本预算桥 · 2025 → 2026</title>
       <desc id="example-waterfall-dark-desc">瀑布图：2025 年月度云成本基线 240 千元，经扩容增配 +64、预留实例 -40、AI 训练负载 +24、存储分层 -52 四步桥接，汇至 2026 计划 236 千元；存储分层为最大降幅焦点。</desc>
       <rect width="100%" height="100%" fill="#0c0e14"/>
 
       <!-- y 轴题（竖排，基线补偿 x=12） -->
-      <text transform="rotate(-90 12 190)" x="12" y="190" fill="#9ca3b5" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="0.3em" text-anchor="middle">月度云成本（千元/月）</text>
+      <text transform="rotate(-90 12 190)" x="12" y="190" fill="#9ca3b5" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">月度云成本（千元/月）</text>
 
       <!-- 网格线（极淡，画在柱下） -->
       <line x1="80" y1="20"  x2="960" y2="20"  stroke="rgba(236,238,244,0.08)" stroke-width="0.8"/>
@@ -141,6 +153,7 @@
 
       <text x="1000" y="478" fill="#9ca3b5" font-size="10" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">单位：千元 / 月 · 示意数据</text>
     </svg>
+    </div>
   </div>
 </body>
 </html>

@@ -20,8 +20,8 @@
     body { font-family: var(--font-sans); background: var(--color-paper); min-height: 100vh; padding: 3rem 2rem; color: var(--color-ink); }
     .container { max-width: 1200px; margin: 0 auto; }
     .header { margin-bottom: 2.5rem; }
-    .header-eyebrow { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.3em; color: var(--color-muted); margin-bottom: 0.75rem; }
-    h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem); font-weight: 400; letter-spacing: 0; line-height: 1.15; margin-bottom: 0.5rem; }
+    .header-eyebrow { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500; letter-spacing: normal; color: var(--color-muted); margin-bottom: 0.75rem; }
+    h1 { font-family: var(--font-sans); font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem); font-weight: 600; letter-spacing: 0; line-height: 1.25; margin-bottom: 0.5rem; }
     .subtitle { font-size: 1rem; line-height: 1.7; color: var(--color-muted); max-width: 40em; }
     .diagram-container { overflow-x: auto; }
     svg { width: 100%; min-width: 1000px; display: block; }
@@ -29,7 +29,7 @@
     .cards { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 1rem; margin-top: 1.5rem; }
     @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
     .card { background: var(--color-paper); border-radius: 6px; border: 1px solid var(--color-rule); padding: 1.25rem; }
-    .card .eyebrow { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.3em; color: var(--color-muted); margin-bottom: 0.5rem; }
+    .card .eyebrow { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500; letter-spacing: normal; color: var(--color-muted); margin-bottom: 0.5rem; }
     .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid var(--color-rule); }
     .card-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
     .card-dot.ink { background: var(--color-ink); } .card-dot.muted { background: var(--color-muted); } .card-dot.accent { background: var(--color-accent); }
@@ -103,7 +103,7 @@
         <g data-role="tag" data-name="打包区" data-at="338 262 6"><rect x="464" y="354" width="64" height="32" rx="2" fill="#ffffff" stroke="#4f46e5" stroke-width="0.8"/><text data-role="name" x="496" y="370" text-anchor="middle" fill="#4f46e5" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">打包区</text><text x="496" y="381" text-anchor="middle" fill="#4f46e5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">3 个工位</text></g>
         <g data-role="tag" data-name="发运区" data-at="424 186 6"><rect x="626" y="359" width="64" height="32" rx="2" fill="#ffffff" stroke="rgba(20,23,31,0.12)" stroke-width="0.8"/><text data-role="name" x="658" y="375" text-anchor="middle" fill="#14171f" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">发运区</text><text x="658" y="386" text-anchor="middle" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">骑手交接</text></g>
         </g>
-        <text x="120" y="500" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif" letter-spacing="0.3em">焦点区域</text>
+        <text x="120" y="500" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">焦点区域</text>
         <text x="240" y="500" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">货物从左往右流动；订单最常卡在打包，所以打包区用焦点色。</text>
       </svg>
     </div>

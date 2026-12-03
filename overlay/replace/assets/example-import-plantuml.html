@@ -29,28 +29,38 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+      .scroll-hint { display: block; color: var(--color-muted); font-size: 0.75rem; margin: 0 0 0.5rem; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -58,6 +68,8 @@
     <p class="eyebrow">时序图 · PlantUML 导入</p>
     <h1>令牌过期后的刷新与重试</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-import-plantuml-title example-import-plantuml-desc">
       <title id="example-import-plantuml-title">令牌刷新时序</title>
       <desc id="example-import-plantuml-desc">客户端调用资源 API 取订单；alt 片段分两支：令牌过期时 API 返回 401，客户端向认证服务换取新令牌后重试并成功；令牌有效时直接返回订单数据。API 旁的备注提示保持缓存冷启动。</desc>
@@ -152,6 +164,7 @@
       <line x1="436" y1="540" x2="464" y2="540" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
       <text x="472" y="544" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">重试成功</text>
     </svg>
+    </div>
   </div>
 </body>
 </html>

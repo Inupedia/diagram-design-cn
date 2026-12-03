@@ -27,25 +27,25 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
@@ -57,6 +57,8 @@
     <p class="eyebrow">时序图</p>
     <h1>OAuth Bearer 调用 · 带刷新分支</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-sequence-oauth-dark-title example-sequence-oauth-dark-desc">
 <title id="example-sequence-oauth-dark-title">OAuth Bearer 调用 · 带刷新分支 · 时序图</title>
 <desc id="example-sequence-oauth-dark-desc">客户端带 Bearer token 调用 API 的时序图：alt 组合片段给出两条路径——token 有效直接返回 200，token 过期则收到 401 后向认证服务刷新令牌、再带新 Bearer 重试成功</desc>
@@ -126,6 +128,7 @@
   <text x="672" y="594" font-size="10" fill="#9ca3b5" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">alt 片段</text>
   <text x="1000" y="594" font-size="10" fill="#9ca3b5" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">守卫条件选分支 · 虚线分隔两区</text>
 </svg>
+    </div>
   </div>
 </body>
 </html>

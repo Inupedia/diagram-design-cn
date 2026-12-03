@@ -27,25 +27,25 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; padding-left: 4%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: normal;
       color: var(--color-muted);
       margin-bottom: 0.5rem;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
       letter-spacing: 0;
-      line-height: 1.15;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
@@ -57,6 +57,8 @@
     <p class="eyebrow">数据栈全景图</p>
     <h1>数据湖平台 · 五段直连</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
+    <div class="diagram-container">
     <svg viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-datalake-title example-datalake-desc">
 <title id="example-datalake-title">数据湖平台 · 五段直连 · 数据栈全景图</title>
 <desc id="example-datalake-desc">数据湖平台的无编排边界变体：业务库、SFTP、网页表单三个外部源汇入 NiFi 流式采集，写入 MinIO 单一数据湖（焦点），Trino 对湖联邦查询后交 Superset 出看板、Notebook 探索分析；五个阶段直连成流，不画容器边界</desc>
@@ -138,6 +140,7 @@
   <text x="556" y="362" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">主数据流</text>
   <text x="1000" y="362" font-size="10" fill="#525866" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">无编排边界 · 五段直连</text>
 </svg>
+    </div>
   </div>
 </body>
 </html>
