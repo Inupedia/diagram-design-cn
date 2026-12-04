@@ -45,9 +45,14 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
 
 <table>
   <tr>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded-ai-stack-animated"><img src="assets/readme/motion-ai-stack.gif" alt="大模型应用技术栈：对话框下面的六层（分步动效）" width="100%"></a><br><a href="https://inupedia.github.io/diagram-design-cn/#exploded-ai-stack-animated"><strong>AI 技术栈拆解（动效）↗</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded-keyboard-animated"><img src="assets/readme/motion-keyboard.gif" alt="机械键盘拆解：指尖下面的六层（分步动效）" width="100%"></a><br><a href="https://inupedia.github.io/diagram-design-cn/#exploded-keyboard-animated"><strong>机械键盘拆解（动效）↗</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan-warehouse-animated"><img src="assets/readme/motion-warehouse.gif" alt="电商前置仓：从卸货到发运（分步动效）" width="100%"></a><br><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan-warehouse-animated"><strong>立体仓储动线（动效）↗</strong></a></td>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#exploded-ai-stack-animated"><img src="assets/readme/motion-ai-stack.gif" alt="大模型应用技术栈：对话框下面的六层（分步动效）" width="100%"></a></td>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#exploded-keyboard-animated"><img src="assets/readme/motion-keyboard.gif" alt="机械键盘拆解：指尖下面的六层（分步动效）" width="100%"></a></td>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan-warehouse-animated"><img src="assets/readme/motion-warehouse.gif" alt="电商前置仓：从卸货到发运（分步动效）" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded-ai-stack-animated"><strong>AI 技术栈拆解（动效）↗</strong></a></td>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded-keyboard-animated"><strong>机械键盘拆解（动效）↗</strong></a></td>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan-warehouse-animated"><strong>立体仓储动线（动效）↗</strong></a></td>
   </tr>
 </table>
 
@@ -55,14 +60,24 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
 
 <table>
   <tr>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded"><img src="screenshots/exploded.png" alt="应用三层结构：一个产品的拆解" width="100%"><br><strong>爆炸图 ↗</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan"><img src="screenshots/axonometric-plan.png" alt="三层办公区：团队真正落座的地方" width="100%"><br><strong>立体平面图 ↗</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#mindmap"><img src="screenshots/mindmap.png" alt="短视频账号运营 · 思维导图" width="100%"><br><strong>思维导图 ↗</strong></a></td>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#exploded"><img src="screenshots/exploded.png" alt="应用三层结构：一个产品的拆解" width="100%"></a></td>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan"><img src="screenshots/axonometric-plan.png" alt="三层办公区：团队真正落座的地方" width="100%"></a></td>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#mindmap"><img src="screenshots/mindmap.png" alt="短视频账号运营 · 思维导图" width="100%"></a></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#sankey"><img src="screenshots/sankey.png" alt="流水线算力 · 一个月的构建分钟" width="100%"><br><strong>桑基图 ↗</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#loop"><img src="screenshots/loop.png" alt="开发者工具的增长飞轮" width="100%"><br><strong>飞轮图 ↗</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#unit-grid"><img src="screenshots/unit-grid.png" alt="每 100 名新用户，38 名来自好友邀请" width="100%"><br><strong>单元网格图 ↗</strong></a></td>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded"><strong>爆炸图 ↗</strong></a></td>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan"><strong>立体平面图 ↗</strong></a></td>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#mindmap"><strong>思维导图 ↗</strong></a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#sankey"><img src="screenshots/sankey.png" alt="流水线算力 · 一个月的构建分钟" width="100%"></a></td>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#loop"><img src="screenshots/loop.png" alt="开发者工具的增长飞轮" width="100%"></a></td>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#unit-grid"><img src="screenshots/unit-grid.png" alt="每 100 名新用户，38 名来自好友邀请" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#sankey"><strong>桑基图 ↗</strong></a></td>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#loop"><strong>飞轮图 ↗</strong></a></td>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#unit-grid"><strong>单元网格图 ↗</strong></a></td>
   </tr>
 </table>
 
