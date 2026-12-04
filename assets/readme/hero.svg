@@ -40,10 +40,10 @@
     <!-- quiet capability pills -->
     <g transform="translate(56 266)" font-size="14" font-weight="500">
       <rect x="0" y="0" width="112" height="32" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.12)"/>
-      <text x="56" y="21" text-anchor="middle" fill="#14171f">中文设计契约</text>
+      <text x="56" y="21" text-anchor="middle" fill="#14171f">中文排版优化</text>
 
       <rect x="124" y="0" width="112" height="32" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.12)"/>
-      <text x="180" y="21" text-anchor="middle" fill="#14171f">5 种构图范式</text>
+      <text x="180" y="21" text-anchor="middle" fill="#14171f">多构图表达</text>
 
       <rect x="248" y="0" width="136" height="32" rx="8" fill="#eef2ff" stroke="rgba(79,70,229,0.22)"/>
       <text x="316" y="21" text-anchor="middle" fill="#4f46e5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">SVG / PNG / PDF</text>

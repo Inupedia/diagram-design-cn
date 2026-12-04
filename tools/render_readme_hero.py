@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将 SVG 排版骨架与真实渲染图表合成为浅色/深色双版 Hybrid README Hero PNG。"""
+"""将 SVG 排版骨架与真实渲染图表合成为浅色/深色双版 3D Z 轴 Hybrid README Hero PNG。"""
 
 from __future__ import annotations
 
@@ -18,27 +18,35 @@ CARDS = {
     "light": {
         "svg": README_DIR / "hero.svg",
         "out": README_DIR / "hero-light.png",
-        "border": "rgba(20, 23, 31, 0.12)",
+        "border": "rgba(20, 23, 31, 0.11)",
         "primary_border": "rgba(79, 70, 229, 0.28)",
-        "shadow": "0 14px 36px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.06)",
-        "primary_shadow": "0 22px 48px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(79, 70, 229, 0.10)",
+        "front_border": "rgba(79, 70, 229, 0.36)",
+        "shadow_back": "0 10px 26px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05)",
+        "shadow_mid": "0 18px 42px rgba(15, 23, 42, 0.13), 0 4px 10px rgba(15, 23, 42, 0.06)",
+        "shadow_primary": "0 26px 56px rgba(15, 23, 42, 0.16), 0 6px 16px rgba(79, 70, 229, 0.10)",
+        "shadow_front": "0 34px 70px rgba(15, 23, 42, 0.20), 0 8px 20px rgba(79, 70, 229, 0.14)",
         "specimens": [
-            ("back", ASSETS_DIR / "example-axonometric-plan.html", "#ffffff"),
-            ("primary", ASSETS_DIR / "example-architecture-modular.html", "#ffffff"),
-            ("accent", ASSETS_DIR / "example-exploded.html", "#ffffff"),
+            ("c1", ASSETS_DIR / "example-radar.html", "#ffffff"),
+            ("c2", ASSETS_DIR / "example-axonometric-plan.html", "#ffffff"),
+            ("c3", ASSETS_DIR / "example-mindmap.html", "#ffffff"),
+            ("c4", ASSETS_DIR / "example-exploded.html", "#ffffff"),
         ],
     },
     "dark": {
         "svg": README_DIR / "source/hero-dark.svg",
         "out": README_DIR / "hero-dark.png",
-        "border": "rgba(236, 238, 244, 0.14)",
-        "primary_border": "rgba(129, 140, 248, 0.40)",
-        "shadow": "0 16px 40px rgba(0, 0, 0, 0.48), 0 2px 10px rgba(0, 0, 0, 0.30)",
-        "primary_shadow": "0 24px 56px rgba(0, 0, 0, 0.62), 0 4px 16px rgba(129, 140, 248, 0.14)",
+        "border": "rgba(236, 238, 244, 0.13)",
+        "primary_border": "rgba(129, 140, 248, 0.36)",
+        "front_border": "rgba(129, 140, 248, 0.48)",
+        "shadow_back": "0 12px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28)",
+        "shadow_mid": "0 20px 46px rgba(0, 0, 0, 0.54), 0 4px 12px rgba(0, 0, 0, 0.34)",
+        "shadow_primary": "0 28px 62px rgba(0, 0, 0, 0.66), 0 6px 18px rgba(129, 140, 248, 0.14)",
+        "shadow_front": "0 36px 76px rgba(0, 0, 0, 0.74), 0 8px 22px rgba(129, 140, 248, 0.20)",
         "specimens": [
-            ("back", ASSETS_DIR / "example-axonometric-plan-dark.html", "#0c0e14"),
-            ("primary", ASSETS_DIR / "example-architecture-modular-dark.html", "#0c0e14"),
-            ("accent", ASSETS_DIR / "example-exploded-dark.html", "#0c0e14"),
+            ("c1", ASSETS_DIR / "example-radar-dark.html", "#0c0e14"),
+            ("c2", ASSETS_DIR / "example-axonometric-plan-dark.html", "#0c0e14"),
+            ("c3", ASSETS_DIR / "example-mindmap-dark.html", "#0c0e14"),
+            ("c4", ASSETS_DIR / "example-exploded-dark.html", "#0c0e14"),
         ],
     },
 }
@@ -99,16 +107,41 @@ def build_html(svg_text: str, uris: dict[str, str], cfg: dict) -> str:
     width: 1200px;
     height: 440px;
   }}
+  .deck {{
+    position: absolute;
+    left: 510px;
+    top: 0;
+    width: 690px;
+    height: 440px;
+    perspective: 1200px;
+    perspective-origin: 50% 60%;
+  }}
+  .ambient-glow {{
+    position: absolute;
+    left: 140px;
+    top: 90px;
+    width: 420px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.14) 0%, rgba(15, 118, 110, 0.06) 52%, transparent 76%);
+    filter: blur(28px);
+    pointer-events: none;
+    z-index: 0;
+  }}
   .card {{
     position: absolute;
-    border-radius: 12px;
+    width: 278px;
+    height: 224px;
+    border-radius: 16px;
     overflow: hidden;
-    border: 1px solid {cfg['border']};
-    box-shadow: {cfg['shadow']};
+    border: 1.5px solid {cfg['border']};
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 8px;
+    transform-origin: 50% 145%;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
   }}
   .card img {{
     width: 100%;
@@ -117,42 +150,56 @@ def build_html(svg_text: str, uris: dict[str, str], cfg: dict) -> str:
     object-position: center center;
     display: block;
   }}
-  .card-back {{
-    left: 790px;
-    top: 20px;
-    width: 380px;
-    height: 214px;
+  .card-1 img {{ transform: scale(1.42) translate(-12%, 4%); }}
+  .card-2 img {{ transform: scale(1.24) translate(-10%, 2%); }}
+  .card-3 img {{ transform: scale(1.06) translate(-4%, 0); }}
+  /* Playing-card fan: 4 cards radiating cleanly with visible graphic on every card */
+  .card-1 {{
+    left: 44px;
+    top: 132px;
     z-index: 1;
     background: {cfg['specimens'][0][2]};
+    box-shadow: {cfg['shadow_back']};
+    transform: translateZ(-24px) rotateX(6deg) rotateY(-6deg) rotateZ(-17deg);
   }}
-  .card-primary {{
-    left: 548px;
-    top: 86px;
-    width: 428px;
-    height: 250px;
+  .card-2 {{
+    left: 144px;
+    top: 102px;
     z-index: 2;
-    border: 1.5px solid {cfg['primary_border']};
-    box-shadow: {cfg['primary_shadow']};
     background: {cfg['specimens'][1][2]};
+    box-shadow: {cfg['shadow_mid']};
+    transform: translateZ(12px) rotateX(5deg) rotateY(-5deg) rotateZ(-6deg);
   }}
-  .card-accent {{
-    left: 856px;
-    top: 232px;
-    width: 314px;
-    height: 184px;
+  .card-3 {{
+    left: 248px;
+    top: 98px;
     z-index: 3;
-    border: 1px solid {cfg['border']};
-    box-shadow: {cfg['primary_shadow']};
     background: {cfg['specimens'][2][2]};
+    border-color: {cfg['primary_border']};
+    box-shadow: {cfg['shadow_primary']};
+    transform: translateZ(48px) rotateX(4deg) rotateY(-4deg) rotateZ(5deg);
+  }}
+  .card-4 {{
+    left: 348px;
+    top: 122px;
+    z-index: 4;
+    background: {cfg['specimens'][3][2]};
+    border-color: {cfg['front_border']};
+    box-shadow: {cfg['shadow_front']};
+    transform: translateZ(86px) rotateX(3deg) rotateY(-3deg) rotateZ(15.5deg);
   }}
 </style>
 </head>
 <body>
   <div class="stage">
     <div class="bg-svg">{clean_svg}</div>
-    <div class="card card-back"><img src="{uris['back']}" alt="分层架构图示例"></div>
-    <div class="card card-accent"><img src="{uris['accent']}" alt="信息图示例"></div>
-    <div class="card card-primary"><img src="{uris['primary']}" alt="模块化架构图示例"></div>
+    <div class="deck">
+      <div class="ambient-glow"></div>
+      <div class="card card-1"><img src="{uris['c1']}" alt="雷达图示例"></div>
+      <div class="card card-2"><img src="{uris['c2']}" alt="立体平面图示例"></div>
+      <div class="card card-3"><img src="{uris['c3']}" alt="思维导图示例"></div>
+      <div class="card card-4"><img src="{uris['c4']}" alt="爆炸图示例"></div>
+    </div>
   </div>
 </body>
 </html>

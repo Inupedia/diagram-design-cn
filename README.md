@@ -6,26 +6,26 @@
   </picture>
 </p>
 
-## 怎么用
+## 简介与用法
 
-用中文告诉你的编程助手想画什么，它会直接给你生成一个**单个 HTML 文件**——双击就能在浏览器里打开，断网也不丢字体，还能导出成 SVG、PNG 和 PDF。
+用中文描述想表达的系统、流程或数据，编码智能体即可生成一份**可离线打开的单文件 HTML 图表**（内置矢量 SVG 与中文字体），并支持导出为 SVG、PNG 与 PDF。
 
-先在终端装上这个技能：
+在终端运行以下命令安装技能：
 
 ```bash
 npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-design-cn
 ```
 
-装好之后，像平时聊天一样把需求发给它就行：
+安装完成后，直接向智能体发送绘图需求：
 
 > 用 diagram-design-cn 画一张订单服务的生产架构图，标出 API 网关、订单服务、消息队列和数据库，以及它们之间的调用关系。
 
-## 为什么好用
+## 核心特点
 
-- **专为中文排版打磨**：字体、间距和配色都按中文阅读习惯重新调过，干净利落，告别传统 PPT 和老式 Visio 的堆框感。
-- **不套死一种模板**：支持模块化架构、3D 轴测拆解、流体桑基图、数据信息图等多种构图方式，按内容特点自由发挥。
-- **发给谁都不会乱码错位**：中文字体直接打包进 HTML，断网、换电脑都能原样显示；出图前还会自动排查文字遮挡和连线打架。
-- **持续跟进上游更新**：长期同步原版 [diagram-design](https://github.com/cathrynlavery/diagram-design) 的新图表与导出功能，同时保留中文版的视觉设计。
+- **中文排版优先**：字号、间距与色彩层级针对中文阅读习惯重新设计，简洁克制，避免传统 PPT 与老式框线图的堆叠感。
+- **多样化构图表达**：覆盖模块化架构、立体拆解、空间平面、流向关系与数据信息图等多种形式，按内容自由选择构图，不局限于单一模板。
+- **单文件离线交付**：中文字体直接内嵌于 HTML 文件中，离线或跨设备打开保持一致排版；出图前自动检测文字遮挡、溢出与连线交叉。
+- **持续同步上游**：长期跟进原版 [diagram-design](https://github.com/cathrynlavery/diagram-design) 的新增图表类型与导入导出能力，同时保留中文版视觉与排版规范。
 
 ## 成品画廊
 
@@ -39,23 +39,23 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
   </a>
 </p>
 
-画廊收录 56 种图表类型。点任意一张图都能进入在线预览，切换浅色、深色和讲解模式。
+画廊收录 56 种图表类型，点击 **[在线画廊 ↗](https://inupedia.github.io/diagram-design-cn/)** 或下方任意缩略图即可进入交互预览，支持实时切换浅色、深色与讲解模式。
 
 <table>
   <tr>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded"><img src="screenshots/exploded.png" alt="应用三层结构：一个产品的拆解" width="100%"><br><strong>爆炸轴测图</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan"><img src="screenshots/axonometric-plan.png" alt="三层办公区：团队真正落座的地方" width="100%"><br><strong>轴测平面图</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#architecture-modular"><img src="screenshots/architecture-modular.png" alt="AI 研发助手平台架构 · 模块化网格" width="100%"><br><strong>模块化架构</strong></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded"><img src="screenshots/exploded.png" alt="应用三层结构：一个产品的拆解" width="100%"><br><strong>爆炸图 ↗</strong></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan"><img src="screenshots/axonometric-plan.png" alt="三层办公区：团队真正落座的地方" width="100%"><br><strong>立体平面图 ↗</strong></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#mindmap"><img src="screenshots/mindmap.png" alt="短视频账号运营 · 思维导图" width="100%"><br><strong>思维导图 ↗</strong></a></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#sankey"><img src="screenshots/sankey.png" alt="流水线算力 · 一个月的构建分钟" width="100%"><br><strong>桑基流向图</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#loop"><img src="screenshots/loop.png" alt="开发者工具的增长飞轮" width="100%"><br><strong>增长飞轮</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#infographic-retro"><img src="screenshots/infographic-retro.png" alt="研发效能季度诊断 · 复古信息图" width="100%"><br><strong>数据叙事信息图</strong></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#sankey"><img src="screenshots/sankey.png" alt="流水线算力 · 一个月的构建分钟" width="100%"><br><strong>桑基图 ↗</strong></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#loop"><img src="screenshots/loop.png" alt="开发者工具的增长飞轮" width="100%"><br><strong>飞轮图 ↗</strong></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#unit-grid"><img src="screenshots/unit-grid.png" alt="每 100 名新用户，38 名来自好友邀请" width="100%"><br><strong>单元网格图 ↗</strong></a></td>
   </tr>
 </table>
 
 <details>
-<summary>展开完整 56 种图表类型目录</summary>
+<summary>展开完整 56 种图表类型目录（点击任意缩略图进入在线预览）</summary>
 
 <table>
   <tr>
@@ -86,7 +86,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
   <tr>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#org-chart"><img src="screenshots/org-chart.png" alt="研发部责任图 · 谁拥有什么" width="100%"></a></td>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#tree"><img src="screenshots/tree.png" alt="订单系统模块分解" width="100%"></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#mindmap"><img src="screenshots/mindmap.png" alt="短视频账号运营" width="100%"></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#architecture-modular"><img src="screenshots/architecture-modular.png" alt="AI 研发助手平台架构 · 模块化网格" width="100%"></a></td>
   </tr>
   <tr>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#dependency"><img src="screenshots/dependency.png" alt="TypeScript 单仓 · 依赖结构" width="100%"></a></td>
@@ -134,7 +134,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#treemap"><img src="screenshots/treemap.png" alt="对象存储占用分布" width="100%"></a></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#unit-grid"><img src="screenshots/unit-grid.png" alt="每 100 名新用户，38 名来自好友邀请" width="100%"></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#infographic-retro"><img src="screenshots/infographic-retro.png" alt="研发效能季度诊断 · 数据信息图" width="100%"></a></td>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#heatmap"><img src="screenshots/heatmap.png" alt="支付在迭代 4 出的事故" width="100%"></a></td>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#architecture-spatial"><img src="screenshots/architecture-spatial.png" alt="跨区域流量与容灾调度 · 空间拓扑" width="100%"></a></td>
   </tr>
