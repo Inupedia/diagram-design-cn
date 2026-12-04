@@ -66,14 +66,14 @@ dark: false
 **字段语义：**
 
 - `orientation`——`horizontal`（分区分左→右排，组件在分区内竖排）或 `vertical`（分区分上→下排，组件横排）。
-- `zones[i].name`——短标签（中文 ≤ 6 字）。渲染在分区框左上角的边框断口上，paper 色遮罩垫底，分区标签规格（sans 10px · 500 · 0.3em · muted）。
+- `zones[i].name`——短标签（中文 ≤ 6 字）。渲染在分区框左上角的边框断口上，paper 色遮罩垫底，分区标签规格（sans 10–11px · 500 · 自然字距 · muted）。
 - `components[i][k].id`——全局唯一 slug，供 `connectors[].from/to` 引用。
 - `components[i][k].name`——`node-name` 角色（sans 14px 600）。
 - `components[i][k].sub`——中文子标 sans 12px · muted（组件高升到 72 时可两行）。
 - `components[i][k].icon`——primitive-icons.md 里的任意 id，可选；缺省则无图标、名字左移。目录缺 `mail` 图标时邮件交接用 `icon: file` 兜底。
 - `components[i][k].kind`——`standard | focal | external`。`focal` 触发 accent 色板（§5）；`external` 换 4,3 虚线描边 + muted 墨，标记「不在我们范围内」。
 - `components[i][k].color`——可选逐组件颜色覆盖（§4）。`kind: focal` 上被忽略（accent 赢）。
-- `connectors[k].label`——短文本（中文 ≤ 4 字），**一律中文**（协议 / 格式名也译：CSV→表格、EXCEL→报表、下载类→下载）。规格 sans 10px · 500 · 0.12em · muted（accent 边随线色），白底遮罩骑线居中。
+- `connectors[k].label`——短文本（中文 ≤ 4 字），**一律中文**（协议 / 格式名也译：CSV→表格、EXCEL→报表、下载类→下载）。规格 sans 10px · 500 · 0.12em · muted（accent 边随线色），白底paper 遮罩留净空居中。
 - `connectors[k].icon`——可选，标签文字左侧的内联图标，同组件图标目录。
 - `connectors[k].style`——`neutral | link | accent`，驱动描边色 + 箭头。
 - `connectors[k].dashed`——`true | false`。
@@ -136,7 +136,7 @@ viewBox_h       = ceil40(legend_baseline + 10)   # 480
 <rect x="{zone_x+20}" y="{zone_y-8}" width="{label_w}" height="16" fill="{paper}"/>
 <text x="{zone_x+24}" y="{zone_y+4}" fill="{soft}"
       font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
-      font-size="12" font-weight="500" letter-spacing="0.3em">分区名</text>
+      font-size="12" font-weight="500" >分区名</text>
 ```
 
 分区名用 `soft` 角色，**不用带透明度的 ink**：透明度在不同纸色上合成出的对比度各不相同，角色色在任何皮肤下都自带对比度保证（与 [type-architecture.md](type-architecture.md)「分区分组」同规）。中文 12px 眉题嫌浅时升到 `muted`，不要回到 `ink @ 0.60` 这类写法。

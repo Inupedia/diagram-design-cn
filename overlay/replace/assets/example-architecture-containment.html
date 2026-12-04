@@ -135,16 +135,14 @@
 
         <!-- 托管服务：属于地域，不在任何网络边界之内 -->
         <g data-node-id="rds" data-kind="managed" data-parent="region">
-          <rect data-role="bounds" x="80" y="80" width="160" height="64" rx="6" fill="#ffffff"/>
-          <rect x="80" y="80" width="160" height="64" rx="6" fill="rgba(20,23,31,0.05)" stroke="#525866" stroke-width="1"/>
-          <rect x="88" y="88" width="28" height="12" rx="2" fill="transparent" stroke="rgba(82,88,102,0.50)" stroke-width="0.8"/>
-          <text x="102" y="97" fill="#525866" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DB</text>
+          <rect data-role="bounds" x="80" y="80" width="160" height="64" rx="8" fill="#ffffff"/>
+          <rect x="80" y="80" width="160" height="64" rx="8" fill="rgba(20,23,31,0.05)" stroke="#525866" stroke-width="1"/>
           <text x="160" y="116" fill="#14171f" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">RDS MySQL</text>
           <text x="160" y="132" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">托管服务</text>
         </g>
         <g data-node-id="kms" data-kind="managed" data-parent="region">
-          <rect data-role="bounds" x="264" y="80" width="160" height="64" rx="6" fill="#ffffff"/>
-          <rect x="264" y="80" width="160" height="64" rx="6" fill="rgba(20,23,31,0.05)" stroke="#525866" stroke-width="1"/>
+          <rect data-role="bounds" x="264" y="80" width="160" height="64" rx="8" fill="#ffffff"/>
+          <rect x="264" y="80" width="160" height="64" rx="8" fill="rgba(20,23,31,0.05)" stroke="#525866" stroke-width="1"/>
           <rect x="272" y="88" width="28" height="12" rx="2" fill="transparent" stroke="rgba(82,88,102,0.50)" stroke-width="0.8"/>
           <text x="286" y="97" fill="#525866" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">KMS</text>
           <text x="344" y="116" fill="#14171f" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">密钥管理 KMS</text>
@@ -153,27 +151,25 @@
 
         <!-- 业务负载：位于业务交换机内 -->
         <g data-node-id="app" data-kind="compute" data-parent="vsw-app">
-          <rect data-role="bounds" x="200" y="364" width="160" height="64" rx="6" fill="#ffffff"/>
-          <rect x="200" y="364" width="160" height="64" rx="6" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1"/>
-          <rect x="208" y="372" width="32" height="12" rx="2" fill="transparent" stroke="rgba(79,70,229,0.50)" stroke-width="0.8"/>
-          <text x="224" y="381" fill="#4f46e5" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">APP</text>
+          <rect data-role="bounds" x="200" y="364" width="160" height="64" rx="8" fill="#ffffff"/>
+          <rect x="200" y="364" width="160" height="64" rx="8" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1"/>
           <text x="280" y="400" fill="#14171f" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">订单服务</text>
           <text x="280" y="416" fill="#525866" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">vsw-app</text>
         </g>
 
         <!-- 私网终端节点：位于共享服务交换机内 -->
         <g data-node-id="pe-rds" data-kind="endpoint" data-parent="vsw-pe" data-target="rds">
-          <rect data-role="bounds" x="564" y="300" width="144" height="64" rx="6" fill="#ffffff"/>
-          <rect x="564" y="300" width="144" height="64" rx="6" fill="#ffffff" stroke="#14171f" stroke-width="1"/>
-          <rect x="572" y="308" width="24" height="12" rx="2" fill="transparent" stroke="rgba(20,23,31,0.40)" stroke-width="0.8"/>
+          <rect data-role="bounds" x="564" y="300" width="144" height="64" rx="8" fill="#ffffff"/>
+          <rect x="564" y="300" width="144" height="64" rx="8" fill="#ffffff" stroke="#14171f" stroke-width="1"/>
+          <rect x="572" y="308" width="24" height="12" rx="2" fill="transparent" stroke="rgba(20,23,31,0.30)" stroke-width="0.8"/>
           <text x="584" y="317" fill="#14171f" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PE</text>
           <text x="636" y="336" fill="#14171f" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">终端节点 · RDS</text>
           <text x="636" y="352" fill="#525866" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">vsw-pe</text>
         </g>
         <g data-node-id="pe-kms" data-kind="endpoint" data-parent="vsw-pe" data-target="kms">
-          <rect data-role="bounds" x="732" y="300" width="144" height="64" rx="6" fill="#ffffff"/>
-          <rect x="732" y="300" width="144" height="64" rx="6" fill="#ffffff" stroke="#14171f" stroke-width="1"/>
-          <rect x="740" y="308" width="24" height="12" rx="2" fill="transparent" stroke="rgba(20,23,31,0.40)" stroke-width="0.8"/>
+          <rect data-role="bounds" x="732" y="300" width="144" height="64" rx="8" fill="#ffffff"/>
+          <rect x="732" y="300" width="144" height="64" rx="8" fill="#ffffff" stroke="#14171f" stroke-width="1"/>
+          <rect x="740" y="308" width="24" height="12" rx="2" fill="transparent" stroke="rgba(20,23,31,0.30)" stroke-width="0.8"/>
           <text x="752" y="317" fill="#14171f" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PE</text>
           <text x="804" y="336" fill="#14171f" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">终端节点 · KMS</text>
           <text x="804" y="352" fill="#525866" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">vsw-pe</text>

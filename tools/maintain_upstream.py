@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -16,6 +17,17 @@ import sync_upstream
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
+FLAGSHIP_EXAMPLES = [
+    "skills/diagram-design-cn/assets/example-architecture.html",
+    "skills/diagram-design-cn/assets/example-flowchart.html",
+    "skills/diagram-design-cn/assets/example-layers.html",
+    "skills/diagram-design-cn/assets/example-bar.html",
+    "skills/diagram-design-cn/assets/example-high-level.html",
+    "skills/diagram-design-cn/assets/example-swimlane.html",
+    "skills/diagram-design-cn/assets/example-steps.html",
+    "skills/diagram-design-cn/assets/example-timeline.html",
+    "skills/diagram-design-cn/assets/example-sequence.html",
+]
 
 
 def run(*args: str) -> None:
@@ -33,7 +45,7 @@ def run(*args: str) -> None:
     print(f"  {summary}", flush=True)
 
 
-def review(base_ref: str) -> None:
+def review(base_ref: str, init_record: Path | None = None) -> None:
     data = drift_report.report(base_ref)
     before, after = data["from"], data["to"]
     if not before["commit"]:
@@ -54,6 +66,45 @@ def review(base_ref: str) -> None:
         if kind in {"未本地化", "译文待复核"} and path in listed:
             continue
         print(f"  {problem}")
+    if init_record is not None:
+        record = {
+            "schema": 1,
+            "from": before,
+            "to": after,
+            "items": [
+                {
+                    "domain": item.get("domain", "unknown"),
+                    "file": item["path"],
+                    "status": item["status"],
+                    "inherited": [],
+                    "adapted": [],
+                    "preserved": [],
+                    "conflicts_resolved": [],
+                }
+                for item in manual
+            ],
+        }
+        init_record.parent.mkdir(parents=True, exist_ok=True)
+        init_record.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"OK 已生成语义合并记录模板：{init_record}")
+
+
+def verify_record(record_path: Path) -> None:
+    """核验同步语义合并记录：每项人工文件均需交代继承/适配/保护结论，且构建报告无残留待复核项。"""
+    data = json.loads(record_path.read_text(encoding="utf-8"))
+    errors: list[str] = []
+    for item in data.get("items", []):
+        file_rel = item.get("file", "<unknown>")
+        if not any(item.get(k) for k in ("inherited", "adapted", "preserved")):
+            errors.append(f"{file_rel} 缺少语义合并结论（inherited / adapted / preserved 至少填一项）")
+    report = build_skill.read_json(build_skill.REPORT, {})
+    for problem in build_skill.problems(report):
+        errors.append(f"构建门禁未清零：{problem}")
+    if errors:
+        for err in errors:
+            print(f"FAIL {err}")
+        raise SystemExit(1)
+    print(f"OK 语义合并记录验证通过：{len(data.get('items', []))} 项已记录且构建门禁清零")
 
 
 def prepare(source: Path) -> None:
@@ -81,7 +132,15 @@ def sync_readme() -> None:
             (r'(<text id="type-count"[^>]*>)\d+( types</text>)', rf"\g<1>{count}\g<2>"),
             (r'(<text id="release-version"[^>]*>)[^<]+(</text>)', rf"\g<1>{version}\g<2>"),
         ],
+        "assets/readme/source/hero-dark.svg": [
+            (r'(<text id="type-count"[^>]*>)\d+( types</text>)', rf"\g<1>{count}\g<2>"),
+            (r'(<text id="release-version"[^>]*>)[^<]+(</text>)', rf"\g<1>{version}\g<2>"),
+        ],
         "assets/readme/section-gallery.svg": [
+            (r'(?<=<desc id="desc">)\d+(?= 种图表类型)', count),
+            (r'(<text id="gallery-heading"[^>]*>成品画廊 · )\d+( 种类型</text>)', rf"\g<1>{count}\g<2>"),
+        ],
+        "assets/readme/section-gallery-dark.svg": [
             (r'(?<=<desc id="desc">)\d+(?= 种图表类型)', count),
             (r'(<text id="gallery-heading"[^>]*>成品画廊 · )\d+( 种类型</text>)', rf"\g<1>{count}\g<2>"),
         ],
@@ -101,6 +160,8 @@ def sync_readme() -> None:
             rendered[path] = after
     for path, data in rendered.items():
         path.write_bytes(data)
+    if any(p.name in ("hero.svg", "hero-dark.svg") for p in rendered) or not (ROOT / "assets/readme/hero-light.png").exists():
+        run("tools/render_readme_hero.py")
     print(f"OK README 与插图 · {version} · {count} 种类型 · 更新 {len(rendered)} 个文件", flush=True)
 
 
@@ -110,6 +171,7 @@ def verify() -> None:
     run("tools/build_skill.py", "--check", "--strict")
     run("tools/build_gallery.py", "--check")
     run("tools/check_project.py", "--skip-family")
+    run("tools/eval_diagram.py", "--audit-prompts", *FLAGSHIP_EXAMPLES)
     run("-m", "pytest", "tests", "-q")
     run("tools/run_upstream_verifiers.py")
     run("tools/e2e_render.py", "--offline")
@@ -136,6 +198,9 @@ def main() -> None:
     ref.add_argument("--source", type=Path, help="已经检出的上游目录，用于离线同步")
     pending = actions.add_parser("review", help="列出需要本地化的文件")
     pending.add_argument("--base-ref", default="HEAD", help="同步前的本地基准提交")
+    pending.add_argument("--init-record", type=Path, help="写出可追溯语义合并记录模板 JSON")
+    check_rec = actions.add_parser("verify-record", help="校验语义合并记录与构建门禁一致")
+    check_rec.add_argument("record", type=Path, help="语义合并记录 JSON 路径")
     actions.add_parser("finish", help="重建中文产物、更新 README 和截图并验收")
     actions.add_parser("verify", help="只运行验收")
     args = parser.parse_args()
@@ -147,7 +212,9 @@ def main() -> None:
             with tempfile.TemporaryDirectory(prefix="ddcn-upstream-") as tmp:
                 prepare(sync_upstream.checkout(sync_upstream.DEFAULT_REPO, args.ref, Path(tmp)))
     elif args.action == "review":
-        review(args.base_ref)
+        review(args.base_ref, init_record=args.init_record)
+    elif args.action == "verify-record":
+        verify_record(args.record)
     elif args.action == "finish":
         finish()
     else:

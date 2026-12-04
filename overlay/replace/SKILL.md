@@ -14,14 +14,16 @@ metadata:
 
 ---
 
-## 0. 载入策略与样式选择
+## 0. 四层渐进式加载与样式选择
 
-- 每次任务读本入口、[中文图表的视觉设计](references/chinese-visual-design.md) 与 [style-guide.md](references/style-guide.md) 的通用规则。默认样式数据见 [default.json](styles/default.json)。用户没要求品牌定制时直接制图，不用首次品牌问答阻塞。
-- 用 `python3 <技能目录>/scripts/profiles.py resolve --project <项目根>` 解析项目的 `.diagram-design` 标记（见 [profiles.md](references/profiles.md)）；命名档案只覆盖数据，未覆盖项从默认合并，不写安装目录。缺失或无效的选择明确报错，不悄悄换品牌。使用档案时一句话说明本次生效档案。
-- 用户要求自己的颜色/字体时读 [onboarding.md](references/onboarding.md)。区分「本张成品」与「命名项目档案」，只改用户要求的范围；推导品牌映射或扩大持久化范围前先给 diff 提案。
-- 选定类型后读对应 `type-*.md`，参考其 `assets/example-*.html` 的图形语法与坐标。标题、版面和阅读顺序按中文视觉设计选定，颜色与字体以生效样式为准。
-- 规则优先级：用户明确的内容/投放要求 → 类型、模式、尺寸的条件规则 → 通用默认。复杂度预算是清晰度目标，不能覆盖用户内容要求；事实保真、无障碍、单文件契约与连线硬规则始终成立。
-- 用户要求诊断环境、首次排障或调用 `/doctor` 时读 [doctor.md](references/doctor.md)。
+为避免无关规则稀释上下文，按四层按需加载（每条规则只在唯一权威文档定义，不重复抄写）：
+
+- **L0 · 核心入口（本文件）**：判断需求、选定构图与图表类型、确认硬边界与验收命令。
+- **L1 · 通用设计决策（必读）**：读 [中文图表视觉设计契约](references/chinese-visual-design.md) 决定构图模式与现代审美；颜色与字阶数据以 [default.json](styles/default.json) 为唯一数值源，需要查阅完整令牌/对比度规则时读 [style-guide.md](references/style-guide.md)。用户没要求品牌定制时直接制图，不用首次品牌问答阻塞。
+- **L2 · 当前类型专业知识（按选型读 1 份）**：选定类型后只读对应的 `type-*.md`；行为承载含义时先读 [semantic-patterns.md](references/semantic-patterns.md)。
+- **L3 · 按需参考与专项工具**：参考对应 `assets/example-*.html` 的语法基准；需要精确 SVG 标记/连线边界读 [primitives-core.md](references/primitives-core.md)，复杂多模块容量规划读 [layout-budget.md](references/layout-budget.md)，固定画幅读 [output-spec.md](references/output-spec.md)，品牌定制读 [onboarding.md](references/onboarding.md) / [profiles.md](references/profiles.md)，排障读 [doctor.md](references/doctor.md)。
+- 品牌解析：用 `python3 <技能目录>/scripts/profiles.py resolve --project <项目根>` 解析项目的 `.diagram-design` 标记；命名档案只覆盖数据，未覆盖项从默认合并，缺失或无效明确报错。
+- 规则优先级：用户明确的内容/投放要求 → 类型、模式、尺寸的条件规则 → 中文设计契约与默认基线。事实保真、无障碍、单文件契约与连线硬规则始终成立。
 
 ---
 
@@ -36,7 +38,7 @@ metadata:
 - accent（焦点色）是**编辑判断，不是信号灯**：每张图 1–2 个焦点。用在 5 个节点上等于没有焦点。
 - 默认无阴影、渐变、发光、纹理与动效；用表面明暗、字阶、线宽与留白建立现代感。
 
-**目标密度 4/10**：技术上完整，但不需要说明书。超过 9 个节点通常该拆成两张图。
+**清晰度优先于固定计数**：精炼讲解用 Compact（5–9 节点），系统设计用 Standard（10–20 模块），平台全景用 Comprehensive（20–50 分组模块，须按平面/分层收束，见 [layout-budget.md](references/layout-budget.md)）。只有单图确实无法读清时才拆图。
 
 ---
 
@@ -251,17 +253,16 @@ UML、时序、状态机、泳道、轴测、桑基、Wardley 等有明确词汇
 
 结构几何落在 4px 网格上：节点原点、宽高、间距、内边距都能被 4 整除。字号按 [output-spec.md](references/output-spec.md) 的角色字阶，不按网格。默认文档图宽 1000，高度由内容（含底部图例）向上取整到 40 的倍数。允许值、离网例外与页面布局见 [layout-budget.md](references/layout-budget.md)。
 
-### 复杂度预算（每张图）
+### 复杂度预算（三档弹性容量）
 
-| 上限 | 规则 |
-|---|---|
-| 节点 | 9 |
-| 箭头 / 转移 | 12 |
-| accent 元素 | 2 |
-| 旁注 | 2 |
-| 动效（可选） | 8 步、12 个标记项、同时 2 项，见 [animation.md](references/animation.md) |
+| 档位 | 建议初始容量 | 适用场景 |
+|---|---|---|
+| **Compact** | 5–9 节点 · ≤12 连线 · 1–2 焦点 | 技术插图、单主题讲解 |
+| **Standard** | 10–20 模块（按域/泳道分组） | 真实系统设计、多分支业务流程 |
+| **Comprehensive** | 20–50 分组模块（分层平面收束） | 平台总体架构、能力全景 |
+| **动效（可选）** | 8 步、12 个标记项、同时 2 项（硬上限） | 见 [animation.md](references/animation.md) |
 
-各类型自己的上限（生命线、泳道、系列、柱、阶段等）见 [layout-budget.md「复杂度预算」](references/layout-budget.md)，画前先查自己类型那一行。SBGN 与办事流程图分别用各自的预算替代通用节点与箭头上限。超出就拆成总览 + 细节。预算用于判断清晰度，不是静默删内容的授权：详尽请求优先完整表达，空间不足时提出拆图。
+各类型的默认参考值与硬性语法限制（数据包位宽、SBGN、办事流程图、动效控制器等）见 [layout-budget.md](references/layout-budget.md)。预算用于判断信息组织是否清晰，不是静默删减内容的授权。
 
 用户点名平台、固定尺寸、投屏或打印时读 [output-spec.md](references/output-spec.md)，按预设重排；目标 viewBox 与安全区覆盖默认宽度规则。不按比例缩字号凑框。
 

@@ -15,6 +15,13 @@ from pathlib import Path
 PUBLIC = Path(__file__).resolve().parent.parent
 SKILL = PUBLIC / "skills/diagram-design-cn"
 
+# 多构图设计标杆变体（同步导出到 screenshots/ 供 README 与画廊展示）
+SHOWCASES = [
+    ("architecture-modular", "assets/example-architecture-modular.html"),
+    ("architecture-spatial", "assets/example-architecture-spatial.html"),
+    ("infographic-retro", "assets/example-infographic-retro.html"),
+]
+
 
 def fingerprint(path: Path) -> str:
     digest = hashlib.sha256(path.read_bytes())
@@ -26,18 +33,21 @@ def fingerprint(path: Path) -> str:
 
 def export(only=None, force=False):
     catalog = json.loads((SKILL / "references/catalog.json").read_text(encoding="utf-8"))
-    available = {item["id"] for item in catalog["types"]}
+    items = [(item["id"], item["example"]) for item in catalog["types"]]
+    for sc_id, sc_rel in SHOWCASES:
+        if (SKILL / sc_rel).is_file():
+            items.append((sc_id, sc_rel))
+    available = {name for name, _ in items}
     if only and not set(only) <= available:
         raise ValueError("未知类型：" + str(sorted(set(only) - available)))
     directory = PUBLIC / "screenshots"
     directory.mkdir(exist_ok=True)
     manifest = directory / "source-hashes.json"
     cache = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
-    for item in catalog["types"]:
-        name = item["id"]
+    for name, rel_example in items:
         if only and name not in only:
             continue
-        source = SKILL / item["example"]
+        source = SKILL / rel_example
         if not source.is_file():
             raise FileNotFoundError(f"缺少示例 {source}")
         target = directory / (name + ".png")

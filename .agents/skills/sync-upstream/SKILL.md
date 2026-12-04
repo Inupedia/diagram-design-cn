@@ -27,8 +27,9 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
 - [本地化规范](../../../docs/localization-guide.md)（双层主权与提示词语义合并矩阵）
 
 再审阅本次增量：
-- 查看 `upstream/CHANGELOG.md` 增量与 `maintain_upstream.py review` 输出的**域分类清单**（`[design-protected]` / `[type-reference]` / `[example-asset]` / `[command-prompt]` / `[script-or-patch]`）。
+- 查看 `upstream/CHANGELOG.md` 增量与 `maintain_upstream.py review --init-record /tmp/sync-merge-record.json` 输出的**域分类清单**（`[design-protected]` / `[type-reference]` / `[example-asset]` / `[command-prompt]` / `[script-or-patch]`），并生成本次可追溯的语义合并记录模板。
 - 对修改项执行 `git diff <同步前提交> -- upstream/<路径>` 逐段核对；对新增项直接通读上游原文。
+- 每完成一个人工文件的合并，在语义合并记录中如实填写 `inherited`（继承能力）、`adapted`（中文适配）、`preserved`（保护的设计契约）与 `conflicts_resolved`（已化解冲突）。
 
 ---
 
@@ -66,18 +67,18 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
 
 ## 5. 构建、真实渲染与多维验收
 
-1. 运行全量重建与自动化门禁：
+1. 运行全量重建、提示词冲突审计与自动化门禁：
    ```bash
    python3 tools/maintain_upstream.py finish
+   python3 tools/maintain_upstream.py verify-record /tmp/sync-merge-record.json
    ```
-   该命令自动完成：`build_skill.py --strict` → `build_gallery.py` → `sync_readme` → `screenshots.py` → 完整 8 项验证（上游镜像校验、字宽表校验、产物可复现校验、画廊一致校验、260+ HTML 项目结构检查、pytest 单元测试、上游几何/专项校验器、Playwright 离线 e2e 渲染）。
+   `finish` 自动完成：`build_skill.py --strict` → `build_gallery.py` → `sync_readme` → `screenshots.py` → 完整 9 项验证（含 `eval_diagram.py --audit-prompts` 全仓跨文件提示词冲突审计与旗舰示例审美检查、pytest、上游校验器与 Playwright 离线 e2e）。
 2. **真实视觉与回归题库验收（不可跳过）**：
-   - 对本次新增或重绘的示例运行多维评分脚本：
+   - 对本次新增或重绘的示例运行多维评分脚本（同时校验 `must_include` 内容保真、中文审美、360px 窄屏阅读并导出 PNG）：
      ```bash
-     python3 tools/eval_diagram.py skills/diagram-design-cn/assets/example-<类型>.html --mobile
+     python3 tools/eval_diagram.py skills/diagram-design-cn/assets/example-<类型>.html --mobile --render /tmp/eval-preview
      ```
-   - 导出 PNG 并实际打开目视审查（`export.py <图.html> --format png --scale 1 -o /tmp/preview.png`）。
-   - 当本次同步触及 `[design-protected]` 或重点类型规范时，从 [回归题库](../../../evals/regression-prompts.json) 抽跑固定中文业务题并补充 1–2 道新题，确认生成能力与审美未退化。
+   - 当本次同步触及 `[design-protected]` 或重点类型规范时，从 [回归题库](../../../evals/regression-prompts.json) 抽跑固定中文业务题并额外补充 1–2 道未见新题，用 `eval_diagram.py <输出目录> --mobile --require-embedded --render /tmp/eval-preview` 核验后目视审查 PNG。
    - 按 `chinese-visual-design.md` 执行**两遍检查**：
      - 第一遍：标题结论、视觉重心、主路径清晰度、是否摆脱政企 PPT / Visio 机械感；
      - 第二遍：中文字号与断行、标签净空、对比度、导出图自明性。

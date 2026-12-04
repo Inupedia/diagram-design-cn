@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""中文图表多维质量评分与回归验证工具（结构/几何 + 现代中文审美 + 窄屏阅读）。
+"""中文图表多维质量评分、内容保真回归与提示词冲突审计工具。
 
 用法：
-    python3 tools/eval_diagram.py path/to/diagram.html [--mobile] [--require-embedded]
-    python3 tools/eval_diagram.py path/to/dir/ [--mobile] [--json]
+    python3 tools/eval_diagram.py diagram.html [--case <id>] [--mobile] [--require-embedded] [--render <dir>]
+    python3 tools/eval_diagram.py dir/ [--suite evals/regression-prompts.json] [--mobile] [--json]
+    python3 tools/eval_diagram.py --audit-prompts
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "skills/diagram-design-cn"
+DEFAULT_SUITE = ROOT / "evals/regression-prompts.json"
 sys.path.insert(0, str(SKILL / "scripts"))
 import check as skill_check  # noqa: E402
 from embed_fonts import EMBED_RE  # noqa: E402
@@ -29,6 +31,43 @@ MICRO_BADGE_RE = re.compile(
     r'<rect\b[^>]*\bheight="(?:1[0-4]|[7-9])"[^>]*\brx="2"[^>]*\bstroke=',
     re.S,
 )
+SCRIPT_STYLE_RE = re.compile(r"<(?:script|style)\b[^>]*>.*?</(?:script|style)>", re.S | re.I)
+TAG_RE = re.compile(r"<[^>]+>")
+
+# 跨文件提示词冲突审计规则（拦截新旧设计规则打架）
+PROMPT_CONFLICT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("禁止强推左上角微框或 32px 数字水印", re.compile(r"左上角标签\s*→|链路编号水印.*?32px")),
+    ("禁止在中文规范中要求 0.3em 标语式大字距", re.compile(r"(?:中文|汉字|眉题|泳道|分区)[^。\n]{0,24}(?:0\.3em|letter-spacing\s*0\.3em)")),
+    ("禁止在中文箭头标签要求 0.12em 拉宽字距", re.compile(r"中文[^。\n]{0,20}(?:letter-spacing\s*0\.12em|·\s*0\.12em)")),
+    ("禁止与 primitives-core 净空规则冲突的「遮罩骑线」写法", re.compile(r"遮罩骑线|骑在线上")),
+    ("禁止把默认中文标题写成 Noto Serif SC", re.compile(r"默认（标题\s*Noto Serif SC")),
+]
+
+
+def normalize_text(text: str) -> str:
+    """提取可见文本并去除空白与大小写差异，用于 must_include 保真比对。"""
+    stripped = SCRIPT_STYLE_RE.sub(" ", text)
+    plain = TAG_RE.sub(" ", stripped)
+    return re.sub(r"\s+", "", plain).casefold()
+
+
+def load_suite_cases(suite_path: Path) -> dict[str, dict]:
+    if not suite_path.is_file():
+        return {}
+    data = json.loads(suite_path.read_text(encoding="utf-8"))
+    return {c["id"]: c for c in data.get("cases", []) if "id" in c}
+
+
+def check_must_include(html: str, case: dict) -> list[str]:
+    norm = normalize_text(html)
+    missing = []
+    for token in case.get("must_include", []):
+        parts = [p.strip() for p in re.split(r"[/｜|]", token) if p.strip()]
+        if not parts:
+            continue
+        if not any(re.sub(r"\s+", "", p).casefold() in norm for p in parts):
+            missing.append(token)
+    return missing
 
 
 def craft_checks(html: str) -> tuple[list[str], list[str]]:
@@ -36,10 +75,9 @@ def craft_checks(html: str) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     notes: list[str] = []
 
-    # 1. 检测中文大字距（排除「图例」固定标签）
     stretched = []
     for attrs, body in TEXT_TAG_RE.findall(html):
-        plain = re.sub(r"<[^>]+>", "", body).strip()
+        plain = TAG_RE.sub("", body).strip()
         if not plain or plain == "图例" or not CJK_RE.search(plain):
             continue
         m = TRACKING_RE.search(attrs)
@@ -48,23 +86,33 @@ def craft_checks(html: str) -> tuple[list[str], list[str]]:
     if stretched:
         errors.append(f"中文大字距（违背自然字距规范）：{', '.join(stretched[:4])}")
 
-    # 2. 检测旧版衬线 H1（非皮肤文件）
     if CSS_SERIF_H1_RE.search(html):
         notes.append("页面 H1 仍使用 --font-serif，新图默认应使用无衬线 600")
 
-    # 3. 检测过度堆砌角落微型方框标签（Visio 风格）
     micro_badges = len(MICRO_BADGE_RE.findall(html))
     if micro_badges >= 4:
         notes.append(f"检测到 {micro_badges} 个微型方框角标（rx=2, h≤14），建议去 Visio 化、改以中文排版为主角")
 
-    # 4. 检测响应式滚动容器
     if "diagram-container" not in html:
         notes.append("缺少 .diagram-container 局部横向滚动容器，窄屏可能整页溢出")
 
     return errors, notes
 
 
-def run_mobile_check(path: Path) -> dict:
+def evaluate_mobile_metrics(after: dict, has_cjk: bool) -> bool:
+    """安全校验 reading_check 指标，正确处理不含汉字时 minCjkScreenPx 为 None 的边界。"""
+    doc_width = after.get("documentWidth")
+    if not isinstance(doc_width, (int, float)) or doc_width > 360:
+        return False
+    if after.get("clippedElements"):
+        return False
+    min_cjk = after.get("minCjkScreenPx")
+    if has_cjk:
+        return isinstance(min_cjk, (int, float)) and min_cjk >= 10
+    return min_cjk is None or (isinstance(min_cjk, (int, float)) and min_cjk >= 10)
+
+
+def run_mobile_check(path: Path, has_cjk: bool) -> dict:
     proc = subprocess.run(
         [sys.executable, str(SKILL / "scripts/reading_check.py"), str(path), "--width", "360", "--height", "800"],
         capture_output=True,
@@ -75,34 +123,81 @@ def run_mobile_check(path: Path) -> dict:
         return {"ok": False, "error": (proc.stderr or proc.stdout).strip()}
     data = json.loads(proc.stdout)
     after = data.get("after", {})
-    ok = (
-        after.get("documentWidth", 9999) <= 360
-        and after.get("minCjkScreenPx", 0) >= 10
-        and not after.get("clippedElements")
+    return {"ok": evaluate_mobile_metrics(after, has_cjk), "metrics": after}
+
+
+def render_png(path: Path, render_dir: Path) -> str:
+    render_dir.mkdir(parents=True, exist_ok=True)
+    out = render_dir / f"{path.stem}.png"
+    proc = subprocess.run(
+        [sys.executable, str(SKILL / "scripts/export.py"), str(path), "--format", "png", "--scale", "1", "--no-check", "-o", str(out)],
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
     )
-    return {"ok": ok, "metrics": after}
+    if proc.returncode != 0:
+        raise RuntimeError((proc.stderr or proc.stdout).strip())
+    return str(out)
 
 
-def evaluate_file(path: Path, mobile: bool = False, require_embedded: bool = False) -> dict:
+def audit_prompts(root: Path = ROOT) -> list[str]:
+    """跨文件扫描中文提示词体系，捕获新旧设计规则冲突。"""
+    candidates = [root / "overlay/replace/SKILL.md"]
+    for sub in ("overlay/replace/references", "overlay/add/references"):
+        d = root / sub
+        if d.is_dir():
+            candidates.extend(sorted(d.glob("*.md")))
+    findings: list[str] = []
+    for path in candidates:
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root).as_posix()
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            # 跳过反模式/对比说明行（明确写「不要」「禁止」「违背」「廉价」）
+            if any(k in line for k in ("不要", "禁止", "不再", "杜绝", "反模式", "廉价", "标语风", "骑线标签塞进")):
+                continue
+            for label, pat in PROMPT_CONFLICT_PATTERNS:
+                if pat.search(line):
+                    findings.append(f"{rel}:{lineno} [{label}] {line.strip()[:80]}")
+    return findings
+
+
+def evaluate_file(
+    path: Path,
+    mobile: bool = False,
+    require_embedded: bool = False,
+    case: dict | None = None,
+    render_dir: Path | None = None,
+) -> dict:
     html = path.read_text(encoding="utf-8")
+    has_cjk = bool(CJK_RE.search(html))
     struct_errors, struct_warnings = skill_check.verify(path, mode="diagram")
     craft_errors, craft_notes = craft_checks(html)
     embedded = bool(EMBED_RE.search(html))
-    if require_embedded and CJK_RE.search(html) and not embedded:
+    if require_embedded and has_cjk and not embedded:
         struct_errors.append("交付件含汉字但未内嵌字体子集")
 
-    mobile_result = run_mobile_check(path) if mobile else None
+    missing_facts = check_must_include(html, case) if case else []
+    if missing_facts:
+        struct_errors.append(f"缺少回归题要求内容（must_include）：{', '.join(missing_facts)}")
+
+    mobile_result = run_mobile_check(path, has_cjk) if mobile else None
     mobile_ok = True if mobile_result is None else mobile_result["ok"]
+    rendered_path = render_png(path, render_dir) if render_dir else None
     passed = not struct_errors and not craft_errors and mobile_ok
     return {
         "file": str(path),
+        "case_id": case["id"] if case else None,
         "passed": passed,
         "embedded_fonts": embedded,
         "struct_errors": struct_errors,
         "struct_warnings": struct_warnings,
         "craft_errors": craft_errors,
         "craft_notes": craft_notes,
+        "missing_facts": missing_facts,
+        "visual_expectations": case.get("visual_expectations", []) if case else [],
         "mobile": mobile_result,
+        "rendered_png": rendered_path,
     }
 
 
@@ -120,14 +215,49 @@ def collect_targets(paths: list[Path]) -> list[Path]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("targets", nargs="+", type=Path, help="要评估的 HTML 文件或目录")
+    parser.add_argument("targets", nargs="*", type=Path, help="要评估的 HTML 文件或目录")
+    parser.add_argument("--audit-prompts", action="store_true", help="运行跨文件提示词新旧规则冲突审计")
+    parser.add_argument("--suite", type=Path, default=DEFAULT_SUITE, help="回归题库 JSON 路径")
+    parser.add_argument("--case", help="显式指定题库中的 case id（单文件评估）")
     parser.add_argument("--mobile", action="store_true", help="同时运行 360px 窄屏 reading_check")
     parser.add_argument("--require-embedded", action="store_true", help="要求已运行 embed_fonts.py")
+    parser.add_argument("--render", type=Path, help="导出 PNG 截图到此目录以便目视审查")
     parser.add_argument("--json", action="store_true", help="输出机器可读 JSON")
     args = parser.parse_args()
 
+    if args.audit_prompts:
+        findings = audit_prompts(ROOT)
+        if args.json:
+            print(json.dumps({"passed": not findings, "findings": findings}, ensure_ascii=False, indent=2))
+        elif findings:
+            print(f"FAIL 提示词冲突审计：发现 {len(findings)} 处潜在冲突")
+            for f in findings:
+                print(f"  - {f}")
+        else:
+            print("OK 提示词冲突审计：0 冲突")
+        if findings:
+            return 1
+        if not args.targets:
+            return 0
+
+    if not args.targets:
+        parser.error("请提供要评估的 HTML 文件/目录，或使用 --audit-prompts")
+
+    cases = load_suite_cases(args.suite)
     files = collect_targets(args.targets)
-    results = [evaluate_file(f, mobile=args.mobile, require_embedded=args.require_embedded) for f in files]
+    results = []
+    for f in files:
+        matched_case = cases.get(args.case) if args.case else cases.get(f.stem)
+        results.append(
+            evaluate_file(
+                f,
+                mobile=args.mobile,
+                require_embedded=args.require_embedded,
+                case=matched_case,
+                render_dir=args.render,
+            )
+        )
+
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))
     else:
@@ -135,19 +265,22 @@ def main() -> int:
             status = "PASS" if r["passed"] else "FAIL"
             name = Path(r["file"]).name
             font_tag = "已内嵌" if r["embedded_fonts"] else "未内嵌"
+            case_tag = f" · 题库 {r['case_id']}" if r["case_id"] else ""
             mobile_tag = ""
             if r["mobile"]:
                 m = r["mobile"]
                 if m["ok"]:
                     px = m["metrics"].get("minCjkScreenPx")
-                    mobile_tag = f" · 360px 最小汉字 {px}px"
+                    mobile_tag = f" · 360px 最小汉字 {px}px" if px is not None else " · 360px 正常"
                 else:
                     mobile_tag = " · 360px 阅读未通过"
-            print(f"{status} {name}（{font_tag}{mobile_tag}）")
+            print(f"{status} {name}（{font_tag}{case_tag}{mobile_tag}）")
             for err in r["struct_errors"] + r["craft_errors"]:
                 print(f"  - {err}")
             for note in r["craft_notes"]:
                 print(f"  ~ {note}")
+            if r["rendered_png"]:
+                print(f"  → PNG: {r['rendered_png']}")
         ok_count = sum(1 for r in results if r["passed"])
         print(f"评估完成：{ok_count}/{len(results)} 通过")
     return 0 if all(r["passed"] for r in results) else 1

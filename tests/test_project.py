@@ -89,6 +89,28 @@ class UpstreamLocalizationTests(unittest.TestCase):
                 f"{path.name} 仍使用旧版衬线 H1",
             )
 
+    def test_eval_mobile_none_boundary_must_include_and_prompt_audit(self):
+        import eval_diagram
+        # 不含汉字时 minCjkScreenPx 为 None 不得触发 TypeError
+        self.assertTrue(
+            eval_diagram.evaluate_mobile_metrics(
+                {"documentWidth": 360, "minCjkScreenPx": None, "clippedElements": []},
+                has_cjk=False,
+            )
+        )
+        self.assertFalse(
+            eval_diagram.evaluate_mobile_metrics(
+                {"documentWidth": 360, "minCjkScreenPx": None, "clippedElements": []},
+                has_cjk=True,
+            )
+        )
+        # must_include 保真校验
+        case = {"must_include": ["边缘网关", "Redis", "Kafka"]}
+        self.assertEqual(eval_diagram.check_must_include("<svg><text>边缘网关 Redis</text></svg>", case), ["Kafka"])
+        self.assertEqual(eval_diagram.check_must_include("<svg><text>边缘网关 Redis Kafka</text></svg>", case), [])
+        # 全仓提示词冲突审计 0 冲突
+        self.assertEqual(eval_diagram.audit_prompts(PUBLIC), [])
+
 
 class ProjectDocumentTests(unittest.TestCase):
     def setUp(self):

@@ -116,4 +116,4 @@
 - **中文示例的画布基线**（style-guide「容器对齐与画布基线」）：SVG 内容从 x=0、y=0 起排；绘图区 x 80..960；y 轴刻度标签右对齐于 x=48；x 轴类目标签基线 = 轴线 + 24。图例分隔线 = x 轴类目标签底 + 56，贯通 0→1000；画布高 = 图例基线 + 10 向上取整到 40 的倍数（`example-bar.html` 为 1000×520）。
 - **值轴标题与字号**。默认在绘图区左上横排写指标与单位，例如「新增用户（万人）」，在网格上方留出一行。用 sans 12px 自然字距，与刻度错开。中文类目名用 sans 12px / 600，数值与刻度用 mono 9px。
 - **柱距**：中文示例常用柱距 144、柱宽 72，首柱 x = 轴 + 8。1–3 个真实类目同样可以画，不补造数据。
-- **哑铃图（中文版独有示例）**：[`assets/example-dumbbell.html`](../assets/example-dumbbell.html)、[`-dark`](../assets/example-dumbbell-dark.html)、[`-full`](../assets/example-dumbbell-full.html)——六类自助流程改版前后的首次完成率，按变化绝对值排序。行标签含汉字时用 sans 12px / 600；轴题用中文眉题写法（sans 10–12px、0.3em、不大写）。
+- **哑铃图（中文版独有示例）**：[`assets/example-dumbbell.html`](../assets/example-dumbbell.html)、[`-dark`](../assets/example-dumbbell-dark.html)、[`-full`](../assets/example-dumbbell-full.html)——六类自助流程改版前后的首次完成率，按变化绝对值排序。行标签含汉字时用 sans 12px / 600；轴题用中文眉题写法（sans 10–12px、自然字距、不大写）。

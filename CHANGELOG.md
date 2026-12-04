@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2.6.192-cn.4 — 2026-12-04
+
+- 全仓提示词冲突清零：审计并清理 `type-architecture.md`、`layout-budget.md`、`onboarding.md` 及 30 份 `type-*.md` 中的新旧规则冲突（去除残留左上角微框、32px 数字水印、`0.3em`/`0.12em` 中文大字距与「遮罩骑线」矛盾），并在 `eval_diagram.py --audit-prompts` 与 `maintain_upstream.py verify` 中固化为硬门禁。
+- 增强设计判断与构图多样性：将 `chinese-visual-design.md` 升级为「默认视觉基线 + 五类构图决策矩阵」，`layout-budget.md` 与 `SKILL.md` 升级为三档弹性复杂度（Compact / Standard / Comprehensive）与四层渐进式加载（L0–L3）。
+- 闭环评测与可追溯同步：`eval_diagram.py` 接入回归题库 `must_include` 内容保真校验、`--render` PNG 导出并修复无汉字时 `minCjkScreenPx: None` 边界问题；`maintain_upstream.py` 新增 `review --init-record` / `verify-record` 语义合并记录并与构建门禁联动。
+
 ## 2.6.192-cn.3 — 2026-12-03
 
 - 全画廊 256 个示例页整体升级到现代中文设计体系（`tools/modernize_gallery_pages.py`）：全部非主题皮肤页统一升级为无衬线 600 标题、自然中文紧凑字距（全画廊中文大字距 149→0、旧版衬线 H1 218→0），并补齐局部横向滚动容器（`.diagram-container`）与窄屏/打印适配。

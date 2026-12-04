@@ -93,46 +93,46 @@
   <rect x="712" y="528" width="16" height="12" rx="2" fill="#0c0e14"/>
   <text x="720" y="538" fill="#eceef4" font-size="8" font-weight="600" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">1</text>
   <!-- PaymentMethod（接口 = 焦点类）：实现边组算另一处焦点 -->
-  <rect x="380" y="20" width="360" height="100" rx="6" fill="rgba(129,140,248,0.10)" stroke="#818cf8" stroke-width="1"/>
+  <rect x="380" y="20" width="360" height="100" rx="8" fill="rgba(129,140,248,0.10)" stroke="#818cf8" stroke-width="1"/>
   <line x1="380" y1="60" x2="740" y2="60" stroke="rgba(236,238,244,0.10)" stroke-width="1"/>
   <text x="560.0" y="36" fill="#818cf8" font-size="8" text-anchor="middle" letter-spacing="0.08em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">«interface»</text>
   <text x="560.0" y="56" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">PaymentMethod</text>
   <text x="396" y="80" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">+ authorize(amount: Money): AuthResult</text>
   <text x="396" y="100" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">+ capture(ref: String): void</text>
   <!-- PaymentService：依赖 PaymentMethod -->
-  <rect x="0" y="40" width="280" height="80" rx="6" fill="#0c0e14" stroke="rgba(236,238,244,0.40)" stroke-width="1"/>
+  <rect x="0" y="40" width="280" height="80" rx="8" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
   <line x1="0" y1="80" x2="280" y2="80" stroke="rgba(236,238,244,0.10)" stroke-width="1"/>
   <text x="140.0" y="64" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">PaymentService</text>
   <text x="16" y="100" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">+ charge(order: Order): Receipt</text>
   <!-- Card：实现 PaymentMethod -->
-  <rect x="340" y="220" width="200" height="120" rx="6" fill="#0c0e14" stroke="rgba(236,238,244,0.40)" stroke-width="1"/>
+  <rect x="340" y="220" width="200" height="120" rx="8" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
   <line x1="340" y1="260" x2="540" y2="260" stroke="rgba(236,238,244,0.10)" stroke-width="1"/>
   <text x="440.0" y="244" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">Card</text>
   <text x="356" y="280" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- number: String</text>
   <text x="356" y="300" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- expiry: Date</text>
   <text x="356" y="320" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- cvv: String</text>
   <!-- BankTransfer：实现 PaymentMethod -->
-  <rect x="620" y="220" width="200" height="100" rx="6" fill="#0c0e14" stroke="rgba(236,238,244,0.40)" stroke-width="1"/>
+  <rect x="620" y="220" width="200" height="100" rx="8" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
   <line x1="620" y1="260" x2="820" y2="260" stroke="rgba(236,238,244,0.10)" stroke-width="1"/>
   <text x="720.0" y="244" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">BankTransfer</text>
   <text x="636" y="280" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- iban: String</text>
   <text x="636" y="300" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- accountHolder: String</text>
   <!-- Order：组合 OrderLine、关联 Customer -->
-  <rect x="20" y="400" width="200" height="120" rx="6" fill="#0c0e14" stroke="rgba(236,238,244,0.40)" stroke-width="1"/>
+  <rect x="20" y="400" width="200" height="120" rx="8" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
   <line x1="20" y1="440" x2="220" y2="440" stroke="rgba(236,238,244,0.10)" stroke-width="1"/>
   <text x="120.0" y="424" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">Order</text>
   <text x="36" y="460" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- id: String</text>
   <text x="36" y="480" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- placedAt: Date</text>
   <text x="36" y="500" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- total: Money</text>
   <!-- OrderLine -->
-  <rect x="340" y="400" width="200" height="120" rx="6" fill="#0c0e14" stroke="rgba(236,238,244,0.40)" stroke-width="1"/>
+  <rect x="340" y="400" width="200" height="120" rx="8" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
   <line x1="340" y1="440" x2="540" y2="440" stroke="rgba(236,238,244,0.10)" stroke-width="1"/>
   <text x="440.0" y="424" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">OrderLine</text>
   <text x="356" y="460" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- sku: String</text>
   <text x="356" y="480" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- qty: Int</text>
   <text x="356" y="500" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- price: Money</text>
   <!-- Customer -->
-  <rect x="620" y="400" width="200" height="120" rx="6" fill="#0c0e14" stroke="rgba(236,238,244,0.40)" stroke-width="1"/>
+  <rect x="620" y="400" width="200" height="120" rx="8" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
   <line x1="620" y1="440" x2="820" y2="440" stroke="rgba(236,238,244,0.10)" stroke-width="1"/>
   <text x="720.0" y="424" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">Customer</text>
   <text x="636" y="460" fill="#eceef4" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">- id: String</text>

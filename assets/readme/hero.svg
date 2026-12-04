@@ -1,96 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
   <title id="title">diagram-design-cn</title>
-  <desc id="desc">面向编码智能体的中文图表技能：描述系统、流程或数据，生成可离线打开的单文件 HTML 图表。</desc>
+  <desc id="desc">面向编码智能体的现代中文图表技能：描述系统、流程或数据，生成排版考究、字体内嵌、可离线打开的单文件 HTML 图表。</desc>
   <defs>
-    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bg-wash" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="55%" stop-color="#eef1f6"/>
-      <stop offset="100%" stop-color="#e8edf5"/>
+      <stop offset="58%" stop-color="#f8f9fc"/>
+      <stop offset="100%" stop-color="#f1f4fa"/>
     </linearGradient>
-    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#5a6478"/>
-    </marker>
+    <radialGradient id="indigo-glow" cx="78%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="teal-glow" cx="92%" cy="88%" r="36%">
+      <stop offset="0%" stop-color="#0f766e" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="studio-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#14171f" fill-opacity="0.08"/>
+    </pattern>
   </defs>
 
-  <rect width="1200" height="360" rx="28" fill="url(#wash)"/>
-  <rect x="1" y="1" width="1198" height="358" rx="27" fill="none" stroke="rgba(28,36,54,0.10)" stroke-width="1"/>
+  <!-- canvas -->
+  <rect width="1200" height="440" rx="24" fill="url(#bg-wash)"/>
+  <rect width="1200" height="440" rx="24" fill="url(#indigo-glow)"/>
+  <rect width="1200" height="440" rx="24" fill="url(#teal-glow)"/>
+  <rect x="556" y="20" width="624" height="400" rx="16" fill="url(#studio-dots)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="438.5" rx="23.25" fill="none" stroke="rgba(20,23,31,0.10)" stroke-width="1.5"/>
 
-  <!-- soft cobalt wash -->
-  <circle cx="980" cy="40" r="180" fill="rgba(29,78,216,0.08)"/>
-  <circle cx="1120" cy="280" r="120" fill="rgba(15,118,110,0.05)"/>
+  <!-- left editorial copy -->
+  <g id="title-block" font-family="'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="56" y="54" width="10" height="10" rx="2.5" fill="#4f46e5"/>
+    <text x="76" y="64" fill="#525866" font-size="15" font-weight="600" letter-spacing="0.8">AGENT SKILL · 中文图表设计系统</text>
 
-  <!-- left copy -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
-    <rect x="56" y="48" width="10" height="10" rx="2" fill="#1d4ed8"/>
-    <text x="76" y="58" fill="#5a6478" font-size="18" font-weight="500" letter-spacing="1.5">AGENT SKILL · 中文图表</text>
+    <text x="56" y="138" fill="#14171f" font-size="52" font-weight="700" letter-spacing="-1.4">diagram-design-cn</text>
 
-    <text x="56" y="128" fill="#1c2436" font-size="54" font-weight="700" letter-spacing="-1.2">diagram-design-cn</text>
+    <text x="56" y="192" fill="#14171f" font-size="23" font-weight="600">用中文描述系统、流程或数据，一次成稿</text>
+    <text x="56" y="228" fill="#525866" font-size="19" font-weight="400">现代中文排版 · 多构图自由表达 · 离线单文件交付</text>
 
-    <text x="56" y="178" fill="#1c2436" font-size="24" font-weight="500">用中文描述系统、流程或数据</text>
-    <text x="56" y="214" fill="#5a6478" font-size="22">生成排版考究、字体内嵌、可离线打开的单文件图表</text>
+    <!-- quiet capability pills -->
+    <g transform="translate(56 266)" font-size="14" font-weight="500">
+      <rect x="0" y="0" width="112" height="32" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.12)"/>
+      <text x="56" y="21" text-anchor="middle" fill="#14171f">中文设计契约</text>
 
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#5a6478">
-      <text id="type-count" x="56" y="278">56 types</text>
-      <circle cx="148" cy="273" r="2.5" fill="#8992a6"/>
-      <text x="164" y="278">std / dark / full</text>
-      <circle cx="318" cy="273" r="2.5" fill="#8992a6"/>
-      <text id="release-version" x="334" y="278">2.6.192-cn.3</text>
-      <circle cx="468" cy="273" r="2.5" fill="#8992a6"/>
-      <text x="484" y="278">MIT</text>
+      <rect x="124" y="0" width="112" height="32" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.12)"/>
+      <text x="180" y="21" text-anchor="middle" fill="#14171f">5 种构图范式</text>
+
+      <rect x="248" y="0" width="136" height="32" rx="8" fill="#eef2ff" stroke="rgba(79,70,229,0.22)"/>
+      <text x="316" y="21" text-anchor="middle" fill="#4f46e5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">SVG / PNG / PDF</text>
+    </g>
+
+    <!-- hairline divider -->
+    <line x1="56" y1="342" x2="520" y2="342" stroke="rgba(20,23,31,0.09)" stroke-width="1"/>
+
+    <!-- metadata strip -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" fill="#525866">
+      <text id="type-count" x="56" y="378" font-weight="600" fill="#14171f">56 types</text>
+      <circle cx="144" cy="373" r="2.2" fill="#9ca3b5"/>
+      <text x="160" y="378">std / dark / full</text>
+      <circle cx="332" cy="373" r="2.2" fill="#9ca3b5"/>
+      <text id="release-version" x="348" y="378">2.6.192-cn.4</text>
+      <circle cx="474" cy="373" r="2.2" fill="#9ca3b5"/>
+      <text x="490" y="378">MIT</text>
     </g>
   </g>
 
-  <!-- right: miniature architecture motif from the skill -->
-  <g transform="translate(690 58)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
-    <rect x="0" y="0" width="450" height="244" rx="18" fill="#ffffff" stroke="rgba(28,36,54,0.10)"/>
-
-    <!-- zone -->
-    <rect x="118" y="54" width="214" height="88" rx="10" fill="none" stroke="rgba(28,36,54,0.10)" stroke-width="1"/>
-    <rect x="186" y="48" width="78" height="16" rx="3" fill="#ffffff"/>
-    <text x="196" y="60" fill="#8992a6" font-size="11">生产环境</text>
-
-    <!-- frontend -->
-    <rect x="24" y="72" width="78" height="52" rx="8" fill="#ffffff" stroke="#8992a6" stroke-width="1.2"/>
-    <rect x="30" y="78" width="34" height="12" rx="3" fill="rgba(90,100,120,0.12)"/>
-    <text x="34" y="88" fill="#5a6478" font-size="9" font-weight="600">前端</text>
-    <text x="34" y="108" fill="#1c2436" font-size="13" font-weight="600">网站</text>
-
-    <!-- api -->
-    <rect x="134" y="72" width="86" height="52" rx="8" fill="#ffffff" stroke="rgba(28,36,54,0.40)" stroke-width="1.2"/>
-    <rect x="140" y="78" width="28" height="12" rx="3" fill="rgba(90,100,120,0.12)"/>
-    <text x="145" y="88" fill="#5a6478" font-size="9" font-weight="600">API</text>
-    <text x="145" y="108" fill="#1c2436" font-size="13" font-weight="600">网关</text>
-
-    <!-- agent focus -->
-    <rect x="236" y="72" width="86" height="52" rx="8" fill="rgba(29,78,216,0.08)" stroke="#1d4ed8" stroke-width="1.6"/>
-    <rect x="242" y="78" width="42" height="12" rx="3" fill="rgba(29,78,216,0.12)"/>
-    <text x="247" y="88" fill="#1d4ed8" font-size="9" font-weight="600">AGENT</text>
-    <text x="247" y="108" fill="#1c2436" font-size="13" font-weight="600">对话</text>
-
-    <!-- llm -->
-    <rect x="348" y="40" width="78" height="44" rx="8" fill="#ffffff" stroke="rgba(28,36,54,0.30)" stroke-width="1"/>
-    <text x="360" y="58" fill="#5a6478" font-size="10" font-weight="600">LLM</text>
-    <text x="360" y="74" fill="#1c2436" font-size="12" font-weight="600">API</text>
-
-    <!-- db -->
-    <rect x="348" y="112" width="78" height="44" rx="8" fill="rgba(90,100,120,0.08)" stroke="#8992a6" stroke-width="1"/>
-    <text x="360" y="130" fill="#5a6478" font-size="10" font-weight="600">DB</text>
-    <text x="360" y="146" fill="#1c2436" font-size="12" font-weight="600">记录</text>
-
-    <!-- edges -->
-    <line x1="102" y1="98" x2="134" y2="98" stroke="#5a6478" stroke-width="1.2" marker-end="url(#arrow)"/>
-    <line x1="220" y1="98" x2="236" y2="98" stroke="#5a6478" stroke-width="1.2" marker-end="url(#arrow)"/>
-    <path d="M322 88 C338 88, 338 62, 348 62" fill="none" stroke="#5a6478" stroke-width="1.2" marker-end="url(#arrow)"/>
-    <path d="M322 108 C338 108, 338 134, 348 134" fill="none" stroke="#5a6478" stroke-width="1.2" marker-end="url(#arrow)"/>
-
-    <!-- legend strip -->
-    <rect x="24" y="180" width="14" height="14" rx="3" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
-    <text x="46" y="191" fill="#5a6478" font-size="12">焦点服务</text>
-    <rect x="128" y="180" width="14" height="14" rx="3" fill="none" stroke="rgba(28,36,54,0.40)" stroke-width="1.2"/>
-    <text x="150" y="191" fill="#5a6478" font-size="12">后端</text>
-    <rect x="210" y="180" width="14" height="14" rx="3" fill="rgba(90,100,120,0.08)" stroke="#8992a6"/>
-    <text x="232" y="191" fill="#5a6478" font-size="12">存储</text>
-
-    <text x="24" y="224" fill="#8992a6" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">specimen · architecture</text>
+  <!-- right specimen stage placeholder (replaced by real rendered diagrams in hero-light.png) -->
+  <g id="specimen-stage" transform="translate(576 34)">
+    <rect x="234" y="0" width="352" height="220" rx="14" fill="#ffffff" stroke="rgba(20,23,31,0.10)"/>
+    <rect x="0" y="76" width="406" height="254" rx="14" fill="#ffffff" stroke="rgba(79,70,229,0.22)" stroke-width="1.5"/>
+    <rect x="268" y="182" width="318" height="190" rx="14" fill="#faf7f2" stroke="rgba(20,23,31,0.10)"/>
   </g>
 </svg>

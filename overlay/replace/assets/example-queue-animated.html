@@ -256,22 +256,22 @@
           <text x="16" y="74" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500">入口流量来源</text>
 
           <!-- 生产者 1：Web 控制台（平稳流 4 请求/秒） -->
-          <rect x="16" y="96" width="188" height="72" rx="6" fill="#ffffff" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+          <rect x="16" y="96" width="188" height="72" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
           <text x="32" y="128" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">Web 控制台</text>
           <text x="32" y="148" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">速率：4 请求/秒（平稳）</text>
 
           <!-- 生产者 2：移动端 API（平稳流 3 请求/秒） -->
-          <rect x="16" y="196" width="188" height="72" rx="6" fill="#ffffff" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+          <rect x="16" y="196" width="188" height="72" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
           <text x="32" y="228" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">移动端 API</text>
           <text x="32" y="248" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">速率：3 请求/秒（平稳）</text>
 
           <!-- 生产者 3：支付回调（尖峰流 8 请求/秒） -->
-          <rect x="16" y="296" width="188" height="72" rx="6" fill="#ffffff" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+          <rect x="16" y="296" width="188" height="72" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
           <text x="32" y="328" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">支付回调</text>
           <text x="32" y="348" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">速率：8 请求/秒（尖峰）</text>
 
           <!-- 生产者 4：遗留 ERP 批任务（尖峰流 12 请求/秒） -->
-          <rect x="16" y="396" width="188" height="72" rx="6" fill="#ffffff" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+          <rect x="16" y="396" width="188" height="72" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
           <text x="32" y="428" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">遗留 ERP 批任务</text>
           <text x="32" y="448" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">速率：12 请求/秒（尖峰）</text>
 
@@ -286,14 +286,14 @@
           <path d="M 204 132 H 240 Q 248 132 248 140 V 226 Q 248 234 256 234 H 280" fill="none" stroke="#14171f" stroke-width="1.2" marker-end="url(#arrow-ink)" />
           <path d="M 204 232 H 232 Q 240 232 240 240 V 270 Q 240 278 248 278 H 280" fill="none" stroke="#14171f" stroke-width="1.2" marker-end="url(#arrow-ink)" />
 
-          <rect x="280" y="216" width="252" height="36" rx="4" fill="#ffffff" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+          <rect x="280" y="216" width="252" height="36" rx="4" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
           <text x="292" y="239" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">槽 1 · req_web_8019 [GET /api]</text>
 
-          <rect x="280" y="260" width="252" height="36" rx="4" fill="#ffffff" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+          <rect x="280" y="260" width="252" height="36" rx="4" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
           <text x="292" y="283" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">槽 2 · req_mob_4412 [POST /auth]</text>
 
           <g class="queue-depth-step1" display="none">
-            <rect x="548" y="216" width="60" height="212" rx="4" fill="#ffffff" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+            <rect x="548" y="216" width="60" height="212" rx="4" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
             <text x="578" y="300" text-anchor="middle" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">深度</text>
             <text x="578" y="330" text-anchor="middle" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600">2/5</text>
           </g>
@@ -323,7 +323,7 @@
         <g data-motion-item="" data-step="3" aria-label="第 3 步：溢出背压激活，把多余的 19 请求/秒卸载到 429 限流丢弃槽">
           <path d="M 520 152 V 100 Q 520 92 528 92 H 660" fill="none" stroke="#4f46e5" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#arrow-accent)" />
 
-          <rect x="660" y="48" width="340" height="84" rx="6" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1.2" />
+          <rect x="660" y="48" width="340" height="84" rx="8" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1.2" />
           <text x="676" y="80" fill="#4f46e5" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">429 限流器与溢出槽</text>
           <text x="676" y="104" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">状态：429 背压（丢弃 19 请求/秒）</text>
         </g>
@@ -332,7 +332,7 @@
         <g data-motion-item="" data-step="4" aria-label="第 4 步：受限工作节点以最高 8 请求/秒处理队列，向下游发出 200 OK 响应">
           <path d="M 608 310 H 636 Q 644 310 644 302 V 290 Q 644 282 652 282 H 660" fill="none" stroke="#14171f" stroke-width="1.2" marker-end="url(#arrow-ink)" />
 
-          <rect x="660" y="216" width="340" height="132" rx="6" fill="#ffffff" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+          <rect x="660" y="216" width="340" height="132" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
           <text x="676" y="248" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">受限工作服务</text>
           <text x="676" y="272" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">实例：Worker-Node-01</text>
           <text x="676" y="294" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">服务容量：8 请求/秒上限</text>
@@ -340,14 +340,14 @@
 
           <path d="M 830 348 V 412" fill="none" stroke="#14171f" stroke-width="1.2" marker-end="url(#arrow-ink)" />
 
-          <rect x="660" y="412" width="340" height="84" rx="6" fill="none" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+          <rect x="660" y="412" width="340" height="84" rx="8" fill="none" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
           <text x="676" y="442" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">下游数据库与核心 API</text>
           <text x="676" y="468" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">结果：200 OK 已接纳流量（8 请求/秒）</text>
         </g>
 
         <!-- 第 5 步：均衡状态与指标小结 -->
         <g data-motion-item="" data-step="5" aria-label="第 5 步：系统进入受控均衡，工作节点受保护，多余流量被卸载">
-          <rect x="260" y="492" width="360" height="64" rx="6" fill="#ffffff" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+          <rect x="260" y="492" width="360" height="64" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
           <text x="280" y="518" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">系统状态：受控均衡</text>
           <text x="280" y="540" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">工作节点受保护 · 背压已激活</text>
         </g>
@@ -364,13 +364,13 @@
           <text x="236" y="594" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">高峰入口</text>
           <line x1="328" y1="590" x2="356" y2="590" stroke="#4f46e5" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow-accent)" />
           <text x="364" y="594" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">429 背压</text>
-          <rect x="460" y="584" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+          <rect x="460" y="584" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
           <text x="484" y="594" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">常规槽位</text>
           <rect x="584" y="584" width="16" height="12" rx="2" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2" />
           <text x="608" y="594" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">容量预警</text>
           <rect x="708" y="584" width="16" height="12" rx="2" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1.2" />
           <text x="732" y="594" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">溢出（429）</text>
-          <rect x="844" y="584" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(20,23,31,0.40)" stroke-width="1" />
+          <rect x="844" y="584" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
           <text x="868" y="594" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">深度徽章</text>
         </g>
       </svg>

@@ -183,7 +183,7 @@ example 标题 at 360，行 0 at 378，行 1 at 396
 每卡内容：
 
 - 容器 rect：白底、`ink @ 0.20` 描边 1px、`rx=6`。
-- 角标芯片：`(path_x+8, path_y+6)`，高 18 `rx=2`，透明底 + `ink @ 0.30` 描边 0.8px；芯片文字中文角标规格（sans 12px · 500 · 0.3em）或纯拉丁 mono 9px · 0.18em，ink。
+- 角标芯片：`(path_x+8, path_y+6)`，高 18 `rx=2`，透明底 + `ink @ 0.30` 描边 0.8px；芯片文字中文角标规格（sans 11–12px · 500 · 自然字距）或纯拉丁 mono 9px · 0.18em，ink。
 - 标题 `(path_x+96, path_y+22)`：sans 12px · 600 · ink。
 - 副标 `(path_x+96, path_y+40)`：sans 12px · muted。
 

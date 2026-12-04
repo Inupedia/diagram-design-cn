@@ -6,7 +6,7 @@
 
 - 3–5 个圆角矩形（`rx=8`）嵌套，层间内边距一致（横 24–32px、竖 32–36px 为宜）。
 - **最内层保持全宽**：逐层只内缩左右，最内层宽度吃满（只比外层矮，不比外层窄）——它是焦点扁盒，不是居中小方块。内部放大号可读标签（sans 16px 600）+ mono 10px 副标。
-- 每层的标签放左上角，走 `eyebrow` 角色：中文用 `eyebrow-text`（sans 12px · 500 · 0.3em），纯拉丁用 `eyebrow-tech`（mono 7–8px · 0.18em · 大写）。标签下垫 paper 色遮罩矩形，压住该层的上边框。
+- 每层的标签放左上角，走 `eyebrow` 角色：中文用 `eyebrow-text`（sans 11–12px · 500 · 自然字距），纯拉丁用 `eyebrow-tech`（mono 7–8px · 0.18em · 大写）。标签下垫 paper 色遮罩矩形，压住该层的上边框。
 - **描边梯度**：外层最淡（`ink @ 0.30–0.45`），向内逐层加重到 `muted`、`ink`，最内焦点层用 accent（焦点色）。
 - **填充梯度**：从外到内透明度递增 `ink @ 0.02` → `@ 0.03` → `@ 0.05`，紧邻焦点层的环带回落 `@ 0.03` 让焦点 tint 突出；最内层 `accent-tint` + `accent` 描边 1.4（焦点描边族宽度）。透明度只取 style-guide 的 α 梯子档位。
 - 可选文件图标（折角矩形）提示每层的内容物，放各环带右下角、逐层错落。
@@ -53,7 +53,7 @@ python3 skills/diagram-design-cn/scripts/export.py 图.html --format png --no-ch
 python3 skills/diagram-design-cn/scripts/cjk_metrics.py "标签文字" --size 12 --weight 600 --box 160
 ```
 
-色值只取 `styles/default.json` 的语义角色（`paper`、`ink`、`muted`、`accent` 等）及其 α 梯子，不手抄上游默认皮肤的十六进制。连线遵守正交与端口规则；标签用与背景同色的 paper 遮罩骑线，避免被箭头穿过。
+色值只取 `styles/default.json` 的语义角色（`paper`、`ink`、`muted`、`accent` 等）及其 α 梯子，不手抄上游默认皮肤的十六进制。连线遵守正交与端口规则；标签放在与背景同色的 paper 遮罩上并与连线保持 6–10px 净空，避免压线或被箭头穿过。
 
 ## 与架构图、泳道的区分
 

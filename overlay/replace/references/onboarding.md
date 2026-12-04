@@ -101,7 +101,7 @@ agent-browser navigate https://example.com --screenshot out.png --html out.html
 - `<body>` → `sans` 栈（`node-name` 角色）
 - `<code>`、`<pre>` 或任何等宽样式的元素 → `mono` 栈（`sublabel-tech` 角色）
 
-网站只有一种字体时，缺的角色保留中文版默认（标题 Noto Serif SC，等宽 Geist Mono）。不要硬选一个网站上根本没有的等宽字体。拉丁品牌字体放到对应栈的首位，CJK 与系统回退必须保留——缺中文字形的部分由随包思源字体回退。
+网站只有一种字体时，缺的角色保留中文版默认（标题 Noto Sans SC，旁注 Noto Serif SC，等宽 Geist Mono）。不要硬选一个网站上根本没有的等宽字体。拉丁品牌字体放到对应栈的首位，CJK 与系统回退必须保留——缺中文字形的部分由随包思源字体回退。
 
 ### 品牌匹配产出的精确字体门槛
 
