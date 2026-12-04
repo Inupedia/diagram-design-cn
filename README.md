@@ -45,9 +45,9 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
 
 <table>
   <tr>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded-ai-stack-animated"><img src="assets/readme/motion-ai-stack.gif" alt="大模型应用技术栈：对话框下面的六层（分步动效）" width="100%"><br><strong>AI 技术栈拆解（动效）↗</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded-keyboard-animated"><img src="assets/readme/motion-keyboard.gif" alt="机械键盘拆解：指尖下面的六层（分步动效）" width="100%"><br><strong>机械键盘拆解（动效）↗</strong></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan-warehouse-animated"><img src="assets/readme/motion-warehouse.gif" alt="电商前置仓：从卸货到发运（分步动效）" width="100%"><br><strong>立体仓储动线（动效）↗</strong></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded-ai-stack-animated"><img src="assets/readme/motion-ai-stack.gif" alt="大模型应用技术栈：对话框下面的六层（分步动效）" width="100%"></a><br><a href="https://inupedia.github.io/diagram-design-cn/#exploded-ai-stack-animated"><strong>AI 技术栈拆解（动效）↗</strong></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#exploded-keyboard-animated"><img src="assets/readme/motion-keyboard.gif" alt="机械键盘拆解：指尖下面的六层（分步动效）" width="100%"></a><br><a href="https://inupedia.github.io/diagram-design-cn/#exploded-keyboard-animated"><strong>机械键盘拆解（动效）↗</strong></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan-warehouse-animated"><img src="assets/readme/motion-warehouse.gif" alt="电商前置仓：从卸货到发运（分步动效）" width="100%"></a><br><a href="https://inupedia.github.io/diagram-design-cn/#axonometric-plan-warehouse-animated"><strong>立体仓储动线（动效）↗</strong></a></td>
   </tr>
 </table>
 
