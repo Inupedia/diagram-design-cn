@@ -121,6 +121,24 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(len(marker_sets), 2)
         self.assertTrue(marker_sets[0].isdisjoint(marker_sets[1]))
 
+    def test_package_passes_hermes_install_scan(self):
+        script = PUBLIC / "upstream/scripts/test-install-scan.py"
+        spec = importlib.util.spec_from_file_location("upstream_test_install_scan", script)
+        self.assertIsNotNone(spec)
+        self.assertIsNotNone(spec.loader)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for name, rule, must_flag, must_pass, _ in module.RULES:
+            for sample in must_flag:
+                self.assertIsNotNone(rule.search(sample), f"{name} missed {sample!r}")
+            for sample in must_pass:
+                self.assertIsNone(rule.search(sample), f"{name} falsely flagged {sample!r}")
+        module.ROOT = self.base
+        scanned, matches = module.scan(self.skill)
+        self.assertGreater(scanned, 0)
+        for name, _, _, _, hint in module.RULES:
+            self.assertEqual(matches[name], [], f"Hermes {name} matched Chinese skill: {matches[name]} ({hint})")
+
     @unittest.skipUnless(
         importlib.util.find_spec("playwright") and importlib.util.find_spec("fontTools"),
         "browser + font dependencies required",

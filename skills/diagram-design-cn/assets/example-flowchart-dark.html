@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>线上告警何时该回滚？</title>
+  <title>线上告警先热修还是立即回滚？</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -66,12 +66,12 @@
 <body>
   <div class="frame">
     <p class="eyebrow">值班响应 · 线上告警分流</p>
-    <h1>线上告警何时该回滚？</h1>
+    <h1>线上告警先热修还是立即回滚？</h1>
 
     <p class="scroll-hint">左右滑动可看全图</p>
     <div class="diagram-container">
     <svg viewBox="0 0 1000 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-flowchart-dark-title example-flowchart-dark-desc">
-      <title id="example-flowchart-dark-title">线上告警何时该回滚？</title>
+      <title id="example-flowchart-dark-title">线上告警先热修还是立即回滚？</title>
       <desc id="example-flowchart-dark-desc">流程图：线上告警触发后先由值班定级确认影响面；若核心链路受损且能在 30 分钟内修复，沿主轨进入热修并验证；若核心链路未受损则观察跟进，超时无法修复则立即回滚。</desc>
       <defs>
         <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#9ca3b5"/></marker>
@@ -104,10 +104,10 @@
       <text x="691" y="180" fill="#9ca3b5" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">来不及</text>
 
       <!-- 起点：线上告警（胶囊） -->
-      <rect x="12" y="64" width="116" height="64" rx="32" fill="#0c0e14"/>
-      <rect x="12" y="64" width="116" height="64" rx="32" fill="rgba(236,238,244,0.03)" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
-      <text x="70" y="92" fill="#eceef4" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">线上告警</text>
-      <text x="70" y="112" fill="#9ca3b5" font-size="11" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">监控通知值班</text>
+      <rect x="8" y="64" width="120" height="64" rx="32" fill="#0c0e14"/>
+      <rect x="8" y="64" width="120" height="64" rx="32" fill="rgba(236,238,244,0.03)" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
+      <text x="68" y="92" fill="#eceef4" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">线上告警</text>
+      <text x="68" y="112" fill="#9ca3b5" font-size="11" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">监控通知值班</text>
 
       <!-- 步骤：值班定级（圆角矩形） -->
       <rect x="176" y="64" width="148" height="64" rx="8" fill="#0c0e14"/>

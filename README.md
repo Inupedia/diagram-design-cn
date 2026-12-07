@@ -142,7 +142,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
   </tr>
   <tr>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#quadrant"><img src="screenshots/quadrant.png" alt="团队 AI 自动化机会 · 2026 H2" width="100%"></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#flowchart"><img src="screenshots/flowchart.png" alt="线上告警何时该回滚？" width="100%"></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#flowchart"><img src="screenshots/flowchart.png" alt="线上告警先热修还是立即回滚？" width="100%"></a></td>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#pyramid"><img src="screenshots/pyramid.png" alt="用户参与金字塔 · 少数人创造多数价值" width="100%"></a></td>
   </tr>
   <tr>
