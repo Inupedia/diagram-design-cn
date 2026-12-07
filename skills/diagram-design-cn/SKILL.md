@@ -3,7 +3,7 @@ name: diagram-design-cn
 description: 生成、重绘或修改中文图表，默认输出内联 SVG 的独立 HTML，可导出 SVG/PNG/PDF。覆盖 56 种类型：架构（含包含作用域、变更对比）、IT 现状、流程图、时序、状态机（含生命周期）、ER、数据库 schema、UML 类图、事件建模、服务蓝图、需求追溯、步骤、时间线、Git 分支图、泳道、象限、雷达、极坐标、飞轮、嵌套、树（含块分解）、思维导图、组织架构、分层、爆炸轴测、轴测平面、维恩、金字塔/漏斗、矩形树图/马赛克、单元格图、热力图、柱状、哑铃、瀑布、折线（斜率/山脊/流图/凹凸）、甘特、进度网络、散点（气泡/蜂群/箱线）、数据栈全景、流程、奖章架构、数据流、数据平台集成与安全矩阵、桑基、鱼骨、Wardley、看板、用户旅程、部署、依赖（弧线图）、故事地图、SBGN、数据包结构图、办事流程图；支持 Mermaid/draw.io/Excalidraw/PlantUML 重绘、中文字体内嵌、品牌样式与可选动效。不用于一般网页或应用界面开发。
 license: MIT
 metadata:
-  version: "2.6.192-cn.4"
+  version: "2.6.194-cn.1"
 ---
 
 # 图表设计（中文版）
@@ -412,4 +412,4 @@ python3 scripts/report_issue.py feature --title "<摘要>" --show "<想展示的
 
 用 `--help` 查看选项。Bug 可附 `--log <文件>`（`--log -` 从 stdin 读），或用 `--file <图表>` 提供文件名。脚本会处理可识别的路径、邮箱、疑似密钥和 IP，绘图文件只取文件名。可用 GitHub CLI 时，脚本会用标题关键词搜索可能重复的公开 issue。提供日志前先核对可披露范围，发布前展示草稿和脱敏统计并取得用户确认。明确请求提交后才为上游命令加 `--submit`。缺少已登录的 GitHub CLI 时，脚本会给出预填链接。
 
-每个具体问题单独反馈。疑似上游安全问题用 [GitHub 私有安全通报表单](https://github.com/cathrynlavery/diagram-design/security/advisories/new)。
+每个具体问题单独反馈。疑似上游安全问题的反馈入口是 [GitHub 私有安全通报表单](https://github.com/cathrynlavery/diagram-design/security/advisories/new)，请勿创建公开 issue。

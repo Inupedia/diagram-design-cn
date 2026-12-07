@@ -412,4 +412,4 @@ python3 scripts/report_issue.py feature --title "<摘要>" --show "<想展示的
 
 用 `--help` 查看选项。Bug 可附 `--log <文件>`（`--log -` 从 stdin 读），或用 `--file <图表>` 提供文件名。脚本会处理可识别的路径、邮箱、疑似密钥和 IP，绘图文件只取文件名。可用 GitHub CLI 时，脚本会用标题关键词搜索可能重复的公开 issue。提供日志前先核对可披露范围，发布前展示草稿和脱敏统计并取得用户确认。明确请求提交后才为上游命令加 `--submit`。缺少已登录的 GitHub CLI 时，脚本会给出预填链接。
 
-每个具体问题单独反馈。疑似上游安全问题用 [GitHub 私有安全通报表单](https://github.com/cathrynlavery/diagram-design/security/advisories/new)。
+每个具体问题单独反馈。疑似上游安全问题的反馈入口是 [GitHub 私有安全通报表单](https://github.com/cathrynlavery/diagram-design/security/advisories/new)，请勿创建公开 issue。

@@ -1,5 +1,10 @@
 # 变更记录
 
+## 2.6.194-cn.1 — 2026-12-07
+
+- 同步上游 [2.6.194](https://github.com/cathrynlavery/diagram-design/commit/bba73a8115d619bf7b48256b1bf81d5351f26463)。纯中文文件名现在可以导出独立 SVG，导出器为不同文件名生成独立的 CSS 作用域和定义 ID。
+- 继承 Hermes 安装扫描回归检查，明确疑似安全问题使用私有表单反馈。SVG 导出继续使用内嵌中文字体，保持离线可用。
+
 ## 2.6.192-cn.4 — 2026-12-04
 
 - 全仓提示词冲突清零：审计并清理 `type-architecture.md`、`layout-budget.md`、`onboarding.md` 及 30 份 `type-*.md` 中的新旧规则冲突（去除残留左上角微框、32px 数字水印、`0.3em`/`0.12em` 中文大字距与「遮罩骑线」矛盾），并在 `eval_diagram.py --audit-prompts` 与 `maintain_upstream.py verify` 中固化为硬门禁。

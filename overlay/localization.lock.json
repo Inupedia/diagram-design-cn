@@ -1,7 +1,7 @@
 {
   "SKILL.md": {
-    "upstream_sha256": "51e98798ce8a627db766dd02797bbc73054c88f6117d289d866deba3c97cf41a",
-    "upstream_version": "2.6.192"
+    "upstream_sha256": "dde0f36f05c0c1d9c3b46dce462086ac11d0790a18b6fa0162ae05d2f216357e",
+    "upstream_version": "2.6.194"
   },
   "assets/example-arc-diagram-dark.html": {
     "upstream_sha256": "acd6b0c9d174b7d915d1e4e1a98a6019c30b02b8e5264f53f4ef2657dcbde77e",
@@ -1020,8 +1020,8 @@
     "upstream_version": "2.6.192"
   },
   "references/export.md": {
-    "upstream_sha256": "4f111808798f936960f6e53fadcca60a243345ebd8822eee7beff537f89a1bcb",
-    "upstream_version": "2.6.185"
+    "upstream_sha256": "686f69f4f48e0cad9c10423ec4150b6a23575756cdf16f7fc50da9f03e899e56",
+    "upstream_version": "2.6.194"
   },
   "references/import-drawio.md": {
     "upstream_sha256": "55e340657f7c2f54c9be2349b4b71786779e4ae5d89fb4c1ce4f31de5e49ec08",
