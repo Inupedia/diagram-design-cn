@@ -395,6 +395,8 @@ python3 <技能目录>/scripts/export.py 图.html --format svg|png|pdf -o 输出
 
 导入图的像素尺寸由 `viewBox` × 缩放决定，尺寸属于 §11 的决定；需要精确画幅（OG 卡片、幻灯片图）时见 [export.md「导出尺寸」](references/export.md)。
 
+支持直接导出纯中文文件名的 HTML。保留用户的原始文件名；复制示例并另存时，同步更新 `<title>`、`<desc>` 的 ID 与 `aria-labelledby`。
+
 ### MCP
 
 `scripts/mcp_server.py` 以 stdio 提供 `check`（含中文规则提示）、`render`、`export` 三个工具，供支持 MCP 的客户端调用；配置见 [export.md](references/export.md)。

@@ -96,6 +96,31 @@ class PackageTests(unittest.TestCase):
         }
         self.assertEqual(after, before)
 
+    def test_gallery_workflow_exports_independent_chinese_svg_namespaces(self):
+        source = self.skill / "assets/example-flowchart.html"
+        svg_namespace = "{http://www.w3.org/2000/svg}"
+        marker_sets = []
+        for name in ("线上告警处置", "轮值告警分流"):
+            with self.subTest(name=name):
+                html = self.work / f"{name}.html"
+                self.cli("reskin.py", "--skin", "default", source, "-o", html)
+                self.cli("export.py", html, "--format", "svg")
+                svg = html.with_suffix(".svg").read_text(encoding="utf-8")
+                root = ET.fromstring(svg)
+                root_id = f"u-{name.encode('utf-8').hex()}--root"
+                self.assertEqual(root.attrib["id"], root_id)
+                self.assertIn(f"#{root_id}", svg)
+                self.assertEqual(root.attrib["aria-labelledby"], f"{name}-title {name}-desc")
+                markers = {node.attrib["id"] for node in root.iter(svg_namespace + "marker")}
+                references = {node.attrib["marker-end"] for node in root.iter() if "marker-end" in node.attrib}
+                self.assertTrue(markers)
+                self.assertEqual(references, {f"url(#{marker})" for marker in markers})
+                self.assertIn("data:font/woff2;base64,", svg)
+                self.assertNotIn("@import", svg)
+                marker_sets.append(markers)
+        self.assertEqual(len(marker_sets), 2)
+        self.assertTrue(marker_sets[0].isdisjoint(marker_sets[1]))
+
     @unittest.skipUnless(
         importlib.util.find_spec("playwright") and importlib.util.find_spec("fontTools"),
         "browser + font dependencies required",

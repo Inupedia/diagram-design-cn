@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>线上告警如何在 30 分钟内定级处置？</title>
+  <title>线上告警何时该回滚？</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -45,12 +45,13 @@
       font-weight: 600;
       letter-spacing: 0;
       line-height: 1.25;
+      text-wrap: balance;
       color: var(--color-ink);
       margin-bottom: 1.5rem;
     }
 
     .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
-    svg { width: 100%; min-width: 1000px; display: block; }
+    .diagram-container > svg { width: 100%; min-width: 1000px; display: block; }
     .scroll-hint { display: none; }
     @media screen and (max-width: 600px) {
       body { padding: 1.5rem 1rem; align-items: flex-start; }
@@ -58,19 +59,19 @@
     }
     @media print {
       .diagram-container { overflow-x: visible; }
-      svg { min-width: 0; }
+      .diagram-container > svg { min-width: 0; }
     }
   </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">值班响应 SOP · 决策轨道</p>
-    <h1>线上告警如何在 30 分钟内定级处置？</h1>
+    <p class="eyebrow">值班响应 · 线上告警分流</p>
+    <h1>线上告警何时该回滚？</h1>
 
     <p class="scroll-hint">左右滑动可看全图</p>
     <div class="diagram-container">
-    <svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-flowchart-dark-title example-flowchart-dark-desc">
-      <title id="example-flowchart-dark-title">线上告警如何在 30 分钟内定级处置？</title>
+    <svg viewBox="0 0 1000 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-flowchart-dark-title example-flowchart-dark-desc">
+      <title id="example-flowchart-dark-title">线上告警何时该回滚？</title>
       <desc id="example-flowchart-dark-desc">流程图：线上告警触发后先由值班定级确认影响面；若核心链路受损且能在 30 分钟内修复，沿主轨进入热修并验证；若核心链路未受损则观察跟进，超时无法修复则立即回滚。</desc>
       <defs>
         <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#9ca3b5"/></marker>
@@ -90,29 +91,29 @@
       <line x1="664" y1="144" x2="664" y2="208" stroke="#9ca3b5" stroke-width="1.2" marker-end="url(#arrow)"/>
 
       <!-- 分支标签（不透明纸色遮罩 + 6px 净空，不压线） -->
-      <rect x="544" y="72" width="24" height="16" rx="2" fill="#0c0e14"/>
-      <text x="556" y="84" fill="#818cf8" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">是</text>
+      <rect x="542" y="72" width="28" height="16" rx="2" fill="#0c0e14"/>
+      <text x="556" y="84" fill="#818cf8" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">受损</text>
 
-      <rect x="764" y="72" width="24" height="16" rx="2" fill="#0c0e14"/>
-      <text x="776" y="84" fill="#818cf8" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">是</text>
+      <rect x="756" y="72" width="40" height="16" rx="2" fill="#0c0e14"/>
+      <text x="776" y="84" fill="#818cf8" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">可修复</text>
 
-      <rect x="456" y="168" width="24" height="16" rx="2" fill="#0c0e14"/>
-      <text x="468" y="180" fill="#9ca3b5" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">否</text>
+      <rect x="456" y="168" width="38" height="16" rx="2" fill="#0c0e14"/>
+      <text x="475" y="180" fill="#9ca3b5" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">未受损</text>
 
-      <rect x="672" y="168" width="24" height="16" rx="2" fill="#0c0e14"/>
-      <text x="684" y="180" fill="#9ca3b5" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">否</text>
+      <rect x="672" y="168" width="38" height="16" rx="2" fill="#0c0e14"/>
+      <text x="691" y="180" fill="#9ca3b5" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">来不及</text>
 
       <!-- 起点：线上告警（胶囊） -->
-      <rect x="0" y="64" width="128" height="64" rx="32" fill="#0c0e14"/>
-      <rect x="0" y="64" width="128" height="64" rx="32" fill="rgba(236,238,244,0.03)" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
-      <text x="64" y="92" fill="#eceef4" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">线上告警</text>
-      <text x="64" y="112" fill="#9ca3b5" font-size="11" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">监控触发</text>
+      <rect x="12" y="64" width="116" height="64" rx="32" fill="#0c0e14"/>
+      <rect x="12" y="64" width="116" height="64" rx="32" fill="rgba(236,238,244,0.03)" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
+      <text x="70" y="92" fill="#eceef4" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">线上告警</text>
+      <text x="70" y="112" fill="#9ca3b5" font-size="11" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">监控通知值班</text>
 
       <!-- 步骤：值班定级（圆角矩形） -->
       <rect x="176" y="64" width="148" height="64" rx="8" fill="#0c0e14"/>
       <rect x="176" y="64" width="148" height="64" rx="8" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
       <text x="250" y="92" fill="#eceef4" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">值班定级</text>
-      <text x="250" y="112" fill="#9ca3b5" font-size="11" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">确认故障影响面</text>
+      <text x="250" y="112" fill="#9ca3b5" font-size="11" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">确认影响范围</text>
 
       <!-- 判断 1：紧凑菱形 160×96 -->
       <polygon points="448,48 528,96 448,144 368,96" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
@@ -128,37 +129,20 @@
       <rect x="808" y="64" width="184" height="64" rx="32" fill="#0c0e14"/>
       <rect x="808" y="64" width="184" height="64" rx="32" fill="rgba(129,140,248,0.10)" stroke="#818cf8" stroke-width="1.5"/>
       <text x="900" y="92" fill="#eceef4" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">热修并验证</text>
-      <text x="900" y="112" fill="#818cf8" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">发布止血 · 事后复盘</text>
+      <text x="900" y="112" fill="#818cf8" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">确认核心链路恢复</text>
 
       <!-- 分支终点 1：观察跟进 -->
       <rect x="364" y="208" width="168" height="60" rx="30" fill="#0c0e14"/>
       <rect x="364" y="208" width="168" height="60" rx="30" fill="rgba(236,238,244,0.03)" stroke="rgba(236,238,244,0.20)" stroke-width="1"/>
       <text x="448" y="234" fill="#eceef4" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">观察跟进</text>
-      <text x="448" y="254" fill="#9ca3b5" font-size="11" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">值班记录 · 例会同步</text>
+      <text x="448" y="254" fill="#9ca3b5" font-size="11" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">记录告警和影响范围</text>
 
       <!-- 分支终点 2：立即回滚 -->
       <rect x="580" y="208" width="168" height="60" rx="30" fill="#0c0e14"/>
       <rect x="580" y="208" width="168" height="60" rx="30" fill="rgba(236,238,244,0.03)" stroke="rgba(236,238,244,0.20)" stroke-width="1"/>
       <text x="664" y="234" fill="#eceef4" font-size="14" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">立即回滚</text>
-      <text x="664" y="254" fill="#9ca3b5" font-size="11" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">先恢复 · 再排查根因</text>
+      <text x="664" y="254" fill="#9ca3b5" font-size="11" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">恢复服务后排查根因</text>
 
-      <!-- 底部图例横条 -->
-      <line x1="0" y1="324" x2="1000" y2="324" stroke="rgba(236,238,244,0.10)" stroke-width="0.8"/>
-      <text x="0" y="342" fill="#9ca3b5" font-size="10" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">图例</text>
-
-      <rect x="72" y="332" width="24" height="12" rx="6" fill="rgba(236,238,244,0.03)" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
-      <text x="104" y="342" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">起 / 终</text>
-
-      <rect x="176" y="332" width="16" height="12" rx="2" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
-      <text x="200" y="342" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">动作步骤</text>
-
-      <polygon points="276,338 288,332 300,338 288,344" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
-      <text x="308" y="342" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">条件判断</text>
-
-      <line x1="384" y1="338" x2="412" y2="338" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
-      <text x="420" y="342" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">主处置路径</text>
-
-      <text x="1000" y="342" text-anchor="end" fill="#7c8499" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">形状承载节点类型 · 全图实线</text>
     </svg>
     </div>
   </div>

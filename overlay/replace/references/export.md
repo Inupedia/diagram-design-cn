@@ -36,6 +36,17 @@ python3 <技能目录>/scripts/export.py 图.html --format pdf [--page-size a4]
 | `--system-fonts` | SVG 不携带内嵌字体，只用系统字体栈 |
 | `--no-check` | 跳过质量门（不推荐，只用于已知警告的预览） |
 
+### 用中文文件名导出
+
+源文件无需先改成英文名。以下命令在技能目录把画廊标准流程图另存为中文文件名，再导出同名 SVG。`reskin.py` 会同步更新 SVG 的图题和说明 ID；直接手动改名时，也要更新对应的 ID 和 `aria-labelledby`。
+
+```bash
+python3 scripts/reskin.py --skin default assets/example-flowchart.html -o 线上告警处置.html
+python3 scripts/export.py 线上告警处置.html --format svg
+```
+
+得到 `线上告警处置.svg` 后可断网打开，或将它和另一张不同中文源文件名的 SVG 内联到同一份 HTML。根样式作用域和箭头定义前缀由各自源文件名生成。
+
 它按顺序做三件事：
 
 1. **先过质量门。** 调用 `check.py`（上游 `self_check.py --offline` + `verify_geometry.py` + 中文 `zh_check.py`）。有错误就打印并以退出码 1 停止，不写任何文件；警告逐条打印（`~` 开头）但不拦截。质量门错误先修源图——导出成功不等于图表质量合格。

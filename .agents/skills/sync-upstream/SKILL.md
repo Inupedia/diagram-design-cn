@@ -30,6 +30,7 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
 - 查看 `upstream/CHANGELOG.md` 增量与 `maintain_upstream.py review --init-record /tmp/sync-merge-record.json` 输出的**域分类清单**（`[design-protected]` / `[type-reference]` / `[example-asset]` / `[command-prompt]` / `[script-or-patch]`），并生成本次可追溯的语义合并记录模板。
 - 对修改项执行 `git diff <同步前提交> -- upstream/<路径>` 逐段核对；对新增项直接通读上游原文。
 - 每完成一个人工文件的合并，在语义合并记录中如实填写 `inherited`（继承能力）、`adapted`（中文适配）、`preserved`（保护的设计契约）与 `conflicts_resolved`（已化解冲突）。
+- 根据全部上游增量另列影响表，逐项写明「用户能感知的变化 → 中文入口 / 术语 / 操作示例 → 受影响的画廊卡片与公开图片 → 验证方式」。即使上游没有修改 `assets/`，导入、导出、字体、动效、图形语法等用户可感知的变化也要选取最相关的中文画廊示例，更新图面或讲解版操作说明，并通过实际工作流验证。只有纯内部修正、无可见影响时才将画廊项记为不适用，并说明原因。
 
 ---
 
@@ -61,6 +62,7 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
   python3 tools/build_skill.py --relock <技能内相对路径> ...
   ```
 - 若上游画廊模板或元数据变化，同步核对 `tools/gallery_template.html` 与 `tools/build_gallery.py`。
+- 按影响表更新示例源、画廊卡片标题和说明，以及 README 对应的图注或替代文字。三档共用图面的改动应同步落在三档；面向读者的操作示例可放讲解版。选择能证明该能力的真实中文业务场景，检查命令可运行、结果可对照。
 - 更新 `CHANGELOG.md`（若上游版本未变但中文层升级，递增 `overlay/release.json` 的 `cn_revision`）。
 
 ---
@@ -73,6 +75,7 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
    python3 tools/maintain_upstream.py verify-record /tmp/sync-merge-record.json
    ```
    `finish` 自动完成：`build_skill.py --strict` → `build_gallery.py` → `sync_readme` → `screenshots.py` → 完整 9 项验证（含 `eval_diagram.py --audit-prompts` 全仓跨文件提示词冲突审计与旗舰示例审美检查、pytest、上游校验器与 Playwright 离线 e2e）。
+   对照影响表，确认 `screenshots/<卡片 ID>.png` 与 `screenshots/source-hashes.json` 已随图面更新。需要重刷某张公开缩略图时，在构建之后运行 `python3 tools/screenshots.py --only <卡片 ID> --force`。在线画廊直接读取示例 SVG，重建后查验受影响卡片与变体。涉及画廊壳或仅讲解内容时，另外渲染对应卡片或整页核对，记录公开 PNG 是否随图面变化。临时预览与 README 封面版本号更新均不能替代受影响卡片的图片验收。
 2. **真实视觉与回归题库验收（不可跳过）**：
    - 对本次新增或重绘的示例运行多维评分脚本（同时校验 `must_include` 内容保真、中文审美、360px 窄屏阅读并导出 PNG）：
      ```bash
@@ -92,6 +95,6 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
 2. 在本地同步分支提交，并在报告中清晰列出：
    - 上游版本变化（`旧版 → 新版`）与中文版构建号；
    - 继承的上游核心技术能力；
-   - 保护与适配的中文设计项（提示词语义合并、示例重绘、视觉检查结论）；
+   - 保护与适配的中文设计项，以及实际更新的画廊卡片、变体和公开图片路径；
    - 自动化门禁与目视渲染验收结果。
 3. 推送、开 PR 或发版仅在用户明确授权后执行，绝不 force push。
