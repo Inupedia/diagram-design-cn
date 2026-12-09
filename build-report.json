@@ -1,22 +1,29 @@
 {
-  "version": "2.6.194-cn.1",
+  "version": "2.6.210-cn.1",
   "upstream": {
     "repository": "https://github.com/cathrynlavery/diagram-design",
-    "commit": "bba73a8115d619bf7b48256b1bf81d5351f26463",
-    "version": "2.6.194",
-    "committed_at": "2026-12-06T17:35:53Z",
-    "previous_commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
-    "previous_version": "2.6.192"
+    "commit": "28471cd234817497e551aac4bbbdd4120ea800ef",
+    "version": "2.6.210",
+    "committed_at": "2026-12-09T01:13:57Z",
+    "previous_commit": "bba73a8115d619bf7b48256b1bf81d5351f26463",
+    "previous_version": "2.6.194"
   },
   "counts": {
-    "upstream": 336,
+    "upstream": 339,
     "passthrough": 11,
-    "replaced": 325,
-    "added": 64,
+    "replaced": 328,
+    "added": 76,
     "dropped": 0,
-    "patches": 4
+    "patches": 5
   },
   "patches": [
+    {
+      "patch": "export_pdf.patch",
+      "targets": [
+        "scripts/export_pdf.py"
+      ],
+      "ok": true
+    },
     {
       "patch": "export_svg.patch",
       "targets": [

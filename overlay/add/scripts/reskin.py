@@ -23,7 +23,7 @@ gate（在皮肤表层做，不过门的皮肤不让用）：
   - ink 对 paper 的 WCAG 对比度 ≥ 4.5（AA，硬门槛；< 7 给提示）
   - 槽位互相撞值报错（accent 与任何其他槽位同值即错——焦点必须唯一）
   - accent 与语义五色距离过近给警告（焦点色混进领域色）
-  - series 覆盖须五色齐上且两两色相差 ≥ 25°（防彩虹）
+  - 自定义 series 覆盖建议五色齐上，相邻色相差须 ≥ 20°；三个随包同色系预设检查系列线的纸面对比度
   - 未知槽位名 / 覆盖 PINNED / 非法色值 → 报错
 
 已知边界：reskin 是机械换值。皮肤若含结构性语义（新中式钤印/题签/朱批、
@@ -46,6 +46,7 @@ from pathlib import Path
 from html_tools import map_colors, color_occurrences
 
 SKINS_DIR = Path(__file__).resolve().parent / "skins"
+PROFILE_PRESETS = ("blueprint", "graphite", "mono-print")
 
 # 样式数据统一从随包默认配置读取；规则和角色用途见样式指南。
 DEFAULT_CONFIG = Path(__file__).resolve().parent.parent / "styles/default.json"
@@ -127,10 +128,11 @@ def load_skin(path: Path) -> dict:
         raise SkinError(f"皮肤表 {path.stem} 校验失败：" + "；".join(problems))
     return {
         "name": path.stem,
-        "label": data.get("label", path.stem),
+        "label": data.get("label", data.get("name", path.stem)),
         "source": data.get("source", ""),
         "note": data.get("note", ""),
         "colors": colors,
+        "tonal_series": path.stem in PROFILE_PRESETS and path.resolve().parent == SKINS_DIR,
     }
 
 
@@ -200,6 +202,13 @@ def gate(skin: dict) -> tuple[list[str], list[str]]:
         )
 
     overridden_series = {s for s in colors if re.fullmatch(r"series-[1-5]", s)}
+    if skin.get("tonal_series"):
+        for suffix, background in (("", "paper"), ("-dark", "dark-bg")):
+            for number in range(1, 6):
+                role = f"series-{number}{suffix}"
+                ratio = contrast(eff[role][1], eff[background][1])
+                if ratio < 3:
+                    errors.append(f"{role} 对 {background} 对比度 {ratio:.2f} < 3")
     if overridden_series:
         if len(overridden_series) != 5:
             warnings.append(
@@ -207,11 +216,12 @@ def gate(skin: dict) -> tuple[list[str], list[str]]:
             )
         hues = [rgb_to_hsl(colors[s][1])[0] for s in overridden_series]
         hues.sort()
-        for h1, h2 in zip(hues, hues[1:] + [hues[0] + 360]):
-            if h2 - h1 < 20:
-                errors.append(
-                    f"系列色色相拥挤（相邻 {h2 - h1:.0f}° < 20°）——这是彩虹，不是皮肤"
-                )
+        if not skin.get("tonal_series"):
+            for h1, h2 in zip(hues, hues[1:] + [hues[0] + 360]):
+                if h2 - h1 < 20:
+                    errors.append(
+                        f"系列色色相拥挤（相邻 {h2 - h1:.0f}° < 20°）——这是彩虹，不是皮肤"
+                    )
         for s in overridden_series:
             _h, sat, light = rgb_to_hsl(colors[s][1])
             if sat > 0.9 or not 0.25 <= light <= 0.8:

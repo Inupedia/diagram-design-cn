@@ -20,6 +20,12 @@ SHOWCASES = [
     ("architecture-modular", "assets/example-architecture-modular.html"),
     ("architecture-spatial", "assets/example-architecture-spatial.html"),
     ("infographic-retro", "assets/example-infographic-retro.html"),
+    ("preset-blueprint", "assets/example-preset-blueprint.html"),
+    ("preset-mono-print", "assets/example-preset-mono-print.html"),
+    ("preset-graphite", "assets/example-preset-graphite.html"),
+    ("import-excalidraw", "assets/example-import-excalidraw.html"),
+    ("import-drawio", "assets/example-import-drawio.html"),
+    ("import-plantuml", "assets/example-import-plantuml.html"),
 ]
 
 

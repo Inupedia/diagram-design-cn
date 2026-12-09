@@ -67,6 +67,8 @@ python3 <技能目录>/scripts/export_pdf.py 图.html [输出.pdf] [--page-size 
 
 ## 范围
 
+默认的单图 PDF（含指定纸张）保留图表在原 DOM 中的父级结构，因此 `.diagram-container svg` 等祖先选择器、继承的 CSS 变量及独立的 SVG 定义仍可生效。页眉与讲解卡片只在请求 `--full-page` 时一起输出。灰阶打印可参考[灰阶印刷示例](../assets/example-preset-mono-print-full.html)。
+
 三种格式都**只导图本身**——只有 `<svg>` 节点。讲解包装（页眉、讲解卡片、`-full` 变体的页脚）有意丢掉：导出物就是图，适合放进 Figma、幻灯片、社交卡片或博客配图。唯一例外是 `export_pdf.py --full-page`。
 
 只导 SVG 时保留源里的 `<title>` 与 `<desc>`。它们按图与变体加前缀的 ID，让同一页面上的多张图各自保有唯一的无障碍名称。

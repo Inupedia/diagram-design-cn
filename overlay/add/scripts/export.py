@@ -38,11 +38,19 @@ def svg_dimensions(svg: str) -> tuple[float, float]:
 
 
 @contextlib.contextmanager
-def main_diagram_only(source: Path, svg_id: str | None) -> Iterator[Path]:
-    """上游导出器取页面里第一个 <svg>；在临时副本里只留选中的主图。"""
+def main_diagram_only(source: Path, svg_id: str | None, *, keep_pdf_defs: bool = False) -> Iterator[Path]:
+    """在临时副本中保留选中的主图，以及 PDF 用到的独立定义。"""
     html = source.read_text(encoding="utf-8")
     main = select_svg(html, svg_id)
-    others = [s for s in svg_fragments(html) if s.start != main.start]
+    others = [
+        fragment for fragment in svg_fragments(html)
+        if fragment.start != main.start
+        and not (
+            keep_pdf_defs
+            and fragment.attrs.get("aria-hidden", "").lower() == "true"
+            and re.search(r"<defs\b", fragment.source, re.IGNORECASE)
+        )
+    ]
     if not others:
         yield source
         return
@@ -57,7 +65,9 @@ def main_diagram_only(source: Path, svg_id: str | None) -> Iterator[Path]:
 def export(source: Path, fmt: str, target: Path, *, scale: float = 2, page_size: str | None = None,
            system_fonts: bool = False, full_page: bool = False, svg_id: str | None = None) -> None:
     with contextlib.ExitStack() as stack:
-        picked = source if full_page else stack.enter_context(main_diagram_only(source, svg_id))
+        picked = source if full_page else stack.enter_context(
+            main_diagram_only(source, svg_id, keep_pdf_defs=fmt == "pdf")
+        )
         ready = stack.enter_context(with_embedded_fonts(picked))
         if fmt == "svg":
             import export_svg
@@ -72,7 +82,8 @@ def export(source: Path, fmt: str, target: Path, *, scale: float = 2, page_size:
         else:
             import export_pdf
 
-            export_pdf.export_pdf(ready, target, page_size=page_size, full_page=full_page)
+            selector = "svg" if full_page else 'svg[role="img"]:not([aria-hidden="true" i])'
+            export_pdf.export_pdf(ready, target, page_size=page_size, full_page=full_page, svg_selector=selector)
 
 
 def main() -> int:

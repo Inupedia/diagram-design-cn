@@ -81,6 +81,16 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
   </tr>
 </table>
 
+### 皮肤预设与导入示例
+
+| 蓝图 | 灰阶印刷 | 石墨 |
+|---|---|---|
+| [![蓝图](screenshots/preset-blueprint.png)](https://inupedia.github.io/diagram-design-cn/#preset-blueprint) | [![灰阶印刷](screenshots/preset-mono-print.png)](https://inupedia.github.io/diagram-design-cn/#preset-mono-print) | [![石墨](screenshots/preset-graphite.png)](https://inupedia.github.io/diagram-design-cn/#preset-graphite) |
+
+| draw.io | Excalidraw | PlantUML |
+|---|---|---|
+| [![订单平台请求链路](screenshots/import-drawio.png)](https://inupedia.github.io/diagram-design-cn/#import-drawio) | [![无效线索的退回路径](screenshots/import-excalidraw.png)](https://inupedia.github.io/diagram-design-cn/#import-excalidraw) | [![令牌刷新与重试](screenshots/import-plantuml.png)](https://inupedia.github.io/diagram-design-cn/#import-plantuml) |
+
 <details>
 <summary>展开完整 56 种图表类型目录（点击任意缩略图进入在线预览）</summary>
 

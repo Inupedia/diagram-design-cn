@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Excalidraw 导入 · 线索采集与 CRM 入库</title>
+  <title>Excalidraw 导入 · 无效线索怎么退回修正？</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -49,7 +49,7 @@
       margin-bottom: 1.5rem;
     }
 
-    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+    .diagram-container > svg { width: 100%; min-width: 1000px; display: block; overflow: visible; }
     .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
     .scroll-hint { display: none; }
     @media screen and (max-width: 600px) {
@@ -58,18 +58,18 @@
     }
     @media print {
       .diagram-container { overflow-x: visible; }
-      svg { min-width: 0; }
+      .diagram-container > svg { min-width: 0; }
     }
   </style>
 </head>
 <body>
   <div class="frame">
     <p class="eyebrow">流程图 · Excalidraw 导入</p>
-    <h1>线索采集与 CRM 入库</h1>
+    <h1>无效线索怎么退回修正？</h1>
 
     <p class="scroll-hint">左右滑动可看全图</p>
     <div class="diagram-container">
-    <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-import-excalidraw-title example-import-excalidraw-desc">
+    <svg viewBox="0 0 1000 464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-import-excalidraw-title example-import-excalidraw-desc">
       <title id="example-import-excalidraw-title">线索接收流程</title>
       <desc id="example-import-excalidraw-desc">网页表单与 CSV 导入的线索进入接收 API，经「记录有效？」判断：有效则交给 CRM 同步服务去重后写入 CRM 库，无效则退回接收 API 修正。</desc>
       <defs>
@@ -90,22 +90,22 @@
       <path id="e-csv-api" data-source="n-csv" data-target="n-api" d="M 180,224 H 336 Q 344,224 344,216 V 136 Q 344,128 352,128 H 360" fill="none" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow)"/>
       <path id="e-api-valid" data-source="n-api" data-target="n-valid" d="M 520,112 H 592" fill="none" stroke="#4f46e5" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
       <path id="e-valid-sync" data-source="n-valid" data-target="n-sync" d="M 736,112 H 832 Q 840,112 840,128 V 240" fill="none" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <path id="e-valid-api" data-source="n-valid" data-target="n-api" d="M 664,180 V 216 Q 664,224 656,224 H 448 Q 440,224 440,216 V 144" fill="none" stroke="rgba(82,88,102,0.60)" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <path id="e-valid-api" data-source="n-valid" data-target="n-api" d="M 664,180 V 248 Q 664,256 656,256 H 448 Q 440,256 440,248 V 144" fill="none" stroke="rgba(82,88,102,0.60)" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
       <path id="e-sync-db" data-source="n-sync" data-target="n-db" d="M 840,304 V 320 Q 840,328 832,328 H 728 Q 720,328 720,336 V 368" fill="none" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow)"/>
 
-      <!-- 连接线标签：中文 sans 10px · 500 · 0.12em，白底遮罩骑线 -->
-      <rect x="240" y="88" width="44" height="16" rx="2" fill="#ffffff"/>
-      <text id="l-web-api" x="262" y="100" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">提交</text>
-      <rect x="240" y="216" width="44" height="16" rx="2" fill="#ffffff"/>
-      <text id="l-csv-api" x="262" y="228" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">逐行</text>
-      <rect x="534" y="104" width="44" height="16" rx="2" fill="#ffffff"/>
-      <text id="l-api-valid" x="556" y="116" fill="#4f46e5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">校验</text>
-      <rect x="824" y="168" width="32" height="16" rx="2" fill="#ffffff"/>
-      <text id="l-valid-sync" x="840" y="180" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">是</text>
-      <rect x="520" y="216" width="68" height="16" rx="2" fill="#ffffff"/>
-      <text id="l-valid-api" x="554" y="228" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">否 · 修正</text>
-      <rect x="760" y="320" width="40" height="16" rx="2" fill="#ffffff"/>
-      <text id="l-sync-db" x="780" y="332" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">写入</text>
+      <!-- 中文连线标签放在线旁，遮罩留出净空 -->
+      <rect x="240" y="72" width="44" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-web-api" x="262" y="84" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">提交</text>
+      <rect x="240" y="200" width="44" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-csv-api" x="262" y="212" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">逐行</text>
+      <rect x="534" y="88" width="44" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-api-valid" x="556" y="100" fill="#4f46e5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">校验</text>
+      <rect x="848" y="168" width="32" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-valid-sync" x="864" y="180" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">是</text>
+      <rect x="508" y="232" width="92" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-valid-api" x="554" y="244" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">无效 · 退回修正</text>
+      <rect x="768" y="304" width="40" height="16" rx="2" fill="#ffffff"/>
+      <text id="l-sync-db" x="788" y="316" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">写入</text>
 
       <!-- 节点（6 个 = 8 可画 − 2 个框架；便签、logo 图片、手绘笔迹已进保真台账） -->
       <rect id="n-web" x="20" y="68" width="160" height="56" rx="8" fill="rgba(82,88,102,0.08)" stroke="#687082" stroke-width="1"/>
@@ -129,29 +129,9 @@
       <text x="720" y="394" fill="#14171f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">CRM 库</text>
       <text x="720" y="410" fill="#525866" font-size="9" letter-spacing="0.04em" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">leads</text>
 
-      <!-- 图例横条 -->
-      <line x1="0" y1="496" x2="1000" y2="496" stroke="rgba(20,23,31,0.10)" stroke-width="0.8"/>
-      <text x="0" y="514" fill="#525866" font-size="10" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">图例</text>
-
-      <rect x="72" y="504" width="16" height="12" rx="2" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1"/>
-      <text x="96" y="514" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">焦点</text>
-
-      <polygon points="160,504 168,510 160,516 152,510" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-      <text x="176" y="514" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">判断</text>
-
-      <rect x="232" y="504" width="16" height="12" rx="2" fill="rgba(20,23,31,0.05)" stroke="rgba(82,88,102,0.60)" stroke-width="1"/>
-      <text x="256" y="514" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">存储</text>
-
-      <rect x="312" y="504" width="16" height="12" rx="2" fill="rgba(82,88,102,0.08)" stroke="#687082" stroke-width="1"/>
-      <text x="336" y="514" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">输入</text>
-
-      <rect x="392" y="504" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-      <text x="416" y="514" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">服务</text>
-
-      <line x1="472" y1="510" x2="500" y2="510" stroke="rgba(82,88,102,0.60)" stroke-width="1.2" stroke-dasharray="4,3"/>
-      <text x="508" y="514" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">退回</text>
     </svg>
     </div>
+    <p>提取时把连线折点计入源画布。重绘时据此预留回线空间。</p>
   </div>
 </body>
 </html>

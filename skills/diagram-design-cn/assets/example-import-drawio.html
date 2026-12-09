@@ -48,7 +48,7 @@
       margin-bottom: 1.5rem;
     }
 
-    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+    .diagram-container > svg { width: 100%; min-width: 1000px; display: block; overflow: visible; }
   
     .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
     .scroll-hint { display: none; }
@@ -58,7 +58,7 @@
     }
     @media print {
       .diagram-container { overflow-x: visible; }
-      svg { min-width: 0; }
+      .diagram-container > svg { min-width: 0; }
     }
   </style>
 </head>
@@ -176,6 +176,7 @@
       <text x="572" y="462" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">异步</text>
     </svg>
     </div>
+    <p>若压缩页的 XML 损坏，提取器会报出页码。先修复对应源页，再按原页序重绘。</p>
   </div>
 </body>
 </html>

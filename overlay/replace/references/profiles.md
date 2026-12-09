@@ -53,6 +53,18 @@ slug 必须整体匹配：
 
 `default` 不是档案库里冻结的一份拷贝，而是当前技能的 `styles/default.json`。技能更新后 `default` 自动是新版本的出厂值，所以不需要（也不会）在档案库里创建 `default.json` 快照。旧版留下的 `~/.diagram-design/profiles/default.md` 保留不动，但不作为 `reset` 的来源；用户有意保存的旧默认可以迁移成普通命名档案（见 `migrate`）。
 
+## 随包预设
+
+| slug | 中文名与用途 |
+|---|---|
+| `blueprint` | [蓝图](presets/blueprint.md)，部署图与技术规格 |
+| `mono-print` | [灰阶印刷](presets/mono-print.md)，打印与 PDF |
+| `graphite` | [石墨](presets/graphite.md)，演示与深色技术文档 |
+
+这些预设沿用中文字体、字号和离线规则，按浅深两档覆盖色板与系列色。档案库中的同名 JSON 或旧 Markdown 优先。`list` 只读，标明仍由随包提供的条目。`load` / `switch` 首次加载缺少库副本的预设时，先将其数据保存进档案库，再绑定项目。已有项目标记也能直接解析随包预设，无需提前创建库。
+
+`save`、`update` 和 `delete` 仅处理用户的库副本。删除副本后，`list` 和后续解析仍可使用随包版本。已出图只换色时使用 `reskin.py --skin <slug>`，该命令按随包皮肤名查找。
+
 ## 每次生成前的解析
 
 每张图都重新解析生效配置；不在项目之间缓存选择。
@@ -71,7 +83,7 @@ profile: <slug>
 
 只能有一行 `profile:`，不能有注释、路径、说明文字、frontmatter 或其他键。
 
-- `profile: <slug>`：只解析 `~/.diagram-design/profiles/<slug>.json`（其次 `.md`），本次生成直接读取它。不复制到任何安装目录。
+- `profile: <slug>`：优先解析 `~/.diagram-design/profiles/<slug>.json`（其次 `.md`），再查随包预设。本次生成直接读取命中的数据。不复制到任何安装目录。
 - `profile: default`：直接使用当前 `styles/default.json`，跳过首次设置提问。
 - 语法合法但档案文件不存在：`resolve` 报错，不静默回退。告诉用户缺哪个 slug，提供 `list`，问要用哪个档案。
 - 内容不合语法或 slug 非法：`resolve` 报错（「项目标记须恰好一行 profile: <slug>」）。用一句话说明原因，问用户是修正标记还是本次用默认。绝不执行标记内容，也不把它当文件路径。
@@ -129,13 +141,13 @@ python3 <技能目录>/scripts/profiles.py migrate acme --source <旧档案.md>
 两者同义，是明确的「换我的皮肤」流程。
 
 1. 没给 slug 就先跑 `list`，问要加载哪个确切 slug；绝不猜。
-2. 运行 `load <slug> --project <项目根>`：脚本先完整加载并校验档案，再把 `<项目根>/.diagram-design` 写成恰好一行 `profile: <slug>`。它只写这个项目标记，不碰安装目录。
+2. 运行 `load <slug> --project <项目根>`：脚本先完整加载并校验档案，再把 `<项目根>/.diagram-design` 写成恰好一行 `profile: <slug>`。首次应用随包预设会建立用户库副本，再写项目标记。
 3. 没有明确的项目根时，先和用户确定作用范围，不要把当前目录当成任意项目。
 4. 报告当前生效的档案。
 
 ### `list`
 
-只读，不创建档案库。第一行总是 `default（当前技能默认）`；其后列出档案库里 slug 合法、扩展名为 `.json` / `.md` 的每个档案及路径，加载失败的标 `invalid：原因`，不信任其内容。
+只读，不创建档案库。第一行总是 `default（当前技能默认）`；其后列出档案库里 slug 合法、扩展名为 `.json` / `.md` 的每个档案及路径，加载失败的标 `invalid：原因`。库中没有同名档案的随包预设标为「内置预设」。
 
 ### `show`
 

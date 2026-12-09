@@ -75,7 +75,7 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
    python3 tools/maintain_upstream.py verify-record /tmp/sync-merge-record.json
    ```
    `finish` 自动完成：`build_skill.py --strict` → `build_gallery.py` → `sync_readme` → `screenshots.py` → 完整 9 项验证（含 `eval_diagram.py --audit-prompts` 全仓跨文件提示词冲突审计与旗舰示例审美检查、pytest、上游校验器与 Playwright 离线 e2e）。
-   对照影响表，确认 `screenshots/<卡片 ID>.png` 与 `screenshots/source-hashes.json` 已随图面更新。需要重刷某张公开缩略图时，在构建之后运行 `python3 tools/screenshots.py --only <卡片 ID> --force`。在线画廊直接读取示例 SVG，重建后查验受影响卡片与变体。涉及画廊壳或仅讲解内容时，另外渲染对应卡片或整页核对，记录公开 PNG 是否随图面变化。临时预览与 README 封面版本号更新均不能替代受影响卡片的图片验收。
+   对照影响表，确认 `screenshots/<卡片 ID>.png` 与 `screenshots/source-hashes.json` 已随图面更新。若只有指定卡片受影响，用 `finish --screenshots-only <卡片 ID> ...` 定向重渲并照常跑全量验证。需要强制重刷时，在构建之后运行 `python3 tools/screenshots.py --only <卡片 ID> --force`。在线画廊直接读取示例 SVG，重建后查验受影响卡片与变体。涉及画廊壳或仅讲解内容时，另外渲染对应卡片或整页核对，记录公开 PNG 是否随图面变化。临时预览与 README 封面版本号更新均不能替代受影响卡片的图片验收。
 2. **真实视觉与回归题库验收（不可跳过）**：
    - 对本次新增或重绘的示例运行多维评分脚本（同时校验 `must_include` 内容保真、中文审美、360px 窄屏阅读并导出 PNG）：
      ```bash

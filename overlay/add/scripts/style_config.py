@@ -157,6 +157,8 @@ def load_config(path: Path):
             if not isinstance(values, dict) or set(values) - set(data[field]):
                 raise ValueError(f"未知 {field} 角色")
             data[field].update(values)
+        if "paper-2-dark" not in override.get("colors", {}):
+            data["colors"]["paper-2-dark"] = data["colors"]["dark-bg"]
         for key in ("name", "slug", "created", "updated", "notes", "source-url"):
             if key in override:
                 if not isinstance(override[key], str) or any(

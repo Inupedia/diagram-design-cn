@@ -121,6 +121,31 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(len(marker_sets), 2)
         self.assertTrue(marker_sets[0].isdisjoint(marker_sets[1]))
 
+    def test_builtin_presets_are_read_only_until_loaded_and_library_copy_wins(self):
+        project = self.work / "preset-project"
+        project.mkdir()
+        library = self.work / "preset-library"
+        options = ("--project", project, "--library", library)
+        listing = self.cli("profiles.py", "list", *options)
+        self.assertFalse(library.exists())
+        for slug in ("blueprint", "mono-print", "graphite"):
+            self.assertIn(f"{slug}（内置预设", listing)
+            self.cli("profiles.py", "load", slug, *options)
+            self.assertEqual(Path(self.cli("profiles.py", "resolve", *options).strip()), library / f"{slug}.json")
+            active = json.loads(self.cli("profiles.py", "show", *options))
+            self.assertIn("Noto Sans SC", active["fonts"]["sans"])
+            self.assertEqual(active["colors"]["paper-2-dark"], active["colors"]["dark-bg"])
+
+        custom = library / "blueprint.json"
+        data = json.loads(custom.read_text(encoding="utf-8"))
+        data["name"] = "我的蓝图"
+        custom.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        self.cli("profiles.py", "switch", "blueprint", *options)
+        self.assertEqual(json.loads(self.cli("profiles.py", "show", *options))["name"], "我的蓝图")
+        self.cli("profiles.py", "reset", *options)
+        self.cli("profiles.py", "delete", "blueprint", *options)
+        self.assertIn("blueprint（内置预设", self.cli("profiles.py", "list", *options))
+
     def test_package_passes_hermes_install_scan(self):
         script = PUBLIC / "upstream/scripts/test-install-scan.py"
         spec = importlib.util.spec_from_file_location("upstream_test_install_scan", script)

@@ -22,7 +22,7 @@ metadata:
 - **L1 · 通用设计决策（必读）**：读 [中文图表视觉设计契约](references/chinese-visual-design.md) 决定构图模式与现代审美；颜色与字阶数据以 [default.json](styles/default.json) 为唯一数值源，需要查阅完整令牌/对比度规则时读 [style-guide.md](references/style-guide.md)。用户没要求品牌定制时直接制图，不用首次品牌问答阻塞。
 - **L2 · 当前类型专业知识（按选型读 1 份）**：选定类型后只读对应的 `type-*.md`；行为承载含义时先读 [semantic-patterns.md](references/semantic-patterns.md)。
 - **L3 · 按需参考与专项工具**：参考对应 `assets/example-*.html` 的语法基准；需要精确 SVG 标记/连线边界读 [primitives-core.md](references/primitives-core.md)，复杂多模块容量规划读 [layout-budget.md](references/layout-budget.md)，固定画幅读 [output-spec.md](references/output-spec.md)，品牌定制读 [onboarding.md](references/onboarding.md) / [profiles.md](references/profiles.md)，排障读 [doctor.md](references/doctor.md)。
-- 品牌解析：用 `python3 <技能目录>/scripts/profiles.py resolve --project <项目根>` 解析项目的 `.diagram-design` 标记；命名档案只覆盖数据，未覆盖项从默认合并，缺失或无效明确报错。
+- 品牌解析：用 `python3 <技能目录>/scripts/profiles.py resolve --project <项目根>` 解析项目的 `.diagram-design` 标记；命名档案只覆盖数据，未覆盖项从默认合并，缺失或无效明确报错。无人值守且没有项目档案时，使用随包默认并在交付摘要说明，细则见 [onboarding.md](references/onboarding.md#无人值守运行)。
 - 规则优先级：用户明确的内容/投放要求 → 类型、模式、尺寸的条件规则 → 中文设计契约与默认基线。事实保真、无障碍、单文件契约与连线硬规则始终成立。
 
 ---
@@ -203,7 +203,7 @@ metadata:
 - 新中式 / 传统文化品牌：[skin-xinzhongshi.md](references/skin-xinzhongshi.md)。
 - 中国红 / 政务风：[skin-zhongguohong.md](references/skin-zhongguohong.md)；普通红色品牌仍走 onboarding。
 - 已有成品换肤（只改颜色声明，不动文字与 ID）：`python3 <技能目录>/scripts/reskin.py --skin <名> 图.html -o 图-<名>.html`；品牌来源加 `--from-style-guide <生效配置>`。
-- 品牌档案存取与切换：[profiles.md](references/profiles.md)。
+- 随包品牌预设有蓝图、灰阶印刷和石墨，可用于项目或单张成品。选用方式见 [profiles.md](references/profiles.md#随包预设)。
 
 ---
 

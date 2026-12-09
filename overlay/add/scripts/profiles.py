@@ -8,10 +8,15 @@ from pathlib import Path
 import re
 import sys
 from style_config import default_config, load_config
-from reskin import DEFAULT_CONFIG
+from reskin import DEFAULT_CONFIG, PROFILE_PRESETS, SKINS_DIR
 
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 FIELDS = ("colors", "fonts", "typography")
+
+
+def validate_writable_library(library):
+    if library.resolve().is_relative_to(DEFAULT_CONFIG.parent.parent):
+        raise ValueError("档案库须位于技能安装目录之外")
 
 
 def slug(value, mutable=False):
@@ -20,7 +25,7 @@ def slug(value, mutable=False):
     return value
 
 
-def profile_path(library, name):
+def profile_path(library, name, *, include_preset=True):
     slug(name)
     if name == "default":
         return DEFAULT_CONFIG
@@ -28,6 +33,8 @@ def profile_path(library, name):
         path = library / (name + extension)
         if path.is_file():
             return path
+    if include_preset and name in PROFILE_PRESETS:
+        return SKINS_DIR / (name + ".json")
     raise ValueError(f"缺少档案 {name}")
 
 
@@ -35,7 +42,7 @@ def resolve(project, library):
     marker = project / ".diagram-design"
     if not marker.exists():
         return DEFAULT_CONFIG
-    source = marker.read_text()
+    source = marker.read_text(encoding="utf-8")
     match = re.fullmatch(
         r"[ \t]*profile:[ \t]*([a-z0-9][a-z0-9-]{0,63})[ \t]*\n?", source
     )
@@ -59,6 +66,7 @@ def overrides(data):
 
 def save(library, name, source, update=False, migrate=False):
     slug(name, True)
+    validate_writable_library(library)
     target = library / (name + ".json")
     if target.exists() and not update:
         raise ValueError("档案已存在；更新须显式 update")
@@ -66,7 +74,7 @@ def save(library, name, source, update=False, migrate=False):
         raise ValueError("更新目标不存在")
     data = load_config(source)
     out = overrides(data)
-    old = json.loads(target.read_text()) if target.exists() else {}
+    old = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
     today = date.today().isoformat()
     out.update(
         {
@@ -81,7 +89,7 @@ def save(library, name, source, update=False, migrate=False):
             out[key] = data.get(key, old.get(key))
     library.mkdir(parents=True, exist_ok=True)
     temporary = target.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
+    temporary.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     try:
         load_config(temporary)
         temporary.replace(target)
@@ -125,22 +133,23 @@ def main():
             )
         elif a.command == "list":
             print("default（当前技能默认）")
+            names = set(PROFILE_PRESETS)
             if a.library.exists():
-                for name in sorted(
-                    {
-                        x.stem
-                        for x in a.library.iterdir()
-                        if x.suffix in {".json", ".md"}
-                        and SLUG.fullmatch(x.stem)
-                        and x.stem != "default"
-                    }
-                ):
-                    path = profile_path(a.library, name)
-                    try:
-                        load_config(path)
-                        print(f"{name} · {path}")
-                    except ValueError as exc:
-                        print(f"{name} · invalid：{exc}")
+                names.update(
+                    x.stem
+                    for x in a.library.iterdir()
+                    if x.suffix in {".json", ".md"}
+                    and SLUG.fullmatch(x.stem)
+                    and x.stem != "default"
+                )
+            for name in sorted(names):
+                path = profile_path(a.library, name)
+                try:
+                    data = load_config(path)
+                    label = f"（内置预设 · {data['name']}）" if path.parent == SKINS_DIR else ""
+                    print(f"{name}{label} · {path}")
+                except (OSError, ValueError) as exc:
+                    print(f"{name} · invalid：{exc}")
         elif a.command in {"save", "update", "migrate"}:
             if not a.name or not a.source:
                 raise ValueError("需要确切 slug 与 --source 数据文件/旧档案")
@@ -159,14 +168,17 @@ def main():
                 raise ValueError("需要确切 slug")
             source = profile_path(a.library, name)
             load_config(source)
+            if source.parent == SKINS_DIR:
+                save(a.library, name, source)
             marker = a.project / ".diagram-design"
-            marker.write_text(f"profile: {name}\n")
+            marker.write_text(f"profile: {name}\n", encoding="utf-8")
             print(marker)
         elif a.command == "delete":
             if not a.name:
                 raise ValueError("需要确切 slug")
             slug(a.name, True)
-            path = profile_path(a.library, a.name)
+            validate_writable_library(a.library)
+            path = profile_path(a.library, a.name, include_preset=False)
             if (a.project / ".diagram-design").exists() and resolve(
                 a.project, a.library
             ) == path:

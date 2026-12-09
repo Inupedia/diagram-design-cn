@@ -177,7 +177,7 @@ def verify() -> None:
     run("tools/e2e_render.py", "--offline")
 
 
-def finish() -> None:
+def finish(screenshots_only: list[str] | None = None) -> None:
     run("tools/build_skill.py", "--strict")
     gallery = build_skill.REPLACE / "assets/index.html"
     before = gallery.read_bytes()
@@ -185,7 +185,8 @@ def finish() -> None:
     if gallery.read_bytes() != before:
         run("tools/build_skill.py", "--strict")
     sync_readme()
-    run("tools/screenshots.py")
+    screenshot_args = ("--only", *screenshots_only) if screenshots_only else ()
+    run("tools/screenshots.py", *screenshot_args)
     verify()
 
 
@@ -201,7 +202,8 @@ def main() -> None:
     pending.add_argument("--init-record", type=Path, help="写出可追溯语义合并记录模板 JSON")
     check_rec = actions.add_parser("verify-record", help="校验语义合并记录与构建门禁一致")
     check_rec.add_argument("record", type=Path, help="语义合并记录 JSON 路径")
-    actions.add_parser("finish", help="重建中文产物、更新 README 和截图并验收")
+    build = actions.add_parser("finish", help="重建中文产物、更新 README 和截图并验收")
+    build.add_argument("--screenshots-only", nargs="+", metavar="卡片ID", help="按本次画廊影响范围更新指定缩略图")
     actions.add_parser("verify", help="只运行验收")
     args = parser.parse_args()
 
@@ -216,7 +218,7 @@ def main() -> None:
     elif args.action == "verify-record":
         verify_record(args.record)
     elif args.action == "finish":
-        finish()
+        finish(args.screenshots_only)
     else:
         verify()
 

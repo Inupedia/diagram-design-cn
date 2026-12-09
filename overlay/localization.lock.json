@@ -1,7 +1,7 @@
 {
   "SKILL.md": {
-    "upstream_sha256": "dde0f36f05c0c1d9c3b46dce462086ac11d0790a18b6fa0162ae05d2f216357e",
-    "upstream_version": "2.6.194"
+    "upstream_sha256": "4442bacbc29c60a2b5ef1c831f5109bbceee7238db79d016467112a6eaf6e640",
+    "upstream_version": "2.6.210"
   },
   "assets/example-arc-diagram-dark.html": {
     "upstream_sha256": "acd6b0c9d174b7d915d1e4e1a98a6019c30b02b8e5264f53f4ef2657dcbde77e",
@@ -1044,12 +1044,24 @@
     "upstream_version": "2.6.192"
   },
   "references/onboarding.md": {
-    "upstream_sha256": "9bce76eaa8a5111967fe614133ced2f583cbd33ac9b6494758e3061466428c7f",
-    "upstream_version": "2.6.192"
+    "upstream_sha256": "a94be549785f93b6368d2067539d60aee4f95281bec8fc0c0963c5bf9e67d3c6",
+    "upstream_version": "2.6.210"
   },
   "references/output-spec.md": {
     "upstream_sha256": "c4f47cbe340cd6020ced888c1bf1a96a91c975b78fe4704564ff89bfa6667d24",
     "upstream_version": "2.6.192"
+  },
+  "references/presets/blueprint.md": {
+    "upstream_sha256": "390b00eba5161327572beb384c24050944de47fb0d1d570a924bcc59e9f1badb",
+    "upstream_version": "2.6.210"
+  },
+  "references/presets/graphite.md": {
+    "upstream_sha256": "98ec35b412a2a90d911ac282d51fee19d470e6175a18b2813a0af807db3e2dca",
+    "upstream_version": "2.6.210"
+  },
+  "references/presets/mono-print.md": {
+    "upstream_sha256": "12d6c5bfe13fc83a1853bd2eabfae0e57cc4e5e763fc8ad4f0fe0cbedb7f0381",
+    "upstream_version": "2.6.210"
   },
   "references/primitive-annotation.md": {
     "upstream_sha256": "c4cab11c4660375856a8bea668922b07932199dc26a695ebcf95c5a23ba03ec5",
@@ -1072,16 +1084,16 @@
     "upstream_version": "2.6.185"
   },
   "references/profiles.md": {
-    "upstream_sha256": "8afea09015a456b218287f08a2e9ac44bb50f6a9ebd2a7c1487bd774e89f9016",
-    "upstream_version": "2.6.185"
+    "upstream_sha256": "2b2741a8c01ca4fcc4515dc58f9d1b4d74a9f60eca6022ad19724ac24b3e4db0",
+    "upstream_version": "2.6.210"
   },
   "references/semantic-patterns.md": {
     "upstream_sha256": "3a93421378e1f291b5d349e4c8d875da305e24bc389cc6e093352941265e0822",
     "upstream_version": "2.6.192"
   },
   "references/style-guide.md": {
-    "upstream_sha256": "320881ec802004384c09ce4f4f087b9242d926b08071d6b908160e14c707d155",
-    "upstream_version": "2.6.192"
+    "upstream_sha256": "f7c6863281dbd7399a41473d4b3621257cbf442671a2b511464566b330ee9239",
+    "upstream_version": "2.6.210"
   },
   "references/type-architecture-delta.md": {
     "upstream_sha256": "e5813f26e1fb924863efe70db36f112e1b9570e47335d7f6fa6e46473136e4e5",
