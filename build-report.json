@@ -22,8 +22,7 @@
       "targets": [
         "scripts/export_pdf.py"
       ],
-      "ok": false,
-      "error": "error: corrupt patch at line 15"
+      "ok": true
     },
     {
       "patch": "export_svg.patch",

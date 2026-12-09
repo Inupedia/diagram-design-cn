@@ -16,7 +16,6 @@
 from __future__ import annotations
 
 import argparse
-import filecmp
 import fnmatch
 import hashlib
 import json
@@ -103,6 +102,22 @@ def apply_patches(out: Path) -> list[dict]:
 CONTROLLER_RE = re.compile(r"(<script data-diagram-controls>)(.*?)(</script>)", re.S)
 
 
+def write_text_lf(path: Path, text: str) -> None:
+    """Write UTF-8 text with LF newlines so Windows builds match Linux CI."""
+    path.write_bytes(text.replace("\r\n", "\n").encode("utf-8"))
+
+
+def normalize_tree_lf(root: Path) -> None:
+    """Convert CRLF to LF in non-binary files under *root* (git apply may rewrite EOLs)."""
+    for path in root.rglob("*"):
+        if not path.is_file():
+            continue
+        raw = path.read_bytes()
+        if b"\0" in raw or b"\r\n" not in raw:
+            continue
+        path.write_bytes(raw.replace(b"\r\n", b"\n"))
+
+
 def sync_motion_controller(out: Path) -> dict:
     """由上游控制器 + 逐行对照表生成中文控制器，写回模板与全部动效示例。
 
@@ -130,7 +145,7 @@ def sync_motion_controller(out: Path) -> dict:
             continue
         new = CONTROLLER_RE.sub(lambda m: m.group(1) + controller + m.group(3), source)
         if new != source:
-            path.write_text(new, encoding="utf-8")
+            write_text_lf(path, new)
             updated += 1
     return {"updated": updated, "unused_lines": sorted(set(table) - used)}
 
@@ -147,7 +162,7 @@ def generate_manifests(dest_root: Path) -> list[str]:
             data.pop("interface", None)
         path = dest_root / target
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_text_lf(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
         written.append(target)
     return written
 
@@ -163,7 +178,7 @@ def stamp_skill_version(out: Path) -> None:
             indent = line[: len(line) - len(line.lstrip())]
             lines[i] = f'{indent}version: "{version()}"'
             break
-    skill.write_text("\n".join(lines), encoding="utf-8")
+    write_text_lf(skill, "\n".join(lines))
 
 
 def build(out: Path) -> dict:
@@ -214,6 +229,7 @@ def build(out: Path) -> dict:
 
     stamp_skill_version(out)
     controller = sync_motion_controller(out)
+    normalize_tree_lf(out)
 
     def matches(rel: str, patterns: list[str]) -> bool:
         return any(fnmatch.fnmatch(rel, p) for p in patterns)
@@ -263,11 +279,22 @@ def problems(report: dict) -> list[str]:
     return found
 
 
+def file_bytes_lf(path: Path) -> bytes:
+    raw = path.read_bytes()
+    if b"\0" in raw:
+        return raw
+    return raw.replace(b"\r\n", b"\n")
+
+
 def compare_trees(a: Path, b: Path) -> list[str]:
     fa, fb = set(files_under(a)), set(files_under(b))
     diffs = [f"仅在新构建中 {r}" for r in sorted(fa - fb)]
     diffs += [f"仅在已提交产物中 {r}" for r in sorted(fb - fa)]
-    diffs += [f"内容不同 {r}" for r in sorted(fa & fb) if not filecmp.cmp(a / r, b / r, shallow=False)]
+    diffs += [
+        f"内容不同 {r}"
+        for r in sorted(fa & fb)
+        if file_bytes_lf(a / r) != file_bytes_lf(b / r)
+    ]
     return diffs
 
 
@@ -283,7 +310,7 @@ def relock(paths: list[str]) -> int:
             continue
         lock[rel] = {"upstream_sha256": sha256(src), "upstream_version": upstream_version}
         print(f"已复核 {rel} @ {upstream_version}")
-    LOC_LOCK.write_text(json.dumps(dict(sorted(lock.items())), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(LOC_LOCK, json.dumps(dict(sorted(lock.items())), ensure_ascii=False, indent=2) + "\n")
     return 0
 
 
@@ -305,7 +332,9 @@ def main() -> int:
             generate_manifests(manifests_dir)
             for target in MANIFEST_TARGETS:
                 built, committed = manifests_dir / target, ROOT / target
-                if built.exists() and (not committed.exists() or built.read_bytes() != committed.read_bytes()):
+                if built.exists() and (
+                    not committed.exists() or file_bytes_lf(built) != file_bytes_lf(committed)
+                ):
                     diffs.append(f"插件清单过期 {target}")
         if diffs:
             print("FAIL skills/diagram-design-cn 与 overlay/upstream 构建结果不一致，请运行 python3 tools/build_skill.py：")
@@ -321,7 +350,7 @@ def main() -> int:
                 shutil.rmtree(OUT)
             shutil.copytree(tmp_out, OUT)
         generate_manifests(ROOT)
-        REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_text_lf(REPORT, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
         c = report["counts"]
         print(
             f"构建完成 {report['version']}：透传 {c['passthrough']}，替换 {c['replaced']}，"
