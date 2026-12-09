@@ -192,3 +192,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
 
 - 图表模板、导入和导出能力来自上游项目 [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)。
 - 中文排版、字体嵌入、主题样式和可读性检查参考了 [patrick-xin/diagram-design-zh](https://github.com/patrick-xin/diagram-design-zh)。
+
+## 友链
+
+- [LINUX DO](https://linux.do) — 真诚、友善、团结、专业的技术社区
