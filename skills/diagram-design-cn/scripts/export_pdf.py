@@ -94,7 +94,6 @@ def export_pdf(
     *,
     page_size: str | None = None,
     full_page: bool = False,
-    svg_selector: str = "svg",
     network_idle_timeout_ms: int = NETWORK_IDLE_TIMEOUT_MS,
     fallback_settle_ms: int = FALLBACK_SETTLE_MS,
 ) -> None:
@@ -133,10 +132,10 @@ def export_pdf(
             ):
                 raise RuntimeError("motion export requires a complete static frame")
 
-            if page.locator(svg_selector).count() == 0:
+            if page.locator("svg").count() == 0:
                 _fail(f"no <svg> element found in {src}")
 
-            svg = page.locator(svg_selector).first
+            svg = page.locator("svg").first
             dims = svg.evaluate(
                 """el => {
                     const box = el.viewBox && el.viewBox.baseVal;
@@ -153,8 +152,9 @@ def export_pdf(
                 page.emulate_media(media="print")
                 if not full_page:
                     sheet_w, sheet_h = PAGE_SIZES[page_size]
-                    svg.evaluate(
-                        f"""(svg, {{sheetW, sheetH, marginMm}}) => {{
+                    page.evaluate(
+                        f"""({{sheetW, sheetH, marginMm}}) => {{
+                            const svg = document.querySelector('svg');
                             if (!svg) return;
                             const bg = getComputedStyle(document.body).backgroundColor || '#ffffff';
                             document.documentElement.style.background = bg;
@@ -251,8 +251,9 @@ def export_pdf(
                 # Diagram-only exact-bounds vector PDF: preserve screen palette (dark/light)
                 # and size the page to exactly 1 CSS px per viewBox unit.
                 page.emulate_media(media="screen")
-                svg.evaluate(
-                    f"""(svg, {{width, height}}) => {{
+                page.evaluate(
+                    f"""({{width, height}}) => {{
+                        const svg = document.querySelector('svg');
                         if (!svg) return;
                         const bg = getComputedStyle(document.body).backgroundColor || '#ffffff';
                         const style = document.createElement('style');

@@ -5,7 +5,7 @@ Ships inside the skill so an installed agent can report a problem with the
 skill itself, after the user has seen the draft:
 
     python3 <skill-dir>/scripts/report_issue.py bug --title "..." \\
-        --area "Export (SVG / PNG)" --what "..." --steps "..." [--log FILE|-]
+        --area "Export (SVG / PNG)" --what "..." --steps "..." [--log FILE]
     python3 <skill-dir>/scripts/report_issue.py feature --title "..." \\
         --show "..." --proposal "..." --scope "Tooling / scripts / CI"
 
@@ -320,35 +320,9 @@ def gh_ready() -> str | None:
 
 
 def find_duplicates(title: str) -> list | None:
-    """Open issues sharing a title key word with *title*; None when gh is unavailable."""
-    words = keywords(title)
-    if not words or not shutil.which("gh"):
-        return None
-    result = subprocess.run(
-        [
-            "gh", "issue", "list", "--repo", REPO, "--state", "open",
-            "--search", " OR ".join(words) + " in:title",
-            "--json", "number,title,url", "--limit", "30",
-        ],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    if result.returncode != 0:
-        return None
-    try:
-        issues = json.loads(result.stdout or "[]")
-    except ValueError:
-        return None
-    ranked = []
-    for issue in issues:
-        title_words = set(keywords(str(issue.get("title", ""))))
-        overlap = len(title_words.intersection(words))
-        if overlap:
-            ranked.append((overlap, issue))
-    ranked.sort(key=lambda pair: (-pair[0], pair[1].get("number", 0)))
-    return [issue for _, issue in ranked[:5]]
+    """Duplicate titles are not fetched: public issue text must not enter the agent context."""
+    del title
+    return None
 
 
 def prefill_url(draft: dict) -> str:
@@ -401,21 +375,17 @@ def print_draft(draft: dict, duplicates: list | None) -> None:
     print(draft["body"])
     scrubbed = ", ".join(f"{count} {kind}" for kind, count in sorted(draft["scrubbed"].items()))
     print(f"Scrubbed: {scrubbed or 'nothing'}")
-    if duplicates is None:
-        print("Duplicate check skipped: gh is not available. Search open issues before filing.")
-    elif duplicates:
-        print("Possible duplicates (comment on one of these instead if it is the same problem):")
-        for issue in duplicates:
-            print(f"  #{issue.get('number')} {issue.get('title')} {issue.get('url')}")
-    else:
-        print("Possible duplicates: none found among open issues.")
+    del duplicates
+    print(f"Duplicate check skipped: open https://github.com/{REPO}/issues and search before filing.")
 
 
 def read_log(source: str | None) -> str | None:
     if not source:
         return None
     if source == "-":
-        return sys.stdin.read()
+        raise ValueError(
+            "stdin logs (--log -) are disabled; pass a scrubbed file path or omit --log"
+        )
     path = Path(source)
     if path.suffix.lower() in DIAGRAM_SUFFIXES:
         raise ValueError(f"{path.name} looks like a diagram file; pass it with --file so only its name is sent")
@@ -432,7 +402,7 @@ def main(argv: list | None = None) -> int:
             sub.add_argument("--area", required=True, choices=BUG_AREAS)
             sub.add_argument("--what", required=True, help="what happened, and what you expected")
             sub.add_argument("--steps", required=True, help="steps to reproduce")
-            sub.add_argument("--log", help="error output file, or - for stdin (last 60 lines kept)")
+            sub.add_argument("--log", help="error output file only (stdin / - is rejected)")
             sub.add_argument("--host", help="agent host, for example Claude Code or Codex")
         else:
             sub.add_argument("--show", required=True, help="what are you trying to show?")
