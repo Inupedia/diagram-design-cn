@@ -1,7 +1,7 @@
 {
   "SKILL.md": {
-    "upstream_sha256": "4442bacbc29c60a2b5ef1c831f5109bbceee7238db79d016467112a6eaf6e640",
-    "upstream_version": "2.6.210"
+    "upstream_sha256": "275322fec2aae8c52180ac64ffc04debe6dc2531e6b33337581dc899e587e363",
+    "upstream_version": "2.6.219"
   },
   "assets/example-arc-diagram-dark.html": {
     "upstream_sha256": "acd6b0c9d174b7d915d1e4e1a98a6019c30b02b8e5264f53f4ef2657dcbde77e",
@@ -1012,8 +1012,8 @@
     "upstream_version": "2.6.185"
   },
   "references/doctor.md": {
-    "upstream_sha256": "3df848b2431ea9cacc0898ef774c92d58dd7c2e6da26f474ea18d0266e445ff8",
-    "upstream_version": "2.6.185"
+    "upstream_sha256": "19228cd42208e136f90114ce33b672bb2077126e65995aa7bf114d2545ccbd03",
+    "upstream_version": "2.6.219"
   },
   "references/export-registry.md": {
     "upstream_sha256": "409238517814eddd986cb9fbd6308d27111733d8e8d2263d74663539fa7738fa",
@@ -1032,8 +1032,8 @@
     "upstream_version": "2.6.185"
   },
   "references/import-mermaid.md": {
-    "upstream_sha256": "29fb3a127ee1626a1b8b2b1302981faaa79bfa2687e34caa2384848626e9106a",
-    "upstream_version": "2.6.185"
+    "upstream_sha256": "bf40bb88a47752e2e1d757c250861105fb620e561c1d289b4fadae6f6dc55f72",
+    "upstream_version": "2.6.219"
   },
   "references/import-plantuml.md": {
     "upstream_sha256": "12b98f00c25fa417489e8ae6a9daf2e4accc8c2450d2f1ed3511fcb55567a3ed",
@@ -1160,8 +1160,8 @@
     "upstream_version": "2.6.185"
   },
   "references/type-git-graph.md": {
-    "upstream_sha256": "ebfd6b561fe25f20a7550bdca895350438568e81f6e6fb112da15f9b9737de3a",
-    "upstream_version": "2.6.185"
+    "upstream_sha256": "e33dcf1ae9052b5b961c63d0eb0c184770eea411c27b23b2f9b83fee0d186772",
+    "upstream_version": "2.6.219"
   },
   "references/type-heatmap.md": {
     "upstream_sha256": "9ea18de9d461abd8afddef34c7658812ea7f2b22e45fbc3b03caa1099765966a",

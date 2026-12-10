@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>支付域 · 类图 · UML 类图</title>
+  <title>支付方式如何接入？</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -48,19 +48,24 @@
       margin-bottom: 1.5rem;
     }
 
-    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .diagram-container > svg { width: 100%; min-width: 1000px; display: block; overflow: visible; }
 
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      .scroll-hint { display: block; font-size: 0.75rem; color: var(--color-muted); margin: 0 0 0.5rem; }
+    }
 </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">UML 类图</p>
-    <h1>支付域 · 类图</h1>
+    <p class="eyebrow">Mermaid 重绘 · UML 类图</p>
+    <h1>支付方式如何接入？</h1>
 
     <p class="scroll-hint">左右滑动可看全图</p>
     <div class="diagram-container">
     <svg viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-uml-class-dark-title example-uml-class-dark-desc">
-<title id="example-uml-class-dark-title">支付域 · 类图 · UML 类图</title>
+<title id="example-uml-class-dark-title">支付方式如何接入？</title>
 <desc id="example-uml-class-dark-desc">支付域的类图：Card 与 BankTransfer 实现 PaymentMethod 接口，PaymentService 依赖该接口，Order 组合 OrderLine 并关联 Customer，六种 UML 关系词在图例全列</desc>
   <defs>
     <marker id="example-uml-class-triangle" markerWidth="16" markerHeight="12" refX="15" refY="6" orient="auto" markerUnits="userSpaceOnUse">
@@ -82,8 +87,8 @@
   <line x1="280" y1="80" x2="380" y2="80" stroke="#9ca3b5" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#example-uml-class-open)"/>
   <line x1="220" y1="460" x2="340" y2="460" stroke="#9ca3b5" stroke-width="1" marker-start="url(#example-uml-class-diamond-filled)"/>
   <path d="M 120,520 V 552 Q 120,560 128,560 H 712 Q 720,560 720,552 V 520" fill="none" stroke="#9ca3b5" stroke-width="1" marker-end="url(#example-uml-class-open)"/>
-  <rect x="314" y="70" width="32" height="12" rx="2" fill="#0c0e14"/>
-  <text x="330" y="79" fill="#9ca3b5" font-size="8" text-anchor="middle" letter-spacing="0.06em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">USES</text>
+  <rect x="314" y="60" width="32" height="14" rx="2" fill="#0c0e14"/>
+  <text x="330" y="72" fill="#9ca3b5" font-size="10" text-anchor="middle" font-family="\'Noto Sans SC\', \'PingFang SC\', \'Microsoft YaHei\', sans-serif">依赖</text>
   <rect x="248" y="454" width="12" height="12" rx="2" fill="#0c0e14"/>
   <text x="254" y="464" fill="#eceef4" font-size="8" font-weight="600" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">1</text>
   <rect x="308" y="454" width="24" height="12" rx="2" fill="#0c0e14"/>

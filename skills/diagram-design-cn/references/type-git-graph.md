@@ -193,6 +193,10 @@ accent（焦点色）至多落在一到两个提交上，通常是发布或热�
 - 用时间线或泳道图表达分支模型、发布切点、热修复回移或 rebase 与 merge 的对比。
 - 超过两个 accent 提交，或整条泳道使用 accent。
 
+## 从 Mermaid 导入
+
+`gitGraph` 走[导入参考](import-mermaid.md)。按原有共享列重放，合并保留两个父提交，cherry-pick 保留来源引用，提交标签跟随提交。每图最多突出两个 `HIGHLIGHT` 候选。超过 5 泳道或 16 提交先拆图。一条泳道可改用时间线，少于 4 提交记入台账。
+
 ## 示例
 
 - `assets/example-git-graph.html` —— 精简浅色版。

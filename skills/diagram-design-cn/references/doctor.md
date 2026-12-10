@@ -24,9 +24,32 @@
 可选参数：
 
 - `--strict`——在最终汇总里把警告当失败。
+- `--host claude-code|cowork|codex|cursor|pi|auto`——指定诊断宿主，默认自动识别。
 - `--json`——除了给人看的汇总，再输出一份机器可读的 JSON 报告。
 
 不带参数时按标准模式运行。
+
+## 宿主与安装渠道
+
+显式选择 `--host claude-code|cowork|codex|cursor|pi` 优先。默认 `auto` 先看环境标记是否存在，再看安装路径。报告依据即可，避免打印环境变量值。
+
+| 宿主 | 环境标记 | 路径提示 |
+|---|---|---|
+| Cowork | `COWORK_SESSION_ID`、`CLAUDE_COWORK_SESSION` | `cowork` |
+| Claude Code | `CLAUDECODE`、`CLAUDE_CODE_ENTRYPOINT` | `.claude` |
+| Cursor | `CURSOR_AGENT`、`CURSOR_TRACE_ID` | `.cursor` |
+| Codex | `CODEX_HOME`、`CODEX_SANDBOX` | `.codex` |
+| Pi | `PI_SESSION_ID`、`PI_HOME` | `.pi` |
+
+按表中顺序匹配，Cowork 优先于 Claude Code。证据不足时标为 `unknown`，提示可指定宿主。安装渠道按优先级判定：宿主插件目录（如 `.claude/plugins`、`.codex/plugins`、`.cursor/plugins` 或 `plugin-cache`）为 `marketplace`。其后依次为符合中文版维护者标记的 `maintainer-checkout`、有 `.git` 元数据的 `git`、其他带 `plugins` / `marketplace` / `marketplaces` 路径段的 `marketplace`、普通目录 `copied`。路径中的市场标记优先于其中的仓库文件。
+
+报告宿主、渠道与证据，并引用 [README 安装指引](https://github.com/Inupedia/diagram-design-cn#简介与用法) 说明修复路径。Claude Code 市场安装核对插件面板后可执行 `/reload-plugins`。Codex 市场安装升级当前中文插件来源后开新会话。Pi Git 安装用 `pi update --extensions`，再 `/reload`。其他 Git 安装在原检出更新，复制安装替换技能目录。维护者检出按本仓库同步流程验收。Playwright 缺失时定位到实际导出解释器。Cowork 的沙箱依赖由会话环境提供，Cursor 用代理终端的解释器，市场安装在依赖就绪后重开会话。
+
+市场安装额外比较根目录可读的 `.claude-plugin/plugin.json` 或 `.codex-plugin/plugin.json` 与 `SKILL.md` 的 `metadata.version`。只比较主、次版本，完整版本另与宿主显示值核对。元数据缺失或主、次版本不一致标 `warn`，缺清单则注明无法核验。非市场渠道记不适用。
+
+Pi 的 Git 渠道只读检查 `.git/HEAD`。HEAD 指向分支标 `warn`，提示更新会随分支移动，建议固定到标签或提交。detached HEAD 记为已固定。非 Pi Git 安装记不适用。
+
+Cowork 检查组织镜像。技能路径无法解析时标 `fail`，建议在 **Organization settings → Plugins → Add plugin → GitHub** 添加组织私有或内部镜像并开启 **Sync automatically**。读取当前分支关联远端，detached HEAD 或未关联远端时看 `origin`。更新远端若直连公开的中文版仓库，标 `warn` 并提示改从组织镜像安装。仅作参考的公开 `upstream` 不触发警告。
 
 ## 必做检查
 
@@ -55,7 +78,10 @@
 - 缺失时标 `warn`，说明 PNG / PDF 导出、MCP `render` 与 `reading_check.py` 需要宿主环境提供已批准的 Playwright 安装和兼容浏览器（如 `python3 -m pip install playwright` 后 `python3 -m playwright install chromium`）。SVG 导出与质量门不受影响。
 - 绝不自动安装依赖。
 
-5. 插件命令接线（仅维护者仓库模式）
+5. 宿主与渠道检查
+- 按上节检查，已安装技能也执行。
+
+6. 插件命令接线（仅维护者仓库模式）
 - 确认 Claude 命令文件存在并指向对应参考文档：
   - `commands/export-diagram.md` -> `references/export.md`
   - `commands/import-drawio.md` -> `references/import-drawio.md`
@@ -75,7 +101,7 @@
 - 文件缺失为 `fail`；参考文档路由不匹配为 `fail`。
 - 已安装技能模式下，报告维护者的命令 / 提示词接线不适用；仓库路由树部分缺失或不存在都不算失败。
 
-6. 常见路径错误
+7. 常见路径错误
 - 在解析出的安装目录下确认 `SKILL.md` 存在。不要相对用户当前项目去找它，也不要让用户进入维护者仓库。
 - 路径含空格而示例命令没加引号时，提示 Windows / macOS 路径引号风险（例如 `"/Users/me/Side Projects/图.html"`）。
 - 检测命令输出里提到、但实际不存在的本地已安装技能路径。
@@ -97,7 +123,7 @@
 3. 只有存在 warn / fail 时才输出 `Next actions`（后续操作）一节。
 
 4. 带 `--json` 时，追加一个 JSON 对象，含：
-- `status`、`counts`、`checks[]`（`name`、`status`、`message`，可选 `fix`）、`timestamp`。
+- `status`、`counts`、`checks[]`（`name`、`status`、`message`，可选 `fix`）、`timestamp`、`host`、`install_channel`。
 
 ## 安全与行为规则
 

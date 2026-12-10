@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>流水线算力 · 一个月的构建分钟 · 桑基图</title>
+  <title>构建时间用在了哪里？</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -48,22 +48,27 @@
       margin-bottom: 1.5rem;
     }
 
-    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .diagram-container > svg { width: 100%; min-width: 1000px; display: block; overflow: visible; }
 
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      .scroll-hint { display: block; font-size: 0.75rem; color: var(--color-muted); margin: 0 0 0.5rem; }
+    }
 </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">桑基图</p>
-    <h1>流水线算力 · 一个月的构建分钟</h1>
+    <p class="eyebrow">Mermaid 重绘 · 桑基图</p>
+    <h1>构建时间用在了哪里？</h1>
 
     <p class="scroll-hint">左右滑动可看全图</p>
     <div class="diagram-container">
     <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-sankey-title example-sankey-desc">
-<title id="example-sankey-title">流水线算力 · 一个月的构建分钟 · 桑基图</title>
+<title id="example-sankey-title">构建时间用在了哪里？</title>
 <desc id="example-sankey-desc">12,000 月度流水线分钟拆进单元测试、端到端、构建、静态检查四个阶段，再汇入通过、失败、抖动重跑三种结果，抖动重跑路径是唯一焦点流</desc>
   <text x="126" y="28" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">预算</text>
-  <text x="506" y="28" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">测试阶段</text>
+  <text x="506" y="28" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">执行环节</text>
   <text x="886" y="28" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">结果</text>
   <!-- 带：列1→列2 -->
   <path d="M132,72 C316,72 316,72 500,72 L500,176 C316,176 316,176 132,176 Z" fill="rgba(82,88,102,0.18)"/>
@@ -110,12 +115,12 @@
   <line x1="0" y1="464" x2="1000" y2="464" stroke="rgba(20,23,31,0.10)" stroke-width="0.8"/>
   <text x="0" y="482" font-size="10" fill="#525866" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">图例</text>
   <rect x="72" y="472" width="16" height="12" fill="rgba(82,88,102,0.18)"/>
-  <text x="96" y="482" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">分流 · 阶段路由</text>
+  <text x="96" y="482" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">普通流量</text>
   <rect x="228" y="472" width="16" height="12" fill="rgba(79,70,229,0.20)"/>
-  <text x="252" y="482" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">焦点流 · 抖动重跑</text>
+  <text x="252" y="482" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">重跑分钟 · 8e2 + 200</text>
   <rect x="424" y="472" width="16" height="12" fill="#14171f"/>
   <text x="448" y="482" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">节点 · 阶段总量</text>
-  <text x="1000" y="482" font-size="10" fill="#525866" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">带宽即分钟数 · 两列总量恒等</text>
+  <text x="1000" y="482" font-size="10" fill="#525866" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">带宽按分钟等比绘制</text>
 </svg>
     </div>
   </div>

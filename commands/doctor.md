@@ -1,6 +1,6 @@
 ---
 description: 运行 diagram-design-cn 环境一次性诊断
-argument-hint: "[--strict] [--json]"
+argument-hint: "[--strict] [--json] [--host claude-code|cowork|codex|cursor|pi|auto]"
 allowed-tools:
   - Read
   - Bash
@@ -10,6 +10,8 @@ allowed-tools:
 按 [`skills/diagram-design-cn/references/doctor.md`](../skills/diagram-design-cn/references/doctor.md) 运行环境诊断。以该参考为唯一真相来源，不要在此重复实现其逻辑。
 
 完整参数字符串：`$ARGUMENTS`
+
+默认用 `--host auto` 推断宿主。检查安装渠道、市场版本、Pi 固定版本和 Cowork 组织镜像。Pi 无法自动识别时可传 `--host pi`。
 
 ## 必须行为
 

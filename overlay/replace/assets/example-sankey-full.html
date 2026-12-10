@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>流水线算力 · 一个月的构建分钟 · 桑基图</title>
+  <title>构建时间用在了哪里？</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -54,7 +54,7 @@
       margin-bottom: 1.5rem;
     }
 
-    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+    .diagram-container > svg { width: 100%; min-width: 1000px; display: block; overflow: visible; }
 
     .diagram-container { overflow-x: auto; padding: 2px 0; }
 
@@ -81,19 +81,34 @@
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
     }
 
-  </style>
+      .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      .scroll-hint { display: block; font-size: 0.75rem; color: var(--color-muted); margin: 0 0 0.5rem; }
+    }
+    .mermaid-source { margin-top: 1.5rem; max-width: 65ch; color: var(--color-muted); line-height: 1.6; }
+    .mermaid-source h2 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--color-ink); }
+    .mermaid-source p + p { margin-top: 0.5rem; }
+    .mermaid-source code { overflow-wrap: anywhere; }
+    .mermaid-source a { color: inherit; }
+    .mermaid-source details { margin-top: 0.75rem; }
+    .mermaid-source summary { cursor: pointer; }
+    .mermaid-source table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
+    .mermaid-source :is(th, td) { padding: 0.375rem; text-align: left; border-bottom: 1px solid rgba(20,23,31,0.10); }
+    .mermaid-source td:last-child { font-family: var(--font-mono); }
+</style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">桑基图</p>
-    <h1>流水线算力 · 一个月的构建分钟</h1>
+    <p class="eyebrow">Mermaid 重绘 · 桑基图</p>
+    <h1>构建时间用在了哪里？</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
     <div class="diagram-container">
     <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-sankey-full-title example-sankey-full-desc">
-<title id="example-sankey-full-title">流水线算力 · 一个月的构建分钟 · 桑基图</title>
+<title id="example-sankey-full-title">构建时间用在了哪里？</title>
 <desc id="example-sankey-full-desc">12,000 月度流水线分钟拆进单元测试、端到端、构建、静态检查四个阶段，再汇入通过、失败、抖动重跑三种结果，抖动重跑路径是唯一焦点流</desc>
   <text x="126" y="28" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">预算</text>
-  <text x="506" y="28" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">测试阶段</text>
+  <text x="506" y="28" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">执行环节</text>
   <text x="886" y="28" fill="#525866" font-size="12" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">结果</text>
   <!-- 带：列1→列2 -->
   <path d="M132,72 C316,72 316,72 500,72 L500,176 C316,176 316,176 132,176 Z" fill="rgba(82,88,102,0.18)"/>
@@ -140,12 +155,12 @@
   <line x1="0" y1="464" x2="1000" y2="464" stroke="rgba(20,23,31,0.10)" stroke-width="0.8"/>
   <text x="0" y="482" font-size="10" fill="#525866" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">图例</text>
   <rect x="72" y="472" width="16" height="12" fill="rgba(82,88,102,0.18)"/>
-  <text x="96" y="482" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">分流 · 阶段路由</text>
+  <text x="96" y="482" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">普通流量</text>
   <rect x="228" y="472" width="16" height="12" fill="rgba(79,70,229,0.20)"/>
-  <text x="252" y="482" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">焦点流 · 抖动重跑</text>
+  <text x="252" y="482" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">重跑分钟 · 8e2 + 200</text>
   <rect x="424" y="472" width="16" height="12" fill="#14171f"/>
   <text x="448" y="482" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">节点 · 阶段总量</text>
-  <text x="1000" y="482" font-size="10" fill="#525866" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">带宽即分钟数 · 两列总量恒等</text>
+  <text x="1000" y="482" font-size="10" fill="#525866" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">带宽按分钟等比绘制</text>
 </svg>
     </div>
     <div class="cards">
@@ -170,6 +185,31 @@
       </div>
     </div>
 
+    <section class="mermaid-source" aria-labelledby="mermaid-source-heading">
+      <h2 id="mermaid-source-heading">从 Mermaid 源码重绘</h2>
+      <p>源文件按流水线预算、执行环节和结果分为三列。单元测试的重跑流保留原写法 8e2，端到端重跑是 200 分钟。两条流合计 1,000 分钟。</p>
+      <p><a href="mermaid/sankey.mmd" download>下载 Mermaid 源码</a>。在技能目录运行 <code>python3 scripts/mermaid_extract.py assets/mermaid/sankey.mmd --json</code> 核对导入结果。</p>
+      <details>
+        <summary>核对 12 条源流量（分钟）</summary>
+        <table>
+          <thead><tr><th scope="col">起点</th><th scope="col">终点</th><th scope="col">原始值</th></tr></thead>
+          <tbody>
+          <tr><td>流水线分钟</td><td>单元测试</td><td>5200</td></tr>
+          <tr><td>流水线分钟</td><td>端到端</td><td>4000</td></tr>
+          <tr><td>流水线分钟</td><td>构建</td><td>2000</td></tr>
+          <tr><td>流水线分钟</td><td>静态检查</td><td>800</td></tr>
+          <tr><td>单元测试</td><td>抖动重跑</td><td>8e2</td></tr>
+          <tr><td>单元测试</td><td>通过</td><td>4400</td></tr>
+          <tr><td>端到端</td><td>抖动重跑</td><td>200</td></tr>
+          <tr><td>端到端</td><td>通过</td><td>3800</td></tr>
+          <tr><td>构建</td><td>通过</td><td>800</td></tr>
+          <tr><td>构建</td><td>失败</td><td>1200</td></tr>
+          <tr><td>静态检查</td><td>通过</td><td>400</td></tr>
+          <tr><td>静态检查</td><td>失败</td><td>400</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
     <footer class="footer">
       <span>流水线算力分配</span>
     </footer>

@@ -70,7 +70,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
     <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#mindmap"><strong>思维导图 ↗</strong></a></td>
   </tr>
   <tr>
-    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#sankey"><img src="screenshots/sankey.png" alt="流水线算力 · 一个月的构建分钟" width="100%"></a></td>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#sankey"><img src="screenshots/sankey.png" alt="Mermaid 桑基图 · 构建时间用在了哪里？" width="100%"></a></td>
     <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#loop"><img src="screenshots/loop.png" alt="开发者工具的增长飞轮" width="100%"></a></td>
     <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#unit-grid"><img src="screenshots/unit-grid.png" alt="每 100 名新用户，38 名来自好友邀请" width="100%"></a></td>
   </tr>
@@ -112,7 +112,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
   </tr>
   <tr>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#requirement-traceability"><img src="screenshots/requirement-traceability.png" alt="支付合规需求：从条款到证据" width="100%"></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#uml-class"><img src="screenshots/uml-class.png" alt="支付域 · 类图" width="100%"></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#uml-class"><img src="screenshots/uml-class.png" alt="Mermaid 类图 · 支付方式如何接入？" width="100%"></a></td>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#data-flow"><img src="screenshots/data-flow.png" alt="数据平台 · 谁在哪个阶段碰数据" width="100%"></a></td>
   </tr>
   <tr>
@@ -127,7 +127,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
   </tr>
   <tr>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#dependency"><img src="screenshots/dependency.png" alt="TypeScript 单仓 · 依赖结构" width="100%"></a></td>
-    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#git-graph"><img src="screenshots/git-graph.png" alt="2.4 版本发版分支：功能合入、切发布、热修复回流" width="100%"></a></td>
+    <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#git-graph"><img src="screenshots/git-graph.png" alt="Mermaid Git 分支图 · 2.4 热修如何回流？" width="100%"></a></td>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#wardley"><img src="screenshots/wardley.png" alt="AI 助手产品 · Wardley 地图" width="100%"></a></td>
   </tr>
   <tr>
