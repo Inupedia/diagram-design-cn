@@ -64,6 +64,7 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
 - 若上游画廊模板或元数据变化，同步核对 `tools/gallery_template.html` 与 `tools/build_gallery.py`。
 - 按影响表更新示例源、画廊卡片标题和说明，以及 README 对应的图注或替代文字。三档共用图面的改动应同步落在三档；面向读者的操作示例可放讲解版。选择能证明该能力的真实中文业务场景，检查命令可运行、结果可对照。
 - 更新 `CHANGELOG.md`（若上游版本未变但中文层升级，递增 `overlay/release.json` 的 `cn_revision`）。
+- 复核安装包新增的外部访问能力。问题反馈保持本地草稿，由用户手动查重和提交。后续同步须保留 `overlay/drop.json` 对上游反馈脚本的剔除规则。
 
 ---
 

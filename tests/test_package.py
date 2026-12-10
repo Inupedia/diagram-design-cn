@@ -54,6 +54,11 @@ class PackageTests(unittest.TestCase):
                     self.assertTrue(resource.is_relative_to(self.skill))
                     self.assertTrue(resource.exists())
 
+    def test_installed_feedback_workflow_is_draft_only(self):
+        self.assertFalse((self.skill / "scripts/report_issue.py").exists())
+        guide = (self.skill / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("report_issue.py", guide)
+
     def test_detached_user_workflow_keeps_package_unchanged(self):
         before = {
             p.relative_to(self.skill): hashlib.sha256(p.read_bytes()).hexdigest()
