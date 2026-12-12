@@ -41,6 +41,12 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
 
 画廊收录 56 种图表类型，并内置 10 组可交互分步动效示例。点击 **[在线画廊 ↗](https://inupedia.github.io/diagram-design-cn/)** 或下方任意缩略图即可进入精览，支持切换浅色、深色与讲解模式。
 
+### 从订单链路到工单调查
+
+| [交互拓扑 · 点击服务追踪订单，按协议筛选连接](https://inupedia.github.io/diagram-design-cn/#explore) | [问题调查 · 对照工单与留言，决定先核查哪些样本](https://inupedia.github.io/diagram-design-cn/#problem-investigation) |
+| --- | --- |
+| [![网关、订单 API、Kafka、履约服务与订单库](screenshots/explore.png)](https://inupedia.github.io/diagram-design-cn/#explore) | [![工单重开记录与客户留言汇合，判断是否追问同一问题](screenshots/problem-investigation.png)](https://inupedia.github.io/diagram-design-cn/#problem-investigation) |
+
 ### 分步动效演示
 
 <table>

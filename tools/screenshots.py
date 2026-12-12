@@ -17,6 +17,8 @@ SKILL = PUBLIC / "skills/diagram-design-cn"
 
 # 多构图设计标杆变体（同步导出到 screenshots/ 供 README 与画廊展示）
 SHOWCASES = [
+    ("explore", "assets/template-explore.html"),
+    ("problem-investigation", "assets/example-problem-investigation.html"),
     ("architecture-modular", "assets/example-architecture-modular.html"),
     ("architecture-spatial", "assets/example-architecture-spatial.html"),
     ("infographic-retro", "assets/example-infographic-retro.html"),
@@ -78,7 +80,7 @@ def export(only=None, force=False):
         )
         cache[name] = key
         temporary = manifest.with_suffix(".json.tmp")
-        temporary.write_text(json.dumps(cache, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        temporary.write_bytes((json.dumps(cache, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
         temporary.replace(manifest)
         print("已导出 " + name)
     return cache

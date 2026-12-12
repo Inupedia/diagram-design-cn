@@ -1,18 +1,18 @@
 {
-  "version": "2.6.219-cn.2",
+  "version": "2.6.235-cn.1",
   "upstream": {
     "repository": "https://github.com/cathrynlavery/diagram-design",
-    "commit": "74df94341ebe711fbea8ce392c26f1e00bbc5b9e",
-    "version": "2.6.219",
-    "committed_at": "2026-12-10T04:21:33Z",
-    "previous_commit": "28471cd234817497e551aac4bbbdd4120ea800ef",
-    "previous_version": "2.6.210"
+    "commit": "65ed6104138fe07f21a5dd044241b81fa58d91a3",
+    "version": "2.6.235",
+    "committed_at": "2026-12-11T23:36:20Z",
+    "previous_commit": "74df94341ebe711fbea8ce392c26f1e00bbc5b9e",
+    "previous_version": "2.6.219"
   },
   "counts": {
-    "upstream": 339,
-    "passthrough": 10,
-    "replaced": 328,
-    "added": 79,
+    "upstream": 342,
+    "passthrough": 11,
+    "replaced": 330,
+    "added": 81,
     "dropped": 1,
     "patches": 4
   },

@@ -31,6 +31,7 @@ class WorkflowTests(unittest.TestCase):
     def gallery_file(self, source):
         for path in (SKILL / "assets").glob("example-*.html"):
             (self.dir / path.name).write_text("local preview fixture")
+        (self.dir / "template-explore.html").write_text("local preview fixture")
         return self.file(source, "index.html")
 
     def verify_gallery(self, path):
@@ -50,6 +51,24 @@ class WorkflowTests(unittest.TestCase):
         else:
             self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)
         return run
+
+    def test_exploration_keeps_the_reviewed_controller_and_bound_edges(self):
+        template = "assets/template-explore.html"
+        source = (SKILL / template).read_text()
+        upstream = (ROOT / "upstream/skills/diagram-design" / template).read_text()
+        marker = "<script data-diagram-explore>"
+        self.assertEqual(source.split(marker)[1].split("</script>")[0],
+                         upstream.split(marker)[1].split("</script>")[0])
+        self.assertFalse(self_check.verify(self.file(source, "template-explore.html"))[0])
+        for broken in (source.replace(marker, marker + "alert(1);"),
+                       source.replace('data-to="api"', 'data-to="missing"')):
+            self.assertTrue(self_check.verify(self.file(broken, "template-explore.html"))[0])
+
+    def test_investigation_requires_evidence_to_reach_the_decision(self):
+        for path in (SKILL / "assets").glob("example-problem-investigation*.html"):
+            self.assertFalse(self_check.verify(path)[0])
+            broken = path.read_text().replace('data-problem-to="SP4"', 'data-problem-to="SP1"')
+            self.assertTrue(self_check.verify(self.file(broken, path.name))[0])
 
     def test_gallery_claim_cannot_authorize_a_script(self):
         for marker in ["", " data-gallery-index"]:

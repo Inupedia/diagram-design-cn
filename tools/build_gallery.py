@@ -85,6 +85,8 @@ def build() -> str:
         )
         card[suffix or "std"] = f.name
 
+    cards["explore"] = {"std": "template-explore.html", "dark": "", "full": "", "terminal": ""}
+
     missing = [b for b in TYPES if not cards.get(b, {}).get("std")]
     if missing:
         sys.exit(f"缺少内置类型示例: {missing}")
@@ -161,6 +163,6 @@ if __name__ == "__main__":
             sys.exit("画廊过期：运行 python3 tools/build_gallery.py 后重新构建")
         print("OK 画廊与示例一致")
         sys.exit(0)
-    OUT.write_text(html, encoding="utf-8")
+    OUT.write_bytes(html.encode("utf-8"))
     n = len(list(ASSETS.glob("example-*.html")))
     print(f"OK index.html（扫描 {n} 个示例文件）")

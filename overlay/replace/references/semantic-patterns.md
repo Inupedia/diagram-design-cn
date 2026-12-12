@@ -17,6 +17,7 @@
 | 哪些路线跨过信任边界、哪些被挡住 | **安全铺路** | 架构图 |
 | 每个执行面上分别落了哪些管控 | **治理 / 管控清单** | layers（执行面成带） |
 | 纵深防御如何逐层削减风险、剩多少 | **补偿式安全分层** | layers（威胁自上而下） |
+| 多项调查结果汇合，决定下一步验证什么 | **问题调查分解** | 依赖图 |
 | 单一主体走过命名相位，等待/重试/取消/终态与主路径同重 | **生命周期相位图** | 状态机 |
 
 ## 1. 汇聚排队 / 瓶颈
@@ -130,6 +131,15 @@
 **静态回退**：一帧展示完整主轨、每个支撑态、两个终态与全部带标签转移。带位置与线型必须让「推进 / 中断恢复 / 终止」在不用颜色时可分辨。
 
 **最近类型**：状态机。参与者消息或请求时序承载故事时用时序图；密集转移逻辑与守卫比单主体推进更重要时用不带本模式的普通状态机。动效是呈现层，可选非必需。示例：[`assets/example-state-lifecycle.html`](../assets/example-state-lifecycle.html)（深色/full 同名三档）。
+
+## 10. 问题调查分解
+
+问题已明确，但要先汇合多项调查结果，才能判断下一步需要什么证据时，用[依赖图](type-dependency.md)。若每项只有一个前提、没有汇合，用[树形图](type-tree.md)。可直接依据用户材料绘制，无需外部服务。示例须标明，不能虚构基线、目标、发现或声称穷尽所有原因，也不要把解决方案写成调查问题。
+
+- 在 SVG 内用 `data-problem-statement="true"` 标出可观察的问题。画 3–6 个调查问题和一个汇总问题，按依赖图的扇入与连线规则排列，最多 4 层、9 条边，无环。
+- 每个问题组用稳定的 `data-problem-question="SP1"` 等编号，填写 `data-problem-known`、`data-problem-unknown`。普通问题用 `data-problem-kind="question"`，唯一汇总问题用 `integration` 和 `data-problem-focal="true"`，仅它用焦点色。
+- 线段或路径以 `data-problem-from` 和 `data-problem-to` 绑定编号，两端接框，仅终点带箭头。明示箭头指向需要该结果的问题。至少一处汇合两项以上发现，所有调查最终到达汇总问题，汇总问题没有出边。
+- 在 `data-problem-annotations="true"` 区域用两个文本分别绑定 `data-problem-information="known"` 和 `"unknown"`。静态导出须保留问题、依赖、箭头含义、已知与待查内容。参照[工单调查](../assets/example-problem-investigation.html)，运行 `scripts/check.py` 自动调用 `verify_problem_investigation.py`。
 
 ## 组合规则
 

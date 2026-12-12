@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订单服务如何触发履约？ · 交互拓扑</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #ffffff;
+      --color-paper-2: #f6f7f9;
+      --color-card: #ffffff;
+      --color-ink: #14171f;
+      --color-muted: #525866;
+      --color-rule-solid: rgba(20,23,31,0.12);
+      --color-accent: #4f46e5;
+      --color-link: #0f766e;
+      --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+    @media screen {
+      :root:has(#map-theme option[value="dark"]:checked) {
+        color-scheme: dark;
+        --color-paper: #0c0e14;
+        --color-paper-2: #14171f;
+        --color-card: #14171f;
+        --color-ink: #eceef4;
+        --color-muted: #9ca3b5;
+        --color-rule-solid: rgba(236,238,244,0.12);
+        --color-accent: #818cf8;
+        --color-link: #2dd4bf;
+      }
+    }
+    .page-heading { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1.5rem; }
+    .theme-picker { gap:.5rem; padding-right:0; }
+    select { color:var(--color-ink); background:var(--color-card); border:1px solid var(--color-muted); border-radius:.4rem; padding:.4rem; font:inherit; }
+    body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 1rem/1.55 var(--font-sans); }
+    main { max-width: 80rem; margin: auto; padding: clamp(1rem, 3.75vw, 4rem); }
+    .eyebrow { margin: 0 0 .5rem; font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0; text-transform: uppercase; color: var(--color-muted); }
+    h1, h2 { margin: 0; line-height: 1.1; }
+    h1 { font-family: var(--font-sans); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 600; letter-spacing: 0; line-height: 1.15; }
+    h2 { margin: 2.5rem 0 .75rem; font-size: 1.35rem; letter-spacing: 0; }
+    .intro { max-width: 60ch; margin: .75rem 0 2rem; color: var(--color-muted); }
+    .map { background: var(--color-paper-2); border: 1px solid var(--color-rule-solid); border-radius: 8px; overflow: hidden; }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding: .8rem 1.2rem; border-bottom: 1px solid var(--color-rule-solid); }
+    [hidden] { display: none !important; }
+    fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+    legend { color: var(--color-muted); font: .7rem/1.5 var(--font-mono); letter-spacing: 0; text-transform: uppercase; }
+    label { display: inline-flex; align-items: center; gap: .4rem; padding-right: .8rem; min-height: 2rem; cursor: pointer; font: .82rem var(--font-mono); }
+    label:has([data-filter='http']), [data-kind="http"] { --connection: var(--color-link); }
+    label:has([data-filter='kafka']), [data-kind="kafka"] { --connection: var(--color-accent); }
+    label:has([data-filter='sql']), [data-kind="sql"] { --connection: var(--color-muted); }
+    label:has([data-filter])::after { content: ''; width: 1.25rem; border-top: 2px solid var(--connection); }
+    label:has([data-filter='kafka'])::after { border-top-style: dashed; }
+    label:has([data-filter='sql'])::after { border-top-style: dotted; }
+    input { margin: 0; accent-color: var(--connection); }
+    button { padding: .55rem .85rem; border: 1px solid var(--color-muted); border-radius: .4rem; background: var(--color-card); color: var(--color-ink); cursor: pointer; font: .8rem var(--font-sans); }
+    :focus-visible { outline: 2px solid var(--color-link); outline-offset: 3px; }
+    .diagram-container { overflow-x: auto; background-color: var(--color-paper);  }
+    svg { display: block; width: 100%; min-width: 900px; }
+    .node-box { fill: var(--color-card); stroke: var(--color-ink); stroke-width: 1.5; }
+    [data-role="entry"], [data-role="service"] { --node-color: var(--color-link); }
+    [data-role="broker"], [data-role="worker"] { --node-color: var(--color-accent); }
+    [data-role="store"] { --node-color: var(--color-muted); }
+    #http-arrow polygon { fill: var(--color-link); }
+    #kafka-arrow polygon { fill: var(--color-accent); }
+    #sql-arrow polygon { fill: var(--color-muted); }
+    .glyph { fill: none; stroke: var(--node-color); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    .name { fill: var(--color-ink); font: 600 16px var(--font-sans); }
+    .purpose, .edge-label { fill: var(--color-muted); font: 12px var(--font-mono); }
+    .edge-label { fill: var(--connection); paint-order: stroke; stroke: var(--color-paper); stroke-width: 4px; stroke-linejoin: round; }
+    [data-from] path { fill: none; stroke: var(--connection); stroke-width: 1.75; }
+    [data-kind="kafka"] path { stroke-dasharray: 7 3; }
+    [data-kind="sql"] path { stroke-dasharray: 2 3; }
+    .instructions { color: var(--color-muted); font-size: .9rem; }
+    [data-status] { margin: 0; border-top: 1px solid var(--color-rule-solid); padding: .8rem 1.2rem; color: var(--color-muted); font-size: .85rem; }
+    dl { margin: 0; }
+    [data-detail] { display: grid; grid-template-columns: minmax(6rem, 1fr) 4fr; gap: 1rem; padding: .85rem 1rem; border-top: 1px solid var(--color-rule-solid); }
+    dt { font-weight: 600; }
+    dd { margin: 0; color: var(--color-muted); overflow-wrap: anywhere; }
+    @media screen {
+      [data-node][role="button"] { cursor: pointer; }
+      .is-dimmed { opacity: .3; }
+      .is-filtered { display: none; }
+      [data-node][aria-pressed="true"] .node-box { stroke: var(--node-color); stroke-width: 3; }
+      [data-node]:focus { outline: none; }
+      [data-node]:focus-visible .node-box { stroke: var(--color-ink); stroke-width: 3; stroke-dasharray: 6 3; }
+      [data-node]:focus-visible { opacity: 1; }
+      [data-detail].is-selected { background: var(--color-paper-2); box-shadow: inset 3px 0 var(--color-link); }
+    }
+    @media (max-width: 38rem) {
+      main { padding-inline: 1rem; }
+      .controls { gap: .5rem; padding: .65rem .8rem; }
+      [data-detail] { grid-template-columns: minmax(0, 1fr); gap: .2rem; padding-inline: .5rem; }
+    }
+    @media print {
+      :root { color-scheme: light; --color-paper: #ffffff; --color-paper-2: #f6f7f9; --color-card: #ffffff; --color-ink: #14171f; --color-muted: #525866; --color-rule-solid: rgba(20,23,31,0.12); --color-accent: #4f46e5; --color-link: #0f766e; }
+      main { padding: 0; width: 100%; }
+      [data-explore-ui], .theme-picker { display: none !important; }
+      .map, .diagram-container { overflow: visible; background: var(--color-paper); }
+      svg { min-width: 0; }
+      [data-detail] { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main data-explore-root>
+    <header class="page-heading">
+      <div>
+        <p class="eyebrow">架构图 · 交互拓扑</p>
+        <h1>订单服务如何触发履约？</h1>
+      </div>
+      <label class="theme-picker">外观
+        <select id="map-theme">
+          <option value="light" selected>浅色</option>
+          <option value="dark">深色</option>
+        </select>
+      </label>
+    </header>
+    <p class="intro">网关把订单交给 API。API 写入数据库，同时发布订单事件，通知履约服务接单。</p>
+    <p class="instructions" data-explore-ui hidden>悬停或用 Tab 聚焦服务，查看直接连接。点击或按回车固定节点，按 Esc 恢复全图。</p>
+    <div class="map">
+      <div class="controls" data-explore-ui hidden>
+        <fieldset>
+          <legend>筛选连接</legend>
+          <label><input type="checkbox" data-filter="http" checked> HTTP</label>
+          <label><input type="checkbox" data-filter="kafka" checked> Kafka</label>
+          <label><input type="checkbox" data-filter="sql" checked> SQL</label>
+        </fieldset>
+        <button type="button" data-reset>重置视图</button>
+      </div>
+    <div class="diagram-container">
+      <svg viewBox="0 0 900 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="template-explore-title template-explore-desc">
+        <title id="template-explore-title">订单从接入到履约的服务拓扑</title>
+        <desc id="template-explore-desc">网关通过 HTTP 调用 API，API 写入数据库并向 Kafka 发布事件，履约服务消费事件。</desc>
+        <defs>
+          <marker id="http-arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0,7 3,0 6" fill="#0f766e"/>
+          </marker>
+          <marker id="kafka-arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0,7 3,0 6" fill="#4f46e5"/>
+          </marker>
+          <marker id="sql-arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0,7 3,0 6" fill="#525866"/>
+          </marker>
+        </defs>
+        <g data-from="gateway" data-to="api" data-kind="http">
+          <path fill="none" stroke="#0f766e" stroke-width="1.75" d="M 184 88 H 260" marker-end="url(#http-arrow)"/>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="edge-label" font-size="12" fill="#0f766e" stroke="#ffffff" stroke-width="4" paint-order="stroke" x="222" y="80" text-anchor="middle">HTTP</text>
+        </g>
+        <g data-from="api" data-to="kafka" data-kind="kafka">
+          <path fill="none" stroke="#4f46e5" stroke-width="1.75" stroke-dasharray="7 3" d="M 412 88 H 488" marker-end="url(#kafka-arrow)"/>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="edge-label" font-size="12" fill="#4f46e5" stroke="#ffffff" stroke-width="4" paint-order="stroke" x="450" y="80" text-anchor="middle">发布</text>
+        </g>
+        <g data-from="kafka" data-to="worker" data-kind="kafka">
+          <path fill="none" stroke="#4f46e5" stroke-width="1.75" stroke-dasharray="7 3" d="M 640 88 H 716" marker-end="url(#kafka-arrow)"/>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="edge-label" font-size="12" fill="#4f46e5" stroke="#ffffff" stroke-width="4" paint-order="stroke" x="678" y="80" text-anchor="middle">投递</text>
+        </g>
+        <g data-from="api" data-to="database" data-kind="sql">
+          <path fill="none" stroke="#525866" stroke-width="1.75" stroke-dasharray="2 3" d="M 336 120 V 208" marker-end="url(#sql-arrow)"/>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="edge-label" font-size="12" fill="#525866" stroke="#ffffff" stroke-width="4" paint-order="stroke" x="356" y="168" text-anchor="middle">SQL</text>
+        </g>
+        <g data-node="gateway" data-role="entry" aria-label="接入网关">
+          <rect class="node-box" fill="#ffffff" stroke="#14171f" stroke-width="1.5" x="32" y="56" width="152" height="64" rx="6"/>
+          <path class="glyph" fill="none" stroke="#0f766e" stroke-width="1.8" transform="translate(44 68)" d="M2 10 H16 M10 4 L16 10 L10 16"/>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="name" font-weight="600" font-size="16" fill="#14171f" x="72" y="84">接入网关</text>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="purpose" font-size="12" fill="#525866" x="44" y="105">接收 HTTP 请求</text>
+        </g>
+        <g data-node="api" data-role="service" aria-label="API">
+          <rect class="node-box" fill="#ffffff" stroke="#14171f" stroke-width="1.5" x="260" y="56" width="152" height="64" rx="6"/>
+          <path class="glyph" fill="none" stroke="#0f766e" stroke-width="1.8" transform="translate(272 68)" d="M7 4 L2 10 L7 16 M13 4 L18 10 L13 16"/>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="name" font-weight="600" font-size="16" fill="#14171f" x="300" y="84">API</text>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="purpose" font-size="12" fill="#525866" x="272" y="105">处理订单</text>
+        </g>
+        <g data-node="kafka" data-role="broker" aria-label="Kafka">
+          <rect class="node-box" fill="#ffffff" stroke="#14171f" stroke-width="1.5" x="488" y="56" width="152" height="64" rx="6"/>
+          <path class="glyph" fill="none" stroke="#4f46e5" stroke-width="1.8" transform="translate(500 68)" d="M2 4 H18 M2 10 H18 M2 16 H18"/>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="name" font-weight="600" font-size="16" fill="#14171f" x="528" y="84">Kafka</text>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="purpose" font-size="12" fill="#525866" x="500" y="105">转发订单事件</text>
+        </g>
+        <g data-node="worker" data-role="worker" aria-label="履约服务">
+          <rect class="node-box" fill="#ffffff" stroke="#14171f" stroke-width="1.5" x="716" y="56" width="152" height="64" rx="6"/>
+          <path class="glyph" fill="none" stroke="#4f46e5" stroke-width="1.8" transform="translate(728 68)" d="M11 1 L3 12 H9 L8 19 L17 8 H11 Z"/>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="name" font-weight="600" font-size="16" fill="#14171f" x="756" y="84">履约服务</text>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="purpose" font-size="12" fill="#525866" x="728" y="105">启动出库流程</text>
+        </g>
+        <g data-node="database" data-role="store" aria-label="订单库">
+          <rect class="node-box" fill="#ffffff" stroke="#14171f" stroke-width="1.5" x="260" y="208" width="152" height="64" rx="6"/>
+          <path class="glyph" fill="none" stroke="#525866" stroke-width="1.8" transform="translate(272 220)" d="M2 5 C2 1 18 1 18 5 S2 9 2 5 Z M2 5 V15 C2 19 18 19 18 15 V5"/>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="name" font-weight="600" font-size="16" fill="#14171f" x="300" y="236">订单库</text>
+          <text font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" class="purpose" font-size="12" fill="#525866" x="272" y="257">保存订单</text>
+        </g>
+      </svg>
+    </div>
+    <p role="status" data-status data-explore-ui hidden data-overview="已显示全部连接。" data-none="未选择连接类型。">已显示全部连接。</p>
+    </div>
+    <h2>各服务如何协作</h2>
+    <dl>
+      <div data-detail="gateway"><dt>接入网关</dt><dd>通过 HTTP 把下单请求转交给 API。</dd></div>
+      <div data-detail="api"><dt>API</dt><dd>写入订单，并向 Kafka 发布 order.created 事件。</dd></div>
+      <div data-detail="kafka"><dt>Kafka</dt><dd>将 API 发布的 order.created 事件传给履约服务。</dd></div>
+      <div data-detail="worker"><dt>履约服务</dt><dd>消费 order.created 事件，启动出库流程。</dd></div>
+      <div data-detail="database"><dt>订单库</dt><dd>保存 API 通过 SQL 写入的订单。</dd></div>
+    </dl>
+  </main>
+  <script data-diagram-explore>
+    (() => {
+      if (new URLSearchParams(location.search).get('motion') === 'static' || document.documentElement.dataset.motion === 'static') return;
+
+      for (const root of document.querySelectorAll('[data-explore-root]')) {
+        const diagram = root.querySelector('svg');
+        const nodes = [...diagram.querySelectorAll('g[data-node]')];
+        const edges = [...diagram.querySelectorAll('g[data-from][data-to][data-kind]')];
+        const filters = [...root.querySelectorAll('input[data-filter]')];
+        const details = new Map([...root.querySelectorAll('[data-detail]')].map(detail => [detail.dataset.detail, detail]));
+        const status = root.querySelector('[data-status]');
+        let pinned = null;
+        let hovered = null;
+        let focused = null;
+
+        function render() {
+          const active = pinned || hovered || focused;
+          const kindEnabled = new Map(filters.map(filter => [filter.dataset.filter, filter.checked]));
+          const neighbors = new Set([active]);
+          for (const edge of edges) {
+            const { from, to, kind } = edge.dataset;
+            const visible = kindEnabled.get(kind) !== false;
+            const connected = from === active || to === active;
+            edge.classList.toggle('is-filtered', !visible);
+            edge.classList.toggle('is-dimmed', Boolean(active) && !connected);
+            if (visible && connected) {
+              neighbors.add(from);
+              neighbors.add(to);
+            }
+          }
+          for (const node of nodes) {
+            node.classList.toggle('is-dimmed', Boolean(active) && !neighbors.has(node.dataset.node));
+            node.setAttribute('aria-pressed', String(node.dataset.node === pinned));
+          }
+          for (const [id, detail] of details) detail.classList.toggle('is-selected', id === pinned);
+          if (status) {
+            const detail = details.get(pinned);
+            const selected = nodes.find(node => node.dataset.node === pinned);
+            const names = filters.filter(filter => filter.checked).map(filter => filter.labels[0]?.textContent.trim() || filter.dataset.filter);
+            const summary = names.length === filters.length ? status.dataset.overview : names.join(' · ') || status.dataset.none;
+            const message = [selected?.getAttribute('aria-label'), detail?.querySelector('dd')?.textContent, summary].filter(Boolean).join(' · ');
+            if (status.textContent !== message) status.textContent = message;
+          }
+        }
+
+        function reset() {
+          pinned = hovered = focused = null;
+          for (const filter of filters) filter.checked = true;
+          render();
+        }
+
+        diagram.setAttribute('role', 'group');
+        for (const node of nodes) {
+          const id = node.dataset.node;
+          node.setAttribute('role', 'button');
+          node.setAttribute('tabindex', '0');
+          node.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'touch') return;
+            hovered = id;
+            render();
+          });
+          node.addEventListener('pointerleave', () => {
+            hovered = null;
+            render();
+          });
+          node.addEventListener('focus', () => {
+            hovered = null;
+            focused = id;
+            render();
+          });
+          node.addEventListener('blur', () => {
+            focused = null;
+            render();
+          });
+          function pin() {
+            pinned = id;
+            render();
+          }
+          node.addEventListener('click', pin);
+          node.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              pin();
+            }
+          });
+        }
+        diagram.addEventListener('click', event => {
+          if (!event.target.closest('[data-node]')) reset();
+        });
+        root.addEventListener('keydown', event => {
+          if (event.key === 'Escape') reset();
+        });
+        root.querySelector('[data-reset]')?.addEventListener('click', reset);
+        for (const filter of filters) filter.addEventListener('change', render);
+        for (const control of root.querySelectorAll('[data-explore-ui]')) control.hidden = false;
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -26,6 +26,7 @@ UP_SCRIPTS = ROOT / "upstream/scripts"
 # 几何 / 结构为主，不依赖上游默认皮肤色值
 ALLOW = [
     "verify-geometry.py",
+    "verify-problem-investigation.py",
     "verify-motion.py",
     "verify-exploded.py",
     "verify-axonometric-plan.py",
@@ -68,15 +69,21 @@ UPSTREAM_FIXTURES = {"verify-packet-structure.py"}
 def link_tree(work: Path) -> None:
     skill_link = work / "skills/diagram-design"
     skill_link.parent.mkdir(parents=True)
-    os.symlink(SKILL, skill_link)
-    scripts_link = work / "scripts"
-    os.symlink(UP_SCRIPTS, scripts_link)
+    os.symlink(SKILL, skill_link, target_is_directory=True)
+    os.symlink(UP_SCRIPTS, work / "scripts", target_is_directory=True)
 
 
 def run_one(work: Path, name: str) -> tuple[int, str]:
     env = os.environ.copy()
     env["PYTHONPATH"] = str(SKILL / "scripts")
     script = work / "scripts" / name
+    if name == "verify-problem-investigation.py":
+        # 上游包装器按自身真实路径定位英文示例，直接验证中文三档。
+        verifier = SKILL / "scripts/verify_problem_investigation.py"
+        examples = sorted((SKILL / "assets").glob("example-problem-investigation*.html"))
+        proc = subprocess.run([sys.executable, str(verifier), *map(str, examples)],
+                              cwd=work, capture_output=True, text=True, env=env)
+        return proc.returncode, (proc.stdout + proc.stderr).strip()
     cmd = [sys.executable, str(script)]
     help_text = subprocess.run([sys.executable, str(script), "-h"], cwd=work, capture_output=True, text=True, env=env).stdout
     if re.search(r"--all\b", help_text):
@@ -105,7 +112,7 @@ def main() -> int:
         return 1
     failed = []
     warned = []
-    with tempfile.TemporaryDirectory(prefix="ddcn-verify-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="ddcn-verify-", dir=ROOT if os.name == "nt" else None) as tmp:
         work = Path(tmp)
         link_tree(work)
         for name in names:

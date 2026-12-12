@@ -1,7 +1,7 @@
 {
   "SKILL.md": {
-    "upstream_sha256": "275322fec2aae8c52180ac64ffc04debe6dc2531e6b33337581dc899e587e363",
-    "upstream_version": "2.6.219"
+    "upstream_sha256": "b765522a37bb66bc6024f8ce83fd10989898984c150fdbaad6da5bce267633a4",
+    "upstream_version": "2.6.235"
   },
   "assets/example-arc-diagram-dark.html": {
     "upstream_sha256": "acd6b0c9d174b7d915d1e4e1a98a6019c30b02b8e5264f53f4ef2657dcbde77e",
@@ -611,6 +611,10 @@
     "upstream_sha256": "1303da75c366e6013dadbc4be0126ab9db34ed0c7a2fdae507c9bd449e871307",
     "upstream_version": "2.6.185"
   },
+  "assets/example-problem-investigation.html": {
+    "upstream_sha256": "d773de6be35281191e43e83212ae3aed031094d79bcf6b7551c75faa8568f4c6",
+    "upstream_version": "2.6.235"
+  },
   "assets/example-procedure-chart-dark.html": {
     "upstream_sha256": "e7d24296ed32dd0dea26bbdab2cd0bbaf01f8ba59f4e126776e52f2c6b2f2c22",
     "upstream_version": "2.6.192"
@@ -984,12 +988,16 @@
     "upstream_version": "2.6.185"
   },
   "assets/index.html": {
-    "upstream_sha256": "d9328bf2c8432f1abc49062e782e945f044e57e668376c8c7814e32946122f35",
-    "upstream_version": "2.6.192"
+    "upstream_sha256": "253b155fc62978d6da956116946fec9d1b8823db9c83cc40a871059016b1b309",
+    "upstream_version": "2.6.235"
   },
   "assets/template-dark.html": {
     "upstream_sha256": "98428c8de2c4fe8e799d7110606421effb876e2e788f8639140854c1033d82d5",
     "upstream_version": "2.6.192"
+  },
+  "assets/template-explore.html": {
+    "upstream_sha256": "e660a4458adabe1dd5146cda529a03fa9318395efbd02b5ca00b924b4ab749d3",
+    "upstream_version": "2.6.235"
   },
   "assets/template-full.html": {
     "upstream_sha256": "bfe0aa003eb264f4a2b6f10c540d9d7a53950574ed0f5dba2af3cac61fc2f52a",
@@ -1088,8 +1096,8 @@
     "upstream_version": "2.6.210"
   },
   "references/semantic-patterns.md": {
-    "upstream_sha256": "3a93421378e1f291b5d349e4c8d875da305e24bc389cc6e093352941265e0822",
-    "upstream_version": "2.6.192"
+    "upstream_sha256": "7fc5e1e4197f70767807060748f25442f98fdb4fb1d6dea682740ad601e30744",
+    "upstream_version": "2.6.235"
   },
   "references/style-guide.md": {
     "upstream_sha256": "f7c6863281dbd7399a41473d4b3621257cbf442671a2b511464566b330ee9239",
@@ -1120,8 +1128,8 @@
     "upstream_version": "2.6.185"
   },
   "references/type-dependency.md": {
-    "upstream_sha256": "1ed31b9888c79533e42da4b5ba5bf3ddad71fc843fb6beab797a99456cb64c08",
-    "upstream_version": "2.6.185"
+    "upstream_sha256": "b0717615f176597db5d7924592744ac01d92855d8495e09409d52f487c0550b5",
+    "upstream_version": "2.6.235"
   },
   "references/type-deployment.md": {
     "upstream_sha256": "296adfee79069e8fd8f9a19012cca731c5cc237990a0274ca1a8a807173c9fec",

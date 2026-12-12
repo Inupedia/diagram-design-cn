@@ -987,6 +987,8 @@
         var styles = [].slice.call(doc.querySelectorAll('style')).map(function (s) {
           return s.textContent;
         }).join('\n');
+        // 交互拓扑的 SVG 依赖页面主题变量，缩略图在 Shadow DOM 内以宿主作为根。
+        if (file === 'template-explore.html') styles = styles.replace(/:root/g, ':host');
         var shadow = host.shadowRoot || host.attachShadow({ mode: 'open' });
         shadow.innerHTML = '';
         var baseStyle = document.createElement('style');
@@ -1093,7 +1095,7 @@
       var doc = iframe.contentDocument;
       if (!doc || !doc.head) return;
       var style = doc.getElementById('ddcn-gallery-blend');
-      if (!style) {
+      if (!style && !doc.querySelector('[data-explore-root]')) {
         style = doc.createElement('style');
         style.id = 'ddcn-gallery-blend';
         style.textContent =
@@ -1148,6 +1150,8 @@
     pieceTitle.textContent = titleText;
     pieceSub.textContent = subText;
     srcLink.href = file;
+    // 交互模板自带主题选择，避免两套外观开关显示不同状态。
+    document.querySelector('.seg').style.display = a.dataset.base === 'explore' ? 'none' : '';
     segBtns.forEach(function (b) {
       var key = b.dataset.v;
       b.disabled = key !== 'std' && !a.dataset[key];
