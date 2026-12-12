@@ -1,27 +1,27 @@
 # 极坐标图（Polar Chart）
 
-**最适合**：**一个**定量序列落在 4–8 个类目上，且类目的**顺时针次序本身有意义**（时辰、星期、月份——绕一圈回得到起点的类目）。
+**最适合**：**一个**定量序列落在 4～8 个类目上，且类目的**顺时针次序本身有意义**（时辰、星期、月份——绕一圈回得到起点的类目）。
 
 ## 输入契约
 
 ```yaml
-title: "在线课堂并发负载（分时段）"
+title: "在线直播课晚间 18～21 时迎来全天并发最高峰"
 unit: "占日峰值 %"
 scale:
   min: 0
   max: 100
 categories:
-  - { label: "00–03", value: 12 }
-  - { label: "03–06", value: 8 }
-  - { label: "06–09", value: 24 }
-  - { label: "09–12", value: 46 }
-  - { label: "12–15", value: 52 }
-  - { label: "15–18", value: 74 }
-  - { label: "18–21", value: 100, focal: true }
-  - { label: "21–24", value: 88 }
+  - { label: "00～03 时", value: 12 }
+  - { label: "03～06 时", value: 8 }
+  - { label: "06～09 时", value: 24 }
+  - { label: "09～12 时", value: 46 }
+  - { label: "12～15 时", value: 52 }
+  - { label: "15～18 时", value: 74 }
+  - { label: "18～21 时", value: 100, focal: true }
+  - { label: "21～24 时", value: 88 }
 start_angle: -90
 clockwise: true
-source_note: "示意用归一化负载曲线"
+source_note: "口径：2026 春季学期工作日均值 · 以 18～21 时并发峰值为 100% 归一化"
 ```
 
 校验规则：
@@ -29,7 +29,7 @@ source_note: "示意用归一化负载曲线"
 1. `scale.min` 恰为 `0`；截断的径向刻度无效。
 2. `scale.max` 为有限值且大于 `0`。
 3. 每个值都是有限值，且满足 `0 <= value <= scale.max`。
-4. 类目标签去空白后唯一，数量 4–8。
+4. 类目标签去空白后唯一，数量 4～8。
 5. 焦点类目至多一个。
 6. 类目保持输入次序；按值排序会毁掉环形含义。
 
@@ -50,7 +50,7 @@ y_i = cy + radius_i * sin(theta_i)
 
 数值射线是从 `(cx, cy)` 到 `(x_i, y_i)` 的线段，可见长度与 `v` 严格成正比。端点圆半径恒定，不承载额外的量。任何数值射线的背后或下方都不许放填充扇形——它的面积会与声明的半径编码抢话。
 
-带 `data-polar-chart` 的元素必须是图表的根 `<svg>`。其后代仅限 `<g>`、`<line>`、`<circle>`、`<rect>`、`<text>`、`<title>`、`<desc>`；嵌套 SVG、path、polygon、外部引用、图片及其他任何元素都会被拒绝。禁止重复属性、标签不匹配、URL 形式的 SVG 引用、transform、通过 `@import` / `url()` 加载 CSS，以及影响几何的 CSS。图表元素既不带 `class` 也不带内联 `style`；文档样式不得使用能匹配到图表的选择器，规范的根 `svg` 布局规则除外。上游唯一允许的外部样式表是 Google Fonts；中文版示例不引用任何远程资源，字体由 `embed_fonts.py` 内嵌。每条 line 恰带 `data-polar-spoke`、`data-polar-ray`、`data-polar-rule` 之一，并使用该角色声明的描边宽度；辐线与射线几何在 `min(0.75 px, R 的 5%)` 容差内校验。五个网格圆带 `data-polar-ring`，`fill="none"`、0.8 px 描边、以图表圆心为心，半径恰好各出现一次 20% 到 100% 的档位。每个端点圆带 `data-polar-marker`，半径为声明的 4 px（焦点类目 5 px），描边 1.2 px。可选的整画布背景是唯一的矩形，带 `data-polar-background`。这份失败即关闭的白名单，防止贡献者用未标注或错误标注的填充形状绕过「只用半径编码」。（上游仓库的 `scripts/verify-polar.py` 按此校验，属开发用工具，不随技能分发。）
+带 `data-polar-chart` 的元素必须是图表的根 `<svg>`。其后代仅限 `<g>`、`<line>`、`<circle>`、`<rect>`、`<text>`、`<title>`、`<desc>`；嵌套 SVG、path、polygon、外部引用、图片及其他任何元素都会被拒绝。禁止重复属性、标签不匹配、URL 形式的 SVG 引用、transform、通过 `@import` / `url()` 加载 CSS，以及影响几何的 CSS。图表元素既不带 `class` 也不带内联 `style`；文档样式不得使用能匹配到图表的选择器，规范的根 `svg` 布局规则除外。上游唯一允许的外部样式表是 Google Fonts；中文版示例不引用任何远程资源，字体由 `embed_fonts.py` 内嵌。每条 line 恰带 `data-polar-spoke`、`data-polar-ray`、`data-polar-rule` 之一，并使用该角色声明的描边宽度；辐线与射线几何在 `min(0.75 px, R 的 5%)` 容差内校验。五个网格圆带 `data-polar-ring`，`fill="none"`、0.8 px 描边、以图表圆心为心，半径恰好各出现一次 20% 到 100% 的档位。每个端点圆带 `data-polar-marker`，半径为声明的 4 px（焦点类目 5 px），描边 1.2 px。可选的整画布背景是唯一的矩形，带 `data-polar-background`。这份失败即关闭的白名单，防止贡献者用未标注或错误标注的填充形状绕过“只用半径编码”。（上游仓库的 `scripts/verify-polar.py` 按此校验，属开发用工具，不随技能分发。）
 
 ### 零值
 
@@ -61,7 +61,7 @@ y_i = cy + radius_i * sin(theta_i)
 第一版支持：
 
 - 一个定量序列；
-- 4–8 个等分类目，顺时针次序有意义；
+- 4～8 个等分类目，顺时针次序有意义；
 - 共享线性刻度，`min = 0`、`max > 0`；
 - 五条网格环，位于 20%、40%、60%、80%、100%；
 - 一个可选的焦点类目，用 accent 令牌渲染；
@@ -87,9 +87,9 @@ y_i = cy + radius_i * sin(theta_i)
 - 类目辐线：圆心到 `R`，0.8 px rule 描边，无箭头。
 - 非焦点数值射线：2 px `muted` 描边；端点标记半径 4。
 - 焦点数值射线：2.4 px accent 描边；端点标记半径 5。
-- 环刻度标签：只在首轴标 `0.2 × max` 到 `1.0 × max`，`arrow-label` 角色（mono 8–9 px）；示例因此显示 `20, 40, 60, 80, 100`。
-- 类目标签：位于 `R + 28`，`node-name` 角色半粗（上游拉丁 11 px，中文 sans 12 px · 600），水平正立。
-- 数值标签：位于 `R + 44`，`arrow-label` 角色（mono 8–9 px）；单位写在图副标题 / 口径注里，不重复八遍。
+- 环刻度标签：只在首轴标 `0.2 × max` 到 `1.0 × max`，`arrow-label` 角色（中文版用 sans 9～10 px 等宽数字，上游拉丁用 mono 8～9 px）；示例因此显示 `20, 40, 60, 80, 100`。
+- 类目标签：位于 `R + 28`（12 点方向可外提至 `y=26` 给下方数值留位），`node-name` 角色半粗（上游拉丁 11 px，中文 sans 12 px · 600），水平正立。
+- 数值标签：`arrow-label` 角色（中文版用 sans 10～11 px 等宽数字，上游拉丁用 mono 8～9 px）；中文示例统一紧贴在对应时段标签正下方并同锚对齐（`dy=16～18`），单位写在左上角副标与底部口径注里，不重复八遍。
 - 标签锚点：距竖直 15° 以内用 `middle`，右半用 `start`，左半用 `end`；正水平类目的数值标签可 `dy=16` 挪到类目名下方。
 - 绘制顺序：背景、环、辐线、刻度标签、非焦点射线、焦点射线、端点标记、类目标签、数值标签、图例 / 口径注。
 
@@ -107,7 +107,7 @@ y_i = cy + radius_i * sin(theta_i)
 
 ## 复杂度预算
 
-- 类目 4–8 个。
+- 类目 4～8 个。
 - 恰好一个定量序列。
 - 焦点类目至多一个。
 - 五条网格环，每个类目一个数值标签。数值标签必须穿过祖先仍可见：祖先的 `display="none"` 与零透明度会压掉后代，而子元素显式的 `visibility="visible"` 可以恢复继承来的隐藏。
@@ -132,6 +132,6 @@ y_i = cy + radius_i * sin(theta_i)
 
 ## 示例
 
-- [`assets/example-polar.html`](../assets/example-polar.html) — 标准版：在线课堂分时段并发负载，18–21 点为 100% 峰值（数据同上方输入契约）。
+- [`assets/example-polar.html`](../assets/example-polar.html) — 标准版：在线直播课分时段并发负载，晚间 18～21 时迎来 100% 并发最高峰（数据同上方输入契约）。
 - [`assets/example-polar-dark.html`](../assets/example-polar-dark.html) — 深色版，同一份数据与几何。
 - [`assets/example-polar-full.html`](../assets/example-polar-full.html) — 讲解版：三张宽度不等的说明卡，图内几何不变。

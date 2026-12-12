@@ -8,9 +8,9 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --color-paper:   #ffffff;
-      --color-ink:     #14171f;
-      --color-muted:   #525866;
-      --color-accent:  #4f46e5;
+      --color-ink:     #1d2129;
+      --color-muted:   #4e5969;
+      --color-accent:  #1452e6;
       --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -59,9 +59,9 @@
 
     .cards { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 1rem; margin-top: 2rem; }
     @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
-    .card { background: var(--color-paper); border-radius: 8px; border: 1px solid rgba(20,23,31,0.10); padding: 1.25rem; }
+    .card { background: var(--color-paper); border-radius: 8px; border: 1px solid rgba(29,33,41,0.10); padding: 1.25rem; }
     .card .eyebrow { margin-bottom: 0.5rem; }
-    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid rgba(20,23,31,0.10); }
+    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid rgba(29,33,41,0.10); }
     .card-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
     .card-dot.accent { background: var(--color-accent); }
     .card-dot.ink { background: var(--color-ink); }
@@ -71,7 +71,7 @@
 
     .footer {
       margin-top: 1rem; padding-top: 1.5rem;
-      border-top: 1px solid rgba(20,23,31,0.10);
+      border-top: 1px solid rgba(29,33,41,0.10);
       font-family: var(--font-sans); font-size: 0.75rem;
       color: var(--color-muted);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
@@ -96,9 +96,9 @@
 
     .cards { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 1rem; margin-top: 2rem; }
     @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
-    .card { background: var(--color-paper); border-radius: 8px; border: 1px solid rgba(20,23,31,0.10); padding: 1.25rem; }
+    .card { background: var(--color-paper); border-radius: 8px; border: 1px solid rgba(29,33,41,0.10); padding: 1.25rem; }
     .card .eyebrow { margin-bottom: 0.5rem; }
-    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid rgba(20,23,31,0.10); }
+    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid rgba(29,33,41,0.10); }
     .card-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
     .card-dot.accent { background: var(--color-accent); }
     .card-dot.ink { background: var(--color-ink); }
@@ -108,7 +108,7 @@
 
     .footer {
       margin-top: 1rem; padding-top: 1.5rem;
-      border-top: 1px solid rgba(20,23,31,0.10);
+      border-top: 1px solid rgba(29,33,41,0.10);
       font-family: var(--font-sans); font-size: 0.75rem;
       color: var(--color-muted);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
@@ -121,131 +121,131 @@
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">线上服务拓扑 · 生产环境</p>
+    <p class="eyebrow">阿里云华东 2 · 生产环境</p>
     <h1>AI 客服请求如何完成检索与生成？</h1>
-    <p class="subtitle">请求从前端聊天组件经 API 网关进入对话编排 Agent，按职责分流到外部模型、持久化主库与短期缓存。</p>
+    <p class="subtitle">请求从小程序客服窗口经 API 网关进入对话编排智能体，再按职责分流到通义千问、MySQL 主库与 Redis 缓存。</p>
 
     <p class="scroll-hint">左右滑动可看全图</p>
     <div class="diagram-container">
     <svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-architecture-full-title example-architecture-full-desc">
       <title id="example-architecture-full-title">AI 客服平台生产架构</title>
-      <desc id="example-architecture-full-desc">架构图：用户网站请求经 API 网关进入对话编排 Agent（焦点核心），Agent 调用外部大语言模型 API 生成回复，同时写入 Postgres 主库并读写 Redis 会话缓存。</desc>
+      <desc id="example-architecture-full-desc">架构图：小程序 / H5 客服窗口的请求经 API 网关进入对话编排智能体（焦点核心），智能体调用通义千问大模型 API 生成回复，同时写入 MySQL 主库并读写 Redis 会话缓存。</desc>
       <defs>
-        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#525866"/></marker>
-        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
-        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0f766e"/></marker>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4e5969"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1452e6"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0e7c86"/></marker>
       </defs>
 
       <rect width="100%" height="100%" fill="#ffffff"/>
 
       <!-- 核心服务平面（轻表面分区） -->
-      <rect x="228" y="44" width="424" height="208" rx="8" fill="rgba(20,23,31,0.02)" stroke="rgba(20,23,31,0.10)" stroke-width="1"/>
-      <text x="248" y="68" fill="#687082" font-size="11" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">生产集群 · 核心编排层</text>
+      <rect x="228" y="44" width="424" height="208" rx="8" fill="rgba(29,33,41,0.02)" stroke="rgba(29,33,41,0.10)" stroke-width="1"/>
+      <text x="248" y="68" fill="#646e7d" font-size="11" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">生产集群 · 核心编排层</text>
 
       <!-- 连线（先于节点绘制） -->
-      <!-- 用户网站 -> API 网关（主链路） -->
-      <line x1="152" y1="136" x2="252" y2="136" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
-      <!-- API 网关 -> 用户网站（流式应答） -->
-      <line x1="252" y1="168" x2="152" y2="168" stroke="rgba(82,88,102,0.60)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
-      <!-- API 网关 -> 对话编排 Agent（主链路） -->
-      <line x1="400" y1="152" x2="452" y2="152" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+      <!-- 用户端 -> API 网关（主链路） -->
+      <line x1="152" y1="136" x2="252" y2="136" stroke="#1452e6" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+      <!-- API 网关 -> 用户端（流式应答） -->
+      <line x1="252" y1="168" x2="152" y2="168" stroke="rgba(78,89,105,0.60)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <!-- API 网关 -> 对话编排智能体（主链路） -->
+      <line x1="400" y1="152" x2="452" y2="152" stroke="#1452e6" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
 
-      <!-- Agent -> 大语言模型 API（外部调用，link 色） -->
-      <path d="M 628,124 H 676 Q 684,124 684,116 V 60 Q 684,52 692,52 H 768" fill="none" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow-link)"/>
-      <!-- Agent -> Postgres 主库（写入） -->
-      <line x1="628" y1="152" x2="768" y2="152" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <!-- Agent -> Redis 缓存（异步读写，虚线） -->
-      <path d="M 628,180 H 676 Q 684,180 684,188 V 244 Q 684,252 692,252 H 768" fill="none" stroke="rgba(82,88,102,0.60)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <!-- 智能体 -> 大模型 API（外部调用，link 色） -->
+      <path d="M 628,124 H 676 Q 684,124 684,116 V 60 Q 684,52 692,52 H 768" fill="none" stroke="#0e7c86" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+      <!-- 智能体 -> MySQL 主库（写入） -->
+      <line x1="628" y1="152" x2="768" y2="152" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- 智能体 -> Redis 缓存（异步读写，虚线） -->
+      <path d="M 628,180 H 676 Q 684,180 684,188 V 244 Q 684,252 692,252 H 768" fill="none" stroke="rgba(78,89,105,0.60)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
 
       <!-- 连线标签（不透明纸色遮罩 + 6px 净空） -->
       <rect x="176" y="114" width="48" height="16" rx="2" fill="#ffffff"/>
-      <text x="200" y="126" fill="#4f46e5" font-size="9" font-weight="500" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle">HTTPS</text>
+      <text x="200" y="126" fill="#1452e6" font-size="9" font-weight="500" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle">HTTPS</text>
 
       <rect x="176" y="176" width="48" height="16" rx="2" fill="#ffffff"/>
-      <text x="200" y="188" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">流式应答</text>
+      <text x="200" y="188" fill="#4e5969" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">流式应答</text>
 
       <rect x="696" y="30" width="56" height="16" rx="2" fill="#ffffff"/>
-      <text x="724" y="42" fill="#0f766e" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">模型补全</text>
+      <text x="724" y="42" fill="#0e7c86" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">生成回复</text>
 
       <rect x="696" y="130" width="56" height="16" rx="2" fill="#ffffff"/>
-      <text x="724" y="142" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">写入记录</text>
+      <text x="724" y="142" fill="#4e5969" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">写入记录</text>
 
       <rect x="696" y="230" width="56" height="16" rx="2" fill="#ffffff"/>
-      <text x="724" y="242" fill="#525866" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">缓存读写</text>
+      <text x="724" y="242" fill="#4e5969" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">缓存读写</text>
 
-      <!-- 节点：用户网站（入口） -->
+      <!-- 节点：用户端（入口） -->
       <rect x="0" y="108" width="152" height="88" rx="8" fill="#ffffff"/>
-      <rect x="0" y="108" width="152" height="88" rx="8" fill="rgba(82,88,102,0.08)" stroke="rgba(20,23,31,0.20)" stroke-width="1"/>
-      <text x="76" y="146" fill="#14171f" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">用户网站</text>
-      <text x="76" y="168" fill="#525866" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">Web 聊天组件</text>
+      <rect x="0" y="108" width="152" height="88" rx="8" fill="rgba(78,89,105,0.08)" stroke="rgba(29,33,41,0.20)" stroke-width="1"/>
+      <text x="76" y="146" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">用户端</text>
+      <text x="76" y="168" fill="#4e5969" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">小程序 · H5</text>
 
       <!-- 节点：API 网关（后端） -->
       <rect x="252" y="108" width="148" height="88" rx="8" fill="#ffffff"/>
-      <rect x="252" y="108" width="148" height="88" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-      <text x="326" y="146" fill="#14171f" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">API 网关</text>
-      <text x="326" y="168" fill="#525866" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">JWT 鉴权 · 限流</text>
+      <rect x="252" y="108" width="148" height="88" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
+      <text x="326" y="146" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">API 网关</text>
+      <text x="326" y="168" fill="#4e5969" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">JWT 鉴权 · 限流</text>
 
-      <!-- 节点：对话编排 Agent（焦点核心） -->
+      <!-- 节点：对话编排智能体（焦点核心） -->
       <rect x="452" y="100" width="176" height="104" rx="8" fill="#ffffff"/>
-      <rect x="452" y="100" width="176" height="104" rx="8" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1.5"/>
-      <text x="540" y="142" fill="#14171f" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">对话编排 Agent</text>
-      <text x="540" y="164" fill="#4f46e5" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">RAG 检索 · 工具调用</text>
-      <text x="540" y="184" fill="#687082" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle">stream / sse</text>
+      <rect x="452" y="100" width="176" height="104" rx="8" fill="rgba(20,82,230,0.08)" stroke="#1452e6" stroke-width="1.5"/>
+      <text x="540" y="142" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">对话编排智能体</text>
+      <text x="540" y="164" fill="#1452e6" font-size="12" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">RAG 检索 · 工具调用</text>
+      <text x="540" y="184" fill="#646e7d" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle">stream / sse</text>
 
-      <!-- 节点：大语言模型 API（外部） -->
+      <!-- 节点：大模型 API（外部） -->
       <rect x="768" y="16" width="208" height="72" rx="8" fill="#ffffff"/>
-      <rect x="768" y="16" width="208" height="72" rx="8" fill="rgba(20,23,31,0.03)" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-      <text x="872" y="48" fill="#14171f" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">大语言模型 API</text>
-      <text x="872" y="68" fill="#525866" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle">claude-sonnet · 外部托管</text>
+      <rect x="768" y="16" width="208" height="72" rx="8" fill="rgba(29,33,41,0.03)" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
+      <text x="872" y="48" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">大模型 API</text>
+      <text x="872" y="68" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">通义千问 · 百炼托管</text>
 
-      <!-- 节点：Postgres 主库（存储） -->
+      <!-- 节点：MySQL 主库（存储） -->
       <rect x="768" y="116" width="208" height="72" rx="8" fill="#ffffff"/>
-      <rect x="768" y="116" width="208" height="72" rx="8" fill="rgba(20,23,31,0.05)" stroke="rgba(82,88,102,0.50)" stroke-width="1"/>
-      <text x="872" y="148" fill="#14171f" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">Postgres 主库</text>
-      <text x="872" y="168" fill="#525866" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">会话记录与消息归档</text>
+      <rect x="768" y="116" width="208" height="72" rx="8" fill="rgba(29,33,41,0.05)" stroke="rgba(78,89,105,0.50)" stroke-width="1"/>
+      <text x="872" y="148" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">MySQL 主库</text>
+      <text x="872" y="168" fill="#4e5969" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">会话记录与消息归档</text>
 
       <!-- 节点：Redis 缓存（可选/异步） -->
       <rect x="768" y="216" width="208" height="72" rx="8" fill="#ffffff"/>
-      <rect x="768" y="216" width="208" height="72" rx="8" fill="rgba(20,23,31,0.02)" stroke="rgba(20,23,31,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-      <text x="872" y="248" fill="#14171f" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">Redis 缓存</text>
-      <text x="872" y="268" fill="#525866" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">热会话 · 5 分钟过期</text>
+      <rect x="768" y="216" width="208" height="72" rx="8" fill="rgba(29,33,41,0.02)" stroke="rgba(29,33,41,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="872" y="248" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">Redis 缓存</text>
+      <text x="872" y="268" fill="#4e5969" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">热会话 · 5 分钟过期</text>
 
       <!-- 精简底部图例（仅解释非自明编码） -->
-      <line x1="0" y1="324" x2="1000" y2="324" stroke="rgba(20,23,31,0.10)" stroke-width="0.8"/>
-      <text x="0" y="342" fill="#525866" font-size="10" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" letter-spacing="0.1em">图例</text>
+      <line x1="0" y1="324" x2="1000" y2="324" stroke="rgba(29,33,41,0.10)" stroke-width="0.8"/>
+      <text x="0" y="342" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">图例</text>
 
-      <line x1="72" y1="338" x2="100" y2="338" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
-      <text x="108" y="342" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心请求主链路</text>
+      <line x1="72" y1="338" x2="100" y2="338" stroke="#1452e6" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+      <text x="108" y="342" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">主请求链路</text>
 
-      <line x1="224" y1="338" x2="252" y2="338" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow-link)"/>
-      <text x="260" y="342" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">外部模型调用</text>
+      <line x1="224" y1="338" x2="252" y2="338" stroke="#0e7c86" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+      <text x="260" y="342" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">外部模型调用</text>
 
-      <line x1="364" y1="338" x2="392" y2="338" stroke="rgba(82,88,102,0.60)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
-      <text x="400" y="342" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">异步 / 缓存 / 应答</text>
+      <line x1="364" y1="338" x2="392" y2="338" stroke="rgba(78,89,105,0.60)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <text x="400" y="342" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">异步 / 缓存 / 应答</text>
 
-      <rect x="536" y="332" width="16" height="12" rx="2" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1"/>
-      <text x="560" y="342" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">焦点核心节点</text>
+      <rect x="536" y="332" width="16" height="12" rx="2" fill="rgba(20,82,230,0.08)" stroke="#1452e6" stroke-width="1"/>
+      <text x="560" y="342" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">编排核心</text>
     </svg>
     </div>
     <section class="cards">
       <article class="card">
         <p class="eyebrow">焦点核心</p>
-        <div class="card-header"><span class="card-dot accent"></span><h3>对话编排 Agent</h3></div>
-        <p>承担检索增强（RAG）与工具调用决策，是整条请求链路的控制枢纽，以焦点色与主链路箭头突出。</p>
+        <div class="card-header"><span class="card-dot accent"></span><h3>对话编排智能体</h3></div>
+        <p>负责知识库检索（RAG）与工具调用决策，是整条请求链路的调度中枢，用焦点蓝和主链路箭头突出。</p>
       </article>
       <article class="card">
         <p class="eyebrow">构图取舍</p>
-        <div class="card-header"><span class="card-dot ink"></span><h3>三平面分层 + 去角标化</h3></div>
-        <p>左侧入口、中部生产集群平面、右侧模型与状态层自然形成阅读节拍；省去节点左上角冗余小方框，改以中文排版立住层级。</p>
+        <div class="card-header"><span class="card-dot ink"></span><h3>三段分区，排版立层级</h3></div>
+        <p>左侧入口、中部生产集群、右侧模型与存储，自左向右就是阅读顺序；节点不贴角标小方框，靠字号与字重区分主次。</p>
       </article>
       <article class="card">
         <p class="eyebrow">连线语义</p>
         <div class="card-header"><span class="card-dot muted"></span><h3>三类路径一眼区分</h3></div>
-        <p>靛蓝实线表达核心请求主链路，青色实线区分外部托管模型调用，浅灰虚线承载流式应答与缓存读写。</p>
+        <p>焦点蓝实线是主请求链路，青色实线是调用外部托管的通义千问，浅灰虚线表示流式应答与缓存读写。</p>
       </article>
     </section>
     <footer class="footer">
-      <span>AI 客服平台生产架构 · 现代中文架构图样例</span>
+      <span>AI 客服平台生产架构 · 链路型架构图示例</span>
       <span>现代中文图表设计体系</span>
     </footer>
   </div>

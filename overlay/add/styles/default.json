@@ -2,33 +2,33 @@
   "schema": 1,
   "colors": {
     "paper": "#ffffff",
-    "paper-2": "#f6f7f9",
-    "ink": "#14171f",
-    "muted": "#525866",
-    "soft": "#687082",
-    "accent": "#4f46e5",
-    "link": "#0f766e",
-    "paper-dark": "#eceef4",
-    "dark-bg": "#0c0e14",
-    "muted-dark": "#9ca3b5",
-    "soft-dark": "#7c8499",
-    "accent-dark": "#818cf8",
-    "link-dark": "#2dd4bf",
-    "series-1": "#3ba272",
-    "series-2": "#ed7d31",
-    "series-3": "#d9605b",
-    "series-4": "#5470c6",
-    "series-5": "#9a6fb8",
-    "series-1-dark": "#5fbf93",
-    "series-2-dark": "#f2a267",
-    "series-3-dark": "#e78c88",
-    "series-4-dark": "#8498dc",
-    "series-5-dark": "#b795cf",
-    "paper-2-dark": "#0c0e14",
-    "rule": "rgba(20,23,31,0.10)",
-    "rule-dark": "rgba(236,238,244,0.12)",
-    "accent-tint": "rgba(79,70,229,0.08)",
-    "accent-tint-dark": "rgba(129,140,248,0.10)"
+    "paper-2": "#f7f8fa",
+    "ink": "#1d2129",
+    "muted": "#4e5969",
+    "soft": "#646e7d",
+    "accent": "#1452e6",
+    "link": "#0e7c86",
+    "paper-dark": "#e9ebf0",
+    "dark-bg": "#141519",
+    "muted-dark": "#a9aeb8",
+    "soft-dark": "#858b97",
+    "accent-dark": "#5b95ff",
+    "link-dark": "#2cc4c4",
+    "series-1": "#14a05a",
+    "series-2": "#e8740c",
+    "series-3": "#f53f3f",
+    "series-4": "#0fa5b5",
+    "series-5": "#722ed1",
+    "series-1-dark": "#3fc882",
+    "series-2-dark": "#ff9a3e",
+    "series-3-dark": "#ff6b6b",
+    "series-4-dark": "#3ccbd9",
+    "series-5-dark": "#a87ff0",
+    "paper-2-dark": "#141519",
+    "rule": "rgba(29,33,41,0.10)",
+    "rule-dark": "rgba(233,235,240,0.12)",
+    "accent-tint": "rgba(20,82,230,0.08)",
+    "accent-tint-dark": "rgba(91,149,255,0.10)"
   },
   "fonts": {
     "sans": "'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif",
@@ -149,7 +149,7 @@
     "eyebrow-tech": {
       "stack": "mono",
       "sizes": [
-        "7–8px"
+        "7～8px"
       ],
       "weight": 500,
       "tracking": "0.18em",
@@ -184,7 +184,7 @@
       "uppercase": false
     },
     "callout": {
-      "stack": "serif",
+      "stack": "sans",
       "sizes": [
         "16px"
       ],
@@ -202,12 +202,12 @@
       "uppercase": false
     },
     "legend-label": {
-      "stack": "mono",
+      "stack": "sans",
       "sizes": [
         "10px"
       ],
       "weight": 400,
-      "tracking": "0.1em",
+      "tracking": "0",
       "uppercase": false
     }
   }

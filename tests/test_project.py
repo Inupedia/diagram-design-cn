@@ -69,10 +69,16 @@ class UpstreamLocalizationTests(unittest.TestCase):
         self.assertGreaterEqual(len(suite["cases"]), 6)
         for case in suite["cases"]:
             self.assertTrue(case["prompt"] and case["must_include"] and case["visual_expectations"])
-        # Verify stretched Chinese tracking is flagged and modern redesigned example passes cleanly
+        # Verify stretched Chinese tracking, rotated Chinese axis titles, and non-mainland corner quotes are flagged
         bad_html = '<svg><text letter-spacing="0.3em">生产环境</text></svg>'
         errs, _ = eval_diagram.craft_checks(bad_html)
         self.assertTrue(any("中文大字距" in e for e in errs))
+        rot_html = '<svg><text transform="rotate(-90 12 200)">每周活跃用户</text></svg>'
+        errs_rot, _ = eval_diagram.craft_checks(rot_html)
+        self.assertTrue(any("中文轴题被旋转" in e for e in errs_rot))
+        quote_html = "<svg><text>\u300c订单已支付\u300d</text></svg>"
+        errs_quote, _ = eval_diagram.craft_checks(quote_html)
+        self.assertTrue(any("直角引号" in e for e in errs_quote))
         for slug in ("architecture", "flowchart", "layers", "bar", "high-level", "swimlane", "steps", "timeline", "sequence"):
             res = eval_diagram.evaluate_file(PUBLIC / f"skills/diagram-design-cn/assets/example-{slug}.html")
             self.assertTrue(res["passed"], f"example-{slug}.html failed eval: {res}")
@@ -163,7 +169,7 @@ class ProjectDocumentTests(unittest.TestCase):
     def test_readme_and_svg_metadata_match_the_catalog(self):
         self.write("README.md", "画廊收录 56 种图表类型。")
         hero = (
-            '<svg xmlns="http://www.w3.org/2000/svg"><text id="type-count">56 types</text>'
+            '<svg xmlns="http://www.w3.org/2000/svg"><text id="type-count">56 种图表</text>'
             '<text id="release-version">2.6.192-cn.1</text></svg>'
         )
         gallery = (
@@ -176,17 +182,17 @@ class ProjectDocumentTests(unittest.TestCase):
         self.assertEqual(check_project.check_readme_metadata(self.root, "2.6.192-cn.1", 56), [])
 
         self.write("README.md", "画廊收录 54 种图表类型。")
-        self.write("assets/readme/hero.svg", hero.replace("56 types", "54 types").replace("2.6.192-cn.1", "2.6.185-cn.2"))
+        self.write("assets/readme/hero.svg", hero.replace("56 种图表", "54 种图表").replace("2.6.192-cn.1", "2.6.185-cn.2"))
         self.write("assets/readme/section-gallery.svg", gallery.replace("56 种", "54 种"))
         errors = check_project.check_readme_metadata(self.root, "2.6.192-cn.1", 56)
         self.assertEqual(
             errors,
             [
                 "README 类型计数与资源清单不同步",
-                "README 插图 hero.svg（type-count）应显示「56 types」",
-                "README 插图 hero.svg（release-version）应显示「2.6.192-cn.1」",
-                "README 插图 section-gallery.svg（desc）应显示「56 种图表类型的成品示例，可进入在线画廊切换浅色、深色与讲解档。」",
-                "README 插图 section-gallery.svg（gallery-heading）应显示「成品画廊 · 56 种类型」",
+                "README 插图 hero.svg（type-count）应显示“56 种图表”",
+                "README 插图 hero.svg（release-version）应显示“2.6.192-cn.1”",
+                "README 插图 section-gallery.svg（desc）应显示“56 种图表类型的成品示例，可进入在线画廊切换浅色、深色与讲解档。”",
+                "README 插图 section-gallery.svg（gallery-heading）应显示“成品画廊 · 56 种类型”",
             ],
         )
 

@@ -1,8 +1,8 @@
 # 数据库 schema（Database Schema）
 
-**最适合**：**物理层** schema——真实表、真实 SQL 类型、真实约束与索引、列到列的外键。它是把 DDL 画 readable 的东西：迁移评审、真实库的结构 review、任何「列类型或 ON DELETE 行为本身就是要点」的场合。
+**最适合**：**物理层** schema——真实表、真实 SQL 类型、真实约束与索引、列到列的外键。它是把 DDL 画 readable 的东西：迁移评审、真实库的结构 review、任何“列类型或 ON DELETE 行为本身就是要点”的场合。
 
-**不做领域建模。**[ER / 数据模型](type-er.md)是实体层：关系线连**盒子**、带基数、字段平铺，谈概念和领域用它。数据库 schema 是列层：FK 连线锚定到**具体列行**——ER 给不了的能力，也是这个类型存在的理由。判据一句话：谈「删一行会发生什么」用数据库 schema；谈「订单到底是什么」用 ER。
+**不做领域建模。**[ER / 数据模型](type-er.md)是实体层：关系线连**盒子**、带基数、字段平铺，谈概念和领域用它。数据库 schema 是列层：FK 连线锚定到**具体列行**——ER 给不了的能力，也是这个类型存在的理由。判据一句话：谈“删一行会发生什么”用数据库 schema；谈“订单到底是什么”用 ER。
 
 **图内标识符不翻译**：表名、列名、类型、约束、索引名、schema 名都是源库里的代码，原样落图（`public.orders`、`customer_id`、`numeric(12,2)`）；说明性文字（溢出行、图例、标题）用中文。
 
@@ -12,13 +12,13 @@
 
 - **头带**：`schema.table` 走节点名档（sans 14px · 600），右侧矩形类型角标（`rx=2`，不许药丸形）写 `TABLE`（拉丁 eyebrow 档 mono 8px）。头带淡染 `ink @ 0.05`；头带下一条发丝线分隔（`ink @ 0.10`，看板列头同档）。
 - **列行**：固定 **24px** 行高——连线锚定全靠它可预测。每行：列名 sans 12px 居左，SQL 类型 mono 9px `muted` 居右（`uuid`、`text`、`numeric(12,2)`、`timestamptz`），中间约束芯片 20×12（`rx=2`，描边 `ink @ 0.40` · 0.8px，mono 8px）：`PK`、`FK`、`UQ`、`NN`。偶数行交替背景 `ink @ 0.02` 提高可扫性。
-- **溢出行**：列数超预算时，最后一行写「另有 N 列未显示」（sans 12px `muted`）。**绝不静默截断**——截了不说等于撒谎。
+- **溢出行**：列数超预算时，最后一行写“另有 N 列未显示”（sans 12px `muted`）。**绝不静默截断**——截了不说等于撒谎。
 - **索引区**：可选的末段，发丝线分隔 + `INDEXES` eyebrow（mono 8px）+ 索引名（mono 9px）。只列讲故事的索引，不把全表索引搬上来。
 - 表盒描边 `ink @ 0.40` · 1px，`rx=6`，宽 240；相关表靠近排布，让大多数 FK 是短线。
 
 ### 外键连线——定义性规则
 
-每条 FK 边起于**源列行的垂直中心**，止于**被引用列行的垂直中心**，正交圆角肘走线（r=8；肘线公式与跳线见 SKILL.md §6 与 [type-architecture.md](type-architecture.md)）；**短位移**（起终点纵向差 < 32）用双 Q 连续 S 弯，不要硬塞「Q-V-Q」三段。每条边以 mono 8px 标注引用动作——`ON DELETE CASCADE`、`ON DELETE RESTRICT`、`ON DELETE SET NULL`——配 paper 不透明遮罩、与线 6–10px 净空。
+每条 FK 边起于**源列行的垂直中心**，止于**被引用列行的垂直中心**，正交圆角肘走线（r=8；肘线公式与跳线见 SKILL.md §6 与 [type-architecture.md](type-architecture.md)）；**短位移**（起终点纵向差 < 32）用双 Q 连续 S 弯，不要硬塞“Q-V-Q”三段。每条边以 mono 8px 标注引用动作——`ON DELETE CASCADE`、`ON DELETE RESTRICT`、`ON DELETE SET NULL`——配 paper 不透明遮罩、与线 6～10px 净空。
 
 24px 行高保证：两条 FK 附着在同一表边的**不同行**时天然 ≥12px 间距——行距本身就是扇出。两条以上 FK 附着**同一行**（如两张子表都引用同一主键）时，附着点绕行中心 **±8px 对称偏移**——每点都在 24px 行带内、与邻居 ≥12px，每条线仍然可独立追。三条以上竖井路线互距 ≥12px，别并成一股电缆。
 
@@ -48,6 +48,6 @@ schema 里没有破坏性 FK，就没有焦点元素。留白不硬造——不�
 
 ## 示例
 
-- [`assets/example-db-schema.html`](../assets/example-db-schema.html) — 标准浅色。电商订单子系统：public 四表加 billing.invoices 分组，订单删除级联到订单项，其余外键 RESTRICT。
+- [`assets/example-db-schema.html`](../assets/example-db-schema.html) — 标准浅色。电商交易订单与开票子系统：public 四表加 billing.invoices 分组，删除订单仅级联清理订单明细，其余外键 RESTRICT。
 - [`assets/example-db-schema-dark.html`](../assets/example-db-schema-dark.html) — 深色版，同一份数据。
 - [`assets/example-db-schema-full.html`](../assets/example-db-schema-full.html) — 讲解版：容器框架 + 3 张宽度错落的讲解卡 + 页脚。

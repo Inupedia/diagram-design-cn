@@ -109,7 +109,7 @@ def main() -> int:
                 src = SKILL / case["file"]
                 print(f"## {case['id']}")
                 errs = check(src)
-                # 允许「未内嵌字体」以外的警告；错误必须为空
+                # 允许“未内嵌字体”以外的警告；错误必须为空
                 if errs:
                     failures.append((case["id"], "check", errs[:5]))
                     print("  FAIL check", errs[0])

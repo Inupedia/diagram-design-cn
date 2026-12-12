@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>工单结案后，客户为什么又来咨询？ · 问题调查</title>
+  <title>工单结案后，客户为什么又来咨询？ · 售后重复进线排查</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       /* full token set */
       --color-paper:      #ffffff;
-      --color-paper-2:    #f6f7f9;
-      --color-ink:        #14171f;
-      --color-muted:      #525866;
-      --color-soft:       #687082;
-      --color-rule:       rgba(20,23,31,0.10);
-      --color-accent:     #4f46e5;
-      --color-accent-tint: rgba(79,70,229,0.08);
-      --color-link:       #4f46e5;
+      --color-paper-2:    #f7f8fa;
+      --color-ink:        #1d2129;
+      --color-muted:      #4e5969;
+      --color-soft:       #646e7d;
+      --color-rule:       rgba(29,33,41,0.10);
+      --color-accent:     #1452e6;
+      --color-accent-tint: rgba(20,82,230,0.08);
+      --color-link:       #0e7c86;
       --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -62,7 +62,7 @@
     @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
     .card { background: var(--color-paper); border-radius: 6px; border: 1px solid var(--color-rule); padding: 1.25rem; }
     .card .eyebrow { margin-bottom: 0.5rem; }
-    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid rgba(20,23,31,0.10); }
+    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid rgba(29,33,41,0.10); }
     .card-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
     .card-dot.accent { background: var(--color-accent); }
     .card-dot.ink { background: var(--color-ink); }
@@ -71,71 +71,89 @@
     .card p, .card ul { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.55; }
     .card ul { list-style: none; margin: 0; padding: 0; }
     .card li { margin-bottom: 0.3rem; padding-left: 0.875rem; position: relative; }
-    .card li::before { content: '—'; position: absolute; left: 0; color: rgba(20,23,31,0.20); }
+    .card li::before { content: '—'; position: absolute; left: 0; color: rgba(29,33,41,0.20); }
 
     .footer {
       margin-top: 1rem; padding-top: 1.5rem;
-      border-top: 1px solid rgba(20,23,31,0.10);
+      border-top: 1px solid rgba(29,33,41,0.10);
       font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em;
       color: var(--color-soft);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
     }
 
-  .diagram-container { overflow-x: auto; }
-    @media (max-width: 600px) { body { padding: 16px; } }
+    @media (max-width: 600px) { body { padding: 1.5rem 1rem; align-items: flex-start; } }
   </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">客服运营示例 · 问题调查</p>
+    <p class="eyebrow">售后客服运营 · 重复进线排查</p>
     <h1>工单结案后，客户为什么又来咨询？</h1>
 
     <div class="diagram-container">
 
 <svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-problem-investigation-full-title example-problem-investigation-full-desc">
   <title id="example-problem-investigation-full-title">工单结案后，客户为什么又来咨询？</title>
-  <desc id="example-problem-investigation-full-desc">对照工单记录与客户留言，判断重复咨询是否涉及同一问题，再决定优先核查哪类工单。</desc>
-  <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#525866"/></marker></defs>
+  <desc id="example-problem-investigation-full-desc">问题调查分解图：交叉比对结案工单记录与二次进线留言，先确认客户是否在追问同一未解决问题，再锁定优先抽检的工单样本。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4e5969"/></marker></defs>
   <rect width="960" height="440" fill="#ffffff"/>
-  <text data-problem-statement="true" font-weight="600" x="24" y="36" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" text-anchor="start" fill="#14171f">客服标记结案后，有客户在 7 天内再次咨询。</text>
-  <text x="24" y="64" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="start" fill="#525866">示例情境 · 箭头指向需要这项调查结果的问题</text>
-  <path data-problem-from="SP1" data-problem-to="SP3" d="M272 148 H304 V184 H352" fill="none" stroke="#525866" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path data-problem-from="SP2" data-problem-to="SP3" d="M272 268 H304 V232 H352" fill="none" stroke="#525866" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path data-problem-from="SP3" data-problem-to="SP4" d="M608 208 H688" fill="none" stroke="#525866" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <g data-problem-question="SP1" data-problem-kind="question" data-problem-known="已有结案记录" data-problem-unknown="重开次数和去重口径">
-    <rect x="24" y="108" width="248" height="80" rx="12" fill="#f6f7f9" stroke="rgba(20,23,31,0.20)" stroke-width="1.5"/>
-  <text x="44" y="136" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="start" fill="#525866">工单记录</text>
-  <text font-weight="600" x="44" y="164" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" text-anchor="start" fill="#14171f">哪些工单在 7 天内重开？</text>
+  <text data-problem-statement="true" font-weight="600" x="24" y="36" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" text-anchor="start" fill="#1d2129">客服标记结案后，部分客户在 7 天内再次进线咨询。</text>
+  <text x="24" y="64" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="start" fill="#4e5969">排查框架示意 · 箭头指向依赖该项结论的下一步问题</text>
+  <path data-problem-from="SP1" data-problem-to="SP3" d="M272 148 H296 Q304 148 304 156 V176 Q304 184 312 184 H352" fill="none" stroke="#4e5969" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-problem-from="SP2" data-problem-to="SP3" d="M272 268 H296 Q304 268 304 260 V240 Q304 232 312 232 H352" fill="none" stroke="#4e5969" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-problem-from="SP3" data-problem-to="SP4" d="M608 208 H688" fill="none" stroke="#4e5969" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <g data-problem-question="SP1" data-problem-kind="question" data-problem-known="已有结案记录" data-problem-unknown="重开次数与去重口径">
+    <rect x="24" y="108" width="248" height="80" rx="8" fill="#f7f8fa" stroke="rgba(29,33,41,0.20)" stroke-width="1.5"/>
+  <text x="44" y="136" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="start" fill="#4e5969">工单记录</text>
+  <text font-weight="600" x="44" y="164" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" text-anchor="start" fill="#1d2129">哪些结案工单在 7 天内重开？</text>
   </g>
-  <g data-problem-question="SP2" data-problem-kind="question" data-problem-known="客户再次联系" data-problem-unknown="具体诉求">
-    <rect x="24" y="228" width="248" height="80" rx="12" fill="#f6f7f9" stroke="rgba(20,23,31,0.20)" stroke-width="1.5"/>
-  <text x="44" y="256" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="start" fill="#525866">客户留言</text>
-  <text font-weight="600" x="44" y="284" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" text-anchor="start" fill="#14171f">客户再次咨询时提到了什么？</text>
+  <g data-problem-question="SP2" data-problem-kind="question" data-problem-known="客户二次进线" data-problem-unknown="具体咨询诉求">
+    <rect x="24" y="228" width="248" height="80" rx="8" fill="#f7f8fa" stroke="rgba(29,33,41,0.20)" stroke-width="1.5"/>
+  <text x="44" y="256" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="start" fill="#4e5969">会话留言</text>
+  <text font-weight="600" x="44" y="284" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" text-anchor="start" fill="#1d2129">客户二次进线时提了什么诉求？</text>
   </g>
-  <g data-problem-question="SP3" data-problem-kind="question" data-problem-known="可按工单核对" data-problem-unknown="同一诉求是否仍未解决">
-    <rect x="352" y="168" width="256" height="80" rx="12" fill="#f6f7f9" stroke="rgba(20,23,31,0.20)" stroke-width="1.5"/>
-  <text x="372" y="196" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="start" fill="#525866">对照两份记录</text>
-  <text font-weight="600" x="372" y="224" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" text-anchor="start" fill="#14171f">客户追问的是原来的问题吗？</text>
+  <g data-problem-question="SP3" data-problem-kind="question" data-problem-known="可按工单号关联" data-problem-unknown="原诉求是否仍未闭环">
+    <rect x="352" y="168" width="256" height="80" rx="8" fill="#f7f8fa" stroke="rgba(29,33,41,0.20)" stroke-width="1.5"/>
+  <text x="372" y="196" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="start" fill="#4e5969">交叉比对</text>
+  <text font-weight="600" x="372" y="224" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" text-anchor="start" fill="#1d2129">二次咨询仍在追问原问题吗？</text>
   </g>
-  <g data-problem-question="SP4" data-problem-kind="integration" data-problem-focal="true" data-problem-known="需要抽样核实" data-problem-unknown="优先核查的样本">
-    <rect x="688" y="168" width="248" height="80" rx="12" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1.5"/>
-  <text x="708" y="196" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="start" fill="#4f46e5">决定下一步</text>
-  <text font-weight="600" x="708" y="224" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" text-anchor="start" fill="#14171f">先抽查哪类工单才能验证原因？</text>
+  <g data-problem-question="SP4" data-problem-kind="integration" data-problem-focal="true" data-problem-known="需抽样复核会话" data-problem-unknown="优先抽检的工单样本">
+    <rect x="688" y="168" width="248" height="80" rx="8" fill="rgba(20,82,230,0.08)" stroke="#1452e6" stroke-width="1.5"/>
+  <text x="708" y="196" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="start" fill="#1452e6">决定下一步</text>
+  <text font-weight="600" x="708" y="224" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" text-anchor="start" fill="#1d2129">先抽检哪类工单才能核实原因？</text>
   </g>
   <g data-problem-annotations="true">
-  <line x1="24" y1="348" x2="936" y2="348" stroke="rgba(20,23,31,0.20)"/>
-  <text x="24" y="380" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="start" fill="#14171f">已知</text>
-  <text data-problem-information="known" x="88" y="380" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="start" fill="#525866">存在结案后再次咨询的反馈，示例未提供实际业务数据。</text>
-  <text x="24" y="412" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="start" fill="#14171f">待查</text>
-  <text data-problem-information="unknown" x="88" y="412" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="start" fill="#525866">重开比例、客户诉求与首次处理结果，以及能区分不同原因的抽样方法。</text>
+  <line x1="24" y1="348" x2="936" y2="348" stroke="rgba(29,33,41,0.20)"/>
+  <text x="24" y="380" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="start" fill="#1d2129">已知</text>
+  <text data-problem-information="known" x="88" y="380" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="start" fill="#4e5969">收到结案后 7 天内重复进线的异常反馈；本图为排查框架示意，不含实测业务数据。</text>
+  <text x="24" y="412" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="start" fill="#1d2129">待查</text>
+  <text data-problem-information="unknown" x="88" y="412" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="start" fill="#4e5969">7 天重开占比、二次诉求与首次处置结果的匹配度，以及能区分不同原因的抽检方案。</text>
   </g>
 </svg>
     </div>
     <div class="cards">
-      <div class="card"><h3>先核对工单</h3><p>用工单号关联两次咨询，按首次结案时间计算 7 天窗口。同一工单多次重开时，先约定去重口径。</p></div>
-      <div class="card"><h3>再核对诉求</h3><p>对照两次留言，分别标记原问题追问、新问题和证据不足。仅凭重开记录无法判断客户为何回来。</p></div>
-      <div class="card"><h3>选择核查样本</h3><p>如果两次诉求一致，抽查首次处理记录。如果留言不足，先补充上下文，暂缓归因。</p></div>
+      <div class="card">
+        <p class="eyebrow">焦点</p>
+        <div class="card-header"><span class="card-dot accent"></span><h3>唯一焦点：汇总决策问题</h3></div>
+        <p>仅最右侧的汇总问题采用焦点蓝高亮——它承接前两层排查结论，用来决定下一步优先抽检哪批会话样本，避免尚未核实前直接猜根因。</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">读法</p>
+        <div class="card-header"><span class="card-dot ink"></span><h3>两路证据汇合后再归因</h3></div>
+        <ul>
+          <li>工单记录（按首次结案起算 7 天窗口并统一去重口径）</li>
+          <li>会话留言（区分原问题未解决、新增诉求与上下文缺失）</li>
+          <li>两路结果在中间节点交叉比对，箭头指向依赖该结论的下游问题</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="eyebrow">口径</p>
+        <div class="card-header"><span class="card-dot muted"></span><h3>显式区分“已知”与“待查”</h3></div>
+        <p>底部注释区如实列出当前已知线索与待补齐证据，不编造基线重开率，也不把“优化话术”这类预设方案写进排查节点。</p>
+      </div>
     </div>
+    <footer class="footer">
+      <span>售后客服运营 · 工单结案后重复进线排查框架</span>
+    </footer>
   </div>
 </body>
 </html>

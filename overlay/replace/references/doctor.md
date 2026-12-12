@@ -4,7 +4,7 @@
 
 目标是一次性给出报告：检查本机是否具备 Diagram Design 中文版的检查、导入、导出与命令路由条件，不修改用户文件，不安装依赖。
 
-从加载本文的位置解析技能安装目录，而不是从用户当前的工作目录解析。普通项目目录本来就是运行自检的地方，不能当成「仓库路径错误」。
+从加载本文的位置解析技能安装目录，而不是从用户当前的工作目录解析。普通项目目录本来就是运行自检的地方，不能当成“仓库路径错误”。
 
 两种诊断模式：
 
@@ -65,7 +65,7 @@ Cowork 检查组织镜像。技能路径无法解析时标 `fail`，建议在 **
 - 在解析出的技能目录下确认这些脚本存在：`scripts/check.py`、`scripts/self_check.py`、`scripts/verify_geometry.py`、`scripts/zh_check.py`、`scripts/export.py`、`scripts/export_svg.py`、`scripts/export_png.py`、`scripts/export_pdf.py`、`scripts/embed_fonts.py`、`scripts/cjk_metrics.py`、`scripts/mcp_server.py`。
 - 确认 `styles/default.json` 与 `fonts/metrics.json` 存在，`fonts/` 下有随包字体（`noto-sans-sc-*.woff2`、`noto-serif-sc-*.woff2`、`geist-mono-*.woff2`）及许可证 `OFL-NotoSC.txt`、`OFL-GeistMono.txt`。
 - 缺任何一项：`fail`，建议重新安装或更新技能。
-- 用 `python3 <技能目录>/scripts/check.py <技能目录>/assets/example-architecture.html` 做一次冒烟测试：输出 `OK` 即 `pass`（「含汉字但未内嵌字体」警告属预期，示例源文件按规范不内嵌）；报出错误为 `warn`（随包示例与当前检查器不一致，建议更新技能）；脚本崩溃为 `fail`。
+- 用 `python3 <技能目录>/scripts/check.py <技能目录>/assets/example-architecture.html` 做一次冒烟测试：输出 `OK` 即 `pass`（“含汉字但未内嵌字体”警告属预期，示例源文件按规范不内嵌）；报出错误为 `warn`（随包示例与当前检查器不一致，建议更新技能）；脚本崩溃为 `fail`。
 
 3. 字体内嵌依赖（fonttools + brotli）
 - 在当前解释器里检查 `import fontTools` 与 `import brotli` 是否成功。

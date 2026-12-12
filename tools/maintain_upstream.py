@@ -129,11 +129,11 @@ def sync_readme() -> None:
             (r"(?<=画廊收录 )\d+(?= 种图表类型)", count),
         ],
         "assets/readme/hero.svg": [
-            (r'(<text id="type-count"[^>]*>)\d+( types</text>)', rf"\g<1>{count}\g<2>"),
+            (r'(<text id="type-count"[^>]*>)\d+( 种图表</text>)', rf"\g<1>{count}\g<2>"),
             (r'(<text id="release-version"[^>]*>)[^<]+(</text>)', rf"\g<1>{version}\g<2>"),
         ],
         "assets/readme/source/hero-dark.svg": [
-            (r'(<text id="type-count"[^>]*>)\d+( types</text>)', rf"\g<1>{count}\g<2>"),
+            (r'(<text id="type-count"[^>]*>)\d+( 种图表</text>)', rf"\g<1>{count}\g<2>"),
             (r'(<text id="release-version"[^>]*>)[^<]+(</text>)', rf"\g<1>{version}\g<2>"),
         ],
         "assets/readme/section-gallery.svg": [

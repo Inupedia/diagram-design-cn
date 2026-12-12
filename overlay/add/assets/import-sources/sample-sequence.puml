@@ -5,7 +5,7 @@ skinparam backgroundColor #EEEEEE
 skinparam responseMessageBelowArrow true
 title 令牌刷新
 actor "客户端" as client
-participant "资源 API" as api
+participant "订单 API" as api
 participant "认证服务" as auth
 client -> api : GET /orders
 activate api
@@ -25,5 +25,5 @@ alt 令牌过期
 else 令牌有效
   api --> client : 200 订单数据
 end
-note right of api: 保持<b>缓存</b>冷启动
+note right of api: 禁用<b>缓存</b>预热
 @enduml

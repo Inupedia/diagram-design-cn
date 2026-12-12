@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>在线课堂并发负载 · 分时段 · 极坐标图</title>
+  <title>在线直播课晚间 18～21 时迎来全天并发最高峰 · 极坐标图</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --color-paper:   #ffffff;
-      --color-ink:     #14171f;
-      --color-muted:   #525866;
-      --color-accent:  #4f46e5;
+      --color-ink:     #1d2129;
+      --color-muted:   #4e5969;
+      --color-accent:  #1452e6;
       --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -49,76 +49,87 @@
     }
 
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
-
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+      .scroll-hint { display: block; color: var(--color-muted); font-size: 0.75rem; margin: 0 0 0.5rem; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
 </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">极坐标图</p>
-    <h1>在线课堂并发负载 · 分时段</h1>
+    <p class="eyebrow">2026 秋季学期 · 在线直播课全天并发监测</p>
+    <h1>在线直播课晚间 18～21 时迎来全天并发最高峰</h1>
 
     <p class="scroll-hint">左右滑动可看全图</p>
     <div class="diagram-container">
     <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-polar-title example-polar-desc">
-<title id="example-polar-title">在线课堂并发负载 · 分时段 · 极坐标图</title>
-<desc id="example-polar-desc">0–100% 标尺下的在线课堂分时段并发负载：18–21 点为 100% 峰值，其余时段自 00–03 起顺时针排列</desc>
-  <text x="0" y="20" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">占日峰值 % · 0–100</text>
-  <circle cx="500" cy="230" r="32" fill="none" stroke="rgba(20,23,31,0.08)" stroke-width="0.8"/>
-  <circle cx="500" cy="230" r="64" fill="none" stroke="rgba(20,23,31,0.08)" stroke-width="0.8"/>
-  <circle cx="500" cy="230" r="96" fill="none" stroke="rgba(20,23,31,0.08)" stroke-width="0.8"/>
-  <circle cx="500" cy="230" r="128" fill="none" stroke="rgba(20,23,31,0.08)" stroke-width="0.8"/>
-  <circle cx="500" cy="230" r="160" fill="none" stroke="rgba(20,23,31,0.20)" stroke-width="0.8"/>
+<title id="example-polar-title">在线直播课全天分时段并发负载</title>
+<desc id="example-polar-desc">0～100 归一化标尺下的在线直播课分时段并发负载极坐标图：晚间 18～21 时达到 100 峰值（焦点时段），八个 3 小时时段自 00～03 时起顺时针环形排列。</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="0" y="20" fill="#646e7d" font-size="11" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">并发负载指数（日峰值 = 100）</text>
+  <circle cx="500" cy="230" r="32" fill="none" stroke="rgba(29,33,41,0.08)" stroke-width="0.8"/>
+  <circle cx="500" cy="230" r="64" fill="none" stroke="rgba(29,33,41,0.08)" stroke-width="0.8"/>
+  <circle cx="500" cy="230" r="96" fill="none" stroke="rgba(29,33,41,0.08)" stroke-width="0.8"/>
+  <circle cx="500" cy="230" r="128" fill="none" stroke="rgba(29,33,41,0.08)" stroke-width="0.8"/>
+  <circle cx="500" cy="230" r="160" fill="none" stroke="rgba(29,33,41,0.20)" stroke-width="0.8"/>
   <!-- 辐线：中心到外环 -->
-  <line x1="500" y1="230" x2="500" y2="70" stroke="rgba(20,23,31,0.20)" stroke-width="0.8"/>
-  <line x1="500" y1="230" x2="613.14" y2="116.86" stroke="rgba(20,23,31,0.20)" stroke-width="0.8"/>
-  <line x1="500" y1="230" x2="660" y2="230" stroke="rgba(20,23,31,0.20)" stroke-width="0.8"/>
-  <line x1="500" y1="230" x2="613.14" y2="343.14" stroke="rgba(20,23,31,0.20)" stroke-width="0.8"/>
-  <line x1="500" y1="230" x2="500" y2="390" stroke="rgba(20,23,31,0.20)" stroke-width="0.8"/>
-  <line x1="500" y1="230" x2="386.86" y2="343.14" stroke="rgba(20,23,31,0.20)" stroke-width="0.8"/>
-  <line x1="500" y1="230" x2="340" y2="230" stroke="rgba(20,23,31,0.20)" stroke-width="0.8"/>
-  <line x1="500" y1="230" x2="386.86" y2="116.86" stroke="rgba(20,23,31,0.20)" stroke-width="0.8"/>
-  <text x="492" y="202" fill="#525866" font-size="9" text-anchor="end" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">20</text>
-  <text x="492" y="170" fill="#525866" font-size="9" text-anchor="end" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">40</text>
-  <text x="492" y="138" fill="#525866" font-size="9" text-anchor="end" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">60</text>
-  <text x="492" y="106" fill="#525866" font-size="9" text-anchor="end" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">80</text>
-  <text x="492" y="74" fill="#525866" font-size="9" text-anchor="end" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">100</text>
-  <text x="508" y="234" fill="#525866" font-size="9" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">0</text>
+  <line x1="500" y1="230" x2="500" y2="70" stroke="rgba(29,33,41,0.20)" stroke-width="0.8"/>
+  <line x1="500" y1="230" x2="613.14" y2="116.86" stroke="rgba(29,33,41,0.20)" stroke-width="0.8"/>
+  <line x1="500" y1="230" x2="660" y2="230" stroke="rgba(29,33,41,0.20)" stroke-width="0.8"/>
+  <line x1="500" y1="230" x2="613.14" y2="343.14" stroke="rgba(29,33,41,0.20)" stroke-width="0.8"/>
+  <line x1="500" y1="230" x2="500" y2="390" stroke="rgba(29,33,41,0.20)" stroke-width="0.8"/>
+  <line x1="500" y1="230" x2="386.86" y2="343.14" stroke="rgba(29,33,41,0.20)" stroke-width="0.8"/>
+  <line x1="500" y1="230" x2="340" y2="230" stroke="rgba(29,33,41,0.20)" stroke-width="0.8"/>
+  <line x1="500" y1="230" x2="386.86" y2="116.86" stroke="rgba(29,33,41,0.20)" stroke-width="0.8"/>
+  <text x="492" y="202" fill="#4e5969" font-size="9" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">20</text>
+  <text x="492" y="170" fill="#4e5969" font-size="9" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">40</text>
+  <text x="492" y="138" fill="#4e5969" font-size="9" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">60</text>
+  <text x="492" y="106" fill="#4e5969" font-size="9" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">80</text>
+  <text x="492" y="74" fill="#4e5969" font-size="9" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">100</text>
+  <text x="518" y="242" fill="#4e5969" font-size="9" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">0</text>
   <!-- 数值射线：半径线性映射 0..100，零值不画 -->
-  <line x1="500" y1="230" x2="500" y2="210.8" stroke="#525866" stroke-width="2"/>
-  <circle cx="500" cy="210.8" r="4" fill="#ffffff" stroke="#525866" stroke-width="1.2"/>
-  <line x1="500" y1="230" x2="509.05" y2="220.95" stroke="#525866" stroke-width="2"/>
-  <circle cx="509.05" cy="220.95" r="4" fill="#ffffff" stroke="#525866" stroke-width="1.2"/>
-  <line x1="500" y1="230" x2="538.4" y2="230" stroke="#525866" stroke-width="2"/>
-  <circle cx="538.4" cy="230" r="4" fill="#ffffff" stroke="#525866" stroke-width="1.2"/>
-  <line x1="500" y1="230" x2="552.04" y2="282.04" stroke="#525866" stroke-width="2"/>
-  <circle cx="552.04" cy="282.04" r="4" fill="#ffffff" stroke="#525866" stroke-width="1.2"/>
-  <line x1="500" y1="230" x2="500" y2="313.2" stroke="#525866" stroke-width="2"/>
-  <circle cx="500" cy="313.2" r="4" fill="#ffffff" stroke="#525866" stroke-width="1.2"/>
-  <line x1="500" y1="230" x2="416.28" y2="313.72" stroke="#525866" stroke-width="2"/>
-  <circle cx="416.28" cy="313.72" r="4" fill="#ffffff" stroke="#525866" stroke-width="1.2"/>
-  <line x1="500" y1="230" x2="400.44" y2="130.44" stroke="#525866" stroke-width="2"/>
-  <circle cx="400.44" cy="130.44" r="4" fill="#ffffff" stroke="#525866" stroke-width="1.2"/>
-  <line x1="500" y1="230" x2="340" y2="230" stroke="#4f46e5" stroke-width="2.4"/>
-  <circle cx="340" cy="230" r="5" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
-  <!-- 类目标签水平不旋转；数值标签沿辐线外侧 -->
-  <text x="500" y="42" fill="#14171f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">00–03</text>
-  <text x="500" y="26" fill="#525866" font-size="9" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">12</text>
-  <text x="632.94" y="97.06" fill="#14171f" font-size="12" font-weight="600" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">03–06</text>
-  <text x="644.25" y="85.75" fill="#525866" font-size="9" text-anchor="start" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">8</text>
-  <text x="688" y="230" fill="#14171f" font-size="12" font-weight="600" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">06–09</text>
-  <text x="704" y="230" dy="16" fill="#525866" font-size="9" text-anchor="start" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">24</text>
-  <text x="632.94" y="362.94" fill="#14171f" font-size="12" font-weight="600" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">09–12</text>
-  <text x="644.25" y="374.25" fill="#525866" font-size="9" text-anchor="start" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">46</text>
-  <text x="500" y="418" fill="#14171f" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">12–15</text>
-  <text x="500" y="434" fill="#525866" font-size="9" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">52</text>
-  <text x="367.06" y="362.94" fill="#14171f" font-size="12" font-weight="600" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">15–18</text>
-  <text x="355.75" y="374.25" fill="#525866" font-size="9" text-anchor="end" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">74</text>
-  <text x="367.06" y="97.06" fill="#14171f" font-size="12" font-weight="600" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">21–24</text>
-  <text x="355.75" y="85.75" fill="#525866" font-size="9" text-anchor="end" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">88</text>
-  <text x="312" y="230" fill="#14171f" font-size="12" font-weight="600" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">18–21</text>
-  <text x="296" y="230" dy="16" fill="#525866" font-size="9" text-anchor="end" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">100</text>
-  <line x1="0" y1="492" x2="1000" y2="492" stroke="rgba(20,23,31,0.10)" stroke-width="0.8"/>
-  <text x="0" y="512" fill="#525866" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">示意负载画像 · 归一化至日峰值</text>
+  <line x1="500" y1="230" x2="500" y2="210.8" stroke="#4e5969" stroke-width="2"/>
+  <circle cx="500" cy="210.8" r="4" fill="#ffffff" stroke="#4e5969" stroke-width="1.2"/>
+  <line x1="500" y1="230" x2="509.05" y2="220.95" stroke="#4e5969" stroke-width="2"/>
+  <circle cx="509.05" cy="220.95" r="4" fill="#ffffff" stroke="#4e5969" stroke-width="1.2"/>
+  <line x1="500" y1="230" x2="538.4" y2="230" stroke="#4e5969" stroke-width="2"/>
+  <circle cx="538.4" cy="230" r="4" fill="#ffffff" stroke="#4e5969" stroke-width="1.2"/>
+  <line x1="500" y1="230" x2="552.04" y2="282.04" stroke="#4e5969" stroke-width="2"/>
+  <circle cx="552.04" cy="282.04" r="4" fill="#ffffff" stroke="#4e5969" stroke-width="1.2"/>
+  <line x1="500" y1="230" x2="500" y2="313.2" stroke="#4e5969" stroke-width="2"/>
+  <circle cx="500" cy="313.2" r="4" fill="#ffffff" stroke="#4e5969" stroke-width="1.2"/>
+  <line x1="500" y1="230" x2="416.28" y2="313.72" stroke="#4e5969" stroke-width="2"/>
+  <circle cx="416.28" cy="313.72" r="4" fill="#ffffff" stroke="#4e5969" stroke-width="1.2"/>
+  <line x1="500" y1="230" x2="400.44" y2="130.44" stroke="#4e5969" stroke-width="2"/>
+  <circle cx="400.44" cy="130.44" r="4" fill="#ffffff" stroke="#4e5969" stroke-width="1.2"/>
+  <line x1="500" y1="230" x2="340" y2="230" stroke="#1452e6" stroke-width="2.4"/>
+  <circle cx="340" cy="230" r="5" fill="#ffffff" stroke="#1452e6" stroke-width="1.2"/>
+  <!-- 类目标签水平不旋转；数值统一紧贴在时段名正下方并同锚对齐 -->
+  <text x="500" y="26" fill="#1d2129" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">00～03 时</text>
+  <text x="500" y="42" fill="#4e5969" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">12</text>
+  <text x="632.94" y="97.06" fill="#1d2129" font-size="12" font-weight="600" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">03～06 时</text>
+  <text x="632.94" y="113.06" fill="#4e5969" font-size="10" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">8</text>
+  <text x="688" y="230" fill="#1d2129" font-size="12" font-weight="600" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">06～09 时</text>
+  <text x="688" y="248" fill="#4e5969" font-size="10" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">24</text>
+  <text x="632.94" y="362.94" fill="#1d2129" font-size="12" font-weight="600" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">09～12 时</text>
+  <text x="632.94" y="378.94" fill="#4e5969" font-size="10" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">46</text>
+  <text x="500" y="418" fill="#1d2129" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">12～15 时</text>
+  <text x="500" y="434" fill="#4e5969" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">52</text>
+  <text x="367.06" y="362.94" fill="#1d2129" font-size="12" font-weight="600" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">15～18 时</text>
+  <text x="367.06" y="378.94" fill="#4e5969" font-size="10" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">74</text>
+  <text x="367.06" y="97.06" fill="#1d2129" font-size="12" font-weight="600" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">21～24 时</text>
+  <text x="367.06" y="113.06" fill="#4e5969" font-size="10" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">88</text>
+  <text x="312" y="230" fill="#1452e6" font-size="12" font-weight="600" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">18～21 时</text>
+  <text x="312" y="248" fill="#1452e6" font-size="10" font-weight="600" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">100</text>
+  <line x1="0" y1="492" x2="1000" y2="492" stroke="rgba(29,33,41,0.10)" stroke-width="0.8"/>
+  <text x="0" y="512" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">晚间黄金档（18～21 时）为流媒体弹性扩容基准窗口</text>
+  <text x="1000" y="512" fill="#4e5969" font-size="10" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">口径：工作日全平台直播间峰值并发归一化指数（0～100）</text>
 </svg>
     </div>
   </div>

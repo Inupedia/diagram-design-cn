@@ -19,13 +19,13 @@ def iso(x, y, z, ox, oy):
     return ox + x - y, oy + (x + y) / 2 - z
 ```
 
-每个元素都是立在板上的圆角棱柱：墙、家具、建筑 `r = 0`，树冠 `r = w / 2`。圆角椭圆和各面矩阵见 `type-exploded.md` 的「投影」一节；上游仓库的 `scripts/build-axonometric-plan-examples.py` 用同一组辅助函数生成全部随附示例。
+每个元素都是立在板上的圆角棱柱：墙、家具、建筑 `r = 0`，树冠 `r = w / 2`。圆角椭圆和各面矩阵见 `type-exploded.md` 的“投影”一节；上游仓库的 `scripts/build-axonometric-plan-examples.py` 用同一组辅助函数生成全部随附示例。
 
 ## 布局约定
 
 - **板**：一块楼板（6 单位）或一块场地（8 单位，小圆角）。所有东西都立在它上面，没有东西伸出板边。
 - **墙**：厚 6 单位，切到桌面高度（约 22 单位），这样没有墙会挡住房间。门是墙上的缺口。墙与墙相接不重叠：让一面墙贯穿交点，另一面止于它的面。
-- **家具与建筑**：板上的盒子，使用统一的面明暗（`type-exploded.md` 的「面与线」一节）。高度彼此成比例。两个占地轮廓绝不重叠。
+- **家具与建筑**：板上的盒子，使用统一的面明暗（`type-exploded.md` 的“面与线”一节）。高度彼此成比例。两个占地轮廓绝不重叠。
 - **平面标记**：道路、小径、地面淡染作为无厚度的平面填充（`ink` 0.07）贴在板的顶面上（0.07 是本类型登记的 α 特例）。道路可以画一条虚线中线（`ink` 0.30，`6,5`；中文版 α 梯子没有上游的 0.25 档）。
 - **货架**：高货架是 `rack` 类盒子，使用统一明暗，每 14 单位一条层板线、每 30 单位一根立柱。货架排沿 x 方向排列，让读者看到受光面和排间通道。
 - **树**：短树干上、离地 8 单位的树冠圆柱，树冠顶面浅色版用 `rule-solid`（上游角色；本项目令牌表没有这一槽，用 `soft` 代替）、深色版用 `soft`。树只是绿化，画小一点，避开所有占地轮廓。
@@ -34,7 +34,7 @@ def iso(x, y, z, ox, oy):
 
 ### 标签
 
-- 房间和建筑用水平标签命名：名称用 `node-name` 角色（600，12px），下方副标签用 `sublabel` 角色（8px），底衬为不透明的 `paper` 加一条 `rule` 发丝描边，高 32px，宽度向上取整到 4 的倍数。
+- 房间和建筑用水平标签命名：名称用 `node-name` 角色（600，12px），下方副标签用 `sublabel` 角色（含中文时 ≥10px，纯拉丁技术串 8～9px），底衬为不透明的 `paper` 加一条 `rule` 发丝描边，高 32px，宽度向上取整到 4 的倍数。
 - 房间标签放在房间内的空地上。建筑标签放在屋顶上。标签在所有盒子之后绘制，墙永远切不到它。
 - 标签之间绝不重叠。先把标签挪到空地上，再考虑缩短名称。
 - 每个名称一两个词。不用引线，不用编号图例。
@@ -75,20 +75,20 @@ def iso(x, y, z, ox, oy):
 
 ## 示例
 
-- [`assets/example-axonometric-plan.html`](../assets/example-axonometric-plan.html)：办公楼层，标准浅色
-- [`assets/example-axonometric-plan-dark.html`](../assets/example-axonometric-plan-dark.html)：办公楼层，深色版
-- [`assets/example-axonometric-plan-full.html`](../assets/example-axonometric-plan-full.html)：办公楼层，讲解版
-- [`assets/example-axonometric-plan-campus.html`](../assets/example-axonometric-plan-campus.html)、[`-dark`](../assets/example-axonometric-plan-campus-dark.html)、[`-full`](../assets/example-axonometric-plan-campus-full.html)：校园场地规划，有道路、树和按期数标注的建筑
-- [`assets/example-axonometric-plan-coffee-shop.html`](../assets/example-axonometric-plan-coffee-shop.html)、[`-dark`](../assets/example-axonometric-plan-coffee-shop-dark.html)、[`-full`](../assets/example-axonometric-plan-coffee-shop-full.html)：咖啡店，有入口与排队隔离柱、咖啡吧台、圆桌、后厨和卫生间
-- [`assets/example-axonometric-plan-warehouse.html`](../assets/example-axonometric-plan-warehouse.html)、[`-dark`](../assets/example-axonometric-plan-warehouse-dark.html)、[`-full`](../assets/example-axonometric-plan-warehouse-full.html)：履约仓库楼层，有装卸门、高货架、拣货区、打包台和发货月台
-- [`assets/example-axonometric-plan-campus-animated.html`](../assets/example-axonometric-plan-campus-animated.html)：校园按期建成
+- [`assets/example-axonometric-plan.html`](../assets/example-axonometric-plan.html)：研发办公区空间布局，标准浅色
+- [`assets/example-axonometric-plan-dark.html`](../assets/example-axonometric-plan-dark.html)：研发办公区空间布局，深色版
+- [`assets/example-axonometric-plan-full.html`](../assets/example-axonometric-plan-full.html)：研发办公区空间布局，讲解版
+- [`assets/example-axonometric-plan-campus.html`](../assets/example-axonometric-plan-campus.html)、[`-dark`](../assets/example-axonometric-plan-campus-dark.html)、[`-full`](../assets/example-axonometric-plan-campus-full.html)：高校北校区三期规划，有道路、绿化与按建设分期标注的六栋建筑
+- [`assets/example-axonometric-plan-coffee-shop.html`](../assets/example-axonometric-plan-coffee-shop.html)、[`-dark`](../assets/example-axonometric-plan-coffee-shop-dark.html)、[`-full`](../assets/example-axonometric-plan-coffee-shop-full.html)：社区咖啡馆，有入口排队通道、吧台、堂食区、后厨与外卖取餐口
+- [`assets/example-axonometric-plan-warehouse.html`](../assets/example-axonometric-plan-warehouse.html)、[`-dark`](../assets/example-axonometric-plan-warehouse-dark.html)、[`-full`](../assets/example-axonometric-plan-warehouse-full.html)：电商前置仓，有卸货门、高位货架、波次拣选区、复核打包台与骑手发运区
+- [`assets/example-axonometric-plan-campus-animated.html`](../assets/example-axonometric-plan-campus-animated.html)：高校北校区按三期建设顺序显现
 - [`assets/example-axonometric-plan-coffee-shop-animated.html`](../assets/example-axonometric-plan-coffee-shop-animated.html)、[`assets/example-axonometric-plan-warehouse-animated.html`](../assets/example-axonometric-plan-warehouse-animated.html)：每层楼按分区分三期显现
 
 ## 中文补充
 
-- **标签字号**：房名用 sans 600 12px；副标签含汉字时 ≥10px（标签高度相应放到 36px），纯拉丁技术副题（`12 SEATS`）才用 mono 8–9px。标签宽度先用 `cjk_metrics.py` 量，左右各留 ≥12px，再向上取整到 4 的倍数。
-- **房间数 4–7**：家具按房间配（工位岛、会议桌、储物柜），不摆满——要给标签留空地。超过 7 个房间时并入「其他区」。
-- **期数写进副标签**：校园分期时把「一期 / 二期 / 三期」写进标签副题，分期语义靠文字而非颜色。焦点建筑整栋体染 accent（顶 / 左 / 右三级淡染），因为高体量棱柱会盖住自己的占地轮廓，地板染色看不见。
+- **标签字号**：房名用 sans 600 12px；副标签含汉字时 ≥10px（标签高度相应放到 36px），纯拉丁技术副题（`12 SEATS`）才用 mono 8～9px。标签宽度先用 `cjk_metrics.py` 量，左右各留 ≥12px，再向上取整到 4 的倍数。
+- **房间数 4～7**：家具按房间配（工位岛、会议桌、储物柜），不摆满——要给标签留空地。超过 7 个房间时并入“其他区”。
+- **期数写进副标签**：校园分期时把“一期 / 二期 / 三期”写进标签副题，分期语义靠文字而非颜色。焦点建筑整栋体染 accent（顶 / 左 / 右三级淡染），因为高体量棱柱会盖住自己的占地轮廓，地板染色看不见。
 - **透明度特例**：受光左面与地面淡染的 `ink @ 0.07`、焦点件细节描边的 `accent @ 0.72` 是本类型登记的 α 特例。文件名不以 `example-axonometric-plan` 开头时，SVG 根上写 `data-diagram-type="axonometric-plan"`，`check.py` 才会放行这两档。
 - **窄屏**：画布 1000 宽，窄屏靠容器横向滚动（SVG `min-width` 约 900），不缩字号。
 - **诚实数据**：房间分隔、相对位置、建筑期数取自真实对象；工位数、席数、尺寸可以示意，但要在讲解版的说明卡片里直说。墙高是渲染惯例，不编码数据。

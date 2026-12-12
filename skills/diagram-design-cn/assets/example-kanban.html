@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>内容平台 · 数据模型</title>
+  <title>数据平台第 36 周迭代看板</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --color-paper:   #ffffff;
-      --color-ink:     #14171f;
-      --color-muted:   #525866;
-      --color-accent:  #4f46e5;
+      --color-ink:     #1d2129;
+      --color-muted:   #4e5969;
+      --color-accent:  #1452e6;
       --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -48,85 +48,97 @@
       margin-bottom: 1.5rem;
     }
 
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
     svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+    .scroll-hint { display: none; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+      .scroll-hint { display: block; color: var(--color-muted); font-size: 0.75rem; margin: 0 0 0.5rem; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   
   </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">看板</p>
-    <h1>数据平台迭代看板 · 2026 W36</h1>
+    <p class="eyebrow">数据平台迭代 · 2026 W36</p>
+    <h1>“进行中”积压 4 项超出在制上限，商户标签回刷因权限受阻</h1>
 
+    <p class="scroll-hint">左右滑动可看全图</p>
     <div class="diagram-container">
 
     <svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-kanban-title example-kanban-desc">
-<title id="example-kanban-title">数据平台迭代看板：四列状态盘点，进行中超 WIP 限</title>
-<desc id="example-kanban-desc">按状态盘点在制工作：待办 3、进行中 4/3 超限、评审 2/3、已完成 2，其中商户标签回刷受阻</desc>
-  <rect x="0" y="48" width="232" height="336" rx="8" fill="rgba(20,23,31,0.02)"/>
-  <text x="8" y="76" font-size="14" font-weight="600" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">待办</text>
-  <rect x="196" y="60" width="28" height="18" rx="2" fill="none" stroke="rgba(20,23,31,0.30)" stroke-width="0.8"/>
-  <text x="210.0" y="73" font-size="9" fill="#525866" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">3</text>
-  <line x1="0" y1="92" x2="232" y2="92" stroke="rgba(20,23,31,0.10)"/>
-  <rect x="8" y="108" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-  <text x="24" y="132" font-size="12" font-weight="500" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">指标口径字典 · 补齐</text>
-  <text x="24" y="150" font-size="12" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-231 · 婉琳</text>
-  <rect x="8" y="176" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-  <text x="24" y="200" font-size="12" font-weight="500" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">埋点审计 · 三端对账</text>
-  <text x="24" y="218" font-size="12" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-235 · 子谦</text>
-  <rect x="8" y="244" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-  <text x="24" y="268" font-size="12" font-weight="500" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">血缘图谱 · 存量导入</text>
-  <text x="24" y="286" font-size="12" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-238 · 嘉树</text>
-  <rect x="256" y="48" width="232" height="336" rx="8" fill="rgba(20,23,31,0.02)"/>
-  <text x="264" y="76" font-size="14" font-weight="600" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">进行中</text>
-  <rect x="436" y="60" width="44" height="18" rx="2" fill="none" stroke="#4f46e5"/>
-  <text x="458.0" y="73" font-size="9" fill="#4f46e5" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">4/3</text>
-  <line x1="256" y1="92" x2="488" y2="92" stroke="rgba(20,23,31,0.10)"/>
-  <rect x="264" y="108" width="216" height="56" rx="8" fill="rgba(79,70,229,0.05)" stroke="#4f46e5" stroke-width="1" stroke-dasharray="4,4"/>
-  <rect x="264" y="108" width="4" height="56" rx="1" fill="#4f46e5"/>
-  <text x="280" y="132" font-size="12" font-weight="500" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">商户标签回刷</text>
-  <text x="280" y="150" font-size="12" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-214 · 等数据源权限</text>
-  <rect x="264" y="176" width="216" height="56" rx="8" fill="rgba(20,23,31,0.02)" stroke="rgba(20,23,31,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="280" y="200" font-size="12" font-weight="500" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">实时大屏 · 降采样</text>
-  <text x="280" y="218" font-size="12" fill="#687082" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-226 · 等云资源</text>
-  <rect x="264" y="244" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-  <text x="280" y="268" font-size="12" font-weight="500" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">数仓分层重构 · 一期</text>
-  <text x="280" y="286" font-size="12" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-219 · 嘉树</text>
-  <rect x="264" y="312" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-  <text x="280" y="336" font-size="12" font-weight="500" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">调度依赖治理</text>
-  <text x="280" y="354" font-size="12" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-228 · 佳琳</text>
-  <rect x="512" y="48" width="232" height="336" rx="8" fill="rgba(20,23,31,0.02)"/>
-  <text x="520" y="76" font-size="14" font-weight="600" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">评审</text>
-  <rect x="692" y="60" width="44" height="18" rx="2" fill="none" stroke="rgba(20,23,31,0.30)" stroke-width="0.8"/>
-  <text x="714.0" y="73" font-size="9" fill="#525866" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">2/3</text>
-  <line x1="512" y1="92" x2="744" y2="92" stroke="rgba(20,23,31,0.10)"/>
-  <rect x="520" y="108" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-  <text x="536" y="132" font-size="12" font-weight="500" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">质量规则引擎 · 规则包</text>
-  <text x="536" y="150" font-size="12" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-221 · 佳琳</text>
-  <rect x="520" y="176" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-  <text x="536" y="200" font-size="12" font-weight="500" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">元数据 API · v2</text>
-  <text x="536" y="218" font-size="12" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-230 · 子谦</text>
-  <rect x="768" y="48" width="232" height="336" rx="8" fill="rgba(20,23,31,0.02)"/>
-  <text x="776" y="76" font-size="14" font-weight="600" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">已完成</text>
-  <rect x="964" y="60" width="28" height="18" rx="2" fill="none" stroke="rgba(20,23,31,0.30)" stroke-width="0.8"/>
-  <text x="978.0" y="73" font-size="9" fill="#525866" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">2</text>
-  <line x1="768" y1="92" x2="1000" y2="92" stroke="rgba(20,23,31,0.10)"/>
-  <rect x="776" y="108" width="216" height="56" rx="8" fill="rgba(20,23,31,0.05)" stroke="rgba(82,88,102,0.60)" stroke-width="1"/>
-  <text x="792" y="132" font-size="12" font-weight="500" fill="#687082" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">冷热分层 · 归档策略</text>
-  <text x="792" y="150" font-size="12" fill="#687082" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-209 · 嘉树</text>
-  <rect x="776" y="176" width="216" height="56" rx="8" fill="rgba(20,23,31,0.05)" stroke="rgba(82,88,102,0.60)" stroke-width="1"/>
-  <text x="792" y="200" font-size="12" font-weight="500" fill="#687082" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">主题宽表 · 交易域</text>
-  <text x="792" y="218" font-size="12" fill="#687082" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-212 · 婉琳</text>
-  <line x1="0" y1="440" x2="1000" y2="440" stroke="rgba(20,23,31,0.10)" stroke-width="0.8"/>
-  <text x="0" y="458" font-size="10" fill="#525866" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace">图例</text>
-  <rect x="72" y="448" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1"/>
-  <text x="94" y="458" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">常规</text>
-  <rect x="146" y="448" width="16" height="12" rx="2" fill="rgba(79,70,229,0.05)" stroke="#4f46e5" stroke-width="1" stroke-dasharray="4,4"/>
-  <rect x="146" y="448" width="2.5" height="12" fill="#4f46e5"/>
-  <text x="168" y="458" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">受阻</text>
-  <rect x="220" y="448" width="16" height="12" rx="2" fill="rgba(20,23,31,0.02)" stroke="rgba(20,23,31,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="242" y="458" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">等待外部</text>
-  <rect x="314" y="448" width="16" height="12" rx="2" fill="rgba(20,23,31,0.05)" stroke="rgba(82,88,102,0.60)" stroke-width="1"/>
-  <text x="336" y="458" font-size="10" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">已完成</text>
+<title id="example-kanban-title">数据平台第 36 周迭代看板：进行中超在制上限且一项受阻</title>
+<desc id="example-kanban-desc">按四列状态盘点在制需求：待办 3 项、进行中 4/3 超出在制上限、评审 2/3、已完成 2 项，其中商户标签历史回刷因待开通库权限受阻。</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <rect x="0" y="48" width="232" height="336" rx="8" fill="rgba(29,33,41,0.02)"/>
+  <text x="8" y="76" font-size="14" font-weight="600" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">待办</text>
+  <rect x="196" y="60" width="28" height="18" rx="2" fill="none" stroke="rgba(29,33,41,0.30)" stroke-width="0.8"/>
+  <text x="210.0" y="73" font-size="9" fill="#4e5969" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">3</text>
+  <line x1="0" y1="92" x2="232" y2="92" stroke="rgba(29,33,41,0.10)"/>
+  <rect x="8" y="108" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
+  <text x="24" y="132" font-size="12" font-weight="500" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">补齐指标口径字典</text>
+  <text x="24" y="150" font-size="12" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-231 · 张敏</text>
+  <rect x="8" y="176" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
+  <text x="24" y="200" font-size="12" font-weight="500" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">三端埋点数据对账</text>
+  <text x="24" y="218" font-size="12" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-235 · 李航</text>
+  <rect x="8" y="244" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
+  <text x="24" y="268" font-size="12" font-weight="500" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">存量表血缘图谱导入</text>
+  <text x="24" y="286" font-size="12" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-238 · 陈默</text>
+  <rect x="256" y="48" width="232" height="336" rx="8" fill="rgba(29,33,41,0.02)"/>
+  <text x="264" y="76" font-size="14" font-weight="600" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">进行中</text>
+  <rect x="436" y="60" width="44" height="18" rx="2" fill="none" stroke="#1452e6"/>
+  <text x="458.0" y="73" font-size="9" fill="#1452e6" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">4/3</text>
+  <line x1="256" y1="92" x2="488" y2="92" stroke="rgba(29,33,41,0.10)"/>
+  <rect x="264" y="108" width="216" height="56" rx="8" fill="rgba(20,82,230,0.05)" stroke="#1452e6" stroke-width="1" stroke-dasharray="4,4"/>
+  <rect x="264" y="108" width="4" height="56" rx="1" fill="#1452e6"/>
+  <text x="280" y="132" font-size="12" font-weight="500" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">商户标签历史回刷</text>
+  <text x="280" y="150" font-size="12" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-214 · 张敏 · 待开通库权限</text>
+  <rect x="264" y="176" width="216" height="56" rx="8" fill="rgba(29,33,41,0.02)" stroke="rgba(29,33,41,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="280" y="200" font-size="12" font-weight="500" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">实时大屏秒级降采样</text>
+  <text x="280" y="218" font-size="12" fill="#646e7d" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-226 · 李航 · 待扩容云资源</text>
+  <rect x="264" y="244" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
+  <text x="280" y="268" font-size="12" font-weight="500" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">数仓分层重构一期</text>
+  <text x="280" y="286" font-size="12" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-219 · 陈默</text>
+  <rect x="264" y="312" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
+  <text x="280" y="336" font-size="12" font-weight="500" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">夜间批处理依赖治理</text>
+  <text x="280" y="354" font-size="12" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-228 · 周婷</text>
+  <rect x="512" y="48" width="232" height="336" rx="8" fill="rgba(29,33,41,0.02)"/>
+  <text x="520" y="76" font-size="14" font-weight="600" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">评审</text>
+  <rect x="692" y="60" width="44" height="18" rx="2" fill="none" stroke="rgba(29,33,41,0.30)" stroke-width="0.8"/>
+  <text x="714.0" y="73" font-size="9" fill="#4e5969" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">2/3</text>
+  <line x1="512" y1="92" x2="744" y2="92" stroke="rgba(29,33,41,0.10)"/>
+  <rect x="520" y="108" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
+  <text x="536" y="132" font-size="12" font-weight="500" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">数据质量校验规则包</text>
+  <text x="536" y="150" font-size="12" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-221 · 周婷</text>
+  <rect x="520" y="176" width="216" height="56" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
+  <text x="536" y="200" font-size="12" font-weight="500" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">元数据查询接口 v2</text>
+  <text x="536" y="218" font-size="12" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-230 · 李航</text>
+  <rect x="768" y="48" width="232" height="336" rx="8" fill="rgba(29,33,41,0.02)"/>
+  <text x="776" y="76" font-size="14" font-weight="600" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">已完成</text>
+  <rect x="964" y="60" width="28" height="18" rx="2" fill="none" stroke="rgba(29,33,41,0.30)" stroke-width="0.8"/>
+  <text x="978.0" y="73" font-size="9" fill="#4e5969" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">2</text>
+  <line x1="768" y1="92" x2="1000" y2="92" stroke="rgba(29,33,41,0.10)"/>
+  <rect x="776" y="108" width="216" height="56" rx="8" fill="rgba(29,33,41,0.05)" stroke="rgba(78,89,105,0.60)" stroke-width="1"/>
+  <text x="792" y="132" font-size="12" font-weight="500" fill="#646e7d" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">日志冷热分层归档</text>
+  <text x="792" y="150" font-size="12" fill="#646e7d" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-209 · 陈默</text>
+  <rect x="776" y="176" width="216" height="56" rx="8" fill="rgba(29,33,41,0.05)" stroke="rgba(78,89,105,0.60)" stroke-width="1"/>
+  <text x="792" y="200" font-size="12" font-weight="500" fill="#646e7d" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">订单交易域主题宽表</text>
+  <text x="792" y="218" font-size="12" fill="#646e7d" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">DP-212 · 张敏</text>
+  <line x1="0" y1="440" x2="1000" y2="440" stroke="rgba(29,33,41,0.10)" stroke-width="0.8"/>
+  <text x="0" y="458" font-size="10" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">图例</text>
+  <rect x="72" y="448" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
+  <text x="94" y="458" font-size="10" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">常规</text>
+  <rect x="146" y="448" width="16" height="12" rx="2" fill="rgba(20,82,230,0.05)" stroke="#1452e6" stroke-width="1" stroke-dasharray="4,4"/>
+  <rect x="146" y="448" width="2.5" height="12" fill="#1452e6"/>
+  <text x="168" y="458" font-size="10" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">受阻</text>
+  <rect x="220" y="448" width="16" height="12" rx="2" fill="rgba(29,33,41,0.02)" stroke="rgba(29,33,41,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="242" y="458" font-size="10" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">等待外部</text>
+  <rect x="314" y="448" width="16" height="12" rx="2" fill="rgba(29,33,41,0.05)" stroke="rgba(78,89,105,0.60)" stroke-width="1"/>
+  <text x="336" y="458" font-size="10" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">已完成</text>
 </svg>
     </div>
   </div>

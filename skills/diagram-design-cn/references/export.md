@@ -8,11 +8,11 @@
 
 - 用户调用 `/diagram-design-cn:export-diagram <html 文件>`（插件的斜杠命令，定义在仓库根目录的 `commands/export-diagram.md`）。
 - 用户用自然语言要求把图导出、保存、栅格化、转换或下载为 `.svg`、`.png` 或 `.pdf`。常见说法：
-  - 「导出成 PNG」
-  - 「存成 SVG」
-  - 「给我这张图的 PNG」
-  - 「转成 PDF 打印用」
-  - 「PNG 和 SVG 都要」
+  - “导出成 PNG”
+  - “存成 SVG”
+  - “给我这张图的 PNG”
+  - “转成 PDF 打印用”
+  - “PNG 和 SVG 都要”
 
 斜杠命令只是一层薄包装，交给本文处理——两条路径执行下面同一套流程。
 
@@ -30,7 +30,7 @@ python3 <技能目录>/scripts/export.py 图.html --format pdf [--page-size a4]
 |---|---|
 | `--format svg\|png\|pdf` | 必填，输出格式 |
 | `-o, --output 路径` | 输出路径；默认写到源文件旁，扩展名换成对应格式。目标不能是源 HTML 本身 |
-| `--scale N` | PNG 倍率，每个 viewBox 单位的设备像素，1–4，默认 2，可用小数 |
+| `--scale N` | PNG 倍率，每个 viewBox 单位的设备像素，1～4，默认 2，可用小数 |
 | `--page-size a4\|a3\|letter` | PDF 改为横向整张纸、10mm 边距；不给则按图的 viewBox 精确裁切 |
 | `--style-guide 档案` | 质量门使用的样式或品牌档案（默认 `styles/default.json`） |
 | `--system-fonts` | SVG 不携带内嵌字体，只用系统字体栈 |
@@ -50,7 +50,7 @@ python3 scripts/export.py 线上告警处置.html --format svg
 它按顺序做三件事：
 
 1. **先过质量门。** 调用 `check.py`（上游 `self_check.py --offline` + `verify_geometry.py` + 中文 `zh_check.py`）。有错误就打印并以退出码 1 停止，不写任何文件；警告逐条打印（`~` 开头）但不拦截。质量门错误先修源图——导出成功不等于图表质量合格。
-2. **自动内嵌字体。** 源图含汉字却没有 `/*fonts:begin*/` 内嵌块时，在临时副本里跑 `embed_fonts.py`，只内嵌实际用到的字；源文件不变。缺 `fonttools` + `brotli` 时在 stderr 提示「按系统字体渲染」并继续。
+2. **自动内嵌字体。** 源图含汉字却没有 `/*fonts:begin*/` 内嵌块时，在临时副本里跑 `embed_fonts.py`，只内嵌实际用到的字；源文件不变。缺 `fonttools` + `brotli` 时在 stderr 提示“按系统字体渲染”并继续。
 3. **交给上游转换器。** SVG 由 `export_svg.py` 完成，PNG 由 `export_png.py`，PDF 由 `export_pdf.py`。下文各节描述的就是这三个脚本的行为。
 
 ### 直接使用底层脚本
@@ -75,7 +75,7 @@ python3 <技能目录>/scripts/export_pdf.py 图.html [输出.pdf] [--page-size 
 
 在一个宿主文档里内联多张导出的 SVG，还要求 `<defs>` 里的 ID（marker、pattern、渐变、滤镜、裁剪路径、蒙版、symbol）带命名空间。导出流程用源文件 slug 给这些 ID 加前缀，并改写对应的 `url(#…)` / `href="#…"` 引用，这样浅色图与旁边的 `-dark` 孪生图不会悄悄共用箭头。只保证无障碍名称唯一是不够的。
 
-用户明确要「连卡片一起的整页截图」，那是另一种请求——PDF 用 `export_pdf.py --full-page`，或者用系统 / 浏览器自带的整页截图。
+用户明确要“连卡片一起的整页截图”，那是另一种请求——PDF 用 `export_pdf.py --full-page`，或者用系统 / 浏览器自带的整页截图。
 
 ## SVG 导出流程
 
@@ -83,14 +83,14 @@ python3 <技能目录>/scripts/export_pdf.py 图.html [输出.pdf] [--page-size 
 
 `--system-fonts` 跳过随内嵌块带来的 `@font-face` 声明（第 5 步），SVG 只靠字面字体栈回退到系统字体；图表 CSS 照常带过去。中文版的 SVG **从不注入远程字体 `@import`**——上游会注入 Google Fonts 导入，本项目已给 `export_svg.py` 打补丁去掉这一步，字体只以内嵌 `@font-face` 的形式随文件走。
 
-源文件读取或输出写入失败时退出码 2 并给出诊断。viewBox 必须是四个有限数且宽高为正；空的或无效的 viewBox 会被拒绝。「有 class 无样式」检查只看真实的非空 `class` 属性；注释、可见文字、空 class 值和 `data-class` 元数据不要求样式表。导出选择活的 SVG 并带上活的样式块；HTML 注释与脚本字面量不贡献图或 CSS。所选 SVG 止于它自己的闭合标签，所以嵌套的图标 `<svg>` 留在其中。所选 SVG 内的注释保持原样，但 XML 禁止注释里出现 `--` 以及以 `-` 结尾的注释：每个 `--` 变成 `- -`，结尾的 `-` 后补一个空格。下面的转换（CSS 继承、defs ID 命名空间、rgba 规范化、有 class 无样式检查）以该脚本为准。只在脚本不可用时才重新实现，并保持行为一致。
+源文件读取或输出写入失败时退出码 2 并给出诊断。viewBox 必须是四个有限数且宽高为正；空的或无效的 viewBox 会被拒绝。“有 class 无样式”检查只看真实的非空 `class` 属性；注释、可见文字、空 class 值和 `data-class` 元数据不要求样式表。导出选择活的 SVG 并带上活的样式块；HTML 注释与脚本字面量不贡献图或 CSS。所选 SVG 止于它自己的闭合标签，所以嵌套的图标 `<svg>` 留在其中。所选 SVG 内的注释保持原样，但 XML 禁止注释里出现 `--` 以及以 `-` 结尾的注释：每个 `--` 变成 `- -`，结尾的 `-` 后补一个空格。下面的转换（CSS 继承、defs ID 命名空间、rgba 规范化、有 class 无样式检查）以该脚本为准。只在脚本不可用时才重新实现，并保持行为一致。
 
 文字与属性里的数字字符引用按 HTML 规则解码，包括不带分号的十进制 / 十六进制形式，以及 `&#128;` → `€` 的映射。已转义的引用只解码一次；注释、CDATA 以及原始 style / script 内容不参与这一规范化。XML 无法表示的字符会让导出失败，而不是被悄悄删掉。
 
 ### 手工算法（脚本做了什么）
 
 1. 读取源 HTML 文件。
-2. 提取**第一个**顶层 `<svg ...>...</svg>` 元素。跳过 HTML 注释、`<script>` 与 `<style>` 内容，然后数 `<svg` 开标签与 `</svg>` 闭标签（自闭合的 `<svg .../>` 不算打开），计数回到零时停止。整体读取带引号的属性值，避免其中的 `>` 或 `/>` 提前结束标签。非贪婪正则会停在嵌套图标的 `</svg>` 上把图截断。多数生成的图只有一个顶层 SVG；有多个时第一个就是图（画廊文件除外——见「边界情况」）。
+2. 提取**第一个**顶层 `<svg ...>...</svg>` 元素。跳过 HTML 注释、`<script>` 与 `<style>` 内容，然后数 `<svg` 开标签与 `</svg>` 闭标签（自闭合的 `<svg .../>` 不算打开），计数回到零时停止。整体读取带引号的属性值，避免其中的 `>` 或 `/>` 提前结束标签。非贪婪正则会停在嵌套图标的 `</svg>` 上把图截断。多数生成的图只有一个顶层 SVG；有多个时第一个就是图（画廊文件除外——见“边界情况”）。
 3. 让它能独立存在：
    - 确保开标签带 `xmlns="http://www.w3.org/2000/svg"`，缺就补上。SVG 命名空间必须属于根 SVG 元素；写在后代元素上不算。根上显式声明了不兼容的命名空间时拒绝导出。
    - 确保有 `viewBox`。技能的模板都带；缺失时提醒用户，不要猜。
@@ -324,7 +324,7 @@ python3 <技能目录>/scripts/export_pdf.py 图.html [输出.pdf] [--page-size 
    svg = normalize_rgba_presentation_attrs(svg)
    ```
 
-   通道与 alpha 被夹在 CSS 范围 0–255 与 0–1 内，越界的 rgba 值转换后仍保持浏览器里的着色。每个通道两侧的 `\s*` 既容忍带空格的 `rgba(41, 49, 79, 0.03)`，也接受模板通常用的紧凑写法 `rgba(20,23,31,0.03)`；`\d*\.?\d+` 接受带或不带前导零的 alpha（`0.03` 与 `.03` 在令牌里都出现过）。匹配只作用于 `fill="..."` / `stroke="..."` 着色属性。用类定义样式的图仍可能通过自定义属性（如 `--accent-tint`）在内嵌 `<style>` 里带 `rgba(...)`；这种写法在浏览器和 Figma / Illustrator 里都正确，不在这一轮着色属性处理的范围内。（品牌档案理论上可能引入 `hsl()` 之类第三种写法；目前任何令牌都没有，所以这一轮不处理——真引入时再扩展正则。）
+   通道与 alpha 被夹在 CSS 范围 0～255 与 0～1 内，越界的 rgba 值转换后仍保持浏览器里的着色。每个通道两侧的 `\s*` 既容忍带空格的 `rgba(41, 49, 79, 0.03)`，也接受模板通常用的紧凑写法 `rgba(29,33,41,0.03)`；`\d*\.?\d+` 接受带或不带前导零的 alpha（`0.03` 与 `.03` 在令牌里都出现过）。匹配只作用于 `fill="..."` / `stroke="..."` 着色属性。用类定义样式的图仍可能通过自定义属性（如 `--accent-tint`）在内嵌 `<style>` 里带 `rgba(...)`；这种写法在浏览器和 Figma / Illustrator 里都正确，不在这一轮着色属性处理的范围内。（品牌档案理论上可能引入 `hsl()` 之类第三种写法；目前任何令牌都没有，所以这一轮不处理——真引入时再扩展正则。）
 8. **检查：** 导出的 SVG 仍有 `class=` 却没有图表 CSS 规则时，停下来修 CSS 继承那一步——这样的片段会渲染成黑盒子。只有字体的 `<style>`（只有 `@font-face`、没有规则）**不算**通过。
 9. 文件开头加 `<?xml version="1.0" encoding="UTF-8"?>\n`，使其成为良构 XML。
 10. 写到源文件旁的 `<文件名>.svg`（如 `example-architecture.html` → `example-architecture.svg`）。用户给了明确输出路径时照办。
@@ -335,7 +335,7 @@ python3 <技能目录>/scripts/export_pdf.py 图.html [输出.pdf] [--page-size 
 
 ## PNG 导出流程
 
-渲染**原始 HTML**（不是提取出的 SVG），只截取 `<svg>` 元素的包围盒。这样字体加载可靠（源 HTML 里本来就接好了，`export.py` 还会先在临时副本里内嵌），又满足「只导图」规则。PNG 始终是**透明背景**（`omit_background=True`），放在任何颜色的幻灯片或文档上都不会有白边。带动效的 HTML 追加 `?motion=static`，等待 `document.fonts.ready`，截图前确认动效根节点有 `data-frame="static"`；绝不按任意的挂钟延时导出。
+渲染**原始 HTML**（不是提取出的 SVG），只截取 `<svg>` 元素的包围盒。这样字体加载可靠（源 HTML 里本来就接好了，`export.py` 还会先在临时副本里内嵌），又满足“只导图”规则。PNG 始终是**透明背景**（`omit_background=True`），放在任何颜色的幻灯片或文档上都不会有白边。带动效的 HTML 追加 `?motion=static`，等待 `document.fonts.ready`，截图前确认动效根节点有 `data-frame="static"`；绝不按任意的挂钟延时导出。
 
 ### 依赖检测
 
@@ -357,7 +357,7 @@ python3 -c "import playwright"
 
 `networkidle` 等待超时（代理后面卡住的样式表等）时，脚本用 `window.stop()` 取消未完成的加载，用回退字体截图，并在 stderr 打印警告——把这条警告转告用户。中文版不加载远程字体，正常情况下不会碰到这条路径；出现时多半是图里残留了外链，先跑 `check.py`。其他错误照常抛出，导出失败。脚本请求完整的静态动效帧，等待字体就绪，并拒绝没有到达 `data-frame="static"` 的动效根节点；不含脚本的普通图不需要动效根节点。
 
-默认 `device_scale_factor=2`，输出清晰。紧凑素材可用 `1`，打印 / 高清头图可用 `3`。也接受 `1.25` 这类小数倍率（1–4 范围内），用于精确像素尺寸。
+默认 `device_scale_factor=2`，输出清晰。紧凑素材可用 `1`，打印 / 高清头图可用 `3`。也接受 `1.25` 这类小数倍率（1～4 范围内），用于精确像素尺寸。
 
 脚本对溢出的放开处理对宽预设很重要。`min-width` 等于 viewBox 宽度（见 [`output-spec.md`](output-spec.md)），所以 `doc-wide` 或 `slide-16x9` 的 SVG 在 1200px 的 frame 里是 1280px，它的 `.diagram-container` 滚动层在屏幕上会裁掉最后 80px。截图覆盖 SVG 的盒子，但不包括被祖先裁掉的部分，所以不放开的话 PNG 尺寸是对的、右边却是空白。这是模板 `@media print` 规则在屏幕侧的对应处理。
 
@@ -418,8 +418,8 @@ python3 <技能目录>/scripts/mcp_server.py
 
 | 动作 | 参数 | 作用 | 依赖 |
 |---|---|---|---|
-| `check` | `path` | 跑上游 `self_check.py`（离线模式）与 `verify_geometry.py`，**并已包含中文规则**（`zh_check.py`，警告以「提示：」开头）；每条问题写明涉及的元素、测得的间距或重叠，以及怎么改 | 只需 Python |
-| `render` | `path`，`scale`（1–4，默认 1） | 栅格化成 PNG 预览并返回图片，只写临时目录；汉字未内嵌时在临时副本里自动内嵌 | Playwright + Chromium |
+| `check` | `path` | 跑上游 `self_check.py`（离线模式）与 `verify_geometry.py`，**并已包含中文规则**（`zh_check.py`，警告以“提示：”开头）；每条问题写明涉及的元素、测得的间距或重叠，以及怎么改 | 只需 Python |
+| `render` | `path`，`scale`（1～4，默认 1） | 栅格化成 PNG 预览并返回图片，只写临时目录；汉字未内嵌时在临时副本里自动内嵌 | Playwright + Chromium |
 | `export` | `path`，`format`（`svg` / `png` / `pdf`） | 在 HTML 旁写 `<名>.svg`、`<名>.png`（2 倍）或 `<名>.pdf`，同名文件会被替换；同样自动内嵌字体 | SVG 只需 Python；PNG / PDF 需 Playwright |
 
 工作循环：写完或改完图后调 `check`，按每条提示修改，再调 `check`，直到报告 0 个问题；调 `render` 亲眼看结果；只在用户要求时调 `export`。注意 MCP 的 `export` 不跑质量门，导出前先确认 `check` 已清零。

@@ -11,46 +11,46 @@
     --font-mono: 'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
 
     /* Light gallery wall tokens (exact default.json closed set & alpha ladder) */
-    --bg: #f6f7f9;
+    --bg: #f7f8fa;
     --surface: #ffffff;
     --canvas: #ffffff;
-    --ink: #14171f;
-    --muted: #525866;
-    --soft: #687082;
-    --rule: rgba(20, 23, 31, 0.10);
-    --rule-strong: rgba(20, 23, 31, 0.18);
-    --accent: #4f46e5;
-    --accent-2: #0f766e;
-    --accent-tint: rgba(79, 70, 229, 0.08);
-    --accent-ring: rgba(79, 70, 229, 0.20);
-    --dot: rgba(20, 23, 31, 0.08);
-    --spot: rgba(79, 70, 229, 0.12);
-    --shadow-card: 0 2px 8px rgba(20, 23, 31, 0.04), 0 1px 2px rgba(20, 23, 31, 0.05);
-    --shadow-hover: 0 20px 44px rgba(20, 23, 31, 0.10), 0 4px 12px rgba(79, 70, 229, 0.08);
-    --shadow-modal: 0 32px 80px rgba(20, 23, 31, 0.20), 0 4px 16px rgba(20, 23, 31, 0.10);
-    --backdrop: rgba(20, 23, 31, 0.60);
+    --ink: #1d2129;
+    --muted: #4e5969;
+    --soft: #646e7d;
+    --rule: rgba(29, 33, 41, 0.10);
+    --rule-strong: rgba(29, 33, 41, 0.18);
+    --accent: #1452e6;
+    --accent-2: #0e7c86;
+    --accent-tint: rgba(20, 82, 230, 0.08);
+    --accent-ring: rgba(20, 82, 230, 0.20);
+    --dot: rgba(29, 33, 41, 0.08);
+    --spot: rgba(20, 82, 230, 0.12);
+    --shadow-card: 0 2px 8px rgba(29, 33, 41, 0.04), 0 1px 2px rgba(29, 33, 41, 0.05);
+    --shadow-hover: 0 20px 44px rgba(29, 33, 41, 0.10), 0 4px 12px rgba(20, 82, 230, 0.08);
+    --shadow-modal: 0 32px 80px rgba(29, 33, 41, 0.20), 0 4px 16px rgba(29, 33, 41, 0.10);
+    --backdrop: rgba(29, 33, 41, 0.60);
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   html[data-theme="dark"] {
-    --bg: #0c0e14;
-    --surface: rgba(236, 238, 244, 0.04);
-    --canvas: #0c0e14;
-    --ink: #eceef4;
-    --muted: #9ca3b5;
-    --soft: #7c8499;
-    --rule: rgba(236, 238, 244, 0.10);
-    --rule-strong: rgba(236, 238, 244, 0.18);
-    --accent: #818cf8;
-    --accent-2: #2dd4bf;
-    --accent-tint: rgba(129, 140, 248, 0.12);
-    --accent-ring: rgba(129, 140, 248, 0.30);
-    --dot: rgba(236, 238, 244, 0.08);
-    --spot: rgba(129, 140, 248, 0.18);
-    --shadow-card: 0 2px 10px rgba(12, 14, 20, 0.40);
-    --shadow-hover: 0 24px 52px rgba(12, 14, 20, 0.60), 0 0 0 1px rgba(129, 140, 248, 0.30);
-    --shadow-modal: 0 36px 96px rgba(12, 14, 20, 0.60);
-    --backdrop: rgba(12, 14, 20, 0.60);
+    --bg: #141519;
+    --surface: rgba(233, 235, 240, 0.04);
+    --canvas: #141519;
+    --ink: #e9ebf0;
+    --muted: #a9aeb8;
+    --soft: #858b97;
+    --rule: rgba(233, 235, 240, 0.10);
+    --rule-strong: rgba(233, 235, 240, 0.18);
+    --accent: #5b95ff;
+    --accent-2: #2cc4c4;
+    --accent-tint: rgba(91, 149, 255, 0.12);
+    --accent-ring: rgba(91, 149, 255, 0.30);
+    --dot: rgba(233, 235, 240, 0.08);
+    --spot: rgba(91, 149, 255, 0.18);
+    --shadow-card: 0 2px 10px rgba(20, 21, 25, 0.40);
+    --shadow-hover: 0 24px 52px rgba(20, 21, 25, 0.60), 0 0 0 1px rgba(91, 149, 255, 0.30);
+    --shadow-modal: 0 36px 96px rgba(20, 21, 25, 0.60);
+    --backdrop: rgba(20, 21, 25, 0.60);
   }
 
   * { box-sizing: border-box; }
@@ -63,16 +63,16 @@
     font: 400 14px/1.55 var(--font-sans);
     background-color: var(--bg);
     background-image:
-      radial-gradient(1080px 520px at 14% -8%, rgba(79, 70, 229, 0.10), transparent 58%),
-      radial-gradient(880px 460px at 88% 2%, rgba(15, 118, 110, 0.06), transparent 55%);
+      radial-gradient(1080px 520px at 14% -8%, rgba(20, 82, 230, 0.10), transparent 58%),
+      radial-gradient(880px 460px at 88% 2%, rgba(14, 124, 134, 0.06), transparent 55%);
     background-attachment: fixed;
     transition: background-color 320ms var(--ease), color 260ms var(--ease);
     -webkit-font-smoothing: antialiased;
   }
   html[data-theme="dark"] body {
     background-image:
-      radial-gradient(1100px 560px at 16% -10%, rgba(129, 140, 248, 0.12), transparent 58%),
-      radial-gradient(900px 480px at 86% 4%, rgba(45, 212, 191, 0.08), transparent 54%);
+      radial-gradient(1100px 560px at 16% -10%, rgba(91, 149, 255, 0.12), transparent 58%),
+      radial-gradient(900px 480px at 86% 4%, rgba(44, 196, 196, 0.08), transparent 54%);
   }
   body.modal-open { overflow: hidden; }
   a { color: inherit; }
@@ -133,7 +133,7 @@
     border-radius: 999px;
     border: 1px solid var(--rule);
     background: var(--bg);
-    font: 500 11px/1.3 var(--font-mono);
+    font: 500 11px/1.3 var(--font-sans);
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
@@ -230,9 +230,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font: 600 11.5px/1 var(--font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 600 12px/1 var(--font-sans);
+    letter-spacing: 0.02em;
     color: var(--accent);
     margin-bottom: 0.65rem;
   }
@@ -286,7 +285,7 @@
   }
   .tabs button span {
     margin-left: 0.35rem;
-    font: 500 11px/1 var(--font-mono);
+    font: 500 11px/1 var(--font-sans);
     color: var(--soft);
     font-variant-numeric: tabular-nums;
   }
@@ -747,7 +746,7 @@
   .hud button:disabled { opacity: 0.32; cursor: default; }
   .hud-sep { width: 1px; height: 14px; background: var(--rule); margin: 0 0.15rem; }
   .hud-index {
-    font: 500 11.5px/1 var(--font-mono);
+    font: 500 11.5px/1 var(--font-sans);
     color: var(--soft);
     padding: 0 0.45rem;
     font-variant-numeric: tabular-nums;
@@ -755,8 +754,9 @@
     text-align: center;
   }
   .hud-zoom {
-    font: 500 11.5px/1 var(--font-mono);
+    font: 500 11.5px/1 var(--font-sans);
     color: var(--muted);
+    font-variant-numeric: tabular-nums;
     min-width: 3.1rem;
     text-align: center;
   }
@@ -812,9 +812,9 @@
 
 <section class="hero" id="top">
   <div class="hero-copy">
-    <div class="hero-eyebrow"><i aria-hidden="true"></i>INTERACTIVE DIAGRAM GALLERY</div>
+    <div class="hero-eyebrow"><i aria-hidden="true"></i>中文图表设计体系 · 离线单文件矢量交付</div>
     <h1>中文图表成品画廊</h1>
-    <p>收录 <b>102</b> 张离线可打开的单文件矢量图表，覆盖 <b>56</b> 种常见工程与数据表达形式。点击任意卡片进入精览，可自由缩放与切换浅色、深色、讲解档。</p>
+    <p>收录 <b>102</b> 张离线可打开的单文件矢量图表，覆盖 <b>56</b> 种常见技术与业务表达形式。点击任意卡片进入精览，可自由缩放并切换浅色、深色与讲解版。</p>
   </div>
 </section>
 
@@ -838,133 +838,133 @@
 <section id="panel-0" role="tabpanel" aria-labelledby="tab-0" data-g="0">
 <h2>系统与流程<span data-n="28">28</span></h2>
 <ul>
-<li><a href="example-architecture.html" target="_blank" rel="noopener" title="架构图：用户网站请求经 API 网关进入对话编排 Agent（焦点核心），Agent 调用外部大语言模型 API 生成回复，同时写入 Postgres 主库并读写 Redis 会话缓存。" data-base="architecture" data-h="648" data-full-h="1464" data-dark="example-architecture-dark.html" data-full="example-architecture-full.html"><b>生产环境</b><small>AI 客服请求如何完成检索与生成？</small></a></li>
-<li><a href="example-architecture-delta.html" target="_blank" rel="noopener" title="架构变更对比：持久化订单队列取代老派单器，订单服务从 v1 升到 v2，履约 worker 换位置不改实现，用户端小程序与订单库保持不变——两张快照之间共七处组件与关系变更。" data-base="architecture-delta" data-h="1016" data-full-h="1840" data-dark="example-architecture-delta-dark.html" data-full="example-architecture-delta-full.html"><b>变更对比</b><small>订单履约：改造前与改造后</small></a></li>
-<li><a href="example-data-flow.html" target="_blank" rel="noopener" title="数据流图：管理员、工程师、分析师、使用者四条角色道，采集、存储、加工、分析、发布五个步骤；焦点为分析步骤的探索建模节点与工程师向分析师的匿名数据交接；权限管控节点锈红标注治理关注点。" data-base="data-flow" data-h="968" data-full-h="1792" data-dark="example-data-flow-dark.html" data-full="example-data-flow-full.html"><b>数据流图</b><small>数据平台 · 谁在哪个阶段碰数据</small></a></li>
-<li><a href="example-db-schema.html" target="_blank" rel="noopener" title="物理 schema：public 四表加 billing.invoices，列级外键、SQL 类型、约束芯片与索引区；订单删除时订单项级联删除，其余外键 RESTRICT" data-base="db-schema" data-h="832" data-full-h="1656" data-dark="example-db-schema-dark.html" data-full="example-db-schema-full.html"><b>数据库 schema</b><small>电商数据库 · 订单子系统</small></a></li>
-<li><a href="example-dependency.html" target="_blank" rel="noopener" title="rank 分层依赖图：web 与 admin 两个入口，shared-types 以四个依赖方成为结构故事；utils 回指 shared-types 构成唯一环（回边虚线标注 CYCLE），zod 为外部依赖" data-base="dependency" data-h="880" data-full-h="1696" data-dark="example-dependency-dark.html" data-full="example-dependency-full.html"><b>依赖图</b><small>TypeScript 单仓 · 依赖结构</small></a></li>
-<li><a href="example-deployment.html" target="_blank" rel="noopener" title="部署图：边缘 CDN 区、杭州生产 Kubernetes 区（ingress 与结算 API 三副本、含 sidecar）、数据区（PostgreSQL 主库流复制到备机）；跨区链路标协议与端口，主库与复制流为焦点" data-base="deployment" data-h="696" data-full-h="1512" data-dark="example-deployment-dark.html" data-full="example-deployment-full.html"><b>部署图</b><small>结算服务 · 生产部署</small></a></li>
-<li><a href="example-er.html" target="_blank" rel="noopener" title="实体关系图：作者撰写多篇文章，文章为聚合根（焦点强调），通过文章标签联表与标签多对多关联。" data-base="er" data-h="648" data-full-h="1464" data-dark="example-er-dark.html" data-full="example-er-full.html"><b>实体关系图</b><small>内容平台 · 数据模型</small></a></li>
-<li><a href="example-event-modeling.html" target="_blank" rel="noopener" title="三个按场景顺序排列的阶段：锁座、支付（焦点）、出票。每个阶段由一条命令产生一个过去时的事件，事件再投影为一个读模型：选定座位并锁座产生座位已锁定，投影为场次座位图；支付订单产生订单已支付，投影为我的订单列表；出具电子票产生电子票已出具，投影为取票码页面。" data-base="event-modeling" data-h="1064" data-full-h="1880" data-dark="example-event-modeling-dark.html" data-full="example-event-modeling-full.html"><b>示意场景</b><small>电影票选座下单：从命令到读模型</small></a></li>
-<li><a href="example-fishbone.html" target="_blank" rel="noopener" title="一次查询 p99 延迟 4 倍事故的根因分析：发布、数据、运行时、可观测、值班五类候选原因，订单表缺索引在数据类下实锤为根因" data-base="fishbone" data-h="784" data-full-h="1608" data-dark="example-fishbone-dark.html" data-full="example-fishbone-full.html"><b>鱼骨图</b><small>查询 p99 延迟事故 · 根因分析</small></a></li>
+<li><a href="example-architecture.html" target="_blank" rel="noopener" title="架构图：小程序 / H5 客服窗口的请求经 API 网关进入对话编排智能体（焦点核心），智能体调用通义千问大模型 API 生成回复，同时写入 MySQL 主库并读写 Redis 会话缓存。" data-base="architecture" data-h="648" data-full-h="1464" data-dark="example-architecture-dark.html" data-full="example-architecture-full.html"><b>生产环境</b><small>AI 客服请求如何完成检索与生成？</small></a></li>
+<li><a href="example-architecture-delta.html" target="_blank" rel="noopener" title="架构变更对比：RocketMQ 持久化订单队列取代老派单器，订单服务从 v1 升到 v2，履约 worker 换位置不改实现，用户端小程序与 MySQL 订单库保持不变；两张快照之间共七处组件与关系变更。" data-base="architecture-delta" data-h="1016" data-full-h="1840" data-dark="example-architecture-delta-dark.html" data-full="example-architecture-delta-full.html"><b>2026 年二季度改造前后对比</b><small>订单履约改走消息队列：派单器下线，订单服务升 v2</small></a></li>
+<li><a href="example-data-flow.html" target="_blank" rel="noopener" title="数据流图：管理员、工程师、分析师、使用者四条角色道，采集、存储、加工、分析、发布五个步骤；焦点为分析步骤的探索建模节点与工程师向分析师的匿名数据交接；权限管控节点锈红标注治理关注点。" data-base="data-flow" data-h="968" data-full-h="1792" data-dark="example-data-flow-dark.html" data-full="example-data-flow-full.html"><b>跨角色数据交接</b><small>原始业务数据如何跨四类角色加工为只读看板？</small></a></li>
+<li><a href="example-db-schema.html" target="_blank" rel="noopener" title="电商交易物理表结构：包含客户、订单、订单明细、商品四张核心表及独立结算分组下的发票表；仅订单明细外键设为 ON DELETE CASCADE（随主单级联删除），其余客户、商品与发票外键均为 RESTRICT 拒删保护。" data-base="db-schema" data-h="832" data-full-h="1656" data-dark="example-db-schema-dark.html" data-full="example-db-schema-full.html"><b>订单与开票子系统</b><small>删除订单仅级联清理明细，客户与发票受外键保护</small></a></li>
+<li><a href="example-dependency.html" target="_blank" rel="noopener" title="按依赖深度分层的包依赖图：web 与 admin 为顶层应用入口，shared-types 被 4 个上游包汇聚引用（4 IN）；底层 utils 反向导入 shared-types 形成全图唯一循环依赖（焦点蓝虚线绕外侧标出），zod 为带版本号的第三方依赖。" data-base="dependency" data-h="880" data-full-h="1696" data-dark="example-dependency-dark.html" data-full="example-dependency-full.html"><b>包依赖拓扑</b><small>四个包共同依赖 shared-types，且与 utils 存在一处循环引用</small></a></li>
+<li><a href="example-deployment.html" target="_blank" rel="noopener" title="部署图：边缘 CDN 区、杭州 ACK 生产区（ingress 与结算 API 三副本、含 sidecar）、数据区（RDS MySQL 主库经 binlog 同步到备库）；跨区链路标协议与端口，主库与同步链路为焦点" data-base="deployment" data-h="696" data-full-h="1512" data-dark="example-deployment-dark.html" data-full="example-deployment-full.html"><b>阿里云华东 1（杭州）</b><small>结算服务：ACK 三副本承载，MySQL 主库是唯一单点</small></a></li>
+<li><a href="example-er.html" target="_blank" rel="noopener" title="实体关系图：一位作者可撰写多篇文章，“文章”作为核心聚合根（焦点蓝高亮），通过“文章标签”关联表与“标签”形成多对多归类关系。" data-base="er" data-h="648" data-full-h="1464" data-dark="example-er-dark.html" data-full="example-er-full.html"><b>核心领域模型</b><small>内容社区以“文章”为聚合根串联作者与多维标签</small></a></li>
+<li><a href="example-event-modeling.html" target="_blank" rel="noopener" title="三个按场景顺序排列的阶段：锁座、支付（焦点）、出票。每个阶段由一条命令触发一条已发生事实的事件，事件再投影为一个读模型：选定座位并锁座产生座位已锁定，投影为场次座位图；支付订单产生订单已支付，投影为我的订单列表；出具电子票产生电子票已出具，投影为取票码页面。" data-base="event-modeling" data-h="1064" data-full-h="1880" data-dark="example-event-modeling-dark.html" data-full="example-event-modeling-full.html"><b>示意场景</b><small>选座购票三阶段：每条用户指令如何沉淀事件并刷新界面？</small></a></li>
+<li><a href="example-fishbone.html" target="_blank" rel="noopener" title="订单查询 P99 延迟翻 4 倍故障的根因分析：排查发布、数据、运行时、可观测、值班五类候选原因，最终确认数据类下的“订单表缺联合索引”为直接根因。" data-base="fishbone" data-h="784" data-full-h="1608" data-dark="example-fishbone-dark.html" data-full="example-fishbone-full.html"><b>订单查询服务</b><small>排查五类疑点后，确认订单表缺失联合索引导致 P99 延迟翻 4 倍</small></a></li>
 <li><a href="example-flowchart.html" target="_blank" rel="noopener" title="流程图：线上告警触发后先由值班定级确认影响面；若核心链路受损且能在 30 分钟内修复，沿主轨进入热修并验证；若核心链路未受损则观察跟进，超时无法修复则立即回滚。" data-base="flowchart" data-h="568" data-full-h="1392" data-dark="example-flowchart-dark.html" data-full="example-flowchart-full.html"><b>线上告警分流</b><small>线上告警先热修还是立即回滚？</small></a></li>
-<li><a href="example-git-graph.html" target="_blank" rel="noopener" title="main 在最上方。优惠券功能分支合入 main，main 再前进一个提交后切出 release/2.4，发布 v2.4.0；线上支付超时由 hotfix/2.4.1 修复并合回 release/2.4，打标签 v2.4.1，最后 release/2.4 合回 main。" data-base="git-graph" data-h="1064" data-full-h="1880" data-dark="example-git-graph-dark.html" data-full="example-git-graph-full.html"><b>Git 分支图</b><small>2.4 热修如何回流？</small></a></li>
-<li><a href="example-kanban.html" target="_blank" rel="noopener" title="按状态盘点在制工作：待办 3、进行中 4/3 超限、评审 2/3、已完成 2，其中商户标签回刷受阻" data-base="kanban" data-h="784" data-full-h="1608" data-dark="example-kanban-dark.html" data-full="example-kanban-full.html"><b>看板</b><small>数据平台迭代看板 · 2026 W36</small></a></li>
+<li><a href="example-git-graph.html" target="_blank" rel="noopener" title="main 在最上方。优惠券功能分支合入 main，main 再前进一个提交后切出 release/2.4，发布 v2.4.0；线上支付超时由 hotfix/2.4.1 修复并合回 release/2.4，打标签 v2.4.1，最后 release/2.4 合回 main。" data-base="git-graph" data-h="1064" data-full-h="1880" data-dark="example-git-graph-dark.html" data-full="example-git-graph-full.html"><b>Mermaid 源码重绘</b><small>线上支付热修先发 v2.4.1，再随发布分支合回主干</small></a></li>
+<li><a href="example-kanban.html" target="_blank" rel="noopener" title="按四列状态盘点在制需求：待办 3 项、进行中 4/3 超出在制上限、评审 2/3、已完成 2 项，其中商户标签历史回刷因待开通库权限受阻。" data-base="kanban" data-h="784" data-full-h="1608" data-dark="example-kanban-dark.html" data-full="example-kanban-full.html"><b>2026 W36</b><small>“进行中”积压 4 项超出在制上限，商户标签回刷因权限受阻</small></a></li>
 <li><a href="example-layers.html" target="_blank" rel="noopener" title="模块化分层图：从上到下分为 L5 界面交互层、L4 智能体框架层（焦点差异化层）、L3 提示词工程层、L2 SDK 与网关层、L1 基础模型层；每层列出核心能力模块，左侧标尺指示越向上抽象程度越高。" data-base="layers" data-h="832" data-full-h="1656" data-dark="example-layers-dark.html" data-full="example-layers-full.html"><b>五层能力模型</b><small>产品的差异化主要落在智能体框架层</small></a></li>
-<li><a href="example-mindmap.html" target="_blank" rel="noopener" title="思维导图：账号运营展开为内容策划、流量获取、粉丝互动、商业变现、数据复盘五支，每支两组、每组两词，三级曲线放射。" data-base="mindmap" data-h="1016" data-full-h="1840" data-dark="example-mindmap-dark.html" data-full="example-mindmap-full.html"><b>思维导图</b><small>短视频账号运营</small></a></li>
-<li><a href="example-nested.html" target="_blank" rel="noopener" title="嵌套图：数据访问边界从外向内逐层收窄——全公司之内是业务域，业务域之内是项目，项目内是生产环境，最内层的机密数据（焦点）只对项目维护者开放写入。" data-base="nested" data-h="784" data-full-h="1608" data-dark="example-nested-dark.html" data-full="example-nested-full.html"><b>嵌套图</b><small>数据访问边界</small></a></li>
-<li><a href="example-org-chart.html" target="_blank" rel="noopener" title="组织架构图：研发负责人是统一入口（焦点），下设前端、产品、后端、测试四个小组和六个专席角色；虚线条列出当前的人员与接入缺口。" data-base="org-chart" data-h="928" data-full-h="1744" data-dark="example-org-chart-dark.html" data-full="example-org-chart-full.html"><b>组织架构图</b><small>研发部责任图 · 谁拥有什么</small></a></li>
-<li><a href="example-packet-structure.html" target="_blank" rel="noopener" title="五个字段填满两行。首行含版本、标志、长度和类型，序号独占第二行。" data-base="packet-structure" data-h="928" data-full-h="1744" data-dark="example-packet-structure-dark.html" data-full="example-packet-structure-full.html"><b>数据包结构图</b><small>每个字段都有固定的位范围</small></a></li>
-<li><a href="example-procedure-chart.html" target="_blank" rel="noopener" title="虚构的费用报销流程。左列记录人员动作，其余三列跟踪报销单与付款凭证。报销单在审核员处等待一天。" data-base="procedure-chart" data-h="1096" data-full-h="1920" data-dark="example-procedure-chart-dark.html" data-full="example-procedure-chart-full.html"><b>办事流程图</b><small>一张报销单等了一天才审核</small></a></li>
-<li><a href="example-process.html" target="_blank" rel="noopener" title="流程图：研究设计、数据工程、现场执行、质控审核、内容发布五条角色道，设计、分配、采集、审核、清洗、制表、发布七个步骤接力；焦点为采集步骤的数据采集节点；现场异常以虚线触发上报回数据工程。" data-base="process" data-h="1016" data-full-h="1840" data-dark="example-process-dark.html" data-full="example-process-full.html"><b>流程</b><small>季度入户调查 · 从问卷设计到公开发布</small></a></li>
-<li><a href="example-requirement-traceability.html" target="_blank" rel="noopener" title="需求追溯矩阵（示意）：三条支付系统合规需求分别从来源条款派生，各自对应一个满足它的设计元素；前两条各有一个验证它的测试用例，第三条「退款须双人复核」没有关联验证，标为开放缺口。" data-base="requirement-traceability" data-h="1064" data-full-h="1880" data-dark="example-requirement-traceability-dark.html" data-full="example-requirement-traceability-full.html"><b>支付系统合规</b><small>支付合规需求：从条款到证据</small></a></li>
-<li><a href="example-sbgn.html" target="_blank" rel="noopener" title="SBGN 过程描述图：细胞质中糖酵解准备阶段的三个反应。v1 由己糖激酶催化，消耗葡萄糖与 ATP，生成葡萄糖-6-磷酸（G6P）与 ADP；v2 将 G6P 可逆异构为果糖-6-磷酸（F6P）；v3 再消耗一分子 ATP，生成果糖-1,6-二磷酸与 ADP。焦点是己糖激酶及其催化的 v1。" data-base="sbgn" data-h="896" data-full-h="1720" data-dark="example-sbgn-dark.html" data-full="example-sbgn-full.html"><b>过程描述图</b><small>己糖激酶迈出糖酵解第一步</small></a></li>
-<li><a href="example-sequence.html" target="_blank" rel="noopener" title="时序图：用户、小程序（焦点参与者）、订单服务、支付服务按时间顺序交互。用户提起点单，小程序创建订单并由订单服务发起支付，支付服务风控校验后异步回调，最终小程序向用户返回取餐码。" data-base="sequence" data-h="832" data-full-h="1656" data-dark="example-sequence-dark.html" data-full="example-sequence-full.html"><b>时序图</b><small>扫码点单如何从提单走到展示取餐码？</small></a></li>
-<li><a href="example-service-blueprint.html" target="_blank" rel="noopener" title="服务蓝图：医院线上挂号就诊的五个阶段，有形证据、患者行为与前台接触位于可见线之上，后台行为与支撑流程位于可见线之下；焦点是「诊间缴费」阶段后台的医保结算超时，而患者那一行只显示「重新点击支付」。" data-base="service-blueprint" data-h="824" data-full-h="1640" data-dark="example-service-blueprint-dark.html" data-full="example-service-blueprint-full.html"><b>医院线上挂号</b><small>线上挂号就诊——患者看不见的那一半</small></a></li>
-<li><a href="example-state.html" target="_blank" rel="noopener" title="状态机：文章从草稿起步，提交后进入审核中，通过后发布上线（焦点强调），过期后归档并最终清理；驳回时带修改意见退回草稿。" data-base="state" data-h="648" data-full-h="1464" data-dark="example-state-dark.html" data-full="example-state-full.html"><b>状态机</b><small>文章生命周期 · 从草稿到归档</small></a></li>
-<li><a href="example-swimlane.html" target="_blank" rel="noopener" title="四条水平泳道依次为申请人、直属主管、财务与采购部：申请人填写并提交审批后交接给直属主管，主管审批后经财务预算核对与核价批准，通过焦点交接触发采购下单，最终到货签收。" data-base="swimlane" data-h="736" data-full-h="1560" data-dark="example-swimlane-dark.html" data-full="example-swimlane-full.html"><b>泳道图</b><small>一笔采购申请如何跨四个部门流转签收？</small></a></li>
-<li><a href="example-tree.html" target="_blank" rel="noopener" title="树状图：订单系统为根（焦点），下分商品、支付、风控三个一级分支，共五个二级叶子模块；连接线全部正交。" data-base="tree" data-h="696" data-full-h="1512" data-dark="example-tree-dark.html" data-full="example-tree-full.html"><b>树状图</b><small>订单系统模块分解</small></a></li>
-<li><a href="example-uml-class.html" target="_blank" rel="noopener" title="支付域的类图：Card 与 BankTransfer 实现 PaymentMethod 接口，PaymentService 依赖该接口，Order 组合 OrderLine 并关联 Customer，六种 UML 关系词在图例全列" data-base="uml-class" data-h="968" data-full-h="1792" data-dark="example-uml-class-dark.html" data-full="example-uml-class-full.html"><b>UML 类图</b><small>支付方式如何接入？</small></a></li>
-<li><a href="example-wardley.html" target="_blank" rel="noopener" title="AI 助手产品的价值链 Wardley 地图：从用户可见的工作流内问答到不可见的 GPU 算力与对象存储，按创世到商品四档排布，Agent 编排正从创世带向产品带演进" data-base="wardley" data-h="736" data-full-h="1560" data-dark="example-wardley-dark.html" data-full="example-wardley-full.html"><b>Wardley 地图</b><small>AI 助手产品 · Wardley 地图</small></a></li>
+<li><a href="example-mindmap.html" target="_blank" rel="noopener" title="思维导图：围绕短视频账号运营展开为内容策划、流量获取、粉丝互动、商业变现、数据复盘五大板块，每支两组、每组两项，按三级曲线向右扇形放射。" data-base="mindmap" data-h="1016" data-full-h="1840" data-dark="example-mindmap-dark.html" data-full="example-mindmap-full.html"><b>抖音与视频号</b><small>短视频账号运营拆解为五大核心板块</small></a></li>
+<li><a href="example-nested.html" target="_blank" rel="noopener" title="嵌套图：数据访问边界从外向内逐层收窄——全公司之内是业务域，业务域之内是项目，项目内是生产环境，最内层的机密数据（焦点）仅对项目负责人开放写入。" data-base="nested" data-h="784" data-full-h="1608" data-dark="example-nested-dark.html" data-full="example-nested-full.html"><b>访问权限分级</b><small>数据访问权限由全公司向核心机密库五层收窄</small></a></li>
+<li><a href="example-org-chart.html" target="_blank" rel="noopener" title="组织架构图：研发负责人统一承接需求（焦点），下设前端、产品、后端、测试四个小组和六个业务方向；底部虚线条列出三处待补缺口：小程序端缺负责人、订单服务未接入发布卡点、自动化测试夜间无人值守。" data-base="org-chart" data-h="928" data-full-h="1744" data-dark="example-org-chart-dark.html" data-full="example-org-chart-full.html"><b>2026 年 3 月</b><small>研发中心分工：小程序端仍缺负责人</small></a></li>
+<li><a href="example-packet-structure.html" target="_blank" rel="noopener" title="数据包结构图：64 位示意帧头按每行 32 位排成两行；首行依次为版本（0～3 位，4b）、标志（4～7 位，4b）、长度（8～23 位，16b）与焦点高亮的类型（24～31 位，8b），第二行为 32 位序号（32～63 位，32b）。" data-base="packet-structure" data-h="928" data-full-h="1744" data-dark="example-packet-structure-dark.html" data-full="example-packet-structure-full.html"><b>64 位定长报头</b><small>64 位定长帧头按统一标尺等比切分字段位宽</small></a></li>
+<li><a href="example-procedure-chart.html" target="_blank" rel="noopener" title="虚构的费用报销流程。左列记录人员动作，其余三列跟踪报销单与付款凭证。报销单在审核员处等待一天。" data-base="procedure-chart" data-h="1096" data-full-h="1920" data-dark="example-procedure-chart-dark.html" data-full="example-procedure-chart-full.html"><b>单据流转</b><small>一张报销单等了一天才审核</small></a></li>
+<li><a href="example-process.html" target="_blank" rel="noopener" title="业务流程图：研究设计、数据工程、现场执行、质控审核、内容发布五条角色道，设计、分配、采集、审核、清洗、制表、发布七个步骤接力；焦点为采集步骤的数据采集节点（10,464 户）；现场异常以虚线触发上报回数据工程。" data-base="process" data-h="1016" data-full-h="1840" data-dark="example-process-dark.html" data-full="example-process-full.html"><b>五部门七步协同</b><small>季度入户调查如何跨五个部门完成七步交付？</small></a></li>
+<li><a href="example-requirement-traceability.html" target="_blank" rel="noopener" title="需求追溯矩阵（示意）：三条合规需求分别派生自《个保法》第 51 条、等保 2.0 §8.1.3 与《资金管理制度》§3，各自对应一个满足它的设计服务；前两条各有一个验证它的测试用例，第三条“大额退款须双人复核”尚未关联测试用例，标为验证缺口。" data-base="requirement-traceability" data-h="1064" data-full-h="1880" data-dark="example-requirement-traceability-dark.html" data-full="example-requirement-traceability-full.html"><b>交易与隐私合规</b><small>三条合规需求均已落地设计，大额退款复核尚缺验证用例</small></a></li>
+<li><a href="example-sbgn.html" target="_blank" rel="noopener" title="SBGN 过程描述图：细胞质中糖酵解准备阶段的三个反应。v1 由己糖激酶（HK）催化，消耗葡萄糖与 ATP，生成葡萄糖-6-磷酸（G6P）与 ADP；v2 将 G6P 可逆异构为果糖-6-磷酸（F6P）；v3 再消耗一分子 ATP，生成果糖-1,6-二磷酸与 ADP。焦点为己糖激酶及其催化的反应 v1。" data-base="sbgn" data-h="896" data-full-h="1720" data-dark="example-sbgn-dark.html" data-full="example-sbgn-full.html"><b>糖酵解准备阶段</b><small>己糖激酶催化首步磷酸化，耗能将葡萄糖留在细胞质内</small></a></li>
+<li><a href="example-sequence.html" target="_blank" rel="noopener" title="时序图：用户、小程序（焦点参与者）、订单服务、支付服务按时间顺序交互。用户提起点单，小程序创建订单并由订单服务发起支付，支付服务风控校验后异步回调，最终小程序向用户返回取餐码。" data-base="sequence" data-h="832" data-full-h="1656" data-dark="example-sequence-dark.html" data-full="example-sequence-full.html"><b>扫码点单交易链路</b><small>扫码点单如何从提单走到展示取餐码？</small></a></li>
+<li><a href="example-service-blueprint.html" target="_blank" rel="noopener" title="服务蓝图：医院线上挂号就诊的五个阶段，有形证据、患者行为与前台接触位于可见线之上，后台行为与支撑流程位于可见线之下；焦点是“诊间缴费”阶段后台的医保结算超时，而患者那一行只显示“重新点击支付”。" data-base="service-blueprint" data-h="824" data-full-h="1640" data-dark="example-service-blueprint-dark.html" data-full="example-service-blueprint-full.html"><b>线上挂号与诊间结算</b><small>诊间缴费反复失败，症结在患者看不见的医保结算超时</small></a></li>
+<li><a href="example-state.html" target="_blank" rel="noopener" title="状态机：文章从草稿起步，提交后进入审核中，通过后发布上线（焦点强调），过期后进入已归档（停止收录并隐藏列表）直至最终清理；审核驳回时带修改意见退回草稿。" data-base="state" data-h="648" data-full-h="1464" data-dark="example-state-dark.html" data-full="example-state-full.html"><b>生命周期</b><small>一篇内容从草稿提审到归档清理经历哪些状态？</small></a></li>
+<li><a href="example-swimlane.html" target="_blank" rel="noopener" title="四条水平泳道依次为申请人、直属主管、财务与采购部：申请人填写并提交审批后交接给直属主管，主管审批后经财务预算核对与核价批准，通过焦点交接触发采购下单，最终到货签收。" data-base="swimlane" data-h="736" data-full-h="1560" data-dark="example-swimlane-dark.html" data-full="example-swimlane-full.html"><b>采购履约</b><small>一笔采购申请如何跨四个部门流转签收？</small></a></li>
+<li><a href="example-tree.html" target="_blank" rel="noopener" title="树状图：订单系统为根（焦点），下分商品、支付、风控三个业务域，共五个子模块；支付网关对接微信支付与支付宝，清结算按 T+1 对账。" data-base="tree" data-h="696" data-full-h="1512" data-dark="example-tree-dark.html" data-full="example-tree-full.html"><b>订单域</b><small>订单系统拆成商品、支付、风控三个业务域</small></a></li>
+<li><a href="example-uml-class.html" target="_blank" rel="noopener" title="支付收单域类图：WechatPay 与 Alipay 实现统一的 PaymentMethod 接口（焦点类），PaymentService 仅依赖该接口完成扣款与退款；Order 组合 OrderLine 并关联 Customer，底部图例完整列出六种 UML 关系符号。" data-base="uml-class" data-h="968" data-full-h="1792" data-dark="example-uml-class-dark.html" data-full="example-uml-class-full.html"><b>Mermaid 源码重绘</b><small>微信支付与支付宝如何统一接入收单服务？</small></a></li>
+<li><a href="example-wardley.html" target="_blank" rel="noopener" title="企业知识库智能助手的价值链沃德利地图：从前台可见的企业知识问答到后台不可见的云上 GPU 算力与对象存储 OSS，按创世到商品四档排布；智能体编排正从定制带向产品带演进，业务效果评测留在创世自研区。" data-base="wardley" data-h="736" data-full-h="1560" data-dark="example-wardley-dark.html" data-full="example-wardley-full.html"><b>自研与外购战略定位</b><small>智能体编排正快速产品化，自研重心应收敛到业务效果评测</small></a></li>
 </ul>
 </section>
 <section id="panel-1" role="tabpanel" aria-labelledby="tab-1" data-g="1">
 <h2>计划与叙事<span data-n="10">10</span></h2>
 <ul>
-<li><a href="example-gantt.html" target="_blank" rel="noopener" title="甘特图：十二周排期（9–11 月）分三个阶段——设计（设计稿、设计评审）、开发（前端重构为焦点任务、接口联调）、发布（灰度放量、全量发布）。任务名列与时间轴以轴线分隔，按月分刻度。" data-base="gantt" data-h="736" data-full-h="1560" data-dark="example-gantt-dark.html" data-full="example-gantt-full.html"><b>甘特图</b><small>App 2.0 重构 · 十二周排期</small></a></li>
-<li><a href="example-journey.html" target="_blank" rel="noopener" title="新用户试用协作工具的第一周旅程：注册开通、首次上手、邀请团队、撞到限额、升级付费五个阶段的用户行为与触点，情绪曲线在撞到限额阶段跌至谷底，升级付费后回升" data-base="journey" data-h="784" data-full-h="1608" data-dark="example-journey-dark.html" data-full="example-journey-full.html"><b>用户旅程</b><small>协作工具试用转付费 · 第一周</small></a></li>
-<li><a href="example-loop.html" target="_blank" rel="noopener" title="飞轮图：免费产品、内容触达、注册激活、付费转化、收入再投入、产品变好六个环节顺时针循环，每一圈都把沉淀写回中间的社区知识库。" data-base="loop" data-h="968" data-full-h="1792" data-dark="example-loop-dark.html" data-full="example-loop-full.html"><b>飞轮图</b><small>开发者工具的增长飞轮</small></a></li>
-<li><a href="example-pyramid.html" target="_blank" rel="noopener" title="金字塔图：社区用户按参与深度分层——潜水用户约九成只浏览，互动用户点赞评论，贡献用户产出内容；塔尖的核心创作者（约千分之一）定义社区调性，是全图焦点；越往上越稀有、影响越大。" data-base="pyramid" data-h="784" data-full-h="1608" data-dark="example-pyramid-dark.html" data-full="example-pyramid-full.html"><b>金字塔</b><small>用户参与金字塔 · 少数人创造多数价值</small></a></li>
-<li><a href="example-quadrant.html" target="_blank" rel="noopener" title="象限图：横轴为工作量（左低右高），纵轴为影响力（下低上高），八个 AI 自动化候选项目按两个维度定位，代码评审助手是优先启动项。" data-base="quadrant" data-h="832" data-full-h="1656" data-dark="example-quadrant-dark.html" data-full="example-quadrant-full.html"><b>象限图</b><small>团队 AI 自动化机会 · 2026 H2</small></a></li>
-<li><a href="example-schedule-network.html" target="_blank" rel="noopener" title="需求评审之后分为客户端开发与服务端接口两条并行支线，二者汇合到联调测试，再进入灰度发布。项目总工期 11 天；关键路径为需求评审、客户端开发、联调测试、灰度发布；服务端接口有 2 天总时差。" data-base="schedule-network" data-h="1064" data-full-h="1880" data-dark="example-schedule-network-dark.html" data-full="example-schedule-network-full.html"><b>进度网络图</b><small>服务端接口有 2 天时差，其余四道工序决定 11 天工期</small></a></li>
+<li><a href="example-gantt.html" target="_blank" rel="noopener" title="甘特图：十二周排期（9～11 月）分三个阶段——设计（设计稿、设计评审）、开发（前端重构在关键路径上、接口联调）、发布（灰度放量、全量发布）。任务名列与时间轴以轴线分隔，按月分刻度。" data-base="gantt" data-h="736" data-full-h="1560" data-dark="example-gantt-dark.html" data-full="example-gantt-full.html"><b>甘特图</b><small>App 2.0 重构十二周排期：前端重构是关键路径</small></a></li>
+<li><a href="example-journey.html" target="_blank" rel="noopener" title="新用户试用协作工具的第一周旅程：注册开通、首次上手、邀请团队、撞到限额、升级付费五个阶段的用户行为与触点，情绪曲线在撞到限额阶段跌至谷底，升级付费后回升" data-base="journey" data-h="784" data-full-h="1608" data-dark="example-journey-dark.html" data-full="example-journey-full.html"><b>首周试用转化</b><small>试用第一周的情绪低谷出现在无预警撞到用量限额</small></a></li>
+<li><a href="example-loop.html" target="_blank" rel="noopener" title="飞轮图：开源与免费版、技术内容触达、快速上手激活、企业付费转化、研发持续投入、口碑自然裂变六个环节顺时针循环，每一圈都把技术资产写回中央的社区共享知识库。" data-base="loop" data-h="968" data-full-h="1792" data-dark="example-loop-dark.html" data-full="example-loop-full.html"><b>商业增长飞轮</b><small>六步循环每转一圈都增厚社区知识库，驱动企业订阅转化</small></a></li>
+<li><a href="example-pyramid.html" target="_blank" rel="noopener" title="金字塔图：内容社区用户按参与深度分为四层——潜水用户占 90% 仅浏览消费，互动用户占 9% 点赞评论，贡献用户占 0.9% 持续发帖；塔尖核心创作者仅占 0.1%，却定义社区调性与内容供给。" data-base="pyramid" data-h="784" data-full-h="1608" data-dark="example-pyramid-dark.html" data-full="example-pyramid-full.html"><b>用户活跃与贡献分层（90-9-0.9-0.1 模型）</b><small>千分之一的头部创作者，牵引九成社区内容消费</small></a></li>
+<li><a href="example-quadrant.html" target="_blank" rel="noopener" title="象限图：横轴为实施投入（左低右高），纵轴为业务价值（下低上高），八项智能体候选按双轴定位；左上象限低投入高价值，代码评审助手定为首期立项项目。" data-base="quadrant" data-h="832" data-full-h="1656" data-dark="example-quadrant-dark.html" data-full="example-quadrant-full.html"><b>研发与运营智能体立项评估</b><small>八项智能体候选中，代码评审助手最适合首期立项</small></a></li>
+<li><a href="example-schedule-network.html" target="_blank" rel="noopener" title="需求评审之后分为活动页开发与优惠券接口两条并行支线，二者汇合到联调测试，再进入灰度发布。项目总工期 11 天；关键路径为需求评审、活动页开发、联调测试、灰度发布；优惠券接口有 2 天总时差。" data-base="schedule-network" data-h="1064" data-full-h="1880" data-dark="example-schedule-network-dark.html" data-full="example-schedule-network-full.html"><b>进度网络图</b><small>优惠券接口有 2 天时差，其余四道工序决定 11 天工期</small></a></li>
 <li><a href="example-steps.html" target="_blank" rel="noopener" title="五步信息图：01 登录核验、02 核对收入、03 填报扣除（焦点步骤：补填子女教育、房贷、赡养老人专项附加扣除）、04 确认税额、05 提交申报。" data-base="steps" data-h="600" data-full-h="1424" data-dark="example-steps-dark.html" data-full="example-steps-full.html"><b>五步办理指引</b><small>补填专项附加扣除是年度汇算退税的关键一步</small></a></li>
-<li><a href="example-story-map.html" target="_blank" rel="noopener" title="报表工具首个发布的用户故事地图：找到数据、搭建报表、分享报表、信任结果四段叙事自左向右，行走骨架挂在各活动下，MVP、第二批、后续三个发布切片由发布切线切开，行级权限标记为最高风险故事" data-base="story-map" data-h="880" data-full-h="1696" data-dark="example-story-map-dark.html" data-full="example-story-map-full.html"><b>用户故事地图</b><small>报表工具 · 首个发布</small></a></li>
-<li><a href="example-timeline.html" target="_blank" rel="noopener" title="时间线：2025-02 立项、2025-05 设计定稿、2025-11 灰度 10%、2026-03 全量发布（重大里程碑）、2026-07 增长复盘；节点间距按真实经过时间等比分布。" data-base="timeline" data-h="600" data-full-h="1424" data-dark="example-timeline-dark.html" data-full="example-timeline-full.html"><b>2025–2026</b><small>App 2.0 历时 18 个月完成从立项到增长复盘</small></a></li>
-<li><a href="example-venn.html" target="_blank" rel="noopener" title="维恩图：工程、分析、业务三个能力集合交叠，三环共同交出的甜点位是数据产品负责人（焦点）。" data-base="venn" data-h="736" data-full-h="1560" data-dark="example-venn-dark.html" data-full="example-venn-full.html"><b>维恩图</b><small>数据团队成员画像</small></a></li>
+<li><a href="example-story-map.html" target="_blank" rel="noopener" title="自助数据看板首期发布的用户故事地图：查找数据、搭建看板、分发共享、核验口径四段叙事自左向右，核心步骤挂在各活动下，MVP、第二批、后续三个发布切片由发布切线切开，部门行级权限标记为最高风险故事。" data-base="story-map" data-h="880" data-full-h="1696" data-dark="example-story-map-dark.html" data-full="example-story-map-full.html"><b>首期发布规划</b><small>首期切出四步最小闭环，部门行级权限留作第二批高风险项</small></a></li>
+<li><a href="example-timeline.html" target="_blank" rel="noopener" title="时间线：2025-02 立项、2025-05 设计定稿、2025-11 灰度 10%、2026-03 全量发布（重大里程碑）、2026-07 增长复盘；节点间距按真实经过时间等比分布。" data-base="timeline" data-h="584" data-full-h="1408" data-dark="example-timeline-dark.html" data-full="example-timeline-full.html"><b>2025—2026</b><small>App 2.0 从立项到全量发布历时 13 个月</small></a></li>
+<li><a href="example-venn.html" target="_blank" rel="noopener" title="维恩图：数据工程、数据分析、业务经营三个能力集合交叠，三环公共交汇区对应数据产品经理岗位（唯一实色焦点块）。" data-base="venn" data-h="736" data-full-h="1560" data-dark="example-venn-dark.html" data-full="example-venn-full.html"><b>复合型岗位画像</b><small>数据产品经理处在工程、分析与业务的三环交汇处</small></a></li>
 </ul>
 </section>
 <section id="panel-2" role="tabpanel" aria-labelledby="tab-2" data-g="2">
 <h2>数据图表<span data-n="13">13</span></h2>
 <ul>
-<li><a href="example-axonometric-plan.html" target="_blank" rel="noopener" title="轴测平面图：三层办公区含开放办公区、会议室、茶水间、前台与电话亭，会议室为焦点房间。" data-base="axonometric-plan" data-h="752" data-full-h="1568" data-dark="example-axonometric-plan-dark.html" data-full="example-axonometric-plan-full.html"><b>轴测平面图</b><small>三层办公区：团队真正落座的地方</small></a></li>
-<li><a href="example-bar.html" target="_blank" rel="noopener" title="柱状图（按降序排列）：2026 年上半年总新增 15.6 万人，内容营销以 5.2 万人（占比 33.3%）居首，其次是搜索引擎 3.6 万、应用商店 2.4 万、线下活动 2.0 万、合作渠道 1.6 万、邮件召回 0.8 万。" data-base="bar" data-h="784" data-full-h="1608" data-dark="example-bar-dark.html" data-full="example-bar-full.html"><b>获客渠道分析</b><small>内容营销贡献了三分之一的新增用户</small></a></li>
-<li><a href="example-dumbbell.html" target="_blank" rel="noopener" title="哑铃图比较六类自助流程改版前后的首次完成率：权限调整 47% 到 82%、账号找回 42% 到 68%、退款申请 34% 到 57%、工单升级 55% 到 73%、新成员接入 31% 到 44%、账单查询 64% 到 61%。示意数据，按变化绝对值降序。" data-base="dumbbell" data-h="880" data-full-h="1696" data-dark="example-dumbbell-dark.html" data-full="example-dumbbell-full.html"><b>哑铃图</b><small>改版后，哪些自助流程更容易一次完成？</small></a></li>
-<li><a href="example-exploded.html" target="_blank" rel="noopener" title="爆炸轴测视图：数据层在底、逻辑层居中、界面层在顶，逻辑层为焦点层。" data-base="exploded" data-h="872" data-full-h="1696" data-dark="example-exploded-dark.html" data-full="example-exploded-full.html"><b>爆炸轴测图</b><small>应用三层结构：一个产品的拆解</small></a></li>
-<li><a href="example-heatmap.html" target="_blank" rel="noopener" title="五个服务在六个双周迭代里的 CI 流水线失败率热力图：支付在迭代 4 因发版回归飙到 47%（焦点格），迭代 6 恢复到 4%；结算基线最高，迭代 3 时 9%" data-base="heatmap" data-h="736" data-full-h="1560" data-dark="example-heatmap-dark.html" data-full="example-heatmap-full.html"><b>热力图</b><small>支付在迭代 4 出的事故</small></a></li>
-<li><a href="example-line.html" target="_blank" rel="noopener" title="折线图：十二周内三条用户曲线——付费版（焦点）从 1.2 万稳步涨到 4.4 万，总活跃从 7.2 万涨到 10.6 万，试用版在 4 万到 5 万间徘徊；付费版是增长主线。" data-base="line" data-h="832" data-full-h="1656" data-dark="example-line-dark.html" data-full="example-line-full.html"><b>折线图</b><small>近 12 周活跃用户趋势</small></a></li>
-<li><a href="example-polar.html" target="_blank" rel="noopener" title="0–100% 标尺下的在线课堂分时段并发负载：18–21 点为 100% 峰值，其余时段自 00–03 起顺时针排列" data-base="polar" data-h="832" data-full-h="1656" data-dark="example-polar-dark.html" data-full="example-polar-full.html"><b>极坐标图</b><small>在线课堂并发负载 · 分时段</small></a></li>
-<li><a href="example-radar.html" target="_blank" rel="noopener" title="雷达图：四个存储方案在吞吐量、响应、生态、运维、成本五项维度上按十分制对比，OpenSearch 综合面最均衡（推荐焦点），ClickHouse 吞吐突出但运维与成本弱。" data-base="radar" data-h="736" data-full-h="1560" data-dark="example-radar-dark.html" data-full="example-radar-full.html"><b>雷达图</b><small>存储方案选型评估</small></a></li>
-<li><a href="example-sankey.html" target="_blank" rel="noopener" title="12,000 月度流水线分钟拆进单元测试、端到端、构建、静态检查四个阶段，再汇入通过、失败、抖动重跑三种结果，抖动重跑路径是唯一焦点流" data-base="sankey" data-h="832" data-full-h="1656" data-dark="example-sankey-dark.html" data-full="example-sankey-full.html"><b>桑基图</b><small>构建时间用在了哪里？</small></a></li>
-<li><a href="example-scatter.html" target="_blank" rel="noopener" title="散点图：三十个广告计划按展示量与转化率分布，整体呈温和正相关；投放 A-17 以中低展示量拿到约 4% 转化率，是显著超绩效的离群焦点。" data-base="scatter" data-h="832" data-full-h="1656" data-dark="example-scatter-dark.html" data-full="example-scatter-full.html"><b>散点图</b><small>广告计划：展示量 × 转化率</small></a></li>
-<li><a href="example-treemap.html" target="_blank" rel="noopener" title="矩形树图：4.78 TB 对象存储按业务拆分——备份归档占 31% 最大，视频素材 24% 是增长最快的业务线（焦点），日志 16%、用户上传 12%、数仓分层 8.8%、临时区 4%、元数据 2.4%、其他 1.6%；面积即存储量。" data-base="treemap" data-h="784" data-full-h="1608" data-dark="example-treemap-dark.html" data-full="example-treemap-full.html"><b>矩形树图</b><small>对象存储占用分布</small></a></li>
-<li><a href="example-unit-grid.html" target="_blank" rel="noopener" title="十乘十单元格图：100 格中 38 格为经好友邀请注册的新用户，62 格为来自其他渠道的新用户，每格代表 1 名用户。第 38 格以焦点色标出，仅作强调。" data-base="unit-grid" data-h="680" data-full-h="1504" data-dark="example-unit-grid-dark.html" data-full="example-unit-grid-full.html"><b>新用户渠道</b><small>每 100 名新用户，38 名来自好友邀请</small></a></li>
-<li><a href="example-waterfall.html" target="_blank" rel="noopener" title="瀑布图：2025 年月度云成本基线 240 千元，经扩容增配 +64、预留实例 -40、AI 训练负载 +24、存储分层 -52 四步桥接，汇至 2026 计划 236 千元；存储分层为最大降幅焦点。" data-base="waterfall" data-h="832" data-full-h="1656" data-dark="example-waterfall-dark.html" data-full="example-waterfall-full.html"><b>瀑布图</b><small>云成本预算桥 · 2025 → 2026</small></a></li>
+<li><a href="example-axonometric-plan.html" target="_blank" rel="noopener" title="轴测平面图：研发办公区含开放办公区、主会议室、茶水间、前台与电话亭，会议室为焦点房间。" data-base="axonometric-plan" data-h="752" data-full-h="1568" data-dark="example-axonometric-plan-dark.html" data-full="example-axonometric-plan-full.html"><b>轴测平面图</b><small>研发办公区平面：工位、协作区与焦点会议室</small></a></li>
+<li><a href="example-bar.html" target="_blank" rel="noopener" title="柱状图（按降序排列）：2026 年上半年总新增 15.6 万人，内容营销以 5.2 万人（占比 33.3%）居首，其次是搜索引擎 3.6 万、应用商店 2.4 万、线下活动 2.0 万、合作渠道 1.6 万、私域社群 0.8 万。" data-base="bar" data-h="784" data-full-h="1608" data-dark="example-bar-dark.html" data-full="example-bar-full.html"><b>获客渠道分析</b><small>内容营销贡献了三分之一的新增用户</small></a></li>
+<li><a href="example-dumbbell.html" target="_blank" rel="noopener" title="哑铃图比较六类自助流程改版前后的首次完成率：权限调整 47% 到 82%、账号找回 42% 到 68%、退款申请 34% 到 57%、工单升级 55% 到 73%、新成员接入 31% 到 44%、账单查询 64% 到 61%。按变化绝对值降序排列。" data-base="dumbbell" data-h="880" data-full-h="1696" data-dark="example-dumbbell-dark.html" data-full="example-dumbbell-full.html"><b>前后对比</b><small>改版后，哪些自助流程更容易一次完成？</small></a></li>
+<li><a href="example-exploded.html" target="_blank" rel="noopener" title="爆炸轴测视图：数据层在底、逻辑层居中、界面层在顶，逻辑层为焦点层。" data-base="exploded" data-h="872" data-full-h="1696" data-dark="example-exploded-dark.html" data-full="example-exploded-full.html"><b>爆炸轴测图</b><small>应用三层拆解：核心业务逻辑居中独立</small></a></li>
+<li><a href="example-heatmap.html" target="_blank" rel="noopener" title="五个核心交易服务在六个双周迭代中的主干构建失败率热力图：支付核心在迭代 4 因发版回归飙升至 47%（异常焦点格），迭代 6 回落至 4%；清分结算日常基线最高，迭代 3 达 9%。" data-base="heatmap" data-h="736" data-full-h="1560" data-dark="example-heatmap-dark.html" data-full="example-heatmap-full.html"><b>核心交易链路双周发版质量</b><small>支付核心在第 4 迭代因发版回归飙至 47% 失败率</small></a></li>
+<li><a href="example-line.html" target="_blank" rel="noopener" title="折线图：第 1～12 周三条用户曲线——付费版从 1.2 万稳步增长至 4.4 万，总活跃从 7.2 万增至 10.6 万，试用版在 4.0～5.0 万间波动；付费版是核心增长主线。" data-base="line" data-h="832" data-full-h="1656" data-dark="example-line-dark.html" data-full="example-line-full.html"><b>用户活跃度追踪</b><small>付费版周活跃用户 12 周增至 4.4 万</small></a></li>
+<li><a href="example-polar.html" target="_blank" rel="noopener" title="0～100 归一化标尺下的在线直播课分时段并发负载极坐标图：晚间 18～21 时达到 100 峰值（焦点时段），八个 3 小时时段自 00～03 时起顺时针环形排列。" data-base="polar" data-h="832" data-full-h="1656" data-dark="example-polar-dark.html" data-full="example-polar-full.html"><b>在线直播课全天并发监测</b><small>在线直播课晚间 18～21 时迎来全天并发最高峰</small></a></li>
+<li><a href="example-radar.html" target="_blank" rel="noopener" title="雷达图：四个日志与实时分析存储引擎在吞吐量、查询响应、生态兼容、易运维、性价比五项维度上按十分制对比，Apache Doris 五维最均衡（推荐方案），ClickHouse 吞吐与响应突出但生态兼容与易运维偏弱。" data-base="radar" data-h="736" data-full-h="1560" data-dark="example-radar-dark.html" data-full="example-radar-full.html"><b>海量日志与实时分析引擎选型评估</b><small>实时分析引擎选型：Apache Doris 五维表现最均衡</small></a></li>
+<li><a href="example-sankey.html" target="_blank" rel="noopener" title="月度 12,000 分钟构建总机时拆入单元测试、端到端测试、编译打包、静态检查四个环节，再汇入通过、失败、抖动重跑三类结果；抖动重跑（合计 1,000 分钟）为唯一焦点路径。" data-base="sankey" data-h="832" data-full-h="1656" data-dark="example-sankey-dark.html" data-full="example-sankey-full.html"><b>研发效能 CI 机时去向（Mermaid 源重绘）</b><small>每月 1.2 万分钟构建机时中，1,000 分钟消耗在抖动重跑</small></a></li>
+<li><a href="example-scatter.html" target="_blank" rel="noopener" title="散点图：30 组信息流广告计划按展示量与转化率分布，整体呈温和正相关；计划 A-17 以约 9.3 万次中低展示量取得 3.6% 转化率，是显著高于趋势线的高转化标杆计划。" data-base="scatter" data-h="880" data-full-h="1696" data-dark="example-scatter-dark.html" data-full="example-scatter-full.html"><b>30 组广告计划</b><small>计划 A-17 以中低曝光跑出近 4% 高转化率</small></a></li>
+<li><a href="example-treemap.html" target="_blank" rel="noopener" title="矩形树图：4.78 TB 对象存储按业务拆分——冷备归档占 31% 居首，短视频素材占 24% 且月增速最快（焦点格），运行日志 16%、用户上传 12%、数仓明细 8.8%、临时文件 4%、元数据 2.4%、其他 1.6%；格子面积与存储容量成正比。" data-base="treemap" data-h="784" data-full-h="1608" data-dark="example-treemap-dark.html" data-full="example-treemap-full.html"><b>阿里云 OSS 对象存储容量巡检</b><small>短视频素材占近四分之一容量，是增速最快的存储项</small></a></li>
+<li><a href="example-unit-grid.html" target="_blank" rel="noopener" title="十乘十单元格图：100 格中 38 格为经微信好友分享卡片注册的新用户，62 格为来自其他渠道的新用户，每格代表 1 名用户。第 38 格以焦点蓝标出，仅作视觉锚点。" data-base="unit-grid" data-h="680" data-full-h="1504" data-dark="example-unit-grid-dark.html" data-full="example-unit-grid-full.html"><b>小程序裂变拉新月报</b><small>每 100 名新注册用户，38 名来自微信好友分享</small></a></li>
+<li><a href="example-waterfall.html" target="_blank" rel="noopener" title="瀑布图：2025 年月度云成本基线 24.0 万元，经扩容增配 +6.4 万、预留实例 −4.0 万、AI 训练负载 +2.4 万、存储分层 −5.2 万四步桥接，汇至 2026 计划 23.6 万元/月；存储分层为最大降幅焦点。" data-base="waterfall" data-h="832" data-full-h="1656" data-dark="example-waterfall-dark.html" data-full="example-waterfall-full.html"><b>云基础设施预算走账</b><small>存储分层与预留实例抵消了全部扩容与算力增支</small></a></li>
 </ul>
 </section>
 <section id="panel-3" role="tabpanel" aria-labelledby="tab-3" data-g="3">
 <h2>数据平台<span data-n="5">5</span></h2>
 <ul>
-<li><a href="example-dp-integration.html" target="_blank" rel="noopener" title="集成图：三个源（业务数据库、POS 导出、事件流）接入数据平台——对象存储（焦点）承载版本化数据对象，查询引擎（焦点）对外提供联邦 SQL；调度器触发组件，BI 工具、笔记本、合作方 API 分别经 JDBC、内核、HTTPS 消费；统一身份与集中日志作为层内服务接入整个平台层。" data-base="dp-integration" data-h="848" data-full-h="1672" data-dark="example-dp-integration-dark.html" data-full="example-dp-integration-full.html"><b>集成图</b><small>数据平台集成拓扑</small></a></li>
-<li><a href="example-dp-security-matrix.html" target="_blank" rel="noopener" title="权限矩阵：四个 AD 组（数据管理员、数据工程师、数据科学家、数据消费者）对八个平台组件的访问权限；焦点格是数据消费者对 Trino 指标目录仅有 SELECT——唯一消费出口。" data-base="dp-security-matrix" data-h="784" data-full-h="1608" data-dark="example-dp-security-matrix-dark.html" data-full="example-dp-security-matrix-full.html"><b>安全矩阵</b><small>平台访问矩阵</small></a></li>
-<li><a href="example-high-level.html" target="_blank" rel="noopener" title="端到端数据栈全景：按数据源、采集、存储、加工、可视化五个阶段展开。四类外部源经 NiFi 汇聚到焦点枢纽 MinIO 对象存储，再经 Trino 联邦查询与 Notebook 分析进入 Superset 看板；顶部由 DolphinScheduler 统一调度，底部由 Keycloak 统一身份认证。" data-base="high-level" data-h="832" data-full-h="1656" data-dark="example-high-level-dark.html" data-full="example-high-level-full.html"><b>端到端数据栈全景</b><small>MinIO 对象存储是串联采集、加工与分析的核心枢纽</small></a></li>
-<li><a href="example-it-state.html" target="_blank" rel="noopener" title="现状图：制造集团平台化之前的数据管道——采集区三个源（门店 POS、经销商门户、供应商报表）以 CSV、邮件、Excel 汇入共享盘（无版本控制，痛点），分析师工作站手工拷贝搬运，SQL Server 本地部署（将保留），分发依赖老报表门户（手工瓶颈）再进官网与集团兄弟单位。" data-base="it-state" data-h="784" data-full-h="1608" data-dark="example-it-state-dark.html" data-full="example-it-state-full.html"><b>现状图</b><small>现行 IT 版图 · 数据平台建成之前</small></a></li>
-<li><a href="example-medallion.html" target="_blank" rel="noopener" title="奖章架构：季度调研数据从左到右经过五层——原始数据含 PII，去标识化后进脱敏层，清洗加权进暂存工作区，汇聚成业务指标，最终归档冷存。" data-base="medallion" data-h="880" data-full-h="1696" data-dark="example-medallion-dark.html" data-full="example-medallion-full.html"><b>奖章架构</b><small>五层奖章架构 · 季度调研数据</small></a></li>
+<li><a href="example-dp-integration.html" target="_blank" rel="noopener" title="数据平台集成图：左侧订单业务库（JDBC）、门店对账单（SFTP）、埋点事件流（KAFKA）三路接入 MinIO 对象存储（焦点底座），StarRocks 引擎（焦点出口）读取湖上对象并分别通过 JDBC、ARROW、HTTPS 向右侧 BI 看板、分析笔记本与合作方接口供数；DolphinScheduler 在顶层调度触发，统一身份认证与集中审计日志在底部作用于整个平台层。" data-base="dp-integration" data-h="848" data-full-h="1672" data-dark="example-dp-integration-dark.html" data-full="example-dp-integration-full.html"><b>上下游接入协议拓扑</b><small>三类数据源统一入湖，下游全部经联邦查询引擎取数</small></a></li>
+<li><a href="example-dp-security-matrix.html" target="_blank" rel="noopener" title="安全权限矩阵：平台管理员、数据开发、数据分析师、业务消费方四类角色组对八项平台组件与目录的访问权限；核心管控项是业务消费方仅对 StarRocks 指标层目录拥有 SELECT 权限，其余底层存储与加工环境一律无权限。" data-base="dp-security-matrix" data-h="784" data-full-h="1608" data-dark="example-dp-security-matrix-dark.html" data-full="example-dp-security-matrix-full.html"><b>角色权限审计</b><small>业务消费方只能通过指标目录只读取数</small></a></li>
+<li><a href="example-high-level.html" target="_blank" rel="noopener" title="端到端数据栈全景：按数据源、采集、存储、加工、可视化五个阶段展开。业务库、合作方文件、小程序埋点与存量 ERP 四类数据经 SeaTunnel 汇聚到焦点枢纽 MinIO 对象存储，再经 StarRocks 湖上分析与 Notebook 加工进入 FineBI 看板；顶部由 DolphinScheduler 统一调度，底部由 Keycloak 统一身份认证。" data-base="high-level" data-h="832" data-full-h="1656" data-dark="example-high-level-dark.html" data-full="example-high-level-full.html"><b>五个阶段</b><small>采集、加工与分析都绕不开 MinIO 对象存储</small></a></li>
+<li><a href="example-it-state.html" target="_blank" rel="noopener" title="企业现状图：数据采集区的门店 POS、经销商订货门户与供应商对账单通过导表、邮件和报送汇入无版本管理的部门共享盘（核心瓶颈 1），分析师本地电脑手工拷贝加工后，一方面入库至拟保留的 SQL Server 核心库，另一方面人工上传至老旧报表门户（核心瓶颈 2），再发布到集团内网门户供 6 家下属分子公司手工下载。" data-base="it-state" data-h="784" data-full-h="1608" data-dark="example-it-state-dark.html" data-full="example-it-state-full.html"><b>数据平台建设前现状</b><small>三路业务数据靠共享盘中转，报表分发卡在人工上传</small></a></li>
+<li><a href="example-medallion.html" target="_blank" rel="noopener" title="五层奖章架构：大促订单数据从贴源层（含手机号与地址）经隐私脱敏进入脱敏层，清洗对齐进入金色暂存工作区，再汇总为焦点指标层（实付 GMV、复购率、客单价与退货率），最后经生命周期策略转入冷备归档层；底部对比 SQL 批处理与交互探索两条写入路径。" data-base="medallion" data-h="880" data-full-h="1696" data-dark="example-medallion-dark.html" data-full="example-medallion-full.html"><b>奖章架构</b><small>原始订单经四次晋升沉淀为经营指标，全程单向入湖不回流</small></a></li>
 </ul>
 </section>
 <section id="panel-4" role="tabpanel" aria-labelledby="tab-4" data-g="4">
 <h2>变体<span data-n="36">36</span></h2>
 <ul>
-<li><a href="example-arc-diagram.html" target="_blank" rel="noopener" title="弧线图：七个前端包排在同一条基线上，弧高表示一次依赖跨越的席位数。收银台位于最右端，却仍直接依赖鉴权——全图最高的一条弧，跨越 5 个席位。" data-base="arc-diagram" data-h="824" data-full-h="1640" data-dark="example-arc-diagram-dark.html" data-full="example-arc-diagram-full.html"><b>依赖关系</b><small>收银台仍在依赖鉴权</small></a></li>
-<li><a href="example-architecture-containment.html" target="_blank" rel="noopener" title="架构图（嵌套作用域）：云账号与华东 1（杭州）地域两层管理边界内有两个经对等连接打通的 VPC；订单服务位于业务 VPC 的交换机内，私网终端节点位于共享服务 VPC 的交换机内，而它们指向的 RDS MySQL 与密钥管理 KMS 属于地域级托管服务，不在任何网络边界之内。" data-base="architecture-containment" data-h="1056" data-full-h="1872" data-dark="example-architecture-containment-dark.html" data-full="example-architecture-containment-full.html"><b>嵌套作用域</b><small>数据库不在交换机里</small></a></li>
-<li><a href="example-architecture-modular.html" target="_blank" rel="noopener" title="非均匀模块权重架构图：左侧接入需求、代码仓与文档三类上下文源；中央大面积焦点区为 AI 编排引擎（含任务规划、代码生成、沙箱执行、长短期记忆四子模块）；右侧承接评测门禁与灰度发布；底部横贯模型网关、权限审计与多租户隔离底座。" data-base="architecture-modular" data-h="736" data-full-h="1560" data-dark="example-architecture-modular-dark.html" data-full="example-architecture-modular-full.html"><b>能力权重全景（Standard 15 模块）</b><small>核心 AI 编排引擎串联需求接入、自动评测与底座治理</small></a></li>
-<li><a href="example-architecture-spatial.html" target="_blank" rel="noopener" title="自上而下四层空间隔离架构：公网边缘接入平面（WAF 防护、边缘限流）进入业务网关平面（mTLS 鉴权与租户路由），进入焦点核心风控决策隔离域（规则引擎、实时特征计算、模型评分三模块协同），落入多租户数据隔离底座（租户分片主库与只读合规审计归档）。" data-base="architecture-spatial" data-h="832" data-full-h="1656" data-dark="example-architecture-spatial-dark.html" data-full="example-architecture-spatial-full.html"><b>四层空间隔离与信任边界</b><small>核心决策域在毫秒级完成规则、特征与模型协同判定</small></a></li>
-<li><a href="example-axonometric-plan-campus.html" target="_blank" rel="noopener" title="轴测校园总平面：一期建图书馆与实验楼，二期两栋宿舍，三期体育馆与停车场；图书馆为焦点建筑。" data-base="axonometric-plan-campus" data-h="808" data-full-h="1624" data-dark="example-axonometric-plan-campus-dark.html" data-full="example-axonometric-plan-campus-full.html"><b>轴测平面图</b><small>北校区：三期建设，六栋建筑</small></a></li>
+<li><a href="example-arc-diagram.html" target="_blank" rel="noopener" title="弧线图：七个电商前端包按依赖链路排在同一条基线上，弧高表示单次依赖跨越的席位数。收银台排在最右端，却逆向跨回 5 个席位直连鉴权——形成全图最高的半圆弧，成为拆仓解耦的首要阻碍。" data-base="arc-diagram" data-h="824" data-full-h="1640" data-dark="example-arc-diagram-dark.html" data-full="example-arc-diagram-full.html"><b>跨层依赖排查</b><small>收银台跨五层反向依赖鉴权包</small></a></li>
+<li><a href="example-architecture-containment.html" target="_blank" rel="noopener" title="架构图（嵌套作用域）：云账号与华东 1（杭州）地域两层管理边界内有两个经对等连接打通的 VPC；订单服务位于业务 VPC 的交换机内，私网终端节点位于共享服务 VPC 的交换机内，而它们指向的 RDS MySQL 与密钥管理 KMS 属于地域级托管服务，不在任何网络边界之内。" data-base="architecture-containment" data-h="1056" data-full-h="1872" data-dark="example-architecture-containment-dark.html" data-full="example-architecture-containment-full.html"><b>阿里云华东 1（杭州）· 管理边界与网络边界</b><small>数据库不在交换机里</small></a></li>
+<li><a href="example-architecture-modular.html" target="_blank" rel="noopener" title="非均匀模块权重架构图：左侧接入需求工单、代码仓库与规范知识库三类上下文；中央大面积焦点区为 AI 研发编排引擎（含任务规划、代码生成、沙箱执行、工程记忆四个子模块）；右侧是评测门禁与灰度发布；底部横贯多模型路由（通义千问 / DeepSeek）、权限审计与多租户隔离三项平台底座。" data-base="architecture-modular" data-h="736" data-full-h="1560" data-dark="example-architecture-modular-dark.html" data-full="example-architecture-modular-full.html"><b>能力全景（15 个模块）</b><small>AI 编排引擎居中，串起需求接入、自动评测与灰度发布</small></a></li>
+<li><a href="example-architecture-spatial.html" target="_blank" rel="noopener" title="自上而下四层空间隔离架构：公网边缘接入平面（WAF 防护、边缘限流）进入业务网关平面（mTLS 鉴权与租户路由），进入焦点核心风控决策隔离域（规则引擎、实时特征计算、模型评分三模块协同），落入多租户数据隔离底座（OceanBase 租户分片主库与只读合规审计归档）。" data-base="architecture-spatial" data-h="832" data-full-h="1656" data-dark="example-architecture-spatial-dark.html" data-full="example-architecture-spatial-full.html"><b>四层隔离与信任边界</b><small>每笔支付在 25 毫秒内完成规则、特征与模型三道判定</small></a></li>
+<li><a href="example-axonometric-plan-campus.html" target="_blank" rel="noopener" title="轴测校园总平面：一期建图书馆与实验楼，二期建两栋学生宿舍，三期配建体育馆与停车场；图书馆为焦点建筑。" data-base="axonometric-plan-campus" data-h="808" data-full-h="1624" data-dark="example-axonometric-plan-campus-dark.html" data-full="example-axonometric-plan-campus-full.html"><b>轴测平面图</b><small>高校北校区规划：三期建设与六栋核心建筑</small></a></li>
 <li><a href="example-axonometric-plan-coffee-shop.html" target="_blank" rel="noopener" title="轴测平面图：一家社区咖啡馆的入口排队、吧台、堂食区、后厨和外卖取餐口，吧台为焦点房间；外卖骑手经右侧侧门取餐，不进入排队线。" data-base="axonometric-plan-coffee-shop" data-h="760" data-full-h="1584" data-dark="example-axonometric-plan-coffee-shop-dark.html" data-full="example-axonometric-plan-coffee-shop-full.html"><b>轴测平面图</b><small>社区咖啡馆：从进门到落座</small></a></li>
 <li><a href="example-axonometric-plan-warehouse.html" target="_blank" rel="noopener" title="轴测平面图：一座电商前置仓，货物从左侧收货区进入，经上架存储、拣选、打包，从右侧发运区交给骑手，打包区为焦点区域。" data-base="axonometric-plan-warehouse" data-h="840" data-full-h="1664" data-dark="example-axonometric-plan-warehouse-dark.html" data-full="example-axonometric-plan-warehouse-full.html"><b>轴测平面图</b><small>电商前置仓：从卸货到发运</small></a></li>
-<li><a href="example-beeswarm.html" target="_blank" rel="noopener" title="蜂群图：下单接口 138 个请求的单请求延迟，共享线性值轴自 0 起、铺满整幅；纵向散开只是避让排布、不承载数值，440 ms 以外的 3 个请求构成 p99 尾部（焦点）——中位数藏住了尾部。" data-base="beeswarm" data-h="832" data-full-h="1656" data-dark="example-beeswarm-dark.html" data-full="example-beeswarm-full.html"><b>蜂群图</b><small>下单接口单请求延迟分布</small></a></li>
-<li><a href="example-box-plot.html" target="_blank" rel="noopener" title="横向箱线图：五个城市的每单即时配送时长，共用一条从零开始的线性轴。重庆的中位数为 36 分钟，四分位距从 30 到 46 分钟，须线延伸到 68 分钟，另有 74 和 77 分钟两个离群值。" data-base="box-plot" data-h="808" data-full-h="1632" data-dark="example-box-plot-dark.html" data-full="example-box-plot-full.html"><b>即时配送时长</b><small>重庆慢在箱体，不在中位数</small></a></li>
-<li><a href="example-bubble.html" target="_blank" rel="noopener" title="九个服务按 P95 时延与错误率分布的气泡图，气泡面积正比于每秒请求数，双轴自零起；支付服务以接近峰值的流量顶着最高错误率，是全图焦点" data-base="bubble" data-h="832" data-full-h="1656" data-dark="example-bubble-dark.html" data-full="example-bubble-full.html"><b>气泡图</b><small>最大的风险不是最慢的服务</small></a></li>
-<li><a href="example-bump.html" target="_blank" rel="noopener" title="五个内部包按周下载量的季度排名凹凸图：旧版 HTTP 库从一季度第一一路跌到四季度垫底，新请求库二季度登顶并保持到年底" data-base="bump" data-h="880" data-full-h="1696" data-dark="example-bump-dark.html" data-full="example-bump-full.html"><b>凹凸图</b><small>被悄悄换掉的默认包</small></a></li>
-<li><a href="example-datalake.html" target="_blank" rel="noopener" title="数据湖平台的无编排边界变体：业务库、SFTP、网页表单三个外部源汇入 NiFi 流式采集，写入 MinIO 单一数据湖（焦点），Trino 对湖联邦查询后交 Superset 出看板、Notebook 探索分析；五个阶段直连成流，不画容器边界" data-base="datalake" data-h="696" data-full-h="1512" data-dark="example-datalake-dark.html" data-full="example-datalake-full.html"><b>数据栈全景图</b><small>数据湖平台 · 五段直连</small></a></li>
+<li><a href="example-beeswarm.html" target="_blank" rel="noopener" title="蜂群图：下单接口连续 138 笔请求的单笔耗时分布，共享线性值轴自 0 起铺满整幅；纵向散开仅为避让排布、不承载数值，440 ms 以外的 3 笔慢请求构成 P99 长尾焦点。" data-base="beeswarm" data-h="832" data-full-h="1656" data-dark="example-beeswarm-dark.html" data-full="example-beeswarm-full.html"><b>138 笔下单请求</b><small>中位数仅百毫秒，但下单接口仍有 3 笔请求拖过 440 ms</small></a></li>
+<li><a href="example-box-plot.html" target="_blank" rel="noopener" title="横向箱线图：上海、北京、重庆、杭州、成都五个城市的每单即时配送时长，共用一条从零开始的线性轴。重庆中位数为 36 分钟，四分位距从 30 到 46 分钟，须线延伸至 68 分钟，另有 74 和 77 分钟两笔超时离群单。" data-base="box-plot" data-h="880" data-full-h="1696" data-dark="example-box-plot-dark.html" data-full="example-box-plot-full.html"><b>五城履约时效对比</b><small>重庆慢在箱体，不在中位数</small></a></li>
+<li><a href="example-bubble.html" target="_blank" rel="noopener" title="九个核心微服务按 P95 时延与错误率分布的气泡图，气泡面积正比于每秒请求量，双轴自零起；支付服务以接近峰值的流量顶着最高错误率，是线上首要风险焦点。" data-base="bubble" data-h="880" data-full-h="1696" data-dark="example-bubble-dark.html" data-full="example-bubble-full.html"><b>核心微服务</b><small>最大的风险不是最慢的服务</small></a></li>
+<li><a href="example-bump.html" target="_blank" rel="noopener" title="五项内部基础库按周均下载量的季度排名凹凸图：旧版 HTTP 库从一季度第 1 一路跌至四季度第 5，新请求库二季度登顶并保持至年底。" data-base="bump" data-h="880" data-full-h="1696" data-dark="example-bump-dark.html" data-full="example-bump-full.html"><b>内部组件周下载排名</b><small>旧版 HTTP 库一年内从下载榜首跌至末位</small></a></li>
+<li><a href="example-datalake.html" target="_blank" rel="noopener" title="无容器编排边界的轻量数据湖全景：订单业务库、合作方对账与小程序埋点三类外部源汇入 SeaTunnel 批流采集，写入唯一的焦点底座 MinIO 数据湖，下游由 StarRocks 湖上联邦查询向 FineBI 看板供数，同时支持 Notebook 直接读湖探索建模。" data-base="datalake" data-h="696" data-full-h="1512" data-dark="example-datalake-dark.html" data-full="example-datalake-full.html"><b>无容器编排边界</b><small>三路业务源直连入湖，查询与建模共读单一 MinIO</small></a></li>
 <li><a href="example-exploded-ai-stack.html" target="_blank" rel="noopener" title="大模型应用技术栈的爆炸视图：底层是 GPU 算力，往上依次是模型权重、推理服务、检索增强、智能体编排，顶层是面向用户的应用；检索增强为焦点层。" data-base="exploded-ai-stack" data-h="1336" data-full-h="2152" data-dark="example-exploded-ai-stack-dark.html" data-full="example-exploded-ai-stack-full.html"><b>爆炸轴测图</b><small>大模型应用技术栈：对话框下面的六层</small></a></li>
 <li><a href="example-exploded-keyboard.html" target="_blank" rel="noopener" title="机械键盘的爆炸视图：外壳托盘在底，往上依次是热插拔 PCB、夹心棉、钢制定位板、每键一颗的轴体和顶层键帽；轴体为焦点部件。" data-base="exploded-keyboard" data-h="1216" data-full-h="2040" data-dark="example-exploded-keyboard-dark.html" data-full="example-exploded-keyboard-full.html"><b>爆炸轴测图</b><small>机械键盘拆解：指尖下面的六层</small></a></li>
-<li><a href="example-exploded-phone.html" target="_blank" rel="noopener" title="手机爆炸视图：屏幕从中框上方取出，露出内部的主板与电池；主板为焦点部件。" data-base="exploded-phone" data-h="952" data-full-h="1768" data-dark="example-exploded-phone-dark.html" data-full="example-exploded-phone-full.html"><b>爆炸轴测图</b><small>手机拆解：玻璃下面是什么</small></a></li>
-<li><a href="example-exploded-unboxing.html" target="_blank" rel="noopener" title="产品包装的爆炸视图：印刷盒盖、音箱与线材、纸浆内衬、硬质盒体，自上而下即开箱顺序；音箱为焦点部件。" data-base="exploded-unboxing" data-h="1344" data-full-h="2160" data-dark="example-exploded-unboxing-dark.html" data-full="example-exploded-unboxing-full.html"><b>爆炸轴测图</b><small>开箱：你看到的顺序，就是拆开的顺序</small></a></li>
-<li><a href="template-explore.html" target="_blank" rel="noopener" title="网关通过 HTTP 调用 API，API 写入数据库并向 Kafka 发布事件，履约服务消费事件。" data-base="explore" data-h="584"><b>交互拓扑</b><small>订单服务如何触发履约？</small></a></li>
-<li><a href="example-high-level-vertical.html" target="_blank" rel="noopener" title="数据栈全景图的竖排编排变体：五段阶段横幅下，调度与安全以竖排 chevron 挂右侧条、可观测横贯底部；外部源汇入 NiFi 与 DataX 采集，写入 MinIO 对象存储（焦点枢纽），Notebook 加工后交 Superset，Trino 对湖做联邦查询；竖条与节点的配对看标签不看纵向对齐" data-base="high-level-vertical" data-h="832" data-full-h="1656" data-dark="example-high-level-vertical-dark.html" data-full="example-high-level-vertical-full.html"><b>数据栈全景图</b><small>K8s 数据栈全景 · 竖排编排</small></a></li>
-<li><a href="example-import-drawio.html" target="_blank" rel="noopener" title="从 draw.io 重绘的架构图：Web 应用与移动 App 两路客户端经 API 网关（焦点强调）进入，分别到达认证服务与订单服务，订单写入 Postgres 与对象存储，认证走 Redis 缓存会话。" data-base="import-drawio" data-h="784" data-full-h="1608" data-dark="example-import-drawio-dark.html" data-full="example-import-drawio-full.html"><b>draw.io 导入</b><small>订单平台 · 请求链路</small></a></li>
-<li><a href="example-import-excalidraw.html" target="_blank" rel="noopener" title="网页表单与 CSV 导入的线索进入接收 API，经「记录有效？」判断：有效则交给 CRM 同步服务去重后写入 CRM 库，无效则退回接收 API 修正。" data-base="import-excalidraw" data-h="768"><b>Excalidraw 导入</b><small>无效线索怎么退回修正？</small></a></li>
-<li><a href="example-import-mermaid.html" target="_blank" rel="noopener" title="Web 与移动端请求经 API 网关统一入口进入，通过令牌校验后由订单服务写入 Postgres；校验失败回到网关重试。" data-base="import-mermaid" data-h="832" data-full-h="1656" data-dark="example-import-mermaid-dark.html" data-full="example-import-mermaid-full.html"><b>Mermaid 导入</b><small>请求校验与订单写入</small></a></li>
-<li><a href="example-import-plantuml.html" target="_blank" rel="noopener" title="客户端调用资源 API 取订单；alt 片段分两支：令牌过期时 API 返回 401，客户端向认证服务换取新令牌后重试并成功；令牌有效时直接返回订单数据。API 旁的备注提示保持缓存冷启动。" data-base="import-plantuml" data-h="880"><b>PlantUML 导入</b><small>令牌过期后的刷新与重试</small></a></li>
-<li><a href="example-infographic-retro.html" target="_blank" rel="noopener" title="视觉叙事信息图：顶部突出三大季度核心指标（发布频率提升 2.4 倍、故障恢复缩至 14 分钟、交付总耗时 4.8 天）；下方按实际耗时占比展示四阶段条带——需求评审 18%、自动化测试 22%、灰度发布 46%（最大瓶颈焦点）、复盘闭环 14%，并附阶段诊断与下季优化重点。" data-base="infographic-retro" data-h="696" data-full-h="1512" data-dark="example-infographic-retro-dark.html" data-full="example-infographic-retro-full.html"><b>季度复盘信息图</b><small>发布提速 2.4 倍，但灰度发布仍占据近半交付耗时</small></a></li>
-<li><a href="example-loop-terminal.html" target="_blank" rel="noopener" title="飞轮图：免费产品、内容触达、注册激活、付费转化、收入再投入、产品变好六个环节顺时针循环，每一圈都把沉淀写回中间的社区知识库。" data-base="loop-terminal" data-h="968"><b>飞轮（终端）</b><small>增长飞轮 · 开发者工具</small></a></li>
-<li><a href="example-marimekko.html" target="_blank" rel="noopener" title="马赛克图：2026 年第三季度 9,840 万元云开销按五条产品线 × 三类资源分解——列宽 = 产品线占总额份额，段高 = 资源在列内份额，面积 = 联合份额；移动端的存储段（测试快照未清理）独占 1,947 万元，约为全公司云账单的 19.8%；风控线未采购存储故无存储段；内部工具列太窄以圆点标记。" data-base="marimekko" data-h="832" data-full-h="1656" data-dark="example-marimekko-dark.html" data-full="example-marimekko-full.html"><b>马赛克图</b><small>移动端没清的快照，吃掉全公司近两成云开销</small></a></li>
+<li><a href="example-exploded-phone.html" target="_blank" rel="noopener" title="手机爆炸视图：屏幕从中框上方取出，露出内部的主板与电池；主板为焦点部件。" data-base="exploded-phone" data-h="952" data-full-h="1768" data-dark="example-exploded-phone-dark.html" data-full="example-exploded-phone-full.html"><b>爆炸轴测图</b><small>智能手机整机拆解：屏幕下方的核心部件</small></a></li>
+<li><a href="example-exploded-unboxing.html" target="_blank" rel="noopener" title="智能音箱包装的爆炸视图：外层印刷天地盖、智能音箱主机与 Type-C 电源线、环保纸浆模塑内衬、加厚灰板底盒，自上而下即开箱顺序；音箱主机为焦点部件。" data-base="exploded-unboxing" data-h="1344" data-full-h="2160" data-dark="example-exploded-unboxing-dark.html" data-full="example-exploded-unboxing-full.html"><b>爆炸轴测图</b><small>智能音箱包装拆解：自上而下还原开箱动线</small></a></li>
+<li><a href="template-explore.html" target="_blank" rel="noopener" title="接入网关通过 HTTP 调用订单服务，订单服务将订单写入 MySQL 订单主库并向 RocketMQ 发送消息，仓配履约服务消费消息并下发出库单。" data-base="explore" data-h="584"><b>交互拓扑</b><small>下单请求如何落库并异步触发仓配履约？</small></a></li>
+<li><a href="example-high-level-vertical.html" target="_blank" rel="noopener" title="数据栈全景图竖排编排变体：顶部按数据源、采集、存储、加工、可视化五段展开；订单业务库、合作方对账、小程序埋点与存量 ERP 四类外部源经 Flink CDC 流式同步与 DataX 离线采集汇入 MinIO 对象存储（焦点底座），再由 StarRocks 湖上联邦查询与 Notebook 建模供数给 FineBI 看板；调度与安全以竖排条独立挂在右侧，统一可观测横贯底部。" data-base="high-level-vertical" data-h="832" data-full-h="1656" data-dark="example-high-level-vertical-dark.html" data-full="example-high-level-vertical-full.html"><b>横切能力右置布局</b><small>批流双路汇入 MinIO，调度与安全独立挂右栏</small></a></li>
+<li><a href="example-import-drawio.html" target="_blank" rel="noopener" title="从 draw.io 源图重绘的架构图：Web 应用与移动 App 两路请求经 API 网关（焦点）统一接入，先调用认证服务完成令牌校验并读写 Redis 会话缓存，再路由至订单服务写入 MySQL 主库并异步归档至对象存储。" data-base="import-drawio" data-h="784" data-full-h="1608" data-dark="example-import-drawio-dark.html" data-full="example-import-drawio-full.html"><b>draw.io 导入</b><small>订单请求经网关鉴权、路由与落库链路</small></a></li>
+<li><a href="example-import-excalidraw.html" target="_blank" rel="noopener" title="网页表单与 CSV 导入的线索汇入线索接入服务，经“线索有效？”判断：有效则交由 CRM 同步服务去重后写入 CRM 库，无效则退回线索接入服务修正。" data-base="import-excalidraw" data-h="768"><b>Excalidraw 导入</b><small>无效线索怎么退回修正？</small></a></li>
+<li><a href="example-import-mermaid.html" target="_blank" rel="noopener" title="Web 控制台与移动 App 请求经 API 网关统一接入，通过令牌校验后由订单服务写入 MySQL 主库；校验失败退回网关重试。" data-base="import-mermaid" data-h="832" data-full-h="1656" data-dark="example-import-mermaid-dark.html" data-full="example-import-mermaid-full.html"><b>Mermaid 导入</b><small>网关鉴权分流：令牌有效落库，失效退回重试</small></a></li>
+<li><a href="example-import-plantuml.html" target="_blank" rel="noopener" title="客户端调用订单 API 查询订单；alt 片段分两支：令牌过期时 API 返回 401，客户端向认证服务换取新令牌后重试并成功返回订单数据；令牌有效时直接返回订单数据。订单 API 旁附有“禁用缓存预热”备注。" data-base="import-plantuml" data-h="928"><b>PlantUML 导入</b><small>访问令牌过期后如何无感刷新并重试？</small></a></li>
+<li><a href="example-infographic-retro.html" target="_blank" rel="noopener" title="视觉叙事信息图：顶部展示三大季度核心指标（周均发布频率提升至 2.4 倍、故障平均恢复缩至 14 分钟、交付总周期 4.8 天）；下方按实际耗时占比展示四阶段条带——需求评审 18%、自动化测试 22%、灰度发布 46%（最大瓶颈焦点）、上线复盘 14%，并附阶段诊断与下季优化重点。" data-base="infographic-retro" data-h="696" data-full-h="1512" data-dark="example-infographic-retro-dark.html" data-full="example-infographic-retro-full.html"><b>研发效能交付周期复盘</b><small>发布提速 2.4 倍，但灰度发布仍占据近半交付耗时</small></a></li>
+<li><a href="example-loop-terminal.html" target="_blank" rel="noopener" title="飞轮图（终端皮肤）：开源与免费版、技术内容触达、快速上手激活、企业付费转化、研发持续投入、口碑自然裂变六个环节顺时针循环，每一圈都把技术资产写回中央的社区共享知识库。" data-base="loop-terminal" data-h="968"><b>终端皮肤</b><small>开发者工具增长飞轮：每圈沉淀写回社区知识库</small></a></li>
+<li><a href="example-marimekko.html" target="_blank" rel="noopener" title="马赛克图：2026 年第三季度 9,840 万元云成本按五条业务线 × 三类资源分解——列宽表示业务线占总额比例，段高表示资源在列内比例，面积表示联合占比；移动端存储项（测试快照未清理）达 1,947 万元，占全公司云账单的 19.8%；风控与数据平台无独立存储开销；内部工具列较窄以圆点标记。" data-base="marimekko" data-h="832" data-full-h="1656" data-dark="example-marimekko-dark.html" data-full="example-marimekko-full.html"><b>各业务线云资源成本结构（总额 9,840 万元）</b><small>移动端未清理的测试快照，占去全公司近两成云成本</small></a></li>
 <li><a href="example-preset-blueprint.html" target="_blank" rel="noopener" title="流程图：线上告警触发后先由值班定级确认影响面；若核心链路受损且能在 30 分钟内修复，沿主轨进入热修并验证；若核心链路未受损则观察跟进，超时无法修复则立即回滚。" data-base="preset-blueprint" data-h="568" data-full-h="1392" data-dark="example-preset-blueprint-dark.html" data-full="example-preset-blueprint-full.html"><b>蓝图</b><small>线上告警何时回滚？</small></a></li>
 <li><a href="example-preset-graphite.html" target="_blank" rel="noopener" title="流程图：线上告警触发后先由值班定级确认影响面；若核心链路受损且能在 30 分钟内修复，沿主轨进入热修并验证；若核心链路未受损则观察跟进，超时无法修复则立即回滚。" data-base="preset-graphite" data-h="568" data-full-h="1392" data-dark="example-preset-graphite-dark.html" data-full="example-preset-graphite-full.html"><b>石墨</b><small>线上告警何时回滚？</small></a></li>
 <li><a href="example-preset-mono-print.html" target="_blank" rel="noopener" title="流程图：线上告警触发后先由值班定级确认影响面；若核心链路受损且能在 30 分钟内修复，沿主轨进入热修并验证；若核心链路未受损则观察跟进，超时无法修复则立即回滚。" data-base="preset-mono-print" data-h="568" data-full-h="1392" data-dark="example-preset-mono-print-dark.html" data-full="example-preset-mono-print-full.html"><b>灰阶印刷</b><small>线上告警何时回滚？</small></a></li>
-<li><a href="example-problem-investigation.html" target="_blank" rel="noopener" title="对照工单记录与客户留言，判断重复咨询是否涉及同一问题，再决定优先核查哪类工单。" data-base="problem-investigation" data-h="736" data-full-h="1560" data-dark="example-problem-investigation-dark.html" data-full="example-problem-investigation-full.html"><b>问题调查</b><small>工单结案后，客户为什么又来咨询？</small></a></li>
-<li><a href="example-quadrant-consultant.html" target="_blank" rel="noopener" title="顾问式 2×2 情景矩阵：以远程到坐班、人力到 AI 两根双端轴框定四种组织未来——分布式团队、Agent 团队、经典办公室、智能园区，Agent 团队是主打赌注" data-base="quadrant-consultant" data-h="1016" data-full-h="1840" data-dark="example-quadrant-consultant-dark.html" data-full="example-quadrant-consultant-full.html"><b>象限图（顾问式）</b><small>2027 组织形态 · 远程 × AI</small></a></li>
-<li><a href="example-ridgeline.html" target="_blank" rel="noopener" title="五个服务一周请求时延分布的山脊图：每脊是落在 40ms 桶里的请求占比，共用同一振幅刻度；结账接口在 300ms 外拖着其他四个都没有的第二峰" data-base="ridgeline" data-h="832" data-full-h="1656" data-dark="example-ridgeline-dark.html" data-full="example-ridgeline-full.html"><b>山脊图</b><small>结账慢有两种慢法</small></a></li>
-<li><a href="example-sequence-oauth.html" target="_blank" rel="noopener" title="客户端带 Bearer token 调用 API 的时序图：alt 组合片段给出两条路径——token 有效直接返回 200，token 过期则收到 401 后向认证服务刷新令牌、再带新 Bearer 重试成功" data-base="sequence-oauth" data-h="928" data-full-h="1744" data-dark="example-sequence-oauth-dark.html" data-full="example-sequence-oauth-full.html"><b>时序图</b><small>OAuth Bearer 调用 · 带刷新分支</small></a></li>
-<li><a href="example-slopegraph.html" target="_blank" rel="noopener" title="加缓存层前后各服务 P95 响应时间的斜率图，两轴同一 100–550ms 刻度：四个服务变快，推荐服务反而变慢并越过了其中三条线" data-base="slopegraph" data-h="880" data-full-h="1696" data-dark="example-slopegraph-dark.html" data-full="example-slopegraph-full.html"><b>斜率图</b><small>只有一个服务反着走</small></a></li>
-<li><a href="example-state-lifecycle.html" target="_blank" rel="noopener" title="生命周期相位图：主相位轨上是草稿、编辑、排期、发送中、已发送；等待/恢复带里是审批与投递重试；终态带是已取消与已失败（重试耗尽）。" data-base="state-lifecycle" data-h="832" data-full-h="1656" data-dark="example-state-lifecycle-dark.html" data-full="example-state-lifecycle-full.html"><b>生命周期相位图</b><small>公众号推文从草稿到发出的完整生命周期</small></a></li>
-<li><a href="example-streamgraph.html" target="_blank" rel="noopener" title="五条流水线十二周的构建分钟流图，对称基线上包络高度即每周总量：端到端从 12 涨到 118 分钟并在第八周超过单元流水线（焦点层），文档流水线在第五、六周归零后恢复（1.25px = 1 分钟）" data-base="streamgraph" data-h="832" data-full-h="1656" data-dark="example-streamgraph-dark.html" data-full="example-streamgraph-full.html"><b>流图</b><small>多出来的构建时间都去哪了</small></a></li>
-<li><a href="example-tree-block-decomposition.html" target="_blank" rel="noopener" title="支付网关分解为卡授权、风控筛查与结算台账三块；每块带稳定 ID、输入、输出、约束与实现路径，分解全程可追溯。" data-base="tree-block-decomposition" data-h="600" data-full-h="1424" data-dark="example-tree-block-decomposition-dark.html" data-full="example-tree-block-decomposition-full.html"><b>块分解树</b><small>支付网关块分解</small></a></li>
+<li><a href="example-problem-investigation.html" target="_blank" rel="noopener" title="问题调查分解图：交叉比对结案工单记录与二次进线留言，先确认客户是否在追问同一未解决问题，再锁定优先抽检的工单样本。" data-base="problem-investigation" data-h="736" data-full-h="1560" data-dark="example-problem-investigation-dark.html" data-full="example-problem-investigation-full.html"><b>重复进线排查</b><small>工单结案后，客户为什么又来咨询？</small></a></li>
+<li><a href="example-quadrant-consultant.html" target="_blank" rel="noopener" title="2×2 战略情景矩阵：以核心链路到日常办公、人工驱动到智能体两条双端轴框定四种运营演进形态——人海驻场交付、业务智能体协同、传统工单协同、个人效率助手，其中业务智能体协同为 2027 年度主攻方向。" data-base="quadrant-consultant" data-h="1016" data-full-h="1840" data-dark="example-quadrant-consultant-dark.html" data-full="example-quadrant-consultant-full.html"><b>2×2 情景矩阵</b><small>从外围提效走向主流程：业务智能体协同定为 2027 主攻方向</small></a></li>
+<li><a href="example-ridgeline.html" target="_blank" rel="noopener" title="五类接口一周请求时延分布的山脊图：每条山脊对应落在 40 ms 分箱内的请求占比，共用同一振幅刻度；结算接口在 300 ms 以外拖出其余四类接口都没有的第二峰" data-base="ridgeline" data-h="832" data-full-h="1656" data-dark="example-ridgeline-dark.html" data-full="example-ridgeline-full.html"><b>五类接口一周时延分布</b><small>结算接口存在两种慢法：300 ms 外拖出第二峰</small></a></li>
+<li><a href="example-sequence-oauth.html" target="_blank" rel="noopener" title="小程序携带 Bearer 令牌调用 API 网关的时序图：alt 组合片段给出两条分支——令牌有效时直接返回 200；令牌已过期时收到 401，向认证服务换取新令牌后重新请求订单接口并返回 200。" data-base="sequence-oauth" data-h="928" data-full-h="1744" data-dark="example-sequence-oauth-dark.html" data-full="example-sequence-oauth-full.html"><b>令牌刷新</b><small>小程序访问令牌过期后如何无感刷新并重试？</small></a></li>
+<li><a href="example-slopegraph.html" target="_blank" rel="noopener" title="接入缓存层前后五项核心微服务 P95 响应时间的斜率图，左右两轴共用 100～550 ms 刻度：搜索、商品、结算、鉴权四项服务明显变快，唯独推荐服务从 238 ms 恶化至 431 ms。" data-base="slopegraph" data-h="880" data-full-h="1696" data-dark="example-slopegraph-dark.html" data-full="example-slopegraph-full.html"><b>核心微服务时延对比</b><small>缓存上线后四项服务提速，仅推荐服务耗时反升</small></a></li>
+<li><a href="example-state-lifecycle.html" target="_blank" rel="noopener" title="生命周期相位图：主相位轨依次为草稿、编辑、排期、发送中、已发送（焦点终态）；上方等待与恢复带放置主编终审与投递重试；下方终态带区分运营手动撤回（已取消）与重试次数耗尽（已失败）。" data-base="state-lifecycle" data-h="832" data-full-h="1656" data-dark="example-state-lifecycle-dark.html" data-full="example-state-lifecycle-full.html"><b>群发状态流转</b><small>公众号推文从草稿到群发送达经历哪些等待与终局？</small></a></li>
+<li><a href="example-streamgraph.html" target="_blank" rel="noopener" title="五类持续集成流水线 12 周构建耗时的对称基线流图，外包络高度即当周总耗时：端到端测试从每周 12 分钟增至 118 分钟，并在第 8 周反超单元测试；文档构建在第 5、第 6 周暂停归零后恢复（比例尺 1.25 px = 1 分钟）" data-base="streamgraph" data-h="880" data-full-h="1696" data-dark="example-streamgraph-dark.html" data-full="example-streamgraph-full.html"><b>12 周流水线构建耗时流向</b><small>多出来的构建耗时主要流向了端到端测试</small></a></li>
+<li><a href="example-tree-block-decomposition.html" target="_blank" rel="noopener" title="支付网关分解为收单路由、风控筛查与结算台账三块：订单先路由到微信支付或支付宝生成渠道单，再经风控打分，放行后记入台账；每块带稳定编号、输入、输出、约束与实现路径，分解全程可追溯。" data-base="tree-block-decomposition" data-h="600" data-full-h="1424" data-dark="example-tree-block-decomposition-dark.html" data-full="example-tree-block-decomposition-full.html"><b>可追溯块分解</b><small>支付网关拆成三块，每块编号稳定可追溯</small></a></li>
 </ul>
 </section>
 <section id="panel-5" role="tabpanel" aria-labelledby="tab-5" data-g="5">
 <h2>动效<span data-n="10">10</span></h2>
 <ul>
-<li><a href="example-axonometric-plan-campus-animated.html" target="_blank" rel="noopener" title="轴测校园总平面：一期建图书馆与实验楼，二期两栋宿舍，三期体育馆与停车场；图书馆为焦点建筑。" data-base="axonometric-plan-campus-animated" data-h="808"><b>可选动效</b><small>北校区：三期建设，六栋建筑</small></a></li>
+<li><a href="example-axonometric-plan-campus-animated.html" target="_blank" rel="noopener" title="轴测校园总平面：一期建图书馆与实验楼，二期建两栋学生宿舍，三期配建体育馆与停车场；图书馆为焦点建筑。" data-base="axonometric-plan-campus-animated" data-h="808"><b>可选动效</b><small>高校北校区规划：三期建设与六栋核心建筑</small></a></li>
 <li><a href="example-axonometric-plan-coffee-shop-animated.html" target="_blank" rel="noopener" title="轴测平面图：一家社区咖啡馆的入口排队、吧台、堂食区、后厨和外卖取餐口，吧台为焦点房间；外卖骑手经右侧侧门取餐，不进入排队线。" data-base="axonometric-plan-coffee-shop-animated" data-h="760"><b>可选动效</b><small>社区咖啡馆：从进门到落座</small></a></li>
 <li><a href="example-axonometric-plan-warehouse-animated.html" target="_blank" rel="noopener" title="轴测平面图：一座电商前置仓，货物从左侧收货区进入，经上架存储、拣选、打包，从右侧发运区交给骑手，打包区为焦点区域。" data-base="axonometric-plan-warehouse-animated" data-h="840"><b>可选动效</b><small>电商前置仓：从卸货到发运</small></a></li>
 <li><a href="example-exploded-ai-stack-animated.html" target="_blank" rel="noopener" title="大模型应用技术栈的爆炸视图：底层是 GPU 算力，往上依次是模型权重、推理服务、检索增强、智能体编排，顶层是面向用户的应用；检索增强为焦点层。" data-base="exploded-ai-stack-animated" data-h="1336"><b>可选动效</b><small>大模型应用技术栈：对话框下面的六层</small></a></li>
 <li><a href="example-exploded-keyboard-animated.html" target="_blank" rel="noopener" title="机械键盘的爆炸视图：外壳托盘在底，往上依次是热插拔 PCB、夹心棉、钢制定位板、每键一颗的轴体和顶层键帽；轴体为焦点部件。" data-base="exploded-keyboard-animated" data-h="1216"><b>可选动效</b><small>机械键盘拆解：指尖下面的六层</small></a></li>
-<li><a href="example-exploded-phone-animated.html" target="_blank" rel="noopener" title="手机爆炸视图：屏幕从中框上方取出，露出内部的主板与电池；主板为焦点部件。" data-base="exploded-phone-animated" data-h="952"><b>可选动效</b><small>手机拆解：玻璃下面是什么</small></a></li>
-<li><a href="example-exploded-unboxing-animated.html" target="_blank" rel="noopener" title="产品包装的爆炸视图：印刷盒盖、音箱与线材、纸浆内衬、硬质盒体，自上而下即开箱顺序；音箱为焦点部件。" data-base="exploded-unboxing-animated" data-h="1344"><b>可选动效</b><small>开箱：你看到的顺序，就是拆开的顺序</small></a></li>
-<li><a href="example-paved-road-animated.html" target="_blank" rel="noopener" title="分步演示授权代码沿铺路流水线完成签名构建、关卡审批并部署进隔离生产运行时的全过程，以及未授权旁路尝试在边界防火墙被拦截、事件写入不可变审计轨迹的过程。" data-base="paved-road-animated" data-h="928"><b>安全铺路</b><small>安全铺路架构：授权部署与旁路拦截</small></a></li>
-<li><a href="example-policy-trace-animated.html" target="_blank" rel="noopener" title="两条请求先后通过身份绑定与内部受众检查；到数据分级规则处，只读请求通过而敏感写入请求失败；后续规则一条被跳过、一条未到达，最终分别得到允许与拒绝两种结果。" data-base="policy-trace-animated" data-h="968"><b>成对策略评估追踪</b><small>成对策略评估：分歧出现在哪一步</small></a></li>
-<li><a href="example-queue-animated.html" target="_blank" rel="noopener" title="分步演示请求汇聚入口、队列缓冲、限流背压与工作服务处理的全过程。" data-base="queue-animated" data-h="928"><b>汇聚排队 / 瓶颈</b><small>汇聚排队与入口瓶颈分析</small></a></li>
+<li><a href="example-exploded-phone-animated.html" target="_blank" rel="noopener" title="手机爆炸视图：屏幕从中框上方取出，露出内部的主板与电池；主板为焦点部件。" data-base="exploded-phone-animated" data-h="952"><b>可选动效</b><small>智能手机整机拆解：屏幕下方的核心部件</small></a></li>
+<li><a href="example-exploded-unboxing-animated.html" target="_blank" rel="noopener" title="智能音箱包装的爆炸视图：外层印刷天地盖、智能音箱主机与 Type-C 电源线、环保纸浆模塑内衬、加厚灰板底盒，自上而下即开箱顺序；音箱主机为焦点部件。" data-base="exploded-unboxing-animated" data-h="1344"><b>可选动效</b><small>智能音箱包装拆解：自上而下还原开箱动线</small></a></li>
+<li><a href="example-paved-road-animated.html" target="_blank" rel="noopener" title="分步演示授权代码沿标准化交付流水线完成制品签名、安全门禁校验并发布至生产隔离区的全过程，以及违规旁路请求在边界防火墙被拦截、事件写入防篡改审计日志的过程。" data-base="paved-road-animated" data-h="928"><b>标准化交付路径</b><small>标准化交付路径：授权发布放行与违规旁路拦截</small></a></li>
+<li><a href="example-policy-trace-animated.html" target="_blank" rel="noopener" title="两条数据访问请求先后通过实名身份与内部员工校验；在第 3 条数据分级规则处，只读查询通过而敏感写入被拒；后续规则一条因只读免审跳过、一条因前置失败未到达，最终分别返回放行与拒绝转审。" data-base="policy-trace-animated" data-h="968"><b>权限策略逐条比对</b><small>权限策略对比：两条请求在哪一步产生分歧？</small></a></li>
+<li><a href="example-queue-animated.html" target="_blank" rel="noopener" title="分步演示多路业务请求汇入有界队列、洪峰满载预警、429 限流卸载溢出流量，以及下游消费服务匀速处理的完整过程。" data-base="queue-animated" data-h="928"><b>削峰填谷与限流背压</b><small>流量洪峰削峰：有界队列缓冲与 429 限流保护</small></a></li>
 </ul>
 </section>
   <div class="empty-state" id="empty-state">没有找到匹配的图表，请尝试其他关键词。</div>
@@ -982,7 +982,7 @@
         <div class="seg" role="group" aria-label="样式档">
           <button type="button" data-v="std" aria-pressed="true">浅色</button>
           <button type="button" data-v="dark" aria-pressed="false">深色</button>
-          <button type="button" data-v="full" aria-pressed="false">全档</button>
+          <button type="button" data-v="full" aria-pressed="false">讲解</button>
         </div>
         <a class="icon-btn src" href="example-architecture.html" target="_blank" rel="noopener">源文件 ↗</a>
         <button type="button" class="icon-btn" id="close-btn" title="关闭 (Esc)">关闭 ✕</button>
@@ -1033,7 +1033,7 @@
   var zoomInBtn = document.getElementById('zoom-in');
   var themeLightBtn = document.getElementById('theme-light');
   var themeDarkBtn = document.getElementById('theme-dark');
-  var current = null, variant = 'std', zoom = 1, activeGroup = 'all', wallTheme = 'light';
+  var current = null, variant = 'std', zoom = 1, activeGroup = 'all', wallTheme = 'light', measuredH = 0;
   var svgCache = {};
 
   // Ensure "all" tab is initially selected over generated tab-0
@@ -1085,7 +1085,7 @@
     }
     if (a.dataset.full) {
       var tFull = document.createElement('i');
-      tFull.textContent = '全';
+      tFull.textContent = '讲';
       tags.appendChild(tFull);
     }
 
@@ -1236,13 +1236,14 @@
         style.id = 'ddcn-gallery-blend';
         style.textContent =
           'html, body { background: transparent !important; background-image: none !important; }' +
+          'body { min-height: 0 !important; align-items: flex-start !important; }' +
           '.diagram-container { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }';
         doc.head.appendChild(style);
       }
       if (doc.body && doc.body.scrollHeight > 120) {
-        var measured = doc.body.scrollHeight;
-        if (variant !== 'full' && measured > 200 && measured < 1800) {
-          iframe.style.height = measured + 'px';
+        var measured = doc.body.scrollHeight + (variant === 'full' ? 48 : 0);
+        if (measured > 200 && measured < (variant === 'full' ? 3600 : 1800)) {
+          measuredH = measured;
           fit(measured);
         }
       }
@@ -1251,7 +1252,7 @@
   }
   function fit(overrideH) {
     if (!current) return;
-    var h = overrideH || (variant === 'full' && current.dataset.fullH
+    var h = overrideH || measuredH || (variant === 'full' && current.dataset.fullH
       ? +current.dataset.fullH : +current.dataset.h);
     iframe.style.height = h + 'px';
     var padX = 48, padY = 64;
@@ -1275,6 +1276,7 @@
     variant = v || (wallTheme === 'dark' && a.dataset.dark ? 'dark' : 'std');
     current = a;
     zoom = 1;
+    measuredH = 0;
     var sec = a.closest('section');
     var file = variant === 'std' ? a.getAttribute('href') : a.dataset[variant];
     stage.classList.add('loading');

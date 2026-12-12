@@ -22,7 +22,7 @@
 | 调用（同步） | 实线 muted 或 `link` | 实心 | 期望得到回复的请求 |
 | 返回 | **虚线** muted（或跟随调用色） | 实心 | 同步调用的回复——永远不画实线 |
 | 异步 / 发后不管 | 上游：虚线 muted；中文版：**实线 `link`** | 上游：**空心**箭头；中文版：`link` 实心 | 埋点、事件、单向通知 |
-| 主线成功 | 实线 accent（≤ 1–2 条） | accent 实心 | 只给主 happy-path 响应 |
+| 主线成功 | 实线 accent（≤ 1～2 条） | accent 实心 | 只给主 happy-path 响应 |
 
 ### 空心箭头（上游异步写法）
 
@@ -30,7 +30,7 @@
 
 ```svg
 <marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-  <polyline points="0 0, 8 3, 0 6" fill="none" stroke="#525866" stroke-width="1.2"/>
+  <polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4e5969" stroke-width="1.2"/>
 </marker>
 ```
 
@@ -42,11 +42,11 @@
 
 ```svg
 <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-  <polygon points="0 0, 8 3, 0 6" fill="#0f766e"/>
+  <polygon points="0 0, 8 3, 0 6" fill="#0e7c86"/>
 </marker>
 ```
 
-（`#0f766e` 为 `styles/default.json` 的 `link`，深色版换 `link-dark`。）消息标签文字保持 muted（link 在图内只上线不上字）。
+（`#0e7c86` 为 `styles/default.json` 的 `link`，深色版换 `link-dark`。）消息标签文字保持 muted（link 在图内只上线不上字）。
 
 ## 组合片段（`alt` / `opt` / `loop`）
 
@@ -57,11 +57,11 @@
 ```svg
 <!-- 片段框：淡墨水洗 + 发丝线。标签页在左上角。 -->
 <rect x="X" y="Y" width="W" height="H" rx="4"
-      fill="rgba(20,23,31,0.02)" stroke="rgba(20,23,31,0.22)" stroke-width="1"/>
+      fill="rgba(29,33,41,0.02)" stroke="rgba(29,33,41,0.22)" stroke-width="1"/>
 <!-- 操作符标签页 -->
 <rect x="X" y="Y" width="40" height="16" rx="2"
-      fill="#ffffff" stroke="rgba(20,23,31,0.22)" stroke-width="1"/>
-<text x="X+20" y="Y+12" fill="#525866" font-size="8"
+      fill="#ffffff" stroke="rgba(29,33,41,0.22)" stroke-width="1"/>
+<text x="X+20" y="Y+12" fill="#4e5969" font-size="8"
       font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle"
       letter-spacing="0.12em">ALT</text>
 ```
@@ -72,20 +72,20 @@
 
 | 操作符 | 区域数 | 分隔线 | 守卫标签 |
 |---|---|---|---|
-| `opt` | 1 | 无 | 标签页下方 `[若条件成立]`（`arrow-label` 角色：拉丁 mono 8px；含汉字用 sans 12px） |
+| `opt` | 1 | 无 | 标签页下方 `[若条件成立]`（`arrow-label` 角色：纯拉丁 mono 8px；含汉字用 sans 10～12px · 自然字距） |
 | `alt` | **最多 2** | 跨框的虚线水平发丝线 | 区域 1 放 `[守卫]`；区域 2 放 `[否则]`（或第二个守卫） |
 | `loop` | 1 | 无 | 标签页下方 `[逐项处理]` 或 `[重试 ≤ 3]` |
 
 ### 守卫 + 分隔线基元
 
 ```svg
-<!-- 守卫：框内左对齐，mono -->
-<text x="X+12" y="GUARD_Y" fill="#525866" font-size="8"
-      font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.04em">[token valid]</text>
+<!-- 守卫：框内左对齐，中文用 sans 10px 自然字距（纯拉丁可用 mono 8px） -->
+<text x="X+12" y="GUARD_Y" fill="#4e5969" font-size="10"
+      font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">[令牌有效]</text>
 
 <!-- alt 区域分隔线 -->
 <line x1="X+8" y1="DIV_Y" x2="X+W-8" y2="DIV_Y"
-      stroke="rgba(20,23,31,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      stroke="rgba(29,33,41,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
 ```
 
 ### 片段布局规则
@@ -118,7 +118,7 @@
 
 ```svg
 <line x1="CX" y1="TOP" x2="CX" y2="BOTTOM"
-      stroke="rgba(20,23,31,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+      stroke="rgba(29,33,41,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
 ```
 
 （中文示例用虚线闭集的 `4,3`。）
@@ -127,13 +127,13 @@
 
 ```svg
 <rect x="CX-4" y="TOP" width="8" height="H"
-      fill="rgba(20,23,31,0.06)" stroke="#525866" stroke-width="0.8"/>
+      fill="rgba(29,33,41,0.06)" stroke="#4e5969" stroke-width="0.8"/>
 ```
 
 ## 中文补充：消息标签
 
-- 含汉字：sans 12px · 500 · 0.12em，`paper` 不透明遮罩，与箭头保持 6–10px 净空（标签放箭头上方）。
-- 纯拉丁技术串（`POST /v2/login`、`JWT`）：mono 8–9px · 0.04–0.06em，同样加遮罩。
+- 含汉字：sans 10～12px · 500 · 自然字距（`0`），`paper` 不透明遮罩，与箭头保持 6～10px 净空（标签放箭头上方）。
+- 纯拉丁技术串（`POST /v2/login`、`JWT`）：mono 8～9px · 0.04～0.06em，同样加遮罩。
 - 标签不许压在第三条生命线上——缩词或把 y 挪进空档。先用 `cjk_metrics.py` 量标签宽，确认落在两条生命线的间距内。
 
 ## 反模式
@@ -155,6 +155,6 @@
 - [`assets/example-sequence.html`](../assets/example-sequence.html) — 标准版：扫码点单链路，同步调用 / 自消息 / 异步回调 / 返回 / 焦点主线
 - [`assets/example-sequence-dark.html`](../assets/example-sequence-dark.html) — 深色版（对称换基 α 不动）
 - [`assets/example-sequence-full.html`](../assets/example-sequence-full.html) — 讲解版（副题 + 三张说明卡 + 页脚）
-- [`assets/example-sequence-oauth.html`](../assets/example-sequence-oauth.html) — 特例：Bearer 调用 + `alt` 刷新片段（token 有效直达 200，过期则刷新后重试）
+- [`assets/example-sequence-oauth.html`](../assets/example-sequence-oauth.html) — 特例：小程序携带 Bearer 令牌调用网关 + `alt` 刷新片段（`[令牌有效]` 直达 200，`[令牌已过期]` 无感刷新后重试）
 - [`assets/example-sequence-oauth-dark.html`](../assets/example-sequence-oauth-dark.html) — 同一特例，深色版
 - [`assets/example-sequence-oauth-full.html`](../assets/example-sequence-oauth-full.html) — 同一特例，讲解版

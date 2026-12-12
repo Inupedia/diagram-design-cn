@@ -4,7 +4,7 @@
 
 - 条件分支用[流程图](type-flowchart.md)。办事流程图的菱形表示核验，流程图的菱形表示判断。
 - 只需标明每步职责时用[泳道图](type-swimlane.md)。
-- 系统参与者交接数据时用[过程图](type-process.md)或[时序图](type-sequence.md)。
+- 系统参与者交接数据时用[流程图](type-process.md)或[时序图](type-sequence.md)。
 - 同时描述客户可见阶段和后台工作时用[服务蓝图](type-service-blueprint.md)。
 
 从文字编写办事流程图。先按 §11.3.4 写清每一步由谁办理、在哪里办理、每份单据发生了什么，再绘制图表。
@@ -12,8 +12,8 @@
 ## 布局约定
 
 - **每行一步**。从左上开始，由上往下读。步骤编号放在左侧等宽编号栏。同一步的符号共享行中心线。
-- **左侧只设一列人员**。写人员动作，如「核对票据和报销单」。用 `data-proc-role` 记录角色，并在动作下印出角色名。
-- **每个单位独占一列**。单位可以是科室或团队。单据符号放在当前持有者的列中，写单据发生过的变化，如「报销单已审核」。
+- **左侧只设一列人员**。写人员动作，如“核对票据和报销单”。用 `data-proc-role` 记录角色，并在动作下印出角色名。
+- **每个单位独占一列**。单位可以是科室或团队。单据符号放在当前持有者的列中，写单据发生过的变化，如“报销单已审核”。
 - **每份单据一条轨道**。单据在每一列保持固定的水平偏移。为活动和交接分配稳定 ID。同列相邻活动用无箭头竖线连接，顺序由行序表达。
 - **交接带标签**。单据换列时，从转交符号引出带箭头的正交路径，在线上方 8px 标 `<ID> <交出方> → <接收方>`。交出行还应有对应的人员转交动作。涉及单据的行上，人员角色应与声明及至少一个持有者列匹配。
 - **按需记录时间与距离**。处理时间写在单据符号后，移动距离写在转交动作旁。页眉印上流程 ID、制图日期、记录者。声明任一步耗时或总耗时后，单列 `charted time <时长>`，汇总所有已声明步骤，显式零时长写 `0 min`。该字段与相邻字段用 `·` 分隔。
@@ -46,7 +46,7 @@
    data-proc-step="4" data-proc-at="564 334" data-proc-column="approver"
    data-proc-artifact="EXP-001-A1" data-proc-elapsed-min="10">
   <polygon data-role="mark" points="564,324 574,334 564,344 554,334"
-           fill="#ffffff" stroke="#525866" stroke-width="1.2"/>
+           fill="#ffffff" stroke="#4e5969" stroke-width="1.2"/>
   <text data-proc-label="comment" x="584" y="335" font-size="10"
         font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">报销单已审核</text>
   <text x="584" y="347"><tspan data-proc-label="meta">EXP-001-07 · 10 min</tspan></text>
@@ -55,7 +55,7 @@
 <path data-proc-connector="handoff" data-proc-connector-id="EXP-H1"
       data-from="EXP-001-04" data-to="EXP-001-05" data-proc-artifact="EXP-001-A1"
       d="M 324,208 V 224 Q 324,232 332,232 H 556 Q 564,232 564,240 V 256"
-      fill="none" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow)"/>
+      fill="none" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow)"/>
 ```
 
 ## 机器可读契约
@@ -87,6 +87,6 @@
 
 ## 示例
 
-- [标准版](../assets/example-procedure-chart.html)展示一张虚构报销单的流转。
+- [标准版](../assets/example-procedure-chart.html)展示一张财务报销单跨科室的流转与一天审核等待（记录人 张敏）。
 - [深色版](../assets/example-procedure-chart-dark.html)沿用相同的 ID、步骤和坐标。
 - [讲解版](../assets/example-procedure-chart-full.html)包含完整符号图例和一组示意记录。

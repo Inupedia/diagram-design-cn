@@ -13,39 +13,39 @@
 ## 1. 输入——参数契约
 
 ```yaml
-title:    "五层奖章架构"
-subtitle: "季度调研数据：原始 → 脱敏 → 暂存 → 指标 → 归档"
+title:    "原始订单经四次晋升沉淀为经营指标，全程单向入湖不回流"
+subtitle: "大促交易与会员流水从贴源落地、去标识化脱敏、宽表口径对齐，一路汇聚至对外供数的指标层"
 
 tiers:                                # 3..6 层，从左到右
-  - { name: "原始",   bucket: "raw-bucket",       style: "outer",
-      fields: { tool: "NiFi · 原始写入",       format: "CSV · Parquet · JSON", writer: "数据工程师",
-                example: ["Q1 全量导出 · 含 PII", "CAPI 原始记录"] } }
-  - { name: "脱敏",   bucket: "anon-bucket",       style: "default",
-      fields: { tool: "Trino INSERT",           format: "Iceberg · 分区",       writer: "数据工程师",
-                example: ["去姓名 · 去地址", "稳定家庭 ID"] } }
-  - { name: "暂存",   bucket: "staging-bucket",   style: "default",  color: "#c9a23a",   # 语义色族 sem-workspace——分析 / 工作区
-      fields: { tool: "Trino · JupyterHub",     format: "Iceberg · 清洗",       writer: "数据科学家",
-                example: ["加权记录", "口径对齐"] } }
-  - { name: "指标",   bucket: "aggregated-bucket", style: "focal",  focal: true,
-      fields: { tool: "Trino INSERT · JDBC",    format: "Iceberg · 指标",       writer: "数据科学家",
-                example: ["失业率", "劳动参与率"] } }
-  - { name: "归档",   bucket: "archive-bucket",    style: "cold",
-      fields: { tool: "MinIO lifecycle",        format: "冷层 · 不可变",        writer: "数据管理员",
-                example: ["历史 Q1–Q4 数据集", "保留 5 年以上"] } }
+  - { name: "贴源层", bucket: "ods-raw-bucket",      style: "outer",
+      fields: { tool: "SeaTunnel 采集",       format: "JSON · CSV · Binlog", writer: "数据开发",
+                example: ["双 11 原始订单流水", "含手机号与收货地址"] } }
+  - { name: "脱敏层", bucket: "dwd-anon-bucket",     style: "default",
+      fields: { tool: "StarRocks 批处理",     format: "Iceberg · 按天分区",  writer: "数据开发",
+                example: ["隐去姓名与详细地址", "统一会员 OneID"] } }
+  - { name: "暂存层", bucket: "dws-staging-bucket",  style: "default",  color: "#c9a23a",   # 语义色族 sem-workspace——分析 / 工作区
+      fields: { tool: "StarRocks · Jupyter",  format: "Iceberg · 宽表清洗",  writer: "数据分析师",
+                example: ["剔除刷单与异常退单", "跨端满减口径对齐"] } }
+  - { name: "指标层", bucket: "ads-metrics-bucket",  style: "focal",  focal: true,
+      fields: { tool: "StarRocks · 物化视图", format: "Iceberg · 汇总指标",  writer: "数据分析师",
+                example: ["实付 GMV · 复购率", "品类客单价与退货率"] } }
+  - { name: "归档层", bucket: "cold-archive-bucket", style: "cold",
+      fields: { tool: "MinIO 生命周期策略",   format: "低频冷存 · 只读锁定", writer: "平台管理员",
+                example: ["历史 Q1～Q4 账期数据", "合规留存 5 年以上"] } }
 
-example_label: "季度调研示例"          # 底部字段区标题（随领域变化）
+example_label: "大促订单示例"          # 底部字段区标题（随业务领域变化）
 
 promotions:                           # 相邻层箭头；len = 层数 - 1
-  - { from: 0, to: 1, label: "去 PII",   style: "normal"    }
-  - { from: 1, to: 2, label: "清洗加权", style: "normal"    }
-  - { from: 2, to: 3, label: "汇聚",     style: "focal"     }   # 目标是焦点层 → 自动 accent
-  - { from: 3, to: 4, label: "归档",     style: "lifecycle" }   # 虚线
+  - { from: 0, to: 1, label: "隐私脱敏", style: "normal"    }
+  - { from: 1, to: 2, label: "清洗对齐", style: "normal"    }
+  - { from: 2, to: 3, label: "指标汇总", style: "focal"     }   # 目标是焦点层 → 自动 accent
+  - { from: 3, to: 4, label: "冷备归档", style: "lifecycle" }   # 虚线
 
 paths:                                # 底部 0..2 张写入方式卡（可选）
-  - { tag: "SQL 路径",   title: "Trino INSERT INTO … SELECT",
-      sub: "过滤 · 整形 · 关联 · 聚合——集合式变换" }
-  - { tag: "笔记本路径", title: "DuckDB + Python/R · JupyterHub",
-      sub: "统计 · ML · 交互分析——逐行迭代" }
+  - { tag: "SQL 批处理", title: "StarRocks INSERT INTO … SELECT",
+      sub: "过滤 · 去重 · 关联 · 聚合（集合式批量加工）" }
+  - { tag: "交互探索",   title: "DuckDB + Python · JupyterHub",
+      sub: "归因建模 · 异常排查 · 特征试算（小样本迭代）" }
 
 dark: false
 ```
@@ -54,10 +54,10 @@ dark: false
 
 - `tiers[i].style`——`outer` / `default` / `focal` / `cold` 四选一，驱动卡片色板（§2.3）。
 - `tiers[i].focal: true`——全图**恰好一层**可声明。把 `style` 覆写为 `focal`，并把**进入**该层的晋升箭头自动升为 `focal`。
-- `tiers[i].fields`——`{tool, format, writer, example}`；`example` 为 1–2 条；区块标题用 `example_label`。
+- `tiers[i].fields`——`{tool, format, writer, example}`；`example` 为 1～2 条；区块标题用 `example_label`。
 - `tiers[i].color`——可选的逐层 `"#hex"` 覆盖，见 §4。
 - `promotions[].style`——`normal | focal | lifecycle`，§3 连接规则把每种样式绑定到固定的描边 / 虚线 / 箭头。
-- `paths`——0–2 条。0 条时省掉底行、`viewBox_h` 相应缩小。
+- `paths`——0～2 条。0 条时省掉底行、`viewBox_h` 相应缩小。
 
 ---
 
@@ -106,8 +106,7 @@ path_w           = 460                              # 常量；两张卡 x = 0 �
 
 ```
 tier_x(i), tier_y       =  卡片左上角（tier_y = 80）
-header_band_h           = 40            # 色带 y 从 tier_y 到 tier_y+40
-header_band_extra       = 8             # 色带下缘同色再延 8px（补 rx 圆角下的直边）
+header_band_h           = 40            # 色带 y 从 tier_y 到 tier_y+40（单条顶圆角底直角 path，避免半透明叠涂加深）
 
 # 卡内（绝对 y；tier_y = 80）：
 title_text            at (tier_cx(i), 106)      # 层名：sans 14px 600 · ink（容器级元素）
@@ -160,7 +159,7 @@ example 标题 at 360，行 0 at 378，行 1 at 396
 
 **箭头朝向**：`marker-end` 配 `orient="auto"` 沿路径终点切线旋转。控制点在锚点正上方，落地切线笔直**向下**——箭头干净地扎进层 i+1 的顶部中心、指向色带。
 
-**链式锚点**：相邻弧共享接点（弧 0→1 的终点 = 弧 1→2 的起点）。每层顶部中心是一个「关节」——数据从卡顶进来、卡内变换、再从卡顶出去。箭头下扎 + 下一弧直起的组合读作一次完整的载荷交接。
+**链式锚点**：相邻弧共享接点（弧 0→1 的终点 = 弧 1→2 的起点）。每层顶部中心是一个“关节”——数据从卡顶进来、卡内变换、再从卡顶出去。箭头下扎 + 下一弧直起的组合读作一次完整的载荷交接。
 
 | `style` | 描边 | 宽度 | 虚线 | 箭头 |
 |---|---|---|---|---|
@@ -171,10 +170,10 @@ example 标题 at 360，行 0 at 378，行 1 at 396
 **自动样式规则**：
 
 - `promotions[k].to` 指向**焦点层** → 样式自动升 `focal`（accent、宽 1.4、`arrow-accent`）。
-- `promotions[k].to` 指向带 **`color` 覆盖**的层（§4）→ 箭头继承该 hex——描边 = `C`、标签 = `C`、`marker-end` 用配色箭头（如 `arrow-yellow` 配 `sem-workspace`）。宽度保持 1.2——颜色覆盖是「关切」信号不是焦点晋升；lifecycle 虚线保留但换色。
+- `promotions[k].to` 指向带 **`color` 覆盖**的层（§4）→ 箭头继承该 hex——描边 = `C`、标签 = `C`、`marker-end` 用配色箭头（如 `arrow-yellow` 配 `sem-workspace`）。宽度保持 1.2——颜色覆盖是“关切”信号不是焦点晋升；lifecycle 虚线保留但换色。
 - 两者同时成立时焦点赢（带色的焦点层仍用 accent）。
 
-**弧内标签**：锚在 `(arc_peak_x(k), 50)`。中文箭头标签规格（sans 12px · 500 · 0.12em），颜色随弧描边。**无需遮罩**——曲线峰在 y≈20、标签在 y=50，落在弧围出的开放空间里，弧本身即视觉框架。
+**弧内标签**：锚在 `(arc_peak_x(k), 50)`。中文箭头标签规格（sans 12px · 500 · 自然字距），颜色随弧描边。**无需遮罩**——曲线峰在 y≈20、标签在 y=50，落在弧围出的开放空间里，弧本身即视觉框架。
 
 ### 2.5 路径卡行（底部，可选）
 
@@ -183,7 +182,7 @@ example 标题 at 360，行 0 at 378，行 1 at 396
 每卡内容：
 
 - 容器 rect：白底、`ink @ 0.20` 描边 1px、`rx=6`。
-- 角标芯片：`(path_x+8, path_y+6)`，高 18 `rx=2`，透明底 + `ink @ 0.30` 描边 0.8px；芯片文字中文角标规格（sans 11–12px · 500 · 自然字距）或纯拉丁 mono 9px · 0.18em，ink。
+- 角标芯片：`(path_x+8, path_y+6)`，高 18 `rx=2`，透明底 + `ink @ 0.30` 描边 0.8px；芯片文字中文角标规格（sans 11～12px · 500 · 自然字距）或纯拉丁 mono 9px · 0.18em，ink。
 - 标题 `(path_x+96, path_y+22)`：sans 12px · 600 · ink。
 - 副标 `(path_x+96, path_y+40)`：sans 12px · muted。
 
@@ -195,8 +194,8 @@ example 标题 at 360，行 0 at 378，行 1 at 396
 
 ```svg
 <defs>
-  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#525866"/></marker>
-  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
+  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4e5969"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1452e6"/></marker>
   <!-- 每个在用的自定义层色声明一支箭头，命名 arrow-{语义} -->
   <marker id="arrow-yellow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c9a23a"/></marker>
 </defs>
@@ -236,11 +235,11 @@ example 标题 at 360，行 0 at 378，行 1 at 396
 - **焦点层上禁用。** accent 已经承载那个信号——焦点层上的 `color` 被忽略。
 - **cold 层不与虚线叠加。** 虚线冷层或自定义色二选一。
 - 每图自定义色元素（层或路径）**≤ 2**，焦点层之外。
-- **晋升箭头继承目标层颜色**（§3 自动样式）。Staging 层给 `color` 覆盖 `sem-workspace`（金），落进 Staging 的「清洗加权」弧也渲染成黄——连线、标签、箭头一致，带色层与其入流读作同一个「关切」组。箭头**不**继承源层颜色——只看目标；离开带色层的弧回到 muted（或下一目标层的颜色 / 样式）。
+- **晋升箭头继承目标层颜色**（§3 自动样式）。暂存层给 `color` 覆盖 `sem-workspace`（金），落进暂存层的“清洗对齐”弧也渲染成同色——连线、标签、箭头一致，带色层与其入流读作同一个语义组。箭头**不**继承源层颜色——只看目标；离开带色层的弧回到 muted（或下一目标层的颜色 / 样式）。
 
 ### 4.4 语义色板（推荐）
 
-与其他参数化类型同一套（style-guide「语义色族」，跨图同色同义、不吃换肤）：
+与其他参数化类型同一套（style-guide“语义色族”，跨图同色同义、不吃换肤）：
 
 - `sem-security` 铁锈红——安全 / 身份 / 审计（含 PII 层、审计层）
 - `sem-observability` 岩蓝——可观测 / 质量（校验层、监控区）
@@ -252,7 +251,7 @@ example 标题 at 360，行 0 at 378，行 1 at 396
 
 ## 5. 焦点规则
 
-每图**恰好一个**焦点层。缺省取标了 `focal: true` 的层；没标则取分析枢纽层（通常是「指标」或下游消费者查询的那层）。
+每图**恰好一个**焦点层。缺省取标了 `focal: true` 的层；没标则取分析枢纽层（通常是“指标”或下游消费者查询的那层）。
 
 焦点层：
 
@@ -271,7 +270,7 @@ example 标题 at 360，行 0 at 378，行 1 at 396
 
 | 元素 | 浅色 | 深色 |
 |---|---|---|
-| 纸面 / 卡片底 / 路径卡底 | `paper` | `#0c0e14`（卡与纸面同色，描边成型） |
+| 纸面 / 卡片底 / 路径卡底 | `paper` | `#141519`（卡与纸面同色，描边成型） |
 | 层名 / 字段标签 / 路径标题 | `ink` | `ink` 深色档 |
 | bucket / 字段值 / example 值 / 弧标签 / 副标 | `muted` | `muted` 深色档 |
 | outer / cold 描边与色带 | `muted @ 0.60 / 0.10 / 0.18` | `muted` 深基同 α |
@@ -307,17 +306,17 @@ example 标题 at 360，行 0 at 378，行 1 at 396
 - **冷样式上非归档层**——虚线雾面观感专留给留存 / 归档层。
 - **双向晋升箭头**——晋升恒从左到右。回流（如聚合写回原始）对这个类型是错的；换图。
 - **自定义色箭头**——连接线由拓扑驱动；层上的色绝不扩散到边。
-- **路径卡解释层语义**——路径描述**写入方式**（数据怎么在层间移动），不是每层装什么。路径卡里写「原始层存储 …」时，内容属于原始层的字段。
-- **缺 `example_label` 内容**——每层都该有具体示例载荷（季度调研行、客户记录、工单……）。没有它图就抽象化、挣不到自己的版面。
-- **晋升标签超出弧内空间**——中文箭头标签 ≤ 6 字。长动词（「计算并汇总」）破坏节奏；缩成「汇聚」或拆两张图。
+- **路径卡解释层语义**——路径描述**写入方式**（数据怎么在层间移动），不是每层装什么。路径卡里写“原始层存储 …”时，内容属于原始层的字段。
+- **缺 `example_label` 内容**——每层都该有具体示例载荷（大促订单流水、会员记录、客服工单……）。没有它图就变成空洞分层框、挣不到自己的版面。
+- **晋升标签超出弧内空间**——中文箭头标签 ≤ 6 字。长动词（“执行清洗并汇总计算”）破坏节奏；缩成“指标汇总”或拆两张图。
 
 ---
 
 ## 9. 示例
 
-- [`assets/example-medallion.html`](../assets/example-medallion.html) — 浅色标准版（季度调研：5 层 + 2 路径卡，焦点 = 指标层）
-- [`assets/example-medallion-dark.html`](../assets/example-medallion-dark.html) — 深色档（§6 换基；staging 语义金恒定）
-- [`assets/example-medallion-full.html`](../assets/example-medallion-full.html) — full 页面级（副题 + 三卡 + 页脚）
+- [`assets/example-medallion.html`](../assets/example-medallion.html) — 浅色标准版（大促交易数据：5 层 + 2 路径卡，焦点 = 指标层，暂存层保留工作区语义金）
+- [`assets/example-medallion-dark.html`](../assets/example-medallion-dark.html) — 深色档（§6 换基；暂存层语义金恒定）
+- [`assets/example-medallion-full.html`](../assets/example-medallion-full.html) — 讲解版（副题 + 三卡 + 页脚）
 
 ---
 

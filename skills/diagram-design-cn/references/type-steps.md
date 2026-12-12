@@ -1,6 +1,6 @@
 # 步骤图（Steps）
 
-**最适合**：一段简短、有序的阶段序列——顺序本身就是要表达的观点，每个阶段需要一个编号、一个紧凑的视觉提示、一个标题和一句简短说明。用于方法论、操作手册、入职路径、上线检查清单和「它是怎么运作的」讲解。
+**最适合**：一段简短、有序的阶段序列——顺序本身就是要表达的观点，每个阶段需要一个编号、一个紧凑的视觉提示、一个标题和一句简短说明。用于方法论、操作手册、入职路径、上线检查清单和“它是怎么运作的”讲解。
 
 间距编码真实经过时间时，优先用**时间线（Timeline）**；路径有分支时用**流程图（Flowchart）**；归属与交接重要时用**泳道图（Swimlane）**；每个阶段都要展示参与者、工具或输入 / 输出载荷时用**流程（Process）**。步骤图只有一条轨道，没有分支、没有时间刻度、没有参与者泳道。
 
@@ -36,10 +36,10 @@ dark: false
 
 规则：
 
-- `steps` 含 3–7 项。少于三项是列表；多于七项需要分组或拆成第二张图。
+- `steps` 含 3～7 项。少于三项是列表；多于七项需要分组或拆成第二张图。
 - 恰好一个步骤为 `focal: true`。它是这张图存在的理由：要强调的决策、转变或风险。
 - 步骤少于 100 个时，`number` 用两位数（`01`、`02`……），让轨道扫读均匀。
-- `description` 是一到两行短句，标准字号下每行不超过 26 个拉丁字符；中文每行不超过 12 个汉字（见文末「中文补充」）。放不下就改写，不缩字号。
+- `description` 是一到两行短句，标准字号下每行不超过 26 个拉丁字符；中文每行不超过 12 个汉字（见文末“中文补充”）。放不下就改写，不缩字号。
 - `icon` 可选，必须来自 [`primitive-icons.md`](primitive-icons.md)。没有一套协调的图标时，所有步骤都不放图标；绝不混用线性图标、emoji 和品牌标志。
 
 ---
@@ -69,7 +69,7 @@ legend_rule_y    = 600
 legend_y         = 636
 ```
 
-由此 3–5 步时每段 224px，6 步时 184px，7 步时 160px。`stage_w` 保持在 4px 网格上，合并后的轨道居中，说明文字列之间至少留 24px。六、七步的窄列放不下文案时，加宽画布或改写文案；不要降低字号阶梯。
+由此 3～5 步时每段 224px，6 步时 184px，7 步时 160px。`stage_w` 保持在 4px 网格上，合并后的轨道居中，说明文字列之间至少留 24px。六、七步的窄列放不下文案时，加宽画布或改写文案；不要降低字号阶梯。
 
 ### 轨道
 
@@ -103,7 +103,7 @@ legend_y         = 636
 
 只有一个步骤是焦点。把它的编号、引线、轨道段、徽章轮廓 / 图标和标题当成一个视觉整体。其余步骤全部保持中性。
 
-不要给每个步骤分配不同色相。常见的五色信息图做法会把顺序变成查图例的任务，也违背全局「1–2 个 accent」的规则。如果阶段确实编码的是类别而非顺序，改用颜色承载数据的图表或其他类型。
+不要给每个步骤分配不同色相。常见的五色信息图做法会把顺序变成查图例的任务，也违背全局“1～2 个 accent”的规则。如果阶段确实编码的是类别而非顺序，改用颜色承载数据的图表或其他类型。
 
 ---
 
@@ -111,9 +111,9 @@ legend_y         = 636
 
 只在焦点状态需要解释时才用底部图例条。标准示例展示：
 
-- 中性轮廓徽章 —「阶段」
-- accent 轮廓徽章 —「焦点阶段」
-- 注释 —「等宽排布只表示先后，不表示实际耗时。」（中文不用斜体，用 `muted` 色区分）
+- 中性轮廓徽章 —“阶段”
+- accent 轮廓徽章 —“焦点阶段”
+- 注释 —“等宽排布只表示先后，不表示实际耗时。”（中文不用斜体，用 `muted` 色区分）
 
 如果标题或副标题已经点名焦点阶段、区别一目了然，就去掉图例。
 
@@ -121,7 +121,7 @@ legend_y         = 636
 
 ## 5. 可复现检查清单
 
-1. 步骤数为 3–7，且恰好一项是焦点。
+1. 步骤数为 3～7，且恰好一项是焦点。
 2. 步骤起点、分段宽度、徽章圆心和文案锚点都由第 2 节推导。
 3. 轨道连续，没有缝隙、箭头或斜向连线。
 4. 每个徽章的轮廓下都有不透明的 paper 遮罩。
@@ -140,7 +140,7 @@ legend_y         = 636
 - **几何。** 各轨道共享 `y`、`width` 与 `height`，首尾相接。徽章居中于各自分段，半径统一；编号在 `x` 上与分段居中，并印出两位数序号。所有图元都在 viewBox 内。
 - **允许的属性。** 轨道只能带 `x y width height fill fill-opacity`，徽章只能带 `cx cy r fill stroke stroke-width`，编号只能带 `x y fill font-size font-weight font-family text-anchor`，外加各自的 `data-*` 绑定。不得有 `style`、`class`、`id`、`transform`、`dx`/`dy`、`opacity` 或其他任何属性。编号只包含文字。
 - **分组。** 图元只放在唯一根 `<svg>` 下的普通 `<g>` 分组里，绝不放进 `defs`、嵌套的 `svg` 或其他元素。图元之上的分组只能带 `aria-hidden fill stroke stroke-width stroke-linecap stroke-linejoin font-family font-size font-weight letter-spacing text-anchor`。任何元素上的属性都不得重复出现。
-- **颜色与字体。** SVG 里第一个 `<rect>` 是纸色（上游为浅色 `#f5f5f5` / 深色 `#2d3142`；中文版取 `styles/default.json` 的 `paper` / `dark-bg`，即 `#ffffff` / `#0c0e14`）。轨道用非纸色的品牌墨色填充，α 大于零。徽章轮廓和编号用 α ≥ 0.4 的品牌墨色。编号字号解析后 ≥ 8，字体族以 Geist、Geist Mono 或 Instrument Serif 开头（中文版用 `'Geist Mono'`），并带 `text-anchor="middle"`。描边宽度不超过 4。
+- **颜色与字体。** SVG 里第一个 `<rect>` 是纸色（上游为浅色 `#f5f5f5` / 深色 `#2d3142`；中文版取 `styles/default.json` 的 `paper` / `dark-bg`，即 `#ffffff` / `#141519`）。轨道用非纸色的品牌墨色填充，α 大于零。徽章轮廓和编号用 α ≥ 0.4 的品牌墨色。编号字号解析后 ≥ 8，字体族以 Geist、Geist Mono 或 Instrument Serif 开头（中文版用 `'Geist Mono'`），并带 `text-anchor="middle"`。描边宽度不超过 4。
 - **页面与 CSS。** 用表现属性给图元上样式。能作用到 SVG 的样式表规则只能设置 `box-sizing`、`margin`、`padding` 和自定义属性；任何规则都不得移动或隐藏图表。页面规则全文见上游 CONTRIBUTING.md。
 
 一个能通过检查的最小三阶段图，第二阶段为焦点：
@@ -151,20 +151,20 @@ legend_y         = 636
   <desc id="steps-min-desc">一条轨道上的三个等宽阶段；构建为焦点阶段。</desc>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g aria-hidden="true">
-    <rect x="304" y="240" width="224" height="48" fill="rgba(20,23,31,0.05)" data-role="rail" data-step="plan" data-index="1"/>
-    <rect x="528" y="240" width="224" height="48" fill="rgba(79,70,229,0.08)" data-role="rail" data-step="build" data-index="2" data-focal="true"/>
-    <rect x="752" y="240" width="224" height="48" fill="rgba(20,23,31,0.05)" data-role="rail" data-step="ship" data-index="3"/>
+    <rect x="304" y="240" width="224" height="48" fill="rgba(29,33,41,0.05)" data-role="rail" data-step="plan" data-index="1"/>
+    <rect x="528" y="240" width="224" height="48" fill="rgba(20,82,230,0.08)" data-role="rail" data-step="build" data-index="2" data-focal="true"/>
+    <rect x="752" y="240" width="224" height="48" fill="rgba(29,33,41,0.05)" data-role="rail" data-step="ship" data-index="3"/>
   </g>
   <g font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.14em" text-anchor="middle">
-    <text x="416" y="164" fill="#525866" data-role="number" data-step="plan">01</text>
-    <text x="640" y="164" fill="#4f46e5" data-role="number" data-step="build">02</text>
-    <text x="864" y="164" fill="#525866" data-role="number" data-step="ship">03</text>
+    <text x="416" y="164" fill="#4e5969" data-role="number" data-step="plan">01</text>
+    <text x="640" y="164" fill="#1452e6" data-role="number" data-step="build">02</text>
+    <text x="864" y="164" fill="#4e5969" data-role="number" data-step="ship">03</text>
   </g>
   <g aria-hidden="true" fill="#ffffff" stroke-width="1">
-    <circle cx="416" cy="264" r="36" stroke="#14171f" data-role="medallion" data-step="plan"/>
+    <circle cx="416" cy="264" r="36" stroke="#1d2129" data-role="medallion" data-step="plan"/>
     <circle cx="640" cy="264" r="36" stroke="none"/>
-    <circle cx="640" cy="264" r="36" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" data-role="medallion" data-step="build" data-focal="true"/>
-    <circle cx="864" cy="264" r="36" stroke="#14171f" data-role="medallion" data-step="ship"/>
+    <circle cx="640" cy="264" r="36" fill="rgba(20,82,230,0.08)" stroke="#1452e6" data-role="medallion" data-step="build" data-focal="true"/>
+    <circle cx="864" cy="264" r="36" stroke="#1d2129" data-role="medallion" data-step="ship"/>
   </g>
 </svg>
 ```
@@ -177,19 +177,19 @@ legend_y         = 636
 - 用步骤图表达带日期的事件、分支决策、参与者交接或反馈回路。
 - 每个阶段下面写一段话；两行短句是上限。
 - 每个阶段用不同风格的图标、emoji 与线性图标混用，或图标只是重复标题、不增加辨识度。
-- 每对相邻分段之间都加箭头。自左向右的轨道已经在说「下一步」。
+- 每对相邻分段之间都加箭头。自左向右的轨道已经在说“下一步”。
 
 ---
 
 ## 中文补充
 
-- **说明文字宽度预算**：中文说明用 10px 无衬线（Noto Sans SC），汉字约 10px / 字。最窄的 7 步布局每段 160px，减去 24px 列间距可用 136px，所以**每行不超过 12 个汉字**（数字、拉丁字母按实测宽度折算），3–7 步通用。标题 12px / 600 建议不超过 6 个汉字。落笔前先量：
+- **说明文字宽度预算**：中文说明用 10px 无衬线（Noto Sans SC），汉字约 10px / 字。最窄的 7 步布局每段 160px，减去 24px 列间距可用 136px，所以**每行不超过 12 个汉字**（数字、拉丁字母按实测宽度折算），3～7 步通用。标题 12px / 600 建议不超过 6 个汉字。落笔前先量：
 
   ```bash
   python3 <技能目录>/scripts/cjk_metrics.py "子女教育、房贷、赡养老人" --size 10 --box 160 --padding 12
   ```
 
-- **中文断行**：说明固定两行，在语义边界断开——前一行写动作，后一行写对象或结果（「补填专项附加扣除」/「子女教育、房贷、赡养老人」）。不要把一个词拆到两行，不要让第二行只剩一两个字；顿号、逗号留在行内，不放行首。
-- **数字与空格**：中文与数字、拉丁词之间加空格（「2025 综合所得汇算」「个人所得税 App」）；编号仍用两位数等宽数字。
-- **图例**：「图例」作中文眉题，10px、自然字距、不大写；注释不用斜体（中文没有真斜体，浏览器会做伪斜），改用 `muted` 色。
+- **中文断行**：说明固定两行，在语义边界断开——前一行写动作，后一行写对象或结果（“补填专项附加扣除”/“子女教育、房贷、赡养老人”）。不要把一个词拆到两行，不要让第二行只剩一两个字；顿号、逗号留在行内，不放行首。
+- **数字与空格**：中文与数字、拉丁词之间加空格（“2025 综合所得汇算”“个人所得税 App”）；编号仍用两位数等宽数字。
+- **图例**：“图例”作中文眉题，10px、自然字距、不大写；注释不用斜体（中文没有真斜体，浏览器会做伪斜），改用 `muted` 色。
 - **背景**：中文版默认不铺点阵底纹；上游示例的 `url(#dots)` 层与其 `opacity` 一并省去。

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """对比度闸——style-guide token 契约的实算守卫。
 
-契约出处 style-guide「质量门」节：ink 对 paper 须达 WCAG AA（4.5:1）、
+契约出处 style-guide“质量门”节：ink 对 paper 须达 WCAG AA（4.5:1）、
 muted 对 paper 在 11px+ 文本上须达 AA；accent / link 属关键标记，下限 3:1。
 token 值从 style-guide.md 的表里实时解析（颜色唯一权威），表结构变了这里
 会报缺——改表要连带过闸。

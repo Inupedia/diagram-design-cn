@@ -24,31 +24,31 @@ chevrons:                       # 从左到右有序；保留名自动升竖排
   - { name: "可观测",   vertical: true }                     # 保留名 → 配横切条 2
 
 sources:                        # 外部；渲染在左侧虚线区
-  - { name: "业务库",  type: "db",     connects_to: ["NiFi"] }
-  - { name: "SFTP",   type: "ftp",    connects_to: ["NiFi"] }
-  - { name: "网页表单", type: "web",   connects_to: ["NiFi"] }
-  - { name: "遗留系统", type: "legacy", connects_to: ["NiFi"] }
+  - { name: "订单业务库", type: "db",     connects_to: ["SeaTunnel"] }
+  - { name: "合作方对账", type: "ftp",    connects_to: ["SeaTunnel"] }
+  - { name: "小程序埋点", type: "web",    connects_to: ["SeaTunnel"] }
+  - { name: "存量 ERP",   type: "legacy", connects_to: ["SeaTunnel"] }
 
 components:                     # 集群内 + 横条 + 横切行
-  - { name: "NiFi",      chevron: "采集",   kind: node,          role: "COLL"  }
-  - { name: "MinIO",     chevron: "存储",   kind: node,          role: "STORE", focal: true }
-  - { name: "Trino",     chevron: "存储",   kind: node,          role: "VIRT"  }
-  - { name: "Notebook",  chevron: "加工",   kind: node,          role: "ANLZ"  }
-  - { name: "Superset",  chevron: "可视化", kind: node,          role: "DASH"  }
-  - { name: "DolphinScheduler", chevron: "调度", kind: bar,     subtitle: "定时补数 · 失败告警" }
-  - { name: "身份",      chevron: "安全",   kind: cross-cutting, subtitle: "Keycloak · LDAP · OIDC", color: "#b85450" }
-  - { name: "监控",      chevron: "可观测", kind: cross-cutting, subtitle: "Prometheus · Grafana · Loki" }
+  - { name: "SeaTunnel",        chevron: "采集",   kind: node,          role: "COLL"  }
+  - { name: "MinIO 对象存储",   chevron: "存储",   kind: node,          role: "STORE", focal: true }
+  - { name: "StarRocks",        chevron: "存储",   kind: node,          role: "VIRT"  }
+  - { name: "Notebook",         chevron: "加工",   kind: node,          role: "ANLZ"  }
+  - { name: "FineBI",           chevron: "可视化", kind: node,          role: "DASH"  }
+  - { name: "DolphinScheduler", chevron: "调度",   kind: bar,           subtitle: "定时补数 · 失败告警" }
+  - { name: "统一身份",         chevron: "安全",   kind: cross-cutting, subtitle: "Keycloak · 企业微信扫码 · LDAP", color: "#b85450" }
+  - { name: "统一可观测",       chevron: "可观测", kind: cross-cutting, subtitle: "Prometheus · Grafana · Loki" }
 
 connections:                    # 显式边；触焦点的自动变 accent
-  - { from: "NiFi",      to: "MinIO",       style: "primary"   }
-  - { from: "MinIO",     to: "Notebook",    style: "primary"   }
-  - { from: "Trino",     to: "MinIO",       style: "query" }   # 查询对·实线请求
-  - { from: "MinIO",     to: "Trino",       style: "query" }   # 查询对·虚线回写
-  - { from: "Notebook",  to: "Superset",    style: "secondary" }
-  - { from: "Trino",     to: "Superset",    style: "secondary" }
-  - { from: "Airflow",   to: ["NiFi", "Notebook", "Superset"], style: "trigger" }
+  - { from: "SeaTunnel",        to: "MinIO 对象存储", style: "primary"   }
+  - { from: "MinIO 对象存储",   to: "Notebook",       style: "primary"   }
+  - { from: "StarRocks",        to: "MinIO 对象存储", style: "query" }   # 查询对·实线请求
+  - { from: "MinIO 对象存储",   to: "StarRocks",      style: "query" }   # 查询对·虚线回写
+  - { from: "Notebook",         to: "FineBI",         style: "secondary" }
+  - { from: "StarRocks",        to: "FineBI",         style: "secondary" }
+  - { from: "DolphinScheduler", to: ["SeaTunnel", "Notebook", "FineBI"], style: "trigger" }
 
-focal: "MinIO"                  # 恰好一个；缺省 = 「存储」下首个 kind=node
+focal: "MinIO 对象存储"         # 恰好一个；缺省 = “存储”下首个 kind=node
 dark: false
 ```
 
@@ -109,12 +109,12 @@ chevron_cx(C)      = (x_boundaries[i] + x_boundaries[i+1]) / 2
 - 中间：`(x0,0) (x1-12,0) (x1,14) (x1-12,28) (x0,28) (x0+12,14)`
 - 末（最右）：`(x0,0) (effective_w,0) (effective_w,28) (x0,28) (x0+12,14)`
 
-填充交替 `ink` / `muted`（浅色档）；深色档**实色反转**：`#eceef4` / `#9ca3b5` 交替亮块、标签反转深字 `#0c0e14`（同 dp-security-matrix 横幅拍板）。浅色标签纸色——纯拉丁走 eyebrow 规格（mono 7–8px · 0.18em + uppercase）；**中文 sans 12px**（竖排条上随条旋转 −90°）。`text-anchor="middle"`、居中 `chevron_cx, 18`。
+填充交替 `ink` / `muted`（浅色档）；深色档**实色反转**：`#e9ebf0` / `#a9aeb8` 交替亮块、标签反转深字 `#141519`（同 dp-security-matrix 横幅拍板）。浅色标签纸色——纯拉丁走 eyebrow 规格（mono 7～8px · 0.18em + uppercase）；**中文 sans 12px**（竖排条上用 `<tspan>` 正立逐字竖排，**不作 −90° 旋转**，避免读者歪头阅读）。`text-anchor="middle"`、居中 `chevron_cx, 18`。
 
-**颜色覆盖**（逐 chevron，横竖皆可）：可选 `color: "#hex"` 替换该 chevron 的交替填充。用来给与自定义色组件配对的阶段做旗（身份条用 `sem-security` 时「安全」chevron 同色）。规则：
+**颜色覆盖**（逐 chevron，横竖皆可）：可选 `color: "#hex"` 替换该 chevron 的交替填充。用来给与自定义色组件配对的阶段做旗（身份条用 `sem-security` 时“安全”chevron 同色）。规则：
 
 - 覆盖只作用于多边形填充。标签保持纸色——**绝不重染 chevron 标签**。
-- 交替序号不挪；邻条保持自然填充，哪怕出现两条相邻同色。不「修」这个——覆盖本来就稀有（每图 ≤ 2）。
+- 交替序号不挪；邻条保持自然填充，哪怕出现两条相邻同色。不“修”这个——覆盖本来就稀有（每图 ≤ 2）。
 - 深色档同 hex，除非对纸色标签对比吃亏；吃亏就在该 chevron 上记 `color_dark` 换深档色。
 - chevron 覆盖独立于配对组件的色，但配对同 hex（chevron + 条同色）是让这一列读作一个关切的习惯做法。
 
@@ -137,7 +137,7 @@ cluster_w            = effective_w - cluster_x
 cluster_h            = 336
 ```
 
-描边 `ink@0.20`、宽 1.2、`rx=8`；填充 `ink@0.02`。集群标签（如「Kubernetes 集群」）在 `(cluster_x + 16, cluster_y + 316)`，中文 sans 12px `muted`。
+描边 `ink@0.20`、宽 1.2、`rx=8`；填充 `ink@0.02`。集群标签（如“Kubernetes 集群”）在 `(cluster_x + 16, cluster_y + 316)`，中文 sans 12px `muted`。
 
 ### 2.5 横切条（身份、可观测……）
 
@@ -216,20 +216,20 @@ heights[-1]    += strip_h_total - sum(heights)       # 末条吸收余数
 - 中间：上凹、下尖——`(x,y0) (x+14,y0+12) (x+28,y0) (x+28,y1-12) (x+14,y1) (x,y1-12)`
 - 末（最下）：上凹、平底——`(x,y0) (x+14,y0+12) (x+28,y0) (x+28,y1) (x,y1)`
 
-填充同横向交替（`ink` / `muted`）。标签：纸色中文 sans 12px，**旋转 −90°**，锚 `(strip_x+14, (y0+y1)/2)`。
+填充同横向交替（`ink` / `muted`）。标签：纸色中文 sans 12px，**用 `<tspan>` 正立逐字竖排**（不旋转汉字），水平锚在 `strip_x+14`、纵向居中于 `(y0+y1)/2`。
 
-竖向 chevron 同样吃 §2.2 的逐条 `color` 覆盖——hex 上多边形填充、旋转标签保持纸色。
+竖向 chevron 同样吃 §2.2 的逐条 `color` 覆盖——hex 上多边形填充、正立竖排标签保持纸色。
 
 ### 2.10 图例
 
 ```
 legend_line_y  = strip_y_bot + 56    # 距最下内容元素 56
 line           = x0 → effective_w    # 与横幅 / 分区 / 底栏共享左右缘
-「图例」标签    = (0, legend_line_y + 18)   mono 10px · 0.1em，与图例项同基线
+“图例”标签    = (0, legend_line_y + 18)   sans 10px（自然字距，legend-label 角色），与图例项同基线
 条目           = 与标签同基线；色块 16×12（y = 基线−10）、线样长 28（y = 基线−4）
 ```
 
-按 style-guide「图例条（底部横条）」节执行（bar 规格）：标签 → 首元素 72px、块 → 文字 8px；样块填充与描边与图内实物一致。图例横线与条目左缘**必须**对齐内容左右缘（0 与 effective_w）——内缩的图例线会让图例看起来浮在半空。页面间距：标题 → 图表 3rem（本图 ink 顶贴 y=0，无画布内顶留白档）。
+按 style-guide“图例条（底部横条）”节执行（bar 规格）：标签 → 首元素 72px、块 → 文字 8px；样块填充与描边与图内实物一致。图例横线与条目左缘**必须**对齐内容左右缘（0 与 effective_w）——内缩的图例线会让图例看起来浮在半空。页面间距：标题 → 图表 3rem（本图 ink 顶贴 y=0，无画布内顶留白档）。
 
 ---
 
@@ -242,16 +242,16 @@ line           = x0 → effective_w    # 与横幅 / 分区 / 底栏共享左右
 | `primary` | `accent` | 1.2 | — | `arrow-accent` | 任一端是 `focal` 节点的边。 |
 | `secondary` | `muted` | 1.0 | — | `arrow` | 源→组件、组件→组件且两端都不是焦点的默认。 |
 | `trigger` | `muted` | 1.0 | `4,3` | `arrow-sm` | 每根从 `kind: bar` 组件发出的边。 |
-| `query` | `ink@0.30` | 1.0 | `4,3` | `arrow` | 回读边（如 Trino ↔ 存储枢纽）。 |
+| `query` | `ink@0.30` | 1.0 | `4,3` | `arrow` | 回读边（如 StarRocks ↔ 存储枢纽）。 |
 
 **defs 块**（必需，恰好四支）：
 
 ```svg
 <defs>
-  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#525866"/></marker>
-  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
-  <marker id="arrow-sm"     markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#525866"/></marker>
-  <marker id="arrow-dim"    markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgba(20,23,31,0.40)"/></marker>
+  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4e5969"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1452e6"/></marker>
+  <marker id="arrow-sm"     markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#4e5969"/></marker>
+  <marker id="arrow-dim"    markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgba(29,33,41,0.40)"/></marker>
 </defs>
 ```
 
@@ -271,8 +271,8 @@ line           = x0 → effective_w    # 与横幅 / 分区 / 底栏共享左右
 - z 序：**所有连线先于任何节点 rect**（节点填充掩蔽线端）。
 - 每 `<path>` / `<line>` 恰好一个 `marker-end`。绝无 `marker-start` + `marker-end` 并用。
 - **端点压盒缘**：起止点必须落在盒的边缘线上。起点缩进盒内 = 整段线被后画的节点填充盖住，等于没画。
-- 标签：**默认不逐边打标签**——chevron 横幅 + 图例承担语义。列间隙通常只有 ~48px，骑线遮罩会把线吃没。确需标注时仅限线段长 ≥72px 的边，遮罩与线留 6–10px 净空。`trigger` 与 `query` 永不标。
-- **查询对**：存储枢纽与其查询引擎（如 Trino ⇄ MinIO 垂直相邻时）画 ±4px 平行双竖线——实线 = 请求（指向存储）、虚线 = 回写；对应 §2.7 的 32px 行距。
+- 标签：**默认不逐边打标签**——chevron 横幅 + 图例承担语义。列间隙通常只有 ~48px，骑线遮罩会把线吃没。确需标注时仅限线段长 ≥72px 的边，遮罩与线留 6～10px 净空。`trigger` 与 `query` 永不标。
+- **查询对**：存储枢纽与其查询引擎（如 StarRocks ⇄ MinIO 垂直相邻时）画 ±4px 平行双竖线——实线 = 请求（指向存储）、虚线 = 回写；对应 §2.7 的 32px 行距。
 
 ### 3.3 交越
 
@@ -345,7 +345,7 @@ drop_y_end     = target.top
 
 ### 4.5 源竖向错位
 
-多源连同一目标（如四源 → NiFi）时，目标上的入边 y 错开：
+多源连同一目标（如四源 → SeaTunnel）时，目标上的入边 y 错开：
 
 ```
 entry_y(k) = target.cy - ((N - 1) / 2 - k) * 16     # 16px 等距、以中线对称
@@ -361,8 +361,8 @@ entry_y(k) = target.cy - ((N - 1) / 2 - k) * 16     # 16px 等距、以中线对
 
 - **配对规则（强制、1:1）**：每根竖向 chevron 恰好配一个横贯组件。反向放宽——横贯组件**可以**无竖向 chevron 单独存在（此时无右条、画布不收窄）——如一根孤立的 Identity Manager 底栏。可配对的两种组件：
 
-  - `kind: bar`——住在集群内（顶行）。习惯配「调度」。
-  - `kind: cross-cutting`——住在集群下方，每组件一行。配「安全」「可观测」「治理」等。
+  - `kind: bar`——住在集群内（顶行）。习惯配“调度”。
+  - `kind: cross-cutting`——住在集群下方，每组件一行。配“安全”“可观测”“治理”等。
 
   输入里出现无配对的竖向 chevron → 停下来问用户——图不完整。无配对的横贯组件合法（见上）。
 
@@ -372,7 +372,7 @@ entry_y(k) = target.cy - ((N - 1) / 2 - k) * 16     # 16px 等距、以中线对
 - **无节点**：`kind: node` 不许挂到竖向 chevron。节点永远属于横向阶段。
 - **右条存在性**：有任何竖向 chevron 就保留右条（`effective_w = 964`）、**所有**横向 chevron 宽度与集群几何随之收窄。绝不把竖向 chevron 画在集群上面。
 
-视觉契约：竖向 chevron 的列在近似 y 带上「拥有」它的条 / 横切行。调度（条顶）↔ 调度条（集群顶）。安全 ↔ 身份条。可观测 ↔ 监控条（身份下方）。以此类推。
+视觉契约：竖向 chevron 的列在近似 y 带上“拥有”它的条 / 横切行。调度（条顶）↔ 调度条（集群顶）。安全 ↔ 身份条。可观测 ↔ 监控条（身份下方）。以此类推。
 
 ---
 
@@ -382,20 +382,20 @@ entry_y(k) = target.cy - ((N - 1) / 2 - k) * 16     # 16px 等距、以中线对
 
 | Token | 浅色 | 深色 |
 |---|---|---|
-| 纸面 | `paper` | `#0c0e14`（style-guide 深色列） |
+| 纸面 | `paper` | `#141519`（style-guide 深色列） |
 | 墨色 / muted | `ink` / `muted` | 深色列反转值 |
-| chevron 深填充 | `ink` | `#eceef4` 实色亮块 |
-| chevron 浅填充 | `muted` | `#9ca3b5` 实色亮块 |
-| chevron 标签 | 纸色 | **反转深字 `#0c0e14`**（实色反转、逐色翻：ink 位 15.4:1、muted 位 8.38:1 双门过——ink 位同 dp-security-matrix 横幅拍板，muted 位 2026-08-22 拍板；淡染块对深纸过不了图形 3:1 门，不用） |
+| chevron 深填充 | `ink` | `#e9ebf0` 实色亮块 |
+| chevron 浅填充 | `muted` | `#a9aeb8` 实色亮块 |
+| chevron 标签 | 纸色 | **反转深字 `#141519`**（实色反转、逐色翻：ink 位 15.4:1、muted 位 8.38:1 双门过——ink 位同 dp-security-matrix 横幅拍板，muted 位 2026-08-22 拍板；淡染块对深纸过不了图形 3:1 门，不用） |
 | 一切 `ink@X` 描边 / 淡填充（源区、集群、横切条、角标框、图例线） | `ink@X` | 深色基 `@X`（对称换基、α 不动） |
-| 节点填充 | 白 | `#0c0e14` 纸面同色（描边成型） |
+| 节点填充 | 白 | `#141519` 纸面同色（描边成型） |
 | 节点描边 | `ink@0.40` | 深色基 `@0.40` |
-| 焦点填充 / 描边 | `accent@0.08` / `accent` | 深色基 `@0.10`（提档）/ 深色 accent `#818cf8` |
-| primary 连线 / 箭头 | `accent` | `#818cf8` |
+| 焦点填充 / 描边 | `accent@0.08` / `accent` | 深色基 `@0.10`（提档）/ 深色 accent `#5b95ff` |
+| primary 连线 / 箭头 | `accent` | `#5b95ff` |
 
 ### 6.1 阶段带色板
 
-chevron 横幅需要**两种模式下都是「深色带 + 浅色标签」**（或成对反转的高对比组合）。上游为此引入四个类型专属、不随浅深翻转的固定令牌（`band-1` `#2d3142`、`band-2` `#3d4460`、`band-3` `#4a5270`、`band-label` `#f5f5f5`），并把用到它们的示例列进 `scripts/lint-skin-baseline.txt` 作为色板例外。
+chevron 横幅需要**两种模式下都是“深色带 + 浅色标签”**（或成对反转的高对比组合）。上游为此引入四个类型专属、不随浅深翻转的固定令牌（`band-1` `#2d3142`、`band-2` `#3d4460`、`band-3` `#4a5270`、`band-label` `#f5f5f5`），并把用到它们的示例列进 `scripts/lint-skin-baseline.txt` 作为色板例外。
 
 中文版**不引入这组十六进制值**，同时遵循《中文图表视觉设计契约》，**默认不再使用重色大箭头横幅（Chevron）和满屏角落微型方框标签（`EXT`/`COLL`/`STORE`）**：推荐在顶部用现代编号轻眉题（`01 外部数据源` · `02 流式采集` · `03 统一存储` 等，轻灰表面 + 发丝框，焦点列用 `accent-tint`）替代厚重深色箭头条，节点以清晰中文排版立住层级（参考 `example-high-level.html`）。若用户明确要求传统箭头横幅或右侧竖向条，仍可按本节参数与令牌对比度要求（≥4.5:1）执行。
 
@@ -408,7 +408,7 @@ chevron 横幅需要**两种模式下都是「深色带 + 浅色标签」**（�
 1. 每个集群 `node.cx` 等于其 chevron 的 `cx`（§2.2 + §2.7）。这是 chevron 横幅作为真图例的根本。
 2. 每个 chevron 宽是 4 的倍数且 ≥ 120。
 3. 保留右条（28px）**当且仅当**声明了竖向 chevron。有 → `effective_w = 964`；无 → 1000。
-4. **恰好一个** `focal` 节点。输入未设则缺省「存储」下首个 `kind: node`。
+4. **恰好一个** `focal` 节点。输入未设则缺省“存储”下首个 `kind: node`。
 5. 任一端是焦点节点的边用 `style: primary`（accent 描边 + `arrow-accent`）。
 6. 每根从 `kind: bar` 发出的边用 `style: trigger`（虚线 + `arrow-sm`）。
 7. 横切条（若有）**不发**边。
@@ -419,17 +419,17 @@ chevron 横幅需要**两种模式下都是「深色带 + 浅色标签」**（�
 12. 自定义色（§3.4）只上容器 + 名字；连线拓扑驱动。焦点之外自定义色组件 ≤ 2。
 13. 过 SKILL.md §9（4px 网格；accent ≤2；mono 只给技术内容；发丝线；无阴影）。
 14. 连线起止点全部压在盒缘上；每个 `kind: node` 至少一条入边或出边——**无孤岛节点**（终态消费端可以只有入边）。
-15. 图例横线 x0 → effective_w、「图例」与条目自 x0 起排（§2.10）——与整体内容左右缘齐平。
+15. 图例横线 x0 → effective_w、“图例”与条目自 x0 起排（§2.10）——与整体内容左右缘齐平。
 
 ---
 
 ## 8. 反模式
 
 - 省掉 chevron 横幅——它是视觉列到功能阶段的钥匙。
-- 节点 x 中心偏离 chevron（§7 第 1 条）——破坏「横幅即图例」契约。
+- 节点 x 中心偏离 chevron（§7 第 1 条）——破坏“横幅即图例”契约。
 - 竖向 chevron 画在集群上（浮层）而不是保留右条里。
 - 多于一个焦点节点——存储枢纽（MinIO / S3）就是**那个**焦点。
-- 外部区用实线框——虚线框是「这些在集群外」的信号。
+- 外部区用实线框——虚线框是“这些在集群外”的信号。
 - 身份条画进集群边界内——它作用于所有组件、必须横贯全宽。
 - 无配对条 / 横切组件的竖向 chevron——见 §5 配对规则。
 - 横条发出的边画实线——调度触发必须虚线。
@@ -444,12 +444,12 @@ chevron 横幅需要**两种模式下都是「深色带 + 浅色标签」**（�
 
 ## 9. 示例
 
-- [`assets/example-high-level.html`](../assets/example-high-level.html) — 纯横向、五阶段、调度条 + 统一身份底栏、浅色档
-- [`assets/example-high-level-dark.html`](../assets/example-high-level-dark.html) — 深色档（§6：换基 α 不动 + chevron 实色反转）
-- [`assets/example-high-level-full.html`](../assets/example-high-level-full.html) — full 页面级（subtitle / 三卡 / footer）
-- [`assets/example-high-level-vertical.html`](../assets/example-high-level-vertical.html) — 竖排变体：调度 / 安全挂右条竖排 chevron、可观测横贯底部——§2.9 右条语法的整图参考渲染
-- [`assets/example-high-level-vertical-dark.html`](../assets/example-high-level-vertical-dark.html) — 竖排变体深色档
-- [`assets/example-high-level-vertical-full.html`](../assets/example-high-level-vertical-full.html) — 竖排变体 full 页面级
-- [`assets/example-datalake.html`](../assets/example-datalake.html) — 直连变体：无容器编排边界，源 → 采集 → 湖 → 查询 → 消费五段直连，单一数据湖为焦点
-- [`assets/example-datalake-dark.html`](../assets/example-datalake-dark.html) — 直连变体深色档
-- [`assets/example-datalake-full.html`](../assets/example-datalake-full.html) — 直连变体 full 页面级
+- [`assets/example-high-level.html`](../assets/example-high-level.html) — 纯横向、编号轻眉题五阶段（SeaTunnel → MinIO → StarRocks / Notebook → FineBI）、DolphinScheduler 调度顶条 + 统一身份底栏、浅色档
+- [`assets/example-high-level-dark.html`](../assets/example-high-level-dark.html) — 深色档（§6：对称换基 α 不动）
+- [`assets/example-high-level-full.html`](../assets/example-high-level-full.html) — 讲解版（副题 / 三卡 / 页脚）
+- [`assets/example-high-level-vertical.html`](../assets/example-high-level-vertical.html) — 右置横切变体：Flink CDC + DataX 批流双路入湖，调度 / 安全挂右侧正立竖排条、统一可观测横贯底部
+- [`assets/example-high-level-vertical-dark.html`](../assets/example-high-level-vertical-dark.html) — 右置横切变体深色档
+- [`assets/example-high-level-vertical-full.html`](../assets/example-high-level-vertical-full.html) — 右置横切变体讲解版
+- [`assets/example-datalake.html`](../assets/example-datalake.html) — 无编排边界直连变体：三路业务源 → SeaTunnel → MinIO 唯一数据湖 → StarRocks / Notebook → FineBI
+- [`assets/example-datalake-dark.html`](../assets/example-datalake-dark.html) — 无编排边界直连变体深色档
+- [`assets/example-datalake-full.html`](../assets/example-datalake-full.html) — 无编排边界直连变体讲解版

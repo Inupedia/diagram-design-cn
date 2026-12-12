@@ -29,7 +29,7 @@ python3 tools/build_gallery.py               # 重生成画廊 index.html
 
 ## 3. 跟进上游
 
-在本仓库对 Codex 说「更新到上游 diagram-design 最新版本」，也可显式调用 [`$diagram-design-cn:sync-upstream`](../.agents/skills/sync-upstream/SKILL.md)。已经安装开发依赖时用 `.venv/bin/python` 运行下面的命令。
+在本仓库对 Codex 说“更新到上游 diagram-design 最新版本”，也可显式调用 [`$diagram-design-cn:sync-upstream`](../.agents/skills/sync-upstream/SKILL.md)。已经安装开发依赖时用 `.venv/bin/python` 运行下面的命令。
 
 ```bash
 python3 tools/maintain_upstream.py prepare   # 同步镜像，打印需复核的差异

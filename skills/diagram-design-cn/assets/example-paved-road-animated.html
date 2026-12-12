@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>安全铺路架构：授权部署与旁路拦截</title>
+  <title>标准化交付路径：授权发布放行与违规旁路拦截</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
       --paper: #ffffff;
-      --paper-2: #f6f7f9;
-      --ink: #14171f;
-      --muted: #525866;
-      --soft: #687082;
-      --rule: rgba(20,23,31,0.12);
-      --rule-strong: rgba(20,23,31,0.30);
-      --accent: #4f46e5;
-      --accent-tint: rgba(79,70,229,0.08);
+      --paper-2: #f7f8fa;
+      --ink: #1d2129;
+      --muted: #4e5969;
+      --soft: #646e7d;
+      --rule: rgba(29,33,41,0.12);
+      --rule-strong: rgba(29,33,41,0.30);
+      --accent: #1452e6;
+      --accent-tint: rgba(20,82,230,0.08);
       --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono: 'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -217,150 +217,150 @@
   <main data-motion-root data-motion-mode="step" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete" tabindex="-1">
     <header class="page-header">
       <div>
-        <p class="eyebrow">语义模式 · 安全铺路</p>
-        <h1>安全铺路架构：授权部署与旁路拦截</h1>
+        <p class="eyebrow">语义模式 · 标准化交付路径</p>
+        <h1>标准化交付路径：授权发布放行与违规旁路拦截</h1>
       </div>
       <p class="lede">
-        授权部署沿铺路走：签名身份过特权关卡后进入隔离生产运行时；未授权的旁路尝试在信任边界被拦截并落审计。
+        授权发布沿标准化交付路径流转：双向认证身份经安全门禁校验后进入生产隔离区；违规绕行的旁路请求在边界防火墙处拦截并写入审计日志。
       </p>
     </header>
 
-    <div class="diagram-wrap">
+    <div class="diagram-wrap diagram-container">
       <svg role="img" aria-labelledby="example-paved-road-animated-title example-paved-road-animated-desc" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" data-motion-primitive="secure-paved-road">
-        <title id="example-paved-road-animated-title">安全铺路架构：授权部署与旁路拦截</title>
-        <desc id="example-paved-road-animated-desc">分步演示授权代码沿铺路流水线完成签名构建、关卡审批并部署进隔离生产运行时的全过程，以及未授权旁路尝试在边界防火墙被拦截、事件写入不可变审计轨迹的过程。</desc>
+        <title id="example-paved-road-animated-title">标准化交付路径：授权发布放行与违规旁路拦截</title>
+        <desc id="example-paved-road-animated-desc">分步演示授权代码沿标准化交付流水线完成制品签名、安全门禁校验并发布至生产隔离区的全过程，以及违规旁路请求在边界防火墙被拦截、事件写入防篡改审计日志的过程。</desc>
       <g transform="translate(40 0)">
         <rect width="1000" height="600" fill="#ffffff"/>
         <defs>
           <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#14171f" />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d2129" />
           </marker>
           <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1452e6" />
           </marker>
         </defs>
 
         <g transform="translate(0 -40)">
-        <!-- 信任区 1：公共接入区（不可信） -->
+        <!-- 信任区 1：外部接入区（不可信） -->
         <g transform="translate(-40 0)">
-        <rect x="0" y="40" width="240" height="488" rx="8" fill="none" stroke="rgba(20,23,31,0.10)" stroke-width="0.8" />
+        <rect x="0" y="40" width="240" height="488" rx="8" fill="none" stroke="rgba(29,33,41,0.10)" stroke-width="0.8" />
         <rect x="68" y="40" width="104" height="22" rx="2" fill="#ffffff"/>
-        <text x="120" y="55" text-anchor="middle" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500">公共接入区</text>
+        <text x="120" y="55" text-anchor="middle" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500">外部接入区</text>
 
-        <!-- 节点：开发者工作站 -->
-        <rect x="20" y="96" width="200" height="72" rx="8" fill="rgba(82,88,102,0.08)" stroke="#687082" stroke-width="1" />
-        <text x="36" y="128" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">开发者工作站</text>
-        <text x="36" y="148" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">身份：dev_alice（mTLS）</text>
+        <!-- 节点：研发工作站 -->
+        <rect x="20" y="96" width="200" height="72" rx="8" fill="rgba(78,89,105,0.08)" stroke="#646e7d" stroke-width="1" />
+        <text x="36" y="128" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">研发工作站</text>
+        <text x="36" y="148" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">账号：张敏（mTLS 认证）</text>
 
-        <!-- 节点：未授权攻击者 -->
-        <rect x="20" y="324" width="200" height="72" rx="8" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1.2" />
-        <text x="36" y="356" fill="#4f46e5" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">未授权攻击者</text>
-        <text x="36" y="376" fill="#4f46e5" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">旁路尝试 · 无密钥</text>
+        <!-- 节点：未授权访问源 -->
+        <rect x="20" y="324" width="200" height="72" rx="8" fill="rgba(20,82,230,0.08)" stroke="#1452e6" stroke-width="1.2" />
+        <text x="36" y="356" fill="#1452e6" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">未授权访问源</text>
+        <text x="36" y="376" fill="#1452e6" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">绕行直连 · 无签名凭证</text>
         </g>
 
-        <!-- 信任区 2：企业治理区（受信） -->
+        <!-- 信任区 2：平台管控区（受信） -->
         <g transform="translate(-40 0)">
-        <rect x="292" y="40" width="340" height="488" rx="8" fill="none" stroke="rgba(20,23,31,0.10)" stroke-width="0.8" />
+        <rect x="292" y="40" width="340" height="488" rx="8" fill="none" stroke="rgba(29,33,41,0.10)" stroke-width="0.8" />
         <rect x="406" y="40" width="112" height="22" rx="2" fill="#ffffff"/>
-        <text x="462" y="55" text-anchor="middle" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500">企业治理区</text>
+        <text x="462" y="55" text-anchor="middle" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500">平台管控区</text>
 
-        <!-- 节点：CI/CD 铺路流水线 -->
-        <rect x="312" y="96" width="304" height="72" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
-        <text x="332" y="128" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">CI/CD 铺路流水线</text>
-        <text x="332" y="148" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">构建：签名制品 · 策略检查</text>
+        <!-- 节点：标准化交付流水线 -->
+        <rect x="312" y="96" width="304" height="72" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1" />
+        <text x="332" y="128" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">标准化交付流水线</text>
+        <text x="332" y="148" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">制品签名构建 · 合规基线扫描</text>
 
-        <!-- 节点：特权安全关卡 -->
-        <rect x="312" y="212" width="304" height="76" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
-        <text x="332" y="240" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">特权安全关卡</text>
-        <text x="332" y="260" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">策略：OPA 签名校验 · 漏洞扫描</text>
+        <!-- 节点：发布安全门禁 -->
+        <rect x="312" y="212" width="304" height="76" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1" />
+        <text x="332" y="240" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">发布安全门禁</text>
+        <text x="332" y="260" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">OPA 策略验签 · 镜像漏洞扫描</text>
 
         <!-- 节点：边界防火墙与 WAF（拦截位） -->
-        <rect x="292" y="324" width="208" height="72" rx="8" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1.2" />
-        <text x="308" y="354" fill="#4f46e5" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">边界防火墙与 WAF</text>
-        <text x="308" y="374" fill="#4f46e5" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">状态：× 已拦截</text>
+        <rect x="292" y="324" width="208" height="72" rx="8" fill="rgba(20,82,230,0.08)" stroke="#1452e6" stroke-width="1.2" />
+        <text x="308" y="354" fill="#1452e6" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">边界防火墙与 WAF</text>
+        <text x="308" y="374" fill="#1452e6" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">状态：× 旁路已拦截</text>
 
-        <!-- 节点：集中审计日志服务 -->
-        <rect x="312" y="436" width="304" height="72" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
-        <text x="332" y="466" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">集中审计日志服务</text>
-        <text x="332" y="486" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">存储：不可变 SIEM 审计轨迹</text>
+        <!-- 节点：安全审计日志中心 -->
+        <rect x="312" y="436" width="304" height="72" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1" />
+        <text x="332" y="466" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">安全审计日志中心</text>
+        <text x="332" y="486" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">落盘：防篡改操作审计与留痕</text>
         </g>
 
-        <!-- 信任区 3：隔离生产运行时（高隔离） -->
+        <!-- 信任区 3：生产隔离区（高隔离） -->
         <g transform="translate(-80 0)">
-        <rect x="680" y="40" width="320" height="488" rx="8" fill="none" stroke="rgba(20,23,31,0.10)" stroke-width="0.8" />
-        <rect x="788" y="40" width="104" height="22" rx="2" fill="#ffffff"/>
-        <text x="840" y="55" text-anchor="middle" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500">隔离运行时</text>
+        <rect x="696" y="40" width="304" height="488" rx="8" fill="none" stroke="rgba(29,33,41,0.10)" stroke-width="0.8" />
+        <rect x="796" y="40" width="104" height="22" rx="2" fill="#ffffff"/>
+        <text x="848" y="55" text-anchor="middle" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500">生产隔离区</text>
 
         <!-- 节点：生产 API 网关 -->
-        <rect x="700" y="96" width="280" height="72" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
-        <text x="720" y="128" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">生产 API 网关</text>
-        <text x="720" y="148" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">状态：已放行 [TLS 1.3 严格]</text>
+        <rect x="712" y="96" width="272" height="72" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1" />
+        <text x="728" y="128" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">生产 API 网关</text>
+        <text x="728" y="148" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">状态：验签放行（强制 TLS 1.3）</text>
 
-        <!-- 节点：隔离核心数据库 -->
-        <rect x="700" y="212" width="280" height="76" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
-        <text x="720" y="240" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">隔离核心数据库</text>
-        <text x="720" y="260" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">访问：仅铺路可达（KMS 加密）</text>
+        <!-- 节点：核心业务数据库 -->
+        <rect x="712" y="212" width="272" height="76" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1" />
+        <text x="728" y="240" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">核心业务数据库</text>
+        <text x="728" y="260" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">访问：仅标准路径可达 · KMS 加密</text>
 
         <!-- 节点：安全运营中心 -->
-        <rect x="700" y="436" width="280" height="72" rx="8" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
-        <text x="720" y="466" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">安全运营中心</text>
-        <text x="720" y="486" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">监控：实时告警已激活</text>
+        <rect x="712" y="436" width="272" height="72" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1" />
+        <text x="728" y="466" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">安全运营中心</text>
+        <text x="728" y="486" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">联动：异常拦截实时告警</text>
         </g>
 
-        <!-- 第 1 步：授权开发者推送代码进入铺路 -->
-        <g data-motion-item="" data-step="1" aria-label="第 1 步：开发者工作站把签名代码提交推入 CI/CD 铺路流水线">
-          <line x1="220" y1="132" x2="272" y2="132" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow-ink)" />
-          <rect x="196" y="123" width="56" height="18" rx="2" fill="#ffffff"/>
-          <text x="224" y="136" text-anchor="middle" fill="#525866" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="0.5">GIT PUSH</text>
+        <!-- 第 1 步：授权研发推送代码进入标准化交付路径 -->
+        <g data-motion-item="" data-step="1" aria-label="第 1 步：研发工作站将签名代码提交推送至标准化交付流水线">
+          <line x1="180" y1="132" x2="272" y2="132" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+          <rect x="198" y="123" width="56" height="18" rx="2" fill="#ffffff"/>
+          <text x="226" y="136" text-anchor="middle" fill="#4e5969" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="0.5">GIT PUSH</text>
         </g>
 
-        <!-- 第 2 步：流水线构建并生成签名溯源 -->
-        <g data-motion-item="" data-step="2" aria-label="第 2 步：铺路流水线构建制品并生成加密溯源签名">
-          <line x1="424" y1="168" x2="424" y2="212" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+        <!-- 第 2 步：流水线构建并生成制品签名 -->
+        <g data-motion-item="" data-step="2" aria-label="第 2 步：标准化交付流水线构建制品并生成加密签名">
+          <line x1="424" y1="168" x2="424" y2="212" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow-ink)" />
           <rect x="352" y="179" width="144" height="22" rx="2" fill="#ffffff"/>
-          <text x="424" y="195" text-anchor="middle" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500">溯源已签名</text>
+          <text x="424" y="195" text-anchor="middle" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500">制品已签名</text>
         </g>
 
-        <!-- 第 3 步：关卡审批 → 生产网关 → 数据库部署 -->
-        <g data-motion-item="" data-step="3" aria-label="第 3 步：特权安全关卡校验 OPA 策略后放行制品，经生产 API 网关部署进隔离核心数据库">
-          <path d="M 616 232 H 648 Q 656 232 656 224 V 140 Q 656 132 664 132 H 700" fill="none" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow-ink)" />
-          <rect x="584" y="164" width="64" height="18" rx="2" fill="#ffffff"/>
-          <text x="616" y="177" text-anchor="middle" fill="#525866" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.5">✓ PASS</text>
-          <line x1="760" y1="168" x2="760" y2="212" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+        <!-- 第 3 步：门禁放行 → 生产网关 → 数据库发布 -->
+        <g data-motion-item="" data-step="3" aria-label="第 3 步：发布安全门禁校验策略通过后放行，经生产 API 网关部署至核心业务数据库">
+          <path d="M 576 232 H 596 Q 604 232 604 224 V 140 Q 604 132 612 132 H 632" fill="none" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+          <rect x="580" y="176" width="48" height="18" rx="2" fill="#ffffff"/>
+          <text x="604" y="189" text-anchor="middle" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="500">验签放行</text>
+          <line x1="768" y1="168" x2="768" y2="212" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow-ink)" />
         </g>
 
-        <!-- 第 4 步：未授权旁路尝试在边界被拦截 -->
-        <g data-motion-item="" data-step="4" aria-label="第 4 步：未授权攻击者的连接尝试在信任边界的防火墙处被拦截">
-          <line x1="220" y1="360" x2="252" y2="360" stroke="#4f46e5" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-accent)" />
+        <!-- 第 4 步：违规旁路直连在边界被拦截 -->
+        <g data-motion-item="" data-step="4" aria-label="第 4 步：未授权访问源的旁路直连请求在边界防火墙处被拦截">
+          <line x1="180" y1="360" x2="252" y2="360" stroke="#1452e6" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-accent)" />
           <rect x="184" y="351" width="64" height="18" rx="2" fill="#ffffff"/>
-          <text x="216" y="364" text-anchor="middle" fill="#4f46e5" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="500">旁路尝试</text>
+          <text x="216" y="364" text-anchor="middle" fill="#1452e6" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="500">违规直连</text>
         </g>
 
-        <!-- 第 5 步：审计轨迹与安全监控落档 -->
-        <g data-motion-item="" data-step="5" aria-label="第 5 步：不可变 SIEM 审计轨迹同时记录授权部署与被拦截的攻击尝试，并接入安全运营中心实时监控">
-          <line x1="540" y1="288" x2="540" y2="436" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow-ink)" />
-          <line x1="376" y1="396" x2="376" y2="436" stroke="#4f46e5" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-accent)" />
-          <line x1="576" y1="472" x2="620" y2="472" stroke="#525866" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+        <!-- 第 5 步：审计留痕与安全监控落档 -->
+        <g data-motion-item="" data-step="5" aria-label="第 5 步：安全审计日志中心记录授权发布与违规拦截事件，并推送安全运营中心实时告警">
+          <line x1="540" y1="288" x2="540" y2="436" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+          <line x1="376" y1="396" x2="376" y2="436" stroke="#1452e6" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-accent)" />
+          <line x1="576" y1="472" x2="632" y2="472" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow-ink)" />
           <rect x="488" y="347" width="100" height="22" rx="2" fill="#ffffff"/>
-          <text x="538" y="363" text-anchor="middle" fill="#525866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500">已记入审计</text>
+          <text x="538" y="363" text-anchor="middle" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500">写入审计</text>
         </g>
         </g>
 
         <!-- 图例 -->
-        <line x1="0" y1="544" x2="920" y2="544" stroke="rgba(20,23,31,0.10)" stroke-width="0.8"/>
-        <text x="0" y="562" fill="#525866" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" font-size="10" letter-spacing="1">图例</text>
-        <line x1="32" y1="558" x2="60" y2="558" stroke="#14171f" stroke-width="1.2" marker-end="url(#arrow-ink)" />
-        <text x="68" y="562" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">授权铺路</text>
-        <line x1="160" y1="558" x2="188" y2="558" stroke="#4f46e5" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow-accent)" />
-        <text x="196" y="562" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">被拦截的旁路</text>
-        <rect x="326" y="552" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
-        <text x="350" y="562" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">铺路节点</text>
-        <rect x="446" y="552" width="16" height="12" rx="2" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2" />
-        <text x="470" y="562" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">攻击者节点</text>
-        <rect x="578" y="552" width="16" height="12" rx="2" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1.2" />
-        <text x="602" y="562" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">防火墙拦截位</text>
-        <rect x="700" y="552" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(20,23,31,0.30)" stroke-width="1" />
-        <text x="724" y="562" fill="#14171f" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">动作 / 状态芯片</text>
+        <line x1="0" y1="544" x2="920" y2="544" stroke="rgba(29,33,41,0.10)" stroke-width="0.8"/>
+        <text x="0" y="562" fill="#4e5969" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">图例</text>
+        <line x1="32" y1="558" x2="60" y2="558" stroke="#1d2129" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+        <text x="68" y="562" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">标准交付流</text>
+        <line x1="160" y1="558" x2="188" y2="558" stroke="#1452e6" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow-accent)" />
+        <text x="196" y="562" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">违规旁路拦截</text>
+        <rect x="326" y="552" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1" />
+        <text x="350" y="562" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">管控与生产节点</text>
+        <rect x="446" y="552" width="16" height="12" rx="2" fill="#ffffff" stroke="#1452e6" stroke-width="1.2" />
+        <text x="470" y="562" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">未授权访问源</text>
+        <rect x="578" y="552" width="16" height="12" rx="2" fill="rgba(20,82,230,0.08)" stroke="#1452e6" stroke-width="1.2" />
+        <text x="602" y="562" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">边界拦截节点</text>
+        <rect x="700" y="552" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1" />
+        <text x="724" y="562" fill="#1d2129" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">步骤状态标签</text>
       </g></svg>
     </div>
 

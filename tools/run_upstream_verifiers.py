@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""在临时「上游仓库布局」下对构建产物跑上游 verify-*.py。
+"""在临时“上游仓库布局”下对构建产物跑上游 verify-*.py。
 
 上游脚本硬编码 `skills/diagram-design/...`。本工具把
 `skills/diagram-design-cn` 映射为该路径，再按白名单调用校验器。

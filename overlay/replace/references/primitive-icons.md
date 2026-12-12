@@ -936,7 +936,7 @@ Source: Tabler Icons / `txt` (MIT)
 
 ## 命名对照（旧名 → 新名）
 
-本目录早期直接沿用来源库的原始命名，现统一为资产侧短名（assets/icons.html 与各 type 文档一致）。旧名按此表对回新名；来源库内部的原名以「许可致谢」所列各库为准。
+本目录早期直接沿用来源库的原始命名，现统一为资产侧短名（assets/icons.html 与各 type 文档一致）。旧名按此表对回新名；来源库内部的原名以“许可致谢”所列各库为准。
 
 - 设备与通用：device-laptop → laptop · device-mobile → phone · device-desktop → desktop · package → container · cube → vm · bolt → cache · stack-2 → queue · file-text → log · device-floppy → backup · device-sd-card → volume
 - 网络与安全：world → internet · world-www → cdn · wall → firewall · shield-lock → vpn · arrows-split → load-balancer · door-enter → gateway · tag → dns · address-book → active-directory · user-shield → admin

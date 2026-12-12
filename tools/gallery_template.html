@@ -11,46 +11,46 @@
     --font-mono: 'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
 
     /* Light gallery wall tokens (exact default.json closed set & alpha ladder) */
-    --bg: #f6f7f9;
+    --bg: #f7f8fa;
     --surface: #ffffff;
     --canvas: #ffffff;
-    --ink: #14171f;
-    --muted: #525866;
-    --soft: #687082;
-    --rule: rgba(20, 23, 31, 0.10);
-    --rule-strong: rgba(20, 23, 31, 0.18);
-    --accent: #4f46e5;
-    --accent-2: #0f766e;
-    --accent-tint: rgba(79, 70, 229, 0.08);
-    --accent-ring: rgba(79, 70, 229, 0.20);
-    --dot: rgba(20, 23, 31, 0.08);
-    --spot: rgba(79, 70, 229, 0.12);
-    --shadow-card: 0 2px 8px rgba(20, 23, 31, 0.04), 0 1px 2px rgba(20, 23, 31, 0.05);
-    --shadow-hover: 0 20px 44px rgba(20, 23, 31, 0.10), 0 4px 12px rgba(79, 70, 229, 0.08);
-    --shadow-modal: 0 32px 80px rgba(20, 23, 31, 0.20), 0 4px 16px rgba(20, 23, 31, 0.10);
-    --backdrop: rgba(20, 23, 31, 0.60);
+    --ink: #1d2129;
+    --muted: #4e5969;
+    --soft: #646e7d;
+    --rule: rgba(29, 33, 41, 0.10);
+    --rule-strong: rgba(29, 33, 41, 0.18);
+    --accent: #1452e6;
+    --accent-2: #0e7c86;
+    --accent-tint: rgba(20, 82, 230, 0.08);
+    --accent-ring: rgba(20, 82, 230, 0.20);
+    --dot: rgba(29, 33, 41, 0.08);
+    --spot: rgba(20, 82, 230, 0.12);
+    --shadow-card: 0 2px 8px rgba(29, 33, 41, 0.04), 0 1px 2px rgba(29, 33, 41, 0.05);
+    --shadow-hover: 0 20px 44px rgba(29, 33, 41, 0.10), 0 4px 12px rgba(20, 82, 230, 0.08);
+    --shadow-modal: 0 32px 80px rgba(29, 33, 41, 0.20), 0 4px 16px rgba(29, 33, 41, 0.10);
+    --backdrop: rgba(29, 33, 41, 0.60);
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   html[data-theme="dark"] {
-    --bg: #0c0e14;
-    --surface: rgba(236, 238, 244, 0.04);
-    --canvas: #0c0e14;
-    --ink: #eceef4;
-    --muted: #9ca3b5;
-    --soft: #7c8499;
-    --rule: rgba(236, 238, 244, 0.10);
-    --rule-strong: rgba(236, 238, 244, 0.18);
-    --accent: #818cf8;
-    --accent-2: #2dd4bf;
-    --accent-tint: rgba(129, 140, 248, 0.12);
-    --accent-ring: rgba(129, 140, 248, 0.30);
-    --dot: rgba(236, 238, 244, 0.08);
-    --spot: rgba(129, 140, 248, 0.18);
-    --shadow-card: 0 2px 10px rgba(12, 14, 20, 0.40);
-    --shadow-hover: 0 24px 52px rgba(12, 14, 20, 0.60), 0 0 0 1px rgba(129, 140, 248, 0.30);
-    --shadow-modal: 0 36px 96px rgba(12, 14, 20, 0.60);
-    --backdrop: rgba(12, 14, 20, 0.60);
+    --bg: #141519;
+    --surface: rgba(233, 235, 240, 0.04);
+    --canvas: #141519;
+    --ink: #e9ebf0;
+    --muted: #a9aeb8;
+    --soft: #858b97;
+    --rule: rgba(233, 235, 240, 0.10);
+    --rule-strong: rgba(233, 235, 240, 0.18);
+    --accent: #5b95ff;
+    --accent-2: #2cc4c4;
+    --accent-tint: rgba(91, 149, 255, 0.12);
+    --accent-ring: rgba(91, 149, 255, 0.30);
+    --dot: rgba(233, 235, 240, 0.08);
+    --spot: rgba(91, 149, 255, 0.18);
+    --shadow-card: 0 2px 10px rgba(20, 21, 25, 0.40);
+    --shadow-hover: 0 24px 52px rgba(20, 21, 25, 0.60), 0 0 0 1px rgba(91, 149, 255, 0.30);
+    --shadow-modal: 0 36px 96px rgba(20, 21, 25, 0.60);
+    --backdrop: rgba(20, 21, 25, 0.60);
   }
 
   * { box-sizing: border-box; }
@@ -63,16 +63,16 @@
     font: 400 14px/1.55 var(--font-sans);
     background-color: var(--bg);
     background-image:
-      radial-gradient(1080px 520px at 14% -8%, rgba(79, 70, 229, 0.10), transparent 58%),
-      radial-gradient(880px 460px at 88% 2%, rgba(15, 118, 110, 0.06), transparent 55%);
+      radial-gradient(1080px 520px at 14% -8%, rgba(20, 82, 230, 0.10), transparent 58%),
+      radial-gradient(880px 460px at 88% 2%, rgba(14, 124, 134, 0.06), transparent 55%);
     background-attachment: fixed;
     transition: background-color 320ms var(--ease), color 260ms var(--ease);
     -webkit-font-smoothing: antialiased;
   }
   html[data-theme="dark"] body {
     background-image:
-      radial-gradient(1100px 560px at 16% -10%, rgba(129, 140, 248, 0.12), transparent 58%),
-      radial-gradient(900px 480px at 86% 4%, rgba(45, 212, 191, 0.08), transparent 54%);
+      radial-gradient(1100px 560px at 16% -10%, rgba(91, 149, 255, 0.12), transparent 58%),
+      radial-gradient(900px 480px at 86% 4%, rgba(44, 196, 196, 0.08), transparent 54%);
   }
   body.modal-open { overflow: hidden; }
   a { color: inherit; }
@@ -133,7 +133,7 @@
     border-radius: 999px;
     border: 1px solid var(--rule);
     background: var(--bg);
-    font: 500 11px/1.3 var(--font-mono);
+    font: 500 11px/1.3 var(--font-sans);
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
@@ -230,9 +230,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font: 600 11.5px/1 var(--font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 600 12px/1 var(--font-sans);
+    letter-spacing: 0.02em;
     color: var(--accent);
     margin-bottom: 0.65rem;
   }
@@ -286,7 +285,7 @@
   }
   .tabs button span {
     margin-left: 0.35rem;
-    font: 500 11px/1 var(--font-mono);
+    font: 500 11px/1 var(--font-sans);
     color: var(--soft);
     font-variant-numeric: tabular-nums;
   }
@@ -747,7 +746,7 @@
   .hud button:disabled { opacity: 0.32; cursor: default; }
   .hud-sep { width: 1px; height: 14px; background: var(--rule); margin: 0 0.15rem; }
   .hud-index {
-    font: 500 11.5px/1 var(--font-mono);
+    font: 500 11.5px/1 var(--font-sans);
     color: var(--soft);
     padding: 0 0.45rem;
     font-variant-numeric: tabular-nums;
@@ -755,8 +754,9 @@
     text-align: center;
   }
   .hud-zoom {
-    font: 500 11.5px/1 var(--font-mono);
+    font: 500 11.5px/1 var(--font-sans);
     color: var(--muted);
+    font-variant-numeric: tabular-nums;
     min-width: 3.1rem;
     text-align: center;
   }
@@ -812,9 +812,9 @@
 
 <section class="hero" id="top">
   <div class="hero-copy">
-    <div class="hero-eyebrow"><i aria-hidden="true"></i>INTERACTIVE DIAGRAM GALLERY</div>
+    <div class="hero-eyebrow"><i aria-hidden="true"></i>中文图表设计体系 · 离线单文件矢量交付</div>
     <h1>中文图表成品画廊</h1>
-    <p>收录 <b>%%TOTAL%%</b> 张离线可打开的单文件矢量图表，覆盖 <b>%%TYPECOUNT%%</b> 种常见工程与数据表达形式。点击任意卡片进入精览，可自由缩放与切换浅色、深色、讲解档。</p>
+    <p>收录 <b>%%TOTAL%%</b> 张离线可打开的单文件矢量图表，覆盖 <b>%%TYPECOUNT%%</b> 种常见技术与业务表达形式。点击任意卡片进入精览，可自由缩放并切换浅色、深色与讲解版。</p>
   </div>
 </section>
 
@@ -846,7 +846,7 @@
         <div class="seg" role="group" aria-label="样式档">
           <button type="button" data-v="std" aria-pressed="true">浅色</button>
           <button type="button" data-v="dark" aria-pressed="false">深色</button>
-          <button type="button" data-v="full" aria-pressed="false">全档</button>
+          <button type="button" data-v="full" aria-pressed="false">讲解</button>
         </div>
         <a class="icon-btn src" href="%%FIRST%%" target="_blank" rel="noopener">源文件 ↗</a>
         <button type="button" class="icon-btn" id="close-btn" title="关闭 (Esc)">关闭 ✕</button>
@@ -897,7 +897,7 @@
   var zoomInBtn = document.getElementById('zoom-in');
   var themeLightBtn = document.getElementById('theme-light');
   var themeDarkBtn = document.getElementById('theme-dark');
-  var current = null, variant = 'std', zoom = 1, activeGroup = 'all', wallTheme = 'light';
+  var current = null, variant = 'std', zoom = 1, activeGroup = 'all', wallTheme = 'light', measuredH = 0;
   var svgCache = {};
 
   // Ensure "all" tab is initially selected over generated tab-0
@@ -949,7 +949,7 @@
     }
     if (a.dataset.full) {
       var tFull = document.createElement('i');
-      tFull.textContent = '全';
+      tFull.textContent = '讲';
       tags.appendChild(tFull);
     }
 
@@ -1100,13 +1100,14 @@
         style.id = 'ddcn-gallery-blend';
         style.textContent =
           'html, body { background: transparent !important; background-image: none !important; }' +
+          'body { min-height: 0 !important; align-items: flex-start !important; }' +
           '.diagram-container { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }';
         doc.head.appendChild(style);
       }
       if (doc.body && doc.body.scrollHeight > 120) {
-        var measured = doc.body.scrollHeight;
-        if (variant !== 'full' && measured > 200 && measured < 1800) {
-          iframe.style.height = measured + 'px';
+        var measured = doc.body.scrollHeight + (variant === 'full' ? 48 : 0);
+        if (measured > 200 && measured < (variant === 'full' ? 3600 : 1800)) {
+          measuredH = measured;
           fit(measured);
         }
       }
@@ -1115,7 +1116,7 @@
   }
   function fit(overrideH) {
     if (!current) return;
-    var h = overrideH || (variant === 'full' && current.dataset.fullH
+    var h = overrideH || measuredH || (variant === 'full' && current.dataset.fullH
       ? +current.dataset.fullH : +current.dataset.h);
     iframe.style.height = h + 'px';
     var padX = 48, padY = 64;
@@ -1139,6 +1140,7 @@
     variant = v || (wallTheme === 'dark' && a.dataset.dark ? 'dark' : 'std');
     current = a;
     zoom = 1;
+    measuredH = 0;
     var sec = a.closest('section');
     var file = variant === 'std' ? a.getAttribute('href') : a.dataset[variant];
     stage.classList.add('loading');

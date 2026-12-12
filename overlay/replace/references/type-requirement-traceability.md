@@ -1,6 +1,6 @@
 # 需求可追溯（Requirement traceability）
 
-**最适合**：回答「哪些已标识的需求来自某个来源、有设计元素满足它、有测试或检查验证它」。固定的「来源 × 需求 × 设计 × 验证」追溯让缺失的链路一眼可见。仅当 ID 与关系来自所给来源时使用；示意示例必须标明为示意。
+**最适合**：回答“哪些已标识的需求来自某个来源、有设计元素满足它、有测试或检查验证它”。固定的“来源 × 需求 × 设计 × 验证”追溯让缺失的链路一眼可见。仅当 ID 与关系来自所给来源时使用；示意示例必须标明为示意。
 
 **不是这一类**：没有必填需求列或验证列的通用包依赖图，用[依赖图](type-dependency.md)。每个单元格编码数值而非引用的元素 ID 与类型化关系时，用[热力图](type-heatmap.md)。类型结构与继承用 [UML 类图](type-uml-class.md)。
 
@@ -11,7 +11,7 @@
 - 每行一条需求，按稳定的来源顺序。四列固定：**来源（Source）**、**需求（Requirement）**、**由…满足（Satisfied by）**、**由…验证（Verified by）**。后两列表头写出关系方向，不依赖箭头摆放。
 - 来源单元格印来源 ID 与引用。需求单元格印稳定 ID 与短陈述。关联单元格印元素 ID 与短名称；关系类型在列标题与单元格标签里可见。
 - 三格保持同一水平行。行与行之间用中性实线规则分隔。不画跨行连线，也不单靠颜色暗示覆盖。
-- 真实输入里缺失的关系，在单元格里写 `No linked element` 或 `No verification`（中文版可写「无关联元素」「无验证」）。不要编造链路，不要把缺失关系画成空框。
+- 真实输入里缺失的关系，在单元格里写 `No linked element` 或 `No verification`（中文版可写“无关联元素”“无验证”）。不要编造链路，不要把缺失关系画成空框。
 - 至多一行焦点。accent（焦点色）可标覆盖缺口或重要需求，但文字必须点名条件。
 
 ### 机器可读契约
@@ -33,13 +33,13 @@
 
 ## 反模式
 
-- 匿名盒、无类型线，或画一条设计→测试箭头当作「测试验证了需求」的证据。
+- 匿名盒、无类型线，或画一条设计→测试箭头当作“测试验证了需求”的证据。
 - 绿色状态掩盖缺失的测试 ID 或来源引用。
 - 同一个测试重复挂在多条需求上，却不核对它是否真的验证每条需求。
 - 把示意样本当成真实系统合规的证据。
 
 ## 示例
 
-- [`assets/example-requirement-traceability.html`](../assets/example-requirement-traceability.html) — 标准版浅色，示意的账户访问需求
+- [`assets/example-requirement-traceability.html`](../assets/example-requirement-traceability.html) — 标准版浅色，示意的交易与隐私合规需求追溯
 - [`assets/example-requirement-traceability-dark.html`](../assets/example-requirement-traceability-dark.html) — 同上追溯，深色皮肤
 - [`assets/example-requirement-traceability-full.html`](../assets/example-requirement-traceability-full.html) — 讲解版页面与阅读笔记

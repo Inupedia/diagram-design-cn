@@ -15,16 +15,16 @@ title: "开发者工具的增长飞轮"
 subtitle: "每一圈都把沉淀写回社区知识库"
 
 hub:                        # 恰好一个
-  name: "社区知识库"
-  sublabel: "每一圈都在变厚"
+  name: "社区共享知识库"
+  sublabel: "每转一圈沉淀更厚的技术资产"
 
 stations:                   # 5..8，从顶部起顺时针
-  - { name: "免费产品",   sublabel: "cli · 模板库",     spoke_label: "写入" }
-  - { name: "内容触达",   sublabel: "教程 · 案例展示" }
-  - { name: "注册激活",   sublabel: "首跑 5 分钟出结果" }
-  - { name: "付费转化",   sublabel: "pro · 团队版订阅", focal: true }
-  - { name: "收入再投入", sublabel: "招人 · 做深功能" }
-  - { name: "产品变好",   sublabel: "口碑 · 自然推荐" }
+  - { name: "开源与免费版", sublabel: "CLI 工具 · 工程模板", spoke_label: "写入" }
+  - { name: "技术内容触达", sublabel: "实战教程 · 社区案例" }
+  - { name: "快速上手激活", sublabel: "5 分钟跑通首例" }
+  - { name: "企业付费转化", sublabel: "专业版 · 团队版订阅", focal: true }
+  - { name: "研发持续投入", sublabel: "扩充团队 · 打磨核心" }
+  - { name: "口碑自然裂变", sublabel: "体验升级 · 同行推荐" }
 
 station_w: 160
 station_h: 64
@@ -34,7 +34,7 @@ radius: 240
 margin: 64
 ```
 
-**预算（硬规则）**：**5–8 个站点 + 恰好 1 个 hub**。超过 8 个站点，把主题拆成一张总览 Loop 加若干细节图。恰好一个 hub——两个 hub 的"循环"是两个系统，拆成两张图。最多一个站点 `focal: true`；没有值得强调的焦点时，零个也合法。
+**预算（硬规则）**：**5～8 个站点 + 恰好 1 个 hub**。超过 8 个站点，把主题拆成一张总览 Loop 加若干细节图。恰好一个 hub——两个 hub 的"循环"是两个系统，拆成两张图。最多一个站点 `focal: true`；没有值得强调的焦点时，零个也合法。
 
 站点顺序是语义的。`stations[0]` 是顶部站点，之后顺时针排列。最后一个站点总是连回站点 0；如果这个回环是假的，改用流程图。
 
@@ -175,20 +175,20 @@ SKILL.md §6 连线硬性规则全部适用，除两个 Loop 专属连接原语�
 
 | 元素 | 浅色 | 深色 |
 |---|---|---|
-| 纸面 / 站点底 / 标签遮罩 | `paper #ffffff` | `#0c0e14`（站点与纸面同色，描边成型） |
+| 纸面 / 站点底 / 标签遮罩 | `paper #ffffff` | `#141519`（站点与纸面同色，描边成型） |
 | 站点描边 | `ink @ 0.40` | `ink` 深基 @ 0.40 |
 | 站名 / 副标 / 图例文字 | `ink` / `muted` | 深色档值 |
 | 环流 / 环流箭头 | `muted` | `muted` 深色档 |
 | 辐条 / 辐条箭头 / 辐条标签 | `soft` | `soft` 深色档 |
 | 焦点站点与图例焦点块 | `accent-tint @0.08` + `accent` | `accent` 深基 @0.10（提档）+ `accent` 深色档 |
-| **hub（全图唯一实色表面）** | `ink` 实色 + 亮字 | **实色反转**：`ink` 深基 `#eceef4` 亮块 + `#0c0e14` 深字（副标 `rgba(12,14,20,0.72)`），对深纸 15.4:1 |
+| **hub（全图唯一实色表面）** | `ink` 实色 + 亮字 | **实色反转**：`ink` 深基 `#e9ebf0` 亮块 + `#141519` 深字（副标 `rgba(20,21,25,0.72)`），对深纸 15.4:1 |
 | 图例分隔线 | `ink @ 0.10` | `ink` 深基 @ 0.10 |
 
 ---
 
 ## 6. 复现清单
 
-1. 站点 5–8 个，hub 恰好一个。
+1. 站点 5～8 个，hub 恰好一个。
 2. 站点 0 在 −90°；其余按等距 `360/N` 步进顺时针。
 3. 每条实线环箭头用同一 `R` 的 `A R R 0 0 1` 连接相邻站点；最后一条回到第一条。
 4. 每个环箭头落在站点边缘，不是中心。
@@ -218,7 +218,7 @@ SKILL.md §6 连线硬性规则全部适用，除两个 Loop 专属连接原语�
 
 ## 8. 示例
 
-- [`assets/example-loop.html`](../assets/example-loop.html) — 六站点增长飞轮 + 社区知识库 hub：免费产品 → 内容触达 → 注册激活 → 付费转化 → 收入再投入 → 产品变好。
+- [`assets/example-loop.html`](../assets/example-loop.html) — 六站点增长飞轮 + 社区共享知识库 hub：开源与免费版 → 技术内容触达 → 快速上手激活 → 企业付费转化 → 研发持续投入 → 口碑自然裂变。
 - [`assets/example-loop-dark.html`](../assets/example-loop-dark.html) — 深色档（§5 换基 + hub 实色反转）
 - [`assets/example-loop-full.html`](../assets/example-loop-full.html) — full 页面级（副题 + 三卡 + 页脚）
 - [`assets/example-loop-terminal.html`](../assets/example-loop-terminal.html) — 终端皮肤变体（单档）：同一飞轮换终端九 token 外壳，hub 实色 accent 反转

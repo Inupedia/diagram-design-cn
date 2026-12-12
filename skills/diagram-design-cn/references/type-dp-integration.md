@@ -2,7 +2,7 @@
 
 **最适合**：数据平台的集成拓扑——哪些源系统接入、哪些消费面接出、各自走什么协议。中心辐射布局包在一个明确的**数据平台**层里；没有时间 / 阶段轴。
 
-问题是「**这个平台暴露哪些面、走什么线**」而不是「数据怎么流过阶段」时用。
+问题是“**这个平台暴露哪些面、走什么线**”而不是“数据怎么流过阶段”时用。
 
 本类型是**参数化**的——同 type-high-level.md，每个坐标都由一个小输入 schema 推导。同一输入两次生成必须产出视觉一致的 SVG。
 
@@ -14,39 +14,39 @@
 
 ```yaml
 sources:                            # 左列，0..6 个节点
-  - { name: "业务数据库", type: "db",   subtitle: "客户主数据",
-      connects_to: [{to: "对象存储", label: "JDBC"}] }
-  - { name: "POS 导出",  type: "sftp",  subtitle: "每日 CSV 批次",
-      connects_to: [{to: "对象存储", label: "CSV"}] }
-  - { name: "事件流",    type: "stream", subtitle: "近实时事件",
-      connects_to: [{to: "对象存储", label: "EVENTS"}] }
+  - { name: "订单业务库", type: "db",     subtitle: "MySQL 主数据",
+      connects_to: [{to: "MinIO 对象存储", label: "JDBC"}] }
+  - { name: "门店对账单", type: "sftp",   subtitle: "每日 CSV 批次",
+      connects_to: [{to: "MinIO 对象存储", label: "SFTP"}] }
+  - { name: "埋点事件流", type: "stream", subtitle: "实时行为日志",
+      connects_to: [{to: "MinIO 对象存储", label: "KAFKA"}] }
 
 platform:
-  name: "数据平台"                   # 分区标签（顶部边框断口上的 paper 遮罩）
+  name: "企业数据平台"              # 分区标签（顶部边框断口上的 paper 遮罩）
   rows:                             # 从上到下；bar 或 row
-    - { kind: bar, name: "调度器", subtitle: "调度 · 重试 · 血缘", role: "DAG" }
+    - { kind: bar, name: "DolphinScheduler 调度编排", subtitle: "定时触发 · 失败重试 · 血缘采集", role: "DAG" }
     - { kind: row, nodes: [
-        { name: "对象存储", role: "STORE", subtitle: "版本化数据对象", focal: true },
-        { name: "查询引擎", role: "SQL",   subtitle: "联邦 SQL 访问",  focal: true }
+        { name: "MinIO 对象存储", role: "STORE", subtitle: "多版本湖仓底座", focal: true },
+        { name: "StarRocks 引擎", role: "SQL",   subtitle: "湖上联邦 SQL",   focal: true }
       ]}
 
 consumers:                          # 右列，0..6 个节点
-  - { name: "BI 工具",   type: "chart",   subtitle: "看板 · 报表",
-      connects_from: [{from: "查询引擎", label: "JDBC"}] }
-  - { name: "笔记本",    type: "notebook", subtitle: "Python · 探索",
-      connects_from: [{from: "查询引擎", label: "KERNEL"}] }
-  - { name: "合作方 API", type: "api",    subtitle: "受控数据产品",
-      connects_from: [{from: "查询引擎", label: "HTTPS"}] }
+  - { name: "BI 看板",    type: "chart",    subtitle: "FineBI 经营报表",
+      connects_from: [{from: "StarRocks 引擎", label: "JDBC"}] }
+  - { name: "分析笔记本", type: "notebook", subtitle: "Python 探索建模",
+      connects_from: [{from: "StarRocks 引擎", label: "ARROW"}] }
+  - { name: "合作方接口", type: "api",      subtitle: "受控数据服务",
+      connects_from: [{from: "StarRocks 引擎", label: "HTTPS"}] }
 
-footer:                             # 0..N 条横切条，垫在分区下方（全宽）
-  - { name: "统一身份", subtitle: "SSO · 服务身份 · 策略组",
-      color: "#b85450" }            # 铁锈红——安全关切
-  - { name: "集中日志", subtitle: "平台事件 · 审计追踪 · 留存",
-      color: "#5a7d9a" }            # 岩蓝——可观测关切
+footer:                             # 0..N 条横切条，垫在分区下方
+  - { name: "统一身份认证", subtitle: "企业微信 SSO · 服务账号 · 权限组",
+      color: "#b85450" }            # sem-security 铁锈红——安全关切
+  - { name: "集中审计日志", subtitle: "查询留痕 · 变更审计 · 合规留存",
+      color: "#5a7d9a" }            # sem-observability 岩蓝——可观测关切
 
 internal_connections:               # 平台组件间的显式边
-  - { from: "对象存储", to: "查询引擎", style: "primary", label: "READ" }
-  - { from: "调度器",   to: ["对象存储", "查询引擎"], style: "trigger" }
+  - { from: "MinIO 对象存储", to: "StarRocks 引擎", style: "primary", label: "S3 API" }
+  - { from: "DolphinScheduler 调度编排", to: ["MinIO 对象存储", "StarRocks 引擎"], style: "trigger" }
 
 focal_accent: accent                # 所有焦点组件共用一种颜色；默认取 `accent` 角色，
                                     # 也可写显式 "#hex" 覆盖
@@ -67,7 +67,7 @@ dark: false
 ## 2. 布局公式——确定性几何
 
 ```
-# 画布（默认文档档宽 1000；容器四件套与标题对齐见 style-guide「容器对齐与画布基线」）
+# 画布（默认文档档宽 1000；容器四件套与标题对齐见 style-guide“容器对齐与画布基线”）
 viewBox_w        = 1000
 n_sources / n_consumers / n_footer
 
@@ -96,7 +96,7 @@ footer_bar_x     = 0                     # 与源列左缘对齐
 footer_bar_w     = 960                   # 与消费列右缘对齐
 footer_gap       = 8
 
-# 图例条（style-guide「图例条」规格）
+# 图例条（style-guide“图例条”规格）
 content_bottom   = N_footer > 0 ? footer_bottom : zone_y + zone_h
 legend_line_y    = content_bottom + 56   # 标准 → 516 + 56 = 572；线贯通 0→1000
 legend_baseline  = legend_line_y + 18    # 590
@@ -149,31 +149,31 @@ bar_w = zone_w - 2*zone_pad_x    # 504
 
 ### 2.5 图例条与页面标题
 
-图例按 style-guide「图例条（底部横条）」规格：分隔线 `y = 最下内容底 + 56`（标准 516+56=572）、`x` 贯通 0→1000；「图例」标签 `legend-label` 角色（mono 10px · 0.1em）、fill muted、`x=0`——与源列左缘同一对齐轨、基线 = 线 +18；标签 → 首个元素 72px；图例项 `legend` 角色（sans 10px）与标签同基线，色块 16×12（`y = 基线−10`）、线样长 28（`y = 基线−4`）、带对应箭头 marker；色样填充 α 与图内实物一致。
+图例按 style-guide“图例条（底部横条）”规格：分隔线 `y = 最下内容底 + 56`（并排底条 452+56=508；双行堆叠 516+56=572）、`x` 贯通 0→1000；“图例”标签 `legend-label` 角色（sans 10px · 自然字距）、fill muted、`x=0`——与源列左缘同一对齐轨、基线 = 线 +18；标签 → 首个元素 72px；图例项 `legend` 角色（sans 10px）与标签同基线，色块 16×12（`y = 基线−10`）、线样长 28（`y = 基线−4`）、带对应箭头 marker；色样填充 α 与图内实物一致。
 
-页面层：eyebrow 格式「图内容语境 · 图类型」（如 数据平台 · 集成图），不带技能名；标题—图—图例标签的三层一线由容器四件套承担（`.frame padding-left 4%`、SVG 内容 x=0 起排、overflow visible，见 style-guide「容器对齐与画布基线」）。
+页面层：eyebrow 格式“图内容语境 · 图类型”（如 数据平台 · 集成图），不带技能名；标题—图—图例标签的三层一线由容器四件套承担（`.frame padding-left 4%`、SVG 内容 x=0 起排、overflow visible，见 style-guide“容器对齐与画布基线”）。
 
 ---
 
 ## 3. 连线规则（强制）
 
-五种样式，绑定拓扑。焦点触及、横条发出、Trino → 消费这三类边的样式**不许**用户覆写——规则定死。
+五种样式，绑定拓扑。焦点触及、横条发出、查询引擎 → 消费这三类边的样式**不许**用户覆写——规则定死。
 
 | `style` | 描边 | 宽 | 虚线 | 箭头 | 何时必须 |
 |---|---|---|---|---|---|
-| `primary` | `focal_accent`（默认 `accent`） | 1.4 | — | `arrow-focal`（`focal_accent` 为默认 accent 时直接用 `arrow-accent`） | 任一端是 `focal: true` 组件的边。**外加**每条 Trino → 消费边（服务流规则）。 |
+| `primary` | `focal_accent`（默认 `accent`） | 1.4 | — | `arrow-focal`（`focal_accent` 为默认 accent 时直接用 `arrow-accent`） | 任一端是 `focal: true` 组件的边。**外加**每条查询引擎 → 消费边（服务流规则）。 |
 | `secondary` | `muted` | 1.2 | — | `arrow` | 平台内部组件间、不触焦点的源 → 平台边的默认。 |
-| `federated` | `link` | 1.0 | `4,3` | `arrow-link` | 联邦查询（如源库 → Trino）。 |
-| `trigger` | `muted` | 1.0 | `4,3` | `arrow-sm` | 每条从 `kind: bar` 组件发出的边（Airflow 下扎）。**无标签。** |
+| `federated` | `link` | 1.0 | `4,3` | `arrow-link` | 联邦查询（如源库 → StarRocks / Trino）。 |
+| `trigger` | `muted` | 1.0 | `4,3` | `arrow-sm` | 每条从 `kind: bar` 组件发出的边（如 DolphinScheduler 下扎）。**无标签。** |
 | `auth` | `accent` | 1.2 | `5,4` | `arrow-accent` | 每条从底条上行到分区下缘的边。**绝不指向具体组件。** |
 
 **defs 块**（三支常备；用到 `federated` 样式时补 `arrow-link`——几何同 `arrow`、fill 为 `link`；`focal_accent` 被覆盖为非 accent 色时补 `arrow-focal`——几何同 `arrow`、fill 为 `focal_accent`；不预定义未用的箭头。上游完整清单共六支：`arrow`、`arrow-accent`、`arrow-focal`、`arrow-link`、`arrow-sm`、`arrow-dim`）：
 
 ```svg
 <defs>
-  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#525866"/></marker>
-  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
-  <marker id="arrow-sm"     markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#525866"/></marker>
+  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4e5969"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1452e6"/></marker>
+  <marker id="arrow-sm"     markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#4e5969"/></marker>
 </defs>
 ```
 
@@ -193,8 +193,8 @@ bar_w = zone_w - 2*zone_pad_x    # 504
 - 正交肘线、每路径至多两弯；每个弯 Q 贝塞尔 r=8。
 - **扇出错开**：一个节点向同侧 N 个目标扇出时，出边 y 沿节点边缘高均布错开（如查询引擎 → 3 个消费从 y=124, 148, 172 出）；竖直段走在分区缘与消费列之间的走廊（740..800）里，同样错 y。
 - **z 序**：所有连线先于任何 rect（节点填充掩蔽线端）。分区框也在连线**之前**——线压过分区边框走，不被边框切断。
-- **半透明节点垫纸色 mask**：淡染样式框掩不住线——每个可能被线经过的盒子（调度条、底条、横条）先输出同几何的 `paper` 色不透明矩形，再叠淡染框，线才真正「藏在框后」。穿越不为终点（如 AUTH 虚线穿过身份条）也靠这层 mask 隐去；跨盒穿越的 mask 要**延伸盖住盒间缝隙**，否则缝里露出的残段会读成一根不存在的假连线。
-- **标签**：`primary` / `secondary` / `federated` / `auth` 每条都要协议标签（拉丁 mono 9px 或中文 sans 12px，paper 色遮罩、线上方 6–10px 净空）。源侧标签贴**源端**同一列（出源盒 12px），mask 不越过分区边框、不贴后画盒子的角。`trigger` 边无标签。
+- **半透明节点垫纸色 mask**：淡染样式框掩不住线——每个可能被线经过的盒子（调度条、底条、横条）先输出同几何的 `paper` 色不透明矩形，再叠淡染框，线才真正“藏在框后”。穿越不为终点（如 AUTH 虚线穿过身份条）也靠这层 mask 隐去；跨盒穿越的 mask 要**延伸盖住盒间缝隙**，否则缝里露出的残段会读成一根不存在的假连线。
+- **标签**：`primary` / `secondary` / `federated` / `auth` 每条都要协议标签（拉丁 mono 9px 或中文 sans 12px，paper 色遮罩、线上方 6～10px 净空）。源侧标签贴**源端**同一列（出源盒 12px），mask 不越过分区边框、不贴后画盒子的角。`trigger` 边无标签。
 
 ### 3.3 底条 → 分区干线
 
@@ -241,12 +241,12 @@ footer_auth_x(k) = zone_cx + (k - (N-1)/2) * 32     # 每条 32px 步长
 
 ## 5. 焦点规则
 
-**恰好两个焦点组件。** 缺省：存储枢纽（MinIO / S3 之流）与联邦引擎（Trino / Dremio 之流）。这两个面把「平台」和「一堆工具」区分开。其余一切（NiFi、Jupyter、Airflow、AD、全部源、全部消费）保持 ink / muted。
+**恰好两个焦点组件。** 缺省：存储枢纽（MinIO / OSS 等对象存储）与联邦查询引擎（StarRocks / Trino 等）。这两个面把“企业级数据平台”和“一堆零散工具”区分开。其余组件（SeaTunnel、JupyterHub、DolphinScheduler、统一身份、全部源与消费方）保持 ink / muted（或各自的领域语义色）。
 
 - 组件条目标 `focal: true`。
 - 焦点 `kind: bar` 用 `bar_h_focal=56`（更高）+ accent 样式。
 - 焦点 `kind: row` 节点保持 `row_h=72` 但上 accent 样式。
-- **Trino → 全部消费**的边恒为 `primary`（accent），不看各消费的焦点标记——这是服务流规则。
+- **查询引擎 → 全部消费**的边恒为 `primary`（accent），不看各消费的焦点标记——这是服务流规则。
 - `focal: true` 组件少于 / 多于 2 个 → 停下来问用户。
 
 ---
@@ -281,7 +281,7 @@ footer_auth_x(k) = zone_cx + (k - (N-1)/2) * 32     # 每条 32px 步长
 6. 每个 `kind: row` 内节点 cx 沿分区宽均布（§2.2）。
 7. **恰好 2** 个焦点组件（`focal: true`）。
 8. 每条从 `kind: bar` 发出的边用 `style: trigger`（虚线、无标签）。
-9. 每条 Trino → 消费边用 `style: primary`（服务流规则）。
+9. 每条查询引擎（如 StarRocks）→ 消费边用 `style: primary`（服务流规则）。
 10. 底条只经 `auth` 样式连到分区下缘。**没有**底条到具体组件的边。
 11. 自定义色组件 ≤ 2（焦点对之外）。组件 `color` 绝不改连线色。
 12. 所有连线先于任何节点 rect 输出（z 序）。
@@ -305,7 +305,7 @@ footer_auth_x(k) = zone_cx + (k - (N-1)/2) * 32     # 每条 32px 步长
 
 **统一身份**（AD、Keycloak、IAM、OPA、任何横切的身份 / 策略 / 密钥库）认证平台里的**每一个**组件。把它接到某一个工具上是低估了信任范围。正确画法：单箭头连到平台分区的**下缘**，标签 `AUTH`（§3.3）。
 
-同一条规则适用于所有层内服务：集中日志、密钥库、可观测栈、审计汇、mTLS 根。各自进 `footer` 列表、各占一行、各出各的 AUTH 线上行到分区下缘（按 §3.3 错开）。视觉读法是「平台层委托给所有这些」——这才是架构事实。
+同一条规则适用于所有层内服务：集中日志、密钥库、可观测栈、审计汇、mTLS 根。各自进 `footer` 列表、各占一行、各出各的 AUTH 线上行到分区下缘（按 §3.3 错开）。视觉读法是“平台层委托给所有这些”——这才是架构事实。
 
 ---
 
@@ -313,16 +313,16 @@ footer_auth_x(k) = zone_cx + (k - (N-1)/2) * 32     # 每条 32px 步长
 
 这是唯一一个**有意**超出默认 9 节点 / 12 箭头预算的类型。一个真实的平台集成要展示：
 
-- 4–6 个源节点
+- 4～6 个源节点
 - 5 个平台组件
-- 4–6 个消费节点
-- 1–3 个底条节点（身份、可观测、备份……）
+- 4～6 个消费节点
+- 1～3 个底条节点（身份、可观测、备份……）
 
-合计 **14–20 节点**。复杂度就是论点——这张图主张的是**集成面的数量**。压缩它们等于推翻主张。
+合计 **14～20 节点**。复杂度就是论点——这张图主张的是**集成面的数量**。压缩它们等于推翻主张。
 
 失控时的收缩手段：
 
-- 合并明显同质的源行（四个 MySQL → 一个「业务数据库」节点 + 副标 `4 × MySQL`）
+- 合并明显同质的源行（四个 MySQL → 一个“业务数据库”节点 + 副标 `4 × MySQL`）
 - 拆两张（按集成面：数据 vs 身份 vs 可观测）
 
 ---
@@ -330,11 +330,11 @@ footer_auth_x(k) = zone_cx + (k - (N-1)/2) * 32     # 每条 32px 步长
 ## 11. 反模式
 
 - **≥3 个不同条目却塌缩成一个源 / 消费节点**——推翻本类型的存在意义。想塌缩用架构图或全景图。
-- **「源」到「平台」一根总线箭头**——每根线都要标协议；集成团队就是这么读图的。
-- **分区内逐工具上色**（青 NiFi、洋红 MinIO、黄 Jupyter）——层级崩塌；只有两个焦点配 accent，横切组件至多再 2 个自定义色（§4 上限）。
-- **超过 2 个焦点组件**——焦点用来区分「平台」和「工具堆」；>2 信号清零。
+- **“源”到“平台”一根总线箭头**——每根线都要标协议；集成团队就是这么读图的。
+- **分区内逐工具乱上色**（每个组件各刷一种亮色）——层级崩塌；只有两个焦点配 `accent`，横切公共能力至多再 2 个语义色（§4 上限）。
+- **超过 2 个焦点组件**——焦点用来区分“核心平台面”和“外围工具”；>2 信号清零。
 - **焦点组件上的 `color`**——被忽略，accent 恒赢。
-- **底条接到某一个工具**（如 AD → 只连 Airflow）——除非该服务真的只保护那一个工具，否则错。默认连层。
+- **底条接到某一个工具**（如统一身份 → 只连 DolphinScheduler）——除非该服务真的只保护那一个工具，否则错。默认连平台分区底边。
 - **底条或身份画进分区里**——身份从外面看住这一层。画进去就是歪曲信任模型。
 - **顶部画阶段 chevron**——那是数据栈全景图的事。
 - **自定义色连线**——连线拓扑驱动。样式选色；组件 `color` 不扩散到边。
@@ -343,6 +343,6 @@ footer_auth_x(k) = zone_cx + (k - (N-1)/2) * 32     # 每条 32px 步长
 
 ## 12. 示例
 
-- [`assets/example-dp-integration.html`](../assets/example-dp-integration.html) — 浅色标准版（两条底条：统一身份 + 集中日志）
+- [`assets/example-dp-integration.html`](../assets/example-dp-integration.html) — 浅色标准版（JDBC/SFTP/KAFKA 三源入 MinIO，StarRocks 经 JDBC/ARROW/HTTPS 对外供数，底栏并排统一身份认证 + 集中审计日志）
 - [`assets/example-dp-integration-dark.html`](../assets/example-dp-integration-dark.html) — 深色版
-- [`assets/example-dp-integration-full.html`](../assets/example-dp-integration-full.html) — full 页面级
+- [`assets/example-dp-integration-full.html`](../assets/example-dp-integration-full.html) — 讲解版（副题 / 三卡 / 页脚）

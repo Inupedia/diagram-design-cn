@@ -9,12 +9,12 @@
 
 | 槽位 | 默认值 | 说明 |
 |---|---|---|
-| `paper` / `paper-2` | `#ffffff` / `#f6f7f9` | 纸面 / 容器底 |
-| `ink` / `muted` / `soft` | `#14171f` / `#525866` / `#687082` | 正文 / 二级 / 三级（含各自的 rgba 基） |
-| `accent` | `#4f46e5` | 焦点 ≤2 处；也是 link 色 |
-| `paper-dark` | `#eceef4` | 深色档文字的纸色基（hex 与 rgba(236,238,244,α) 同源） |
-| `dark-bg` / `muted-dark` / `soft-dark` / `accent-dark` | `#0c0e14` / `#9ca3b5` / `#7c8499` / `#818cf8` | 深色档其余四槽 |
-| `series-1..5`（`-dark`） | 翠绿 / 暖橙 / 绛红 / 靛蓝 / 紫棠 | 图表系列色；不写就保持默认 |
+| `paper` / `paper-2` | `#ffffff` / `#f7f8fa` | 纸面 / 容器底 |
+| `ink` / `muted` / `soft` | `#1d2129` / `#4e5969` / `#646e7d` | 正文 / 二级 / 三级（含各自的 rgba 基） |
+| `accent` / `link` | `#1452e6` / `#0e7c86` | 焦点 ≤2 处；跨边界 / HTTP 调用线 |
+| `paper-dark` | `#e9ebf0` | 深色档文字的纸色基（hex 与 rgba(233,235,240,α) 同源） |
+| `dark-bg` / `muted-dark` / `soft-dark` / `accent-dark` / `link-dark` | `#141519` / `#a9aeb8` / `#858b97` / `#5b95ff` / `#2cc4c4` | 深色档其余五槽 |
+| `series-1..5`（`-dark`） | 绿 / 橙 / 红 / 青 / 紫 | 图表系列色；不写就保持默认 |
 
 **不在表里、也永远不许进表**：语义色族五色（浅深两档，sem-security `#b85450`/`#bf6561` /
 sem-observability `#5a7d9a`/`#5e83a1` / sem-governance `#7a8c47` / sem-backup `#8c6d3f`/`#9b7946` /
@@ -56,7 +56,7 @@ python3 scripts/reskin.py --skin default --dry-run 文件.html   # 颜色出处�
 - 产出命名沿用现有惯例：`<原名>-<皮肤名>.html`。
 - 未知颜色（不在任何槽位、不是语义五色、也不是终端灰阶）会以 `⚠ 未知`
   报告——这同时是值集闭集的脏值探测器；终端外壳灰阶七色原样保留、
-  单列「终端」段（终端不吃皮肤，但只许出现在终端外壳文件里——
+  单列“终端”段（终端不吃皮肤，但只许出现在终端外壳文件里——
   self_check 在非终端文件里见到会红）。
 
 ## 边界（设计如此，不是 bug）

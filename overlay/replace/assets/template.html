@@ -9,9 +9,9 @@
     /* 浅色档 token——色值见 styles/default.json；换皮肤时只改这里和 SVG 内的字面色值。 */
     :root {
       --color-paper:   #ffffff;   /* paper 纸面 */
-      --color-ink:     #14171f;   /* ink 正文 */
-      --color-muted:   #525866;   /* muted 次级 */
-      --color-accent:  #4f46e5;   /* accent 焦点色 */
+      --color-ink:     #1d2129;   /* ink 正文 */
+      --color-muted:   #4e5969;   /* muted 次级 */
+      --color-accent:  #1452e6;   /* accent 焦点色 */
       --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -33,7 +33,7 @@
        窄屏时由这个容器横向滚动图表，而不是整页滚动。 */
     .diagram-container { width: 100%; overflow-x: auto; }
 
-    /* 中文眉题：sans · 12px · 0.3em 字距，不大写 */
+    /* 中文眉题：sans · 12px · 自然字距，不大写 */
     .eyebrow {
       font-family: var(--font-sans);
       font-size: 0.75rem;
@@ -80,14 +80,14 @@
         <title id="template-title">［图表标题］</title>
         <desc id="template-desc">［用一句话说明这张图展示了什么］</desc>
         <defs>
-          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#525866"/></marker>
-          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
-          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0f766e"/></marker>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4e5969"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1452e6"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0e7c86"/></marker>
 
           <!-- 可选：点阵背景。想要点阵纸效果，取消注释下面的 pattern 定义和纸面之后那个点阵 rect。 -->
           <!--
           <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="0.9" fill="rgba(20,23,31,0.10)"/>
+            <circle cx="1" cy="1" r="0.9" fill="rgba(29,33,41,0.10)"/>
           </pattern>
           -->
         </defs>

@@ -15,7 +15,7 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
    - 若正在续做未完成的同步：执行 `python3 tools/maintain_upstream.py review --base-ref <同步前提交>`（改动在工作区取 `HEAD`；已提交在同步分支则取与 `main` 的共同基点 `git merge-base main HEAD`）。
    - 若为全新同步且工作区有未提交改动：保留用户工作，必要时使用独立 worktree。
 2. 执行 `python3 tools/maintain_upstream.py prepare`（默认跟踪上游 `main`；用户指定版本或提交时加 `--ref <ref>`，离线目录调试时加 `--source <目录>`）。
-   - 若输出「已是最新」且无待续做同步，直接汇报并结束。
+   - 若输出“已是最新”且无待续做同步，直接汇报并结束。
    - 若有上游更新，使用 `git switch -c sync/upstream-<版本>`（或在已有同步分支继续）开展后续本地化工作。
 
 ---
@@ -30,7 +30,7 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
 - 查看 `upstream/CHANGELOG.md` 增量与 `maintain_upstream.py review --init-record /tmp/sync-merge-record.json` 输出的**域分类清单**（`[design-protected]` / `[type-reference]` / `[example-asset]` / `[command-prompt]` / `[script-or-patch]`），并生成本次可追溯的语义合并记录模板。
 - 对修改项执行 `git diff <同步前提交> -- upstream/<路径>` 逐段核对；对新增项直接通读上游原文。
 - 每完成一个人工文件的合并，在语义合并记录中如实填写 `inherited`（继承能力）、`adapted`（中文适配）、`preserved`（保护的设计契约）与 `conflicts_resolved`（已化解冲突）。
-- 根据全部上游增量另列影响表，逐项写明「用户能感知的变化 → 中文入口 / 术语 / 操作示例 → 受影响的画廊卡片与公开图片 → 验证方式」。即使上游没有修改 `assets/`，导入、导出、字体、动效、图形语法等用户可感知的变化也要选取最相关的中文画廊示例，更新图面或讲解版操作说明，并通过实际工作流验证。只有纯内部修正、无可见影响时才将画廊项记为不适用，并说明原因。
+- 根据全部上游增量另列影响表，逐项写明“用户能感知的变化 → 中文入口 / 术语 / 操作示例 → 受影响的画廊卡片与公开图片 → 验证方式”。即使上游没有修改 `assets/`，导入、导出、字体、动效、图形语法等用户可感知的变化也要选取最相关的中文画廊示例，更新图面或讲解版操作说明，并通过实际工作流验证。只有纯内部修正、无可见影响时才将画廊项记为不适用，并说明原因。
 
 ---
 
@@ -41,7 +41,7 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
 - **`[design-protected]`（`SKILL.md`、`style-guide.md`、`primitives-core.md`、`template*.html` 等）**：
   - **继承**：新语义模式、几何/连线硬规则、工具参数、导入导出与 MCP 能力、无障碍与安全门禁。
   - **保护**：严禁把上游默认色板、衬线标题、Google Fonts、宽中文字符间距、强制角落微标签或冗余图例倒灌进中文版；发现冲突时按中文设计契约写成清晰可执行规则。
-  - **提示词卫生**：核对「触发条件 → 读哪些参考 → 执行动作 → 验收门」，保持渐进式加载与 `SKILL.md` 字节上限，杜绝跨文件规则自相矛盾或机械重复。
+  - **提示词卫生**：核对“触发条件 → 读哪些参考 → 执行动作 → 验收门”，保持渐进式加载与 `SKILL.md` 字节上限，杜绝跨文件规则自相矛盾或机械重复。
 - **`[type-reference]`（`type-*.md`、`semantic-patterns.md`、`import-*.md` 等）**：
   - 完整继承上游新增的类型能力、数学公式、几何校验与边界条件；
   - 将面向读者的构图指引、节点形态、文案示例适配为现代中文视觉语言（自然字距、短语化中文、鼓励内容驱动构图而非机械套模板）。
@@ -56,6 +56,7 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
 
 - **`[example-asset]`**：
   - 不要把上游英文老式示例机械翻成中文。按 `chinese-visual-design.md` 适配为年轻、现代、精致的中文业务场景（清晰主线、轻表面层级、自然字距、无冗余角落微标签），并保持 `std` / `dark` / `full` 三档几何同构与 `styles/default.json` 闭集色值。
+  - 新示例或上游改动的示例落进 `overlay/` 后，先把上游色值按 `style-guide.md` 角色换成 `styles/default.json` 的国内科技蓝色板（旧版中文靛紫色板残留可用 `python3 tools/retheme_palette.py` 一键迁移），再跑 `python3 tools/localize_examples.py`（大陆引号、`～` 范围号、数值改黑体），再按 `chinese-visual-design.md` §4“本土语境”人工处理场景、措辞、中文轴题横排与涨跌色。`localize_examples.py --check` 必须为 0 待规范项。
   - 若上游新增或删除图表类型：同步更新 `overlay/add/references/catalog.json`、`overlay/replace/SKILL.md` 类型路由、三档示例、`tools/screenshots.py` 清单及相关计数测试。
 - **锁定复核**：确认每个被上游修改的 `overlay/replace/` 文件都已完成语义合并后，逐路径执行：
   ```bash
@@ -82,7 +83,7 @@ description: 同步 diagram-design-cn 到最新上游 diagram-design 或指定 r
      ```bash
      python3 tools/eval_diagram.py skills/diagram-design-cn/assets/example-<类型>.html --mobile --render /tmp/eval-preview
      ```
-   - 当本次同步触及 `[design-protected]` 或重点类型规范时，从 [回归题库](../../../evals/regression-prompts.json) 抽跑固定中文业务题并额外补充 1–2 道未见新题，用 `eval_diagram.py <输出目录> --mobile --require-embedded --render /tmp/eval-preview` 核验后目视审查 PNG。
+   - 当本次同步触及 `[design-protected]` 或重点类型规范时，从 [回归题库](../../../evals/regression-prompts.json) 抽跑固定中文业务题并额外补充 1～2 道未见新题，用 `eval_diagram.py <输出目录> --mobile --require-embedded --render /tmp/eval-preview` 核验后目视审查 PNG。
    - 按 `chinese-visual-design.md` 执行**两遍检查**：
      - 第一遍：标题结论、视觉重心、主路径清晰度、是否摆脱政企 PPT / Visio 机械感；
      - 第二遍：中文字号与断行、标签净空、对比度、导出图自明性。

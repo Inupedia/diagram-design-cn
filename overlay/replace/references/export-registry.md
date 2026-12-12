@@ -1,6 +1,6 @@
 # 导出模块注册表（`--registry`）
 
-把「可追溯模块分解图」或办事流程图里的已声明元数据导出成机器可读的 `.registry.json` 旁挂文件。**只在手动要求时执行——绝不主动运行，且只响应 `--registry`。**
+把“可追溯模块分解图”或办事流程图里的已声明元数据导出成机器可读的 `.registry.json` 旁挂文件。**只在手动要求时执行——绝不主动运行，且只响应 `--registry`。**
 
 ## 触发
 
@@ -59,7 +59,7 @@ python3 upstream/scripts/verify-procedure-chart.py --registry chart.html > chart
 - `source`——生成注册表所用 HTML 文件的文件名（不含目录）。
 - `blocks`——每个带 `data-block-id` 的节点一条，按文档顺序：即匹配节点在源文件中出现的顺序，绝不按父子关系重排。按行编写的树（先写所有第 1 层节点，再写所有第 2 层节点）就按行序导出；只有深度优先编写的树才按深度优先导出。
 - `id`、`name`——始终存在；该模式下每个模块都必须有这两个属性。
-- `parent`——只在非根模块上出现，与 `data-block-parent`「缺省即根」的约定一致。根模块直接省略该键，绝不写 `null`。
+- `parent`——只在非根模块上出现，与 `data-block-parent`“缺省即根”的约定一致。根模块直接省略该键，绝不写 `null`。
 - `input`、`output`、`constraint`、`assumption`、`impl`——只在该节点有对应 `data-block-*` 属性时出现。属性不存在就整个省略该键，不写空字符串。
 
 普通树图的块没有其他键，注册表也没有生成时间戳：注册表应按需重新生成、在版本控制里做 diff，带实时时钟的字段会让两次对同一源的运行产出不同结果。来源和日期由 git 历史提供，不写进文件内容。
@@ -72,7 +72,7 @@ python3 upstream/scripts/verify-procedure-chart.py --registry chart.html > chart
 2. 找出所有带 `data-block-id` 属性的元素。没有该属性的节点不属于这个模式——静默跳过，包括模式节点与非模式树节点混排的图。
 3. 对每个匹配节点，读取 `data-block-id`、`data-block-parent`、`data-block-name`、`data-block-input`、`data-block-output`、`data-block-constraint`、`data-block-assumption`、`data-block-impl` 中存在的那些。`data-block-name` 映射为 JSON 键 `name`；其余去掉 `data-block-` 前缀映射。
 4. 属性值逐字保留——除首尾空白外不做裁剪、不改大小写、不重排 `impl` 路径。中文值按 UTF-8 原样写出（不转成 `\uXXXX` 转义）。
-5. 按上面「JSON 结构」定义的文档顺序组装 `blocks` 数组。
+5. 按上面“JSON 结构”定义的文档顺序组装 `blocks` 数组。
 6. 写到源文件旁的 `<文件名>.registry.json`（如 `example-tree-block-decomposition.html` → `example-tree-block-decomposition.registry.json`）。用户给上层导出命令指定了 `--output` 路径时照办。
 
 ## 边界情况

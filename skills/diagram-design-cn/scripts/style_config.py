@@ -197,7 +197,7 @@ def load_config(path: Path):
                 data["typography"][cells[0]] = {
                     "stack": cells[1].split()[0],
                     "sizes": re.findall(
-                        r"\d+(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?(?:px|rem|em)", cells[2]
+                        r"\d+(?:\.\d+)?(?:[–～-]\d+(?:\.\d+)?)?(?:px|rem|em)", cells[2]
                     ),
                     "weight": int(cells[3]),
                     "tracking": cells[4].split("+")[0].strip(),
@@ -251,7 +251,7 @@ def load_config(path: Path):
             or any(
                 not isinstance(v, str)
                 or not re.fullmatch(
-                    r"\d+(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?(?:px|rem|em)", v
+                    r"\d+(?:\.\d+)?(?:[–～-]\d+(?:\.\d+)?)?(?:px|rem|em)", v
                 )
                 for v in values["sizes"]
             )

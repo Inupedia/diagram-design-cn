@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import base64
 import re
+import shutil
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from PIL import Image
@@ -18,13 +21,13 @@ CARDS = {
     "light": {
         "svg": README_DIR / "hero.svg",
         "out": README_DIR / "hero-light.png",
-        "border": "rgba(20, 23, 31, 0.11)",
-        "primary_border": "rgba(79, 70, 229, 0.28)",
-        "front_border": "rgba(79, 70, 229, 0.36)",
+        "border": "rgba(29, 33, 41, 0.11)",
+        "primary_border": "rgba(20, 82, 230, 0.28)",
+        "front_border": "rgba(20, 82, 230, 0.36)",
         "shadow_back": "0 10px 26px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05)",
         "shadow_mid": "0 18px 42px rgba(15, 23, 42, 0.13), 0 4px 10px rgba(15, 23, 42, 0.06)",
-        "shadow_primary": "0 26px 56px rgba(15, 23, 42, 0.16), 0 6px 16px rgba(79, 70, 229, 0.10)",
-        "shadow_front": "0 34px 70px rgba(15, 23, 42, 0.20), 0 8px 20px rgba(79, 70, 229, 0.14)",
+        "shadow_primary": "0 26px 56px rgba(15, 23, 42, 0.16), 0 6px 16px rgba(20, 82, 230, 0.10)",
+        "shadow_front": "0 34px 70px rgba(15, 23, 42, 0.20), 0 8px 20px rgba(20, 82, 230, 0.14)",
         "specimens": [
             ("c1", ASSETS_DIR / "example-radar.html", "#ffffff"),
             ("c2", ASSETS_DIR / "example-axonometric-plan.html", "#ffffff"),
@@ -35,18 +38,18 @@ CARDS = {
     "dark": {
         "svg": README_DIR / "source/hero-dark.svg",
         "out": README_DIR / "hero-dark.png",
-        "border": "rgba(236, 238, 244, 0.13)",
-        "primary_border": "rgba(129, 140, 248, 0.36)",
-        "front_border": "rgba(129, 140, 248, 0.48)",
+        "border": "rgba(233, 235, 240, 0.13)",
+        "primary_border": "rgba(91, 149, 255, 0.36)",
+        "front_border": "rgba(91, 149, 255, 0.48)",
         "shadow_back": "0 12px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28)",
         "shadow_mid": "0 20px 46px rgba(0, 0, 0, 0.54), 0 4px 12px rgba(0, 0, 0, 0.34)",
-        "shadow_primary": "0 28px 62px rgba(0, 0, 0, 0.66), 0 6px 18px rgba(129, 140, 248, 0.14)",
-        "shadow_front": "0 36px 76px rgba(0, 0, 0, 0.74), 0 8px 22px rgba(129, 140, 248, 0.20)",
+        "shadow_primary": "0 28px 62px rgba(0, 0, 0, 0.66), 0 6px 18px rgba(91, 149, 255, 0.14)",
+        "shadow_front": "0 36px 76px rgba(0, 0, 0, 0.74), 0 8px 22px rgba(91, 149, 255, 0.20)",
         "specimens": [
-            ("c1", ASSETS_DIR / "example-radar-dark.html", "#0c0e14"),
-            ("c2", ASSETS_DIR / "example-axonometric-plan-dark.html", "#0c0e14"),
-            ("c3", ASSETS_DIR / "example-mindmap-dark.html", "#0c0e14"),
-            ("c4", ASSETS_DIR / "example-exploded-dark.html", "#0c0e14"),
+            ("c1", ASSETS_DIR / "example-radar-dark.html", "#141519"),
+            ("c2", ASSETS_DIR / "example-axonometric-plan-dark.html", "#141519"),
+            ("c3", ASSETS_DIR / "example-mindmap-dark.html", "#141519"),
+            ("c4", ASSETS_DIR / "example-exploded-dark.html", "#141519"),
         ],
     },
 }
@@ -87,6 +90,11 @@ def build_html(svg_text: str, uris: dict[str, str], cfg: dict) -> str:
 <head>
 <meta charset="utf-8">
 <style>
+  :root {{
+    --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+    --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    --font-mono: 'Geist Mono', 'Noto Sans SC', Consolas, ui-monospace, monospace;
+  }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
     width: 1200px;
@@ -123,7 +131,7 @@ def build_html(svg_text: str, uris: dict[str, str], cfg: dict) -> str:
     width: 420px;
     height: 280px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(79, 70, 229, 0.14) 0%, rgba(15, 118, 110, 0.06) 52%, transparent 76%);
+    background: radial-gradient(circle, rgba(20, 82, 230, 0.14) 0%, rgba(14, 124, 134, 0.06) 52%, transparent 76%);
     filter: blur(28px);
     pointer-events: none;
     z-index: 0;
@@ -219,13 +227,28 @@ def render_all() -> None:
             page = browser.new_page(device_scale_factor=2)
             for theme, cfg in CARDS.items():
                 uris = {}
-                for role, html_path, _bg in cfg["specimens"]:
+                copies = []
+                for role, html_path, bg in cfg["specimens"]:
+                    dst = tmp_dir / html_path.name
+                    shutil.copy2(html_path, dst)
+                    copies.append((role, dst, bg))
+                subprocess.run(
+                    [sys.executable, str(ROOT / "skills/diagram-design-cn/scripts/embed_fonts.py"), *(str(c[1]) for c in copies)],
+                    check=True,
+                    capture_output=True,
+                )
+                for role, dst, _bg in copies:
                     shot = tmp_dir / f"{theme}-{role}.png"
-                    render_specimen(page, html_path, shot)
+                    render_specimen(page, dst, shot)
                     uris[role] = to_data_uri(shot)
                 svg_text = cfg["svg"].read_text(encoding="utf-8")
                 comp_html = tmp_dir / f"hero-{theme}.html"
                 comp_html.write_text(build_html(svg_text, uris, cfg), encoding="utf-8")
+                subprocess.run(
+                    [sys.executable, str(ROOT / "skills/diagram-design-cn/scripts/embed_fonts.py"), str(comp_html)],
+                    check=True,
+                    capture_output=True,
+                )
                 page.set_viewport_size({"width": 1200, "height": 440})
                 page.goto(comp_html.resolve().as_uri(), wait_until="load")
                 page.evaluate("() => document.fonts.ready")

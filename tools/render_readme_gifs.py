@@ -4,6 +4,10 @@
 from __future__ import annotations
 
 import io
+import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -76,12 +80,24 @@ def record_gif(page, html_path: Path, out_gif: Path) -> None:
 
 
 def main() -> None:
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        page = browser.new_page(device_scale_factor=2)
+    with tempfile.TemporaryDirectory(prefix="ddcn-gifs-") as tmp:
+        tmp_dir = Path(tmp)
+        copies = []
         for src_name, gif_name in TARGETS:
-            record_gif(page, ASSETS / src_name, OUT_DIR / gif_name)
-        browser.close()
+            dst = tmp_dir / src_name
+            shutil.copy2(ASSETS / src_name, dst)
+            copies.append((dst, OUT_DIR / gif_name))
+        subprocess.run(
+            [sys.executable, str(ROOT / "skills/diagram-design-cn/scripts/embed_fonts.py"), *(str(c[0]) for c in copies)],
+            check=True,
+            capture_output=True,
+        )
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(device_scale_factor=2)
+            for dst, out_gif in copies:
+                record_gif(page, dst, out_gif)
+            browser.close()
 
 
 if __name__ == "__main__":

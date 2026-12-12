@@ -1,8 +1,8 @@
-# IT 现状图（IT current-state）
+# 企业存量系统现状图（IT current-state）
 
-**最适合**：记录现代化方案的**之前**画面——按阶段或部门分组的存量 IT 版图（采集 → 处理 → 分发，或前端 / 后端 / 存储），标注痛点、文件式交接（CSV / Excel / 邮件 / 拷贝）、平台化之前的工具。它是 type-dp-integration.md 的搭档：现状图展示数据平台方案要填的沟。
+**最适合**：记录数据平台或现代化改造启动**之前**的真实存量格局——按业务阶段或部门分组的现有系统（数据采集 → 加工存储 → 报表分发，或前端 / 后端 / 存储），直观标出人工梗阻、文件式交接（导表 / Excel / 邮件 / 拷盘）以及平台化之前的分散工具。它是 [type-dp-integration.md](type-dp-integration.md) 的搭档：现状图把新平台要解决的痛点摆在台面上。
 
-干系人要看到现行体系的摩擦——脚本孤岛、手工倒文件、没有版本控制、单点故障——以及从这些到目标平台拓扑的路径时用。
+业务与技术相关方需要看清现行体系的摩擦——脚本孤岛、手工倒表、缺乏版本管理、人工单点——以及哪些存量核心系统将在新架构中保留时使用。
 
 本类型是**参数化**的——§1 输入 schema 经 §2 公式驱动每个坐标。规则形状对齐 type-dp-integration.md（分区 + 横切底条）、type-process.md（正交圆角连线）、type-medallion.md（逐元素 `color` 覆盖）：焦点规则、颜色覆盖、深色档、复现清单跨类型读法一致。
 
@@ -13,52 +13,53 @@
 ## 1. 输入——参数契约
 
 ```yaml
-title:    "现行 IT 版图"
-subtitle: "数据平台建成之前的管道"
-eyebrow:  "IT 版图 · 现状图"
+title:    "三路业务数据靠共享盘中转，报表分发卡在人工上传"
+subtitle: "门店、经销商与供应商数据靠表格和邮件汇入无版本管理的部门共享盘，分析师手工拷贝加工后再上传老旧报表门户"
+eyebrow:  "某零售集团 · 数据平台建设前现状"
 
 orientation: horizontal      # horizontal（默认，分区从左到右）| vertical（分区从上到下）
 
 zones:                       # 2..4 个分区，沿主轴排序
-  - name: "采集"
+  - name: "数据采集"
     components:              # 每分区 1..5 个组件
       - id: pos
         name: "门店 POS"
         sub:  "零售流水 · MySQL"
-        icon: postgres               # primitive-icons.md 里的任意 id（可选）
+        icon: database               # primitive-icons.md 里的任意 id（可选）
         kind: standard               # standard | focal | external（external → 虚线描边）
-      - { id: dealer-portal, name: "经销商门户", sub: "B2B · 订单录入", icon: server }
-      - { id: supplier-xlsx, name: "供应商报表", sub: "外部 · 手工报送", icon: database, kind: external }
-  - name: "处理"
+      - { id: dealer-portal, name: "经销商订货门户", sub: "B2B 渠道 · 订单录入", icon: server }
+      - { id: supplier-xlsx, name: "供应商对账单",   sub: "外部合作方 · Excel 报送", icon: database, kind: external }
+  - name: "加工存储"
     components:
-      - { id: shared-drive, name: "共享盘",     sub: "无版本控制 · Windows 文件共享", icon: file, kind: focal }
-      - { id: analyst-pc,   name: "分析师工作站", sub: "SPSS · Excel · Python",        icon: desktop }
-      - { id: sqlserver,    name: "SQL Server", sub: "本地部署 · 核心 RDBMS",          icon: sqlserver, color: "#7a8c47" }  # sem-governance（幸存系统，跨深浅恒定）
-  - name: "分发"
+      - { id: shared-drive, name: "部门共享盘",     sub: "无版本管理 · 内网 SMB 文件共享", icon: file, kind: focal }
+      - { id: analyst-pc,   name: "分析师本地电脑", sub: "Excel · WPS · Python 脚本",       icon: desktop }
+      - { id: sqlserver,    name: "SQL Server 核心库", sub: "机房自建 · 财务与 ERP 主库（拟保留）", icon: sqlserver, color: "#7a8c47" }  # sem-governance（拟保留系统，跨深浅恒定）
+  - name: "报表分发"
     components:
-      - { id: legacy-bi, name: "老报表门户",   sub: "手工瓶颈",       icon: cloud,    kind: focal }
-      - { id: website,   name: "公司官网",     sub: "对外 · 静态页",   icon: internet }
-      - { id: group-hq,  name: "集团兄弟单位", sub: "约 6 家",         icon: users,    kind: external }
+      - { id: legacy-bi, name: "老旧报表门户", sub: "人工上传汇总表 · 周报常延误", icon: cloud,    kind: focal }
+      - { id: intranet,  name: "集团内网门户", sub: "经营通报 · 静态网页",         icon: internet }
+      - { id: group-sub, name: "下属分子公司", sub: "6 家区域子公司 · 手工下载",   icon: users,    kind: external }
 
 connectors:                   # 有序列表；每条连接两个组件 id
-  - { from: pos,           to: shared-drive, label: "表格",  icon: csv,  style: link }
-  - { from: dealer-portal, to: shared-drive, label: "邮件",  icon: file, style: link }
-  - { from: supplier-xlsx, to: shared-drive, label: "报表",  icon: excel, style: link, dashed: true }
+  - { from: pos,           to: shared-drive, label: "导表", icon: csv,   style: link }
+  - { from: dealer-portal, to: shared-drive, label: "邮件", icon: file,  style: link }
+  - { from: supplier-xlsx, to: shared-drive, label: "报送", icon: excel, style: link, dashed: true }
   - { from: shared-drive,  to: analyst-pc,   label: "拷贝",              style: accent, dashed: true }
   - { from: analyst-pc,    to: sqlserver,    label: "入库",              style: neutral }
-  - { from: analyst-pc,    to: legacy-bi,    label: "报表",  icon: excel, style: accent }
-  - { from: legacy-bi,     to: website,      label: "网页",              style: neutral }
-  - { from: website,       to: group-hq,     label: "下载",    icon: csv, style: link, dashed: true }
+  - { from: analyst-pc,    to: legacy-bi,    label: "传表", icon: excel, style: accent }
+  - { from: legacy-bi,     to: intranet,     label: "发布",              style: neutral }
+  - { from: intranet,      to: group-sub,    label: "下载", icon: csv,   style: link, dashed: true }
 
-footer:                       # 0..3 条可选的全宽横条（横切关切）
-  - { name: "身份管理", sub: "Active Directory · LDAP · SSO", icon: active-directory }
-  - { name: "可观测",   sub: "日志 · 指标 · 告警",             icon: monitoring }
+footer:                       # 0..3 条可选的全宽横条（横切公共能力）
+  - { name: "统一身份认证", sub: "LDAP · 企业微信 SSO · 权限组", icon: active-directory }
+  - { name: "集中日志监控", sub: "日志 · 指标 · 告警",           icon: monitoring }
 
-legend:                       # 按实际用到的样式自动生成；标签可改
-  - { swatch: link,   label: "数据流" }
-  - { swatch: accent, label: "痛点" }
-  - { swatch: dashed, label: "外部" }
-  - { swatch: focal,  label: "瓶颈" }
+legend:                       # 按实际用到的样式自动生成；标签写读者熟悉的业务词
+  - { swatch: accent, label: "人工搬运痛点" }
+  - { swatch: link,   label: "文件交接" }
+  - { swatch: dashed, label: "外部报送 / 下载" }
+  - { swatch: focal,  label: "核心瓶颈" }
+  - { swatch: governance, label: "拟保留系统" }
 
 dark: false
 ```
@@ -66,14 +67,14 @@ dark: false
 **字段语义：**
 
 - `orientation`——`horizontal`（分区分左→右排，组件在分区内竖排）或 `vertical`（分区分上→下排，组件横排）。
-- `zones[i].name`——短标签（中文 ≤ 6 字）。渲染在分区框左上角的边框断口上，paper 色遮罩垫底，分区标签规格（sans 10–11px · 500 · 自然字距 · muted）。
+- `zones[i].name`——短标签（中文 ≤ 6 字）。渲染在分区框左上角的边框断口上，paper 色遮罩垫底，分区标签规格（sans 10～11px · 500 · 自然字距 · muted）。
 - `components[i][k].id`——全局唯一 slug，供 `connectors[].from/to` 引用。
 - `components[i][k].name`——`node-name` 角色（sans 14px 600）。
 - `components[i][k].sub`——中文子标 sans 12px · muted（组件高升到 72 时可两行）。
 - `components[i][k].icon`——primitive-icons.md 里的任意 id，可选；缺省则无图标、名字左移。目录缺 `mail` 图标时邮件交接用 `icon: file` 兜底。
-- `components[i][k].kind`——`standard | focal | external`。`focal` 触发 accent 色板（§5）；`external` 换 4,3 虚线描边 + muted 墨，标记「不在我们范围内」。
+- `components[i][k].kind`——`standard | focal | external`。`focal` 触发 accent 色板（§5）；`external` 换 4,3 虚线描边 + muted 墨，标记“不在我们范围内”。
 - `components[i][k].color`——可选逐组件颜色覆盖（§4）。`kind: focal` 上被忽略（accent 赢）。
-- `connectors[k].label`——短文本（中文 ≤ 4 字），**一律中文**（协议 / 格式名也译：CSV→表格、EXCEL→报表、下载类→下载）。规格 sans 10px · 500 · 0.12em · muted（accent 边随线色），白底paper 遮罩留净空居中。
+- `connectors[k].label`——短文本（中文 ≤ 4 字），**一律中文**（协议 / 格式名也译为直观动作：CSV→导表、EXCEL→报送/传表）。规格 sans 10px · 500 · 自然字距 · muted（`accent` / `link` 边随线色），纸色遮罩留净空居中。
 - `connectors[k].icon`——可选，标签文字左侧的内联图标，同组件图标目录。
 - `connectors[k].style`——`neutral | link | accent`，驱动描边色 + 箭头。
 - `connectors[k].dashed`——`true | false`。
@@ -95,7 +96,7 @@ n_zones         = len(zones)
 
 # 分区宽：按组件名与两行副标的实际宽度定（标准示例 3/3/3 组件 = 256 / 360 / 272），
 # 精确宽度由 §10 走例给定；右缘合计 984、留 16。画布默认文档档宽 1000，
-# 标题对齐见 style-guide「容器对齐与画布基线」。
+# 标题对齐见 style-guide“容器对齐与画布基线”。
 zone_w(i)       = 走例给定（256 / 360 / 272）
 viewBox_w       = 1000
 
@@ -139,7 +140,7 @@ viewBox_h       = ceil40(legend_baseline + 10)   # 480
       font-size="12" font-weight="500" >分区名</text>
 ```
 
-分区名用 `soft` 角色，**不用带透明度的 ink**：透明度在不同纸色上合成出的对比度各不相同，角色色在任何皮肤下都自带对比度保证（与 [type-architecture.md](type-architecture.md)「分区分组」同规）。中文 12px 眉题嫌浅时升到 `muted`，不要回到 `ink @ 0.60` 这类写法。
+分区名用 `soft` 角色，**不用带透明度的 ink**：透明度在不同纸色上合成出的对比度各不相同，角色色在任何皮肤下都自带对比度保证（与 [type-architecture.md](type-architecture.md)“分区分组”同规）。中文 12px 眉题嫌浅时升到 `muted`，不要回到 `ink @ 0.60` 这类写法。
 
 ### 2.2 组件盒
 
@@ -173,16 +174,16 @@ corridor_x = dst_cx                                  # 跨分区路由的走廊 
 
 ```svg
 <rect x="0" y="{footer_y}" width="984" height="56"
-      fill="rgba(20,23,31,0.03)" stroke="rgba(20,23,31,0.18)" stroke-width="0.8" rx="8"/>
-<text x="56" y="{footer_y+24}" font-size="14" font-weight="600" fill="#14171f">{name}</text>
-<text x="56" y="{footer_y+40}" font-size="12" fill="#525866">{sub}</text>
+      fill="rgba(29,33,41,0.03)" stroke="rgba(29,33,41,0.18)" stroke-width="0.8" rx="8"/>
+<text x="56" y="{footer_y+24}" font-size="14" font-weight="600" fill="#1d2129">{name}</text>
+<text x="56" y="{footer_y+40}" font-size="12" fill="#4e5969">{sub}</text>
 ```
 
 底条是层内全体共享的服务。**不发任何连线。** 视觉上垫在分区下方，读者一眼扫到横切关切。
 
 ### 2.5 图例条
 
-`y = content_bottom + 56` 发丝分隔线（贯通 0→1000），`y = content_bottom + 74` 一行样本 + 标签（与「图例」同基线）。只出现 `connectors[]` 实际用到的样式（外加 focal / external 组件 kind 若在图中出现）。
+`y = content_bottom + 56` 发丝分隔线（贯通 0→1000），`y = content_bottom + 74` 一行样本 + 标签（与“图例”同基线）。只出现 `connectors[]` 实际用到的样式（外加 focal / external 组件 kind 若在图中出现）。
 
 ---
 
@@ -231,9 +232,9 @@ corridor_x = dst_cx                                  # 跨分区路由的走廊 
 
 ```svg
 <defs>
-  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#525866"/></marker>
-  <marker id="arrow-link"   markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
-  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
+  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4e5969"/></marker>
+  <marker id="arrow-link"   markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0e7c86"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1452e6"/></marker>
 </defs>
 ```
 
@@ -244,8 +245,8 @@ corridor_x = dst_cx                                  # 跨分区路由的走廊 
 ```svg
 <g transform="translate({label_cx}, {label_cy})">
   <rect x="-{w/2}" y="-9" width="{w}" height="18" rx="3" fill="#ffffff" stroke="none"/>
-  <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="500"
-        letter-spacing="0.12em" fill="{stroke_color}">{label}</text>
+  <text x="0" y="4" text-anchor="middle" font-size="10" font-weight="500"
+        fill="{stroke_color}">{label}</text>
 </g>
 ```
 
@@ -288,7 +289,7 @@ corridor_x = dst_cx                                  # 跨分区路由的走廊 
 - **连接线上禁用。** 连线样式由拓扑驱动；想要彩边就去挑 `style: accent / link / neutral`，不是给组件上色。
 - 上限：每图自定义色组件 **≤ 3**（焦点组件之外）。超过 3 视觉信号就碎。
 
-**推荐跨类型色板**（同 type-medallion / process / dp-integration / dp-security-matrix）：`sem-security` 铁锈红（安全 / 治理 / 非头条痛点）、`sem-observability` 岩蓝（可观测 / 质量 / 监控闸）、`sem-governance` 橄榄绿（幸存系统——新平台会保留的那个工具）、`sem-workspace` 暖黄（沙盒 / 开发）、`sem-backup` 暖棕（归档 / 冷存 / 灾备）。
+**推荐跨类型色板**（同 type-medallion / process / dp-integration / dp-security-matrix）：`sem-security` 铁锈红（安全 / 治理 / 次要痛点）、`sem-observability` 岩蓝（可观测 / 质量 / 监控闸）、`sem-governance` 橄榄绿（拟保留系统——新平台建成后继续沿用的存量核心库）、`sem-workspace` 金（沙盒 / 开发）、`sem-backup` 暖棕（归档 / 冷存 / 灾备）。
 
 ---
 
@@ -299,7 +300,7 @@ corridor_x = dst_cx                                  # 跨分区路由的走廊 
 - 任一端是焦点的连线**默认**渲染 `style: accent`；输入为这条边显式声明了更轻的 `style`（如 `link`）时尊重声明——痛点叙事需要层次时用轻样式，别让全图泡在焦点色里。
 - 焦点组件上的自定义 `color: "#hex"` 静默忽略——accent 恒赢。
 
-图需要超过 2 个焦点组件 = 两条叙事被压进一张图。拆：一张「采集痛点」+ 一张「分发痛点」。
+图需要超过 2 个焦点组件 = 两条叙事被压进一张图。拆：一张“采集痛点”+ 一张“分发痛点”。
 
 ---
 
@@ -311,8 +312,8 @@ corridor_x = dst_cx                                  # 跨分区路由的走廊 
 | 一切 `ink@X`（分区底 0.02 / 分区框 0.10 / 组件描边 0.40 / 图例线） | `ink @ X` | 深色基 `@X`（**α 不动**） |
 | focal 填充 / 描边 | `accent @ 0.08` / `accent` | 深色基 `@0.10`（提档）/ 深色 accent |
 | external 描边 | `muted`（虚线） | `muted` 深色档（虚线） |
-| 标签遮罩 / 白底节点填充 | `paper` | `#0c0e14` 纸面同色（描边成型） |
-| 语义色组件（如 SQL Server 幸存系统） | `sem-*` 浅档 | 语义色深浅两档恒定（sem-governance `#7a8c47` 两档同值） |
+| 标签遮罩 / 白底节点填充 | `paper` | `#141519` 纸面同色（描边成型） |
+| 语义色组件（如 SQL Server 拟保留核心库） | `sem-*` 浅档 | 语义色深浅两档恒定（sem-governance `#7a8c47` 两档同值） |
 
 ---
 
@@ -328,7 +329,7 @@ corridor_x = dst_cx                                  # 跨分区路由的走廊 
 6. 连线标签一律中文，白底遮罩**骑线居中**（长竖线放中段，短水平线放起点侧）；规格见 §字段语义 `connectors[k].label`；图标（若设）在遮罩内文字左侧。
 7. 自定义色组件 ≤ 3；焦点上没有。
 8. 底条 ≤ 3；每条跨 `viewBox_w − 2×left_pad`；任何底条不发连线。
-9. 底部图例按 bar 规格：「图例」mono 10px · 0.1em 与项同基线（基线 = 分隔线 +18）、块 16×12、线样长 28；分隔线距最下内容元素 56、贯通 0→1000。
+9. 底部图例按 bar 规格：“图例”用 sans 10px（自然字距，`legend-label` 角色）与项同基线（基线 = 分隔线 +18）、块 16×12、线样长 28；分隔线距最下内容元素 56、贯通 0→1000。
 10. 连线标签与分区名按 §字段语义规格；组件名 `node-name`（sans 14px · 600）；技术副标按语言走中文 12px / mono 9px。
 11. 箭头 `#arrow` / `#arrow-link` / `#arrow-accent` 在 `<defs>` 定义一次；无内联箭头定义。
 12. 深色变体：每个语义 token 走深色档取值；颜色覆盖查 style-guide 的角色深色列，不派生新值。
@@ -346,60 +347,62 @@ corridor_x = dst_cx                                  # 跨分区路由的走廊 
 - **底条接某一个组件。** 底条 = 层内横切关切；从底条到具体工具的连线是范畴错误（只有当底条服务真的认证**所有**组件时才用 dp-integration 的 AUTH 线画法，且线落在分区底边上，不落到具体工具）。
 - **组件总数 > 16 或单分区 > 5。** 密度上限；拆两张。
 - **一张图里混朝向。** 选一种——`horizontal` 或 `vertical`——贯彻到每个分区。
-- **拿 `kind: focal` 标记所有疼的东西。** 焦点留给 ≤ 2 个头条痛点；「不好但不是头条」给 `color` 覆盖 `sem-security` 铁锈红。
+- **拿 `kind: focal` 标记所有疼的东西。** 焦点留给 ≤ 2 个头条痛点；“不好但不是头条”给 `color` 覆盖 `sem-security` 铁锈红。
 
 ---
 
 ## 9. 示例
 
-- [`assets/example-it-state.html`](../assets/example-it-state.html) — 浅色标准版（3 分区、9 组件、8 连线、SQL Server 橄榄绿）
+- [`assets/example-it-state.html`](../assets/example-it-state.html) — 浅色标准版（3 分区、9 组件、8 连线：青色文件交接 + 焦点蓝两处人工瓶颈 + SQL Server 核心库橄榄绿拟保留）
+- [`assets/example-it-state-dark.html`](../assets/example-it-state-dark.html) — 深色版
+- [`assets/example-it-state-full.html`](../assets/example-it-state-full.html) — 讲解版（副题 / 三卡 / 页脚）
 
 ---
 
 ## 10. 走例 YAML——`example-it-state.html` 的完整输入
 
 ```yaml
-title:    "现行 IT 版图"
-subtitle: "数据平台建成之前的管道"
-eyebrow:  "IT 版图 · 现状图"
+title:    "三路业务数据靠共享盘中转，报表分发卡在人工上传"
+subtitle: "门店、经销商与供应商数据靠表格和邮件汇入无版本管理的部门共享盘，分析师手工拷贝加工后再上传老旧报表门户"
+eyebrow:  "某零售集团 · 数据平台建设前现状"
 
 orientation: horizontal
 
 zones:
-  - name: "采集"
+  - name: "数据采集"
     components:
-      - { id: pos,           name: "门店 POS",     sub: "零售流水 · MySQL" }
-      - { id: dealer-portal, name: "经销商门户",   sub: "B2B · 订单录入" }
-      - { id: supplier-xlsx, name: "供应商报表",   sub: "外部 · 手工报送", kind: external }
-  - name: "处理"
+      - { id: pos,           name: "门店 POS",         sub: "零售流水 · MySQL" }
+      - { id: dealer-portal, name: "经销商订货门户",   sub: "B2B 渠道 · 订单录入" }
+      - { id: supplier-xlsx, name: "供应商对账单",     sub: "外部合作方 · Excel 报送", kind: external }
+  - name: "加工存储"
     components:
-      - { id: shared-drive, name: "共享盘",       sub: "无版本控制 · Windows 文件共享", kind: focal }
-      - { id: analyst-pc,   name: "分析师工作站", sub: "SPSS · Excel · Python" }
-      - { id: sqlserver,    name: "SQL Server",   sub: "本地部署 · 核心 RDBMS", color: "#7a8c47" }
-  - name: "分发"
+      - { id: shared-drive, name: "部门共享盘",       sub: "无版本管理 · 内网 SMB 文件共享", kind: focal }
+      - { id: analyst-pc,   name: "分析师本地电脑",   sub: "Excel · WPS · Python 脚本" }
+      - { id: sqlserver,    name: "SQL Server 核心库", sub: "机房自建 · 财务与 ERP 主库（拟保留）", color: "#7a8c47" }
+  - name: "报表分发"
     components:
-      - { id: legacy-bi, name: "老报表门户",   sub: "手工瓶颈", kind: focal }
-      - { id: website,   name: "公司官网",     sub: "对外 · 静态页" }
-      - { id: group-hq,  name: "集团兄弟单位", sub: "约 6 家", kind: external }
+      - { id: legacy-bi, name: "老旧报表门户", sub: "人工上传汇总表 · 周报常延误", kind: focal }
+      - { id: intranet,  name: "集团内网门户", sub: "经营通报 · 静态网页" }
+      - { id: group-sub, name: "下属分子公司", sub: "6 家区域子公司 · 手工下载", kind: external }
 
 connectors:
-  - { from: pos,           to: shared-drive, label: "表格",   style: link }
-  - { from: dealer-portal, to: shared-drive, label: "邮件",   style: link }
-  - { from: supplier-xlsx, to: shared-drive, label: "报表",   style: link, dashed: true }
-  - { from: shared-drive,  to: analyst-pc,   label: "拷贝",   style: accent, dashed: true }
-  - { from: analyst-pc,    to: sqlserver,    label: "入库",   style: neutral }
-  - { from: analyst-pc,    to: legacy-bi,    label: "报表",   style: accent }
-  - { from: legacy-bi,     to: website,      label: "网页",   style: neutral }
-  - { from: website,       to: group-hq,     label: "下载",   style: link, dashed: true }
+  - { from: pos,           to: shared-drive, label: "导表", style: link }
+  - { from: dealer-portal, to: shared-drive, label: "邮件", style: link }
+  - { from: supplier-xlsx, to: shared-drive, label: "报送", style: link, dashed: true }
+  - { from: shared-drive,  to: analyst-pc,   label: "拷贝", style: accent, dashed: true }
+  - { from: analyst-pc,    to: sqlserver,    label: "入库", style: neutral }
+  - { from: analyst-pc,    to: legacy-bi,    label: "传表", style: accent }
+  - { from: legacy-bi,     to: intranet,     label: "发布", style: neutral }
+  - { from: intranet,      to: group-sub,    label: "下载", style: link, dashed: true }
 
 dark: false
 ```
 
-> 走例与 shipped 资产一致：组件**不带图标**（`icon` 字段是可选契约，点名才上；上了图标名字右移 §2.2）、连线标签全中文（CSV→表格、EXCEL→报表）。
+> 走例与 shipped 资产一致：组件**不带图标**（`icon` 字段是可选契约，点名才上；上了图标名字右移 §2.2）、连线标签全中文（导表 / 邮件 / 报送 / 拷贝 / 入库 / 传表 / 发布 / 下载）。
 
 ### 10.1 这份 YAML 证明了什么
 
-- `n_zones = 3`，每分区组件 `[3, 3, 3]`，自定义色 1 个（SQL Server），焦点 2 个（共享盘、老报表门户），external 2 个（供应商报表、集团兄弟单位）。
+- `n_zones = 3`，每分区组件 `[3, 3, 3]`，自定义色 1 个（SQL Server 核心库），焦点 2 个（部门共享盘、老旧报表门户），external 2 个（供应商对账单、下属分子公司）。
 - 分区宽 256 / 360 / 272 ⇒ `viewBox_w = 0 + 256 + 48 + 360 + 48 + 272 + 16 = 1000`；`viewBox_h`：分区底 368 → 图例线 424、基线 442 → `ceil40(452) = 480`（无底条）。
 - 共享盘（焦点）分区 2 行 0：`x=324, y=36, w=320, h=68`（焦点撑高装两行副标）。
 - **三根采集侧 → 共享盘连线（C1/C2/C3）都进共享盘的左缘（x=324）。** 走上缘的话，箭头体（`refX=7` 下沿行进方向回退 7px）会落进目标盒内、被纸色填充掩蔽——只剩 1px 尖探出描边。左缘进入 + 向右路径让箭头体留在盒外、完整可见。三个左缘附着点扇开在 **y = 64 / 80 / 96**（16px 间距，远超 12px 最小值）。

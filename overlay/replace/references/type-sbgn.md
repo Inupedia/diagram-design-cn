@@ -17,7 +17,7 @@
 - **先画区室。** 把 enclosing 区室（胞质、叶绿体、细胞核）画成 zone 矩形，再画箭头与节点。规范预算内至多一个区室。标签压在顶边的 paper 遮罩上。
 - **主流程左 → 右：** 底物，再过程，再产物。扇入共享产物用专用竖向干线；不要把两条产生叠在同一 y 上。
 - **正交连线**，`r=8` 肘线（SKILL.md §6）。消耗与产生用实心箭头 marker。可逆对为双箭头。调节用空心圆 marker。
-- **至多 1 个 accent 焦点：** 图要展示的物种或过程，全部 accent 元素至多两个。工示例里通常是 β-胡萝卜素及其裂解过程 v1；每条弧保持 ink。
+- **至多 1 个 accent 焦点：** 图要展示的物种或过程，全部 accent 元素至多两个。中文示例里为己糖激酶（HK）及其催化的首步磷酸化过程 v1；每条弧保持 muted / ink。
 - **本项目风格，SBGN 形状。** 单色 ink / muted，一个 accent。保留 SBGN 的形状语义（方形过程、圆角大分子、空集源 / 汇、圆头调节），而不是用颜色编码角色。
 
 ### 字形（PD 子集）
@@ -71,10 +71,10 @@
 - 用数据库或架构盒当大分子。
 - 只靠颜色区分消耗与调节——标记必须不同，灰度也要能分。
 - 在本技能里导入 SBML 或 SBGN-ML——从提示词创作；提取器是未来独立面。
-- 把区室压成说明文字（「全是胞质」）——区室是字形。
+- 把区室压成说明文字（“全是胞质”）——区室是字形。
 
 ## 示例
 
-- [`assets/example-sbgn.html`](../assets/example-sbgn.html) — Bruno 类胡萝卜素裂解，标准浅色
+- [`assets/example-sbgn.html`](../assets/example-sbgn.html) — 糖酵解准备阶段（己糖激酶催化首步磷酸化），标准浅色
 - [`assets/example-sbgn-dark.html`](../assets/example-sbgn-dark.html) — 相同 ID、拓扑与坐标，深色
 - [`assets/example-sbgn-full.html`](../assets/example-sbgn-full.html) — 同一地图的讲解版

@@ -21,7 +21,7 @@
 | `rule` | `rgba(82,37,34,0.12)` | 发丝线 |
 | `accent` | `#b11821` | 焦点（≤2 处），也是 `link`——单色相 |
 | `accent-tint` | `rgba(177,24,33,0.08)` | 焦点底色 |
-| `link` | `#b11821` | HTTP/API 边；与 accent 同值，靠「细线无底」与「焦点节点 tint + 描边」区分语义 |
+| `link` | `#b11821` | HTTP/API 边；与 accent 同值，靠“细线无底”与“焦点节点 tint + 描边”区分语义 |
 
 backend 节点白底 `#ffffff`、store `ink @ 0.05`、external `ink @ 0.03` 等节点语义处理沿用默认皮肤规则，只把 ink/accent 基色换为本表值。
 

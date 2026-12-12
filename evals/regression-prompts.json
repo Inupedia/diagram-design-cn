@@ -3,15 +3,15 @@
   "description": "diagram-design-cn 固定中文业务回归题库：用于每次上游重大同步或设计迭代后的生成质量与防退化评估。",
   "protocol": {
     "fixed_cases": "每次上游同步涉及 SKILL.md、style-guide.md、primitives-core.md 或重点类型规范时，从本题库抽跑或全跑。",
-    "anti_overfitting": "每次评估除固定题外，额外补充 1–2 道此前未出现的新业务需求，防止提示词只拟合已有示例。",
+    "anti_overfitting": "每次评估除固定题外，额外补充 1～2 道此前未出现的新业务需求，防止提示词只拟合已有示例。",
     "scorecard_command": "python3 tools/eval_diagram.py <输出目录> --mobile"
   },
   "cases": [
     {
       "id": "rag-saas-architecture",
       "category": "architecture",
-      "prompt": "画一张企业级知识库智能问答系统的生产架构图：Web 与飞书端经边缘网关接入，经过意图路由进入核心检索编排 Agent（焦点），优先查 Redis 热缓存，未命中则并行检索 Milvus 向量库与 Postgres 权限元数据，调用外部重排与大模型 API 生成答案，并异步写入 Kafka 审计评测流。",
-      "must_include": ["Web / 飞书端", "边缘网关", "检索编排 Agent", "Redis", "Milvus", "Postgres", "Kafka"],
+      "prompt": "画一张企业级知识库智能问答系统的生产架构图：小程序与飞书端经边缘网关接入，经过意图路由进入核心检索编排智能体（焦点），优先查 Redis 热缓存，未命中则并行检索 Milvus 向量库与 MySQL 权限元数据，调用通义千问 / DeepSeek 大模型 API 生成答案，并异步写入 RocketMQ 审计评测流。",
+      "must_include": ["飞书端|小程序", "边缘网关", "检索编排智能体|编排智能体", "Redis", "Milvus", "MySQL", "RocketMQ"],
       "visual_expectations": [
         "采用三平面或主链路 + 卫星依赖构图，无满屏左上角微方框标签",
         "焦点核心与主链路用 accent 突出，外部模型调用用 link 区分，缓存与异步用虚线",
@@ -25,7 +25,7 @@
       "must_include": ["发起退款", "校验订单", "已发货", "200 元", "极速垫付", "人工客服审核"],
       "visual_expectations": [
         "水平决策轨道或重心均衡布局，避免右侧半张画布空洞",
-        "分支标签留足 6–8px 净空，不压断连线"
+        "分支标签留足 6～8px 净空，不压断连线"
       ]
     },
     {
@@ -66,6 +66,16 @@
       "visual_expectations": [
         "紧凑现代信息图画幅，结论先行标题，避免上下大片死白",
         "焦点步骤通过编号圆章与卡片高度/边框清晰突出"
+      ]
+    },
+    {
+      "id": "cloud-cost-waterfall",
+      "category": "waterfall",
+      "prompt": "画一张 2025 到 2026 年度云成本预算桥瀑布图（单位：万元/月）：2025 基线 24.0 万元，大促扩容 +6.4 万元，包年包月折扣 −4.0 万元，大模型推理负载 +2.4 万元，对象存储冷热分层 −5.2 万元（最大降幅焦点），2026 预算 23.6 万元。",
+      "must_include": ["24.0", "+6.4", "4.0", "+2.4", "5.2", "23.6", "万元"],
+      "visual_expectations": [
+        "按国内财务惯例采用红涨绿跌（增加红、减少绿）并配正负号，数值用无衬线黑体",
+        "纵轴单位横排置于绘图区左上，不旋转 90°"
       ]
     }
   ]

@@ -218,7 +218,9 @@
       "example": "assets/example-swimlane.html",
       "aliases": [
         "泳道图（Swimlane）",
-        "swimlane"
+        "swimlane",
+        "跨部门流程",
+        "审批流"
       ],
       "variants": []
     },
@@ -245,7 +247,10 @@
       "example": "assets/example-org-chart.html",
       "aliases": [
         "组织架构图（Org Chart / Responsibility Map）",
-        "org-chart"
+        "org-chart",
+        "组织架构",
+        "部门分工",
+        "职责分工"
       ],
       "variants": []
     },
@@ -378,7 +383,9 @@
       "example": "assets/example-kanban.html",
       "aliases": [
         "看板（Kanban Board）",
-        "kanban"
+        "kanban",
+        "迭代看板",
+        "任务看板"
       ],
       "variants": []
     },
@@ -495,7 +502,9 @@
       "example": "assets/example-pyramid.html",
       "aliases": [
         "金字塔 / 漏斗（Pyramid / Funnel）",
-        "pyramid"
+        "pyramid",
+        "转化漏斗",
+        "漏斗图"
       ],
       "variants": []
     },
@@ -532,7 +541,9 @@
       "example": "assets/example-waterfall.html",
       "aliases": [
         "瀑布图（Waterfall）",
-        "waterfall"
+        "waterfall",
+        "预算桥",
+        "增减桥"
       ],
       "variants": []
     },
@@ -723,7 +734,10 @@
       "example": "assets/example-medallion.html",
       "aliases": [
         "奖章架构（Medallion）",
-        "medallion"
+        "medallion",
+        "数仓分层",
+        "湖仓分层",
+        "ODS/DWD/DWS/ADS"
       ],
       "variants": []
     },

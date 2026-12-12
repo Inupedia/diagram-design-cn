@@ -153,7 +153,7 @@ class WorkflowTests(unittest.TestCase):
     def test_skin_chain_and_reset_preserve_data_strings(self):
         p = self.file(
             self.source.replace(
-                "用户网站", "色值记录 #29314f · rgba(41,49,79,0.77) · 原值", 1
+                "用户端", "色值记录 #29314f · rgba(41,49,79,0.77) · 原值", 1
             )
         )
         first = self.dir / "first.html"
@@ -185,8 +185,8 @@ class WorkflowTests(unittest.TestCase):
         p = self.file(
             map_colors(
                 self.source,
-                lambda v: v.replace("#4f46e5", "#9b1c1c").replace(
-                    "79,70,229", "155,28,28"
+                lambda v: v.replace("#1452e6", "#9b1c1c").replace(
+                    "20,82,230", "155,28,28"
                 ),
             )
         )
@@ -194,7 +194,7 @@ class WorkflowTests(unittest.TestCase):
         guide.write_text(
             (SKILL / "references/style-guide.md")
             .read_text()
-            .replace("#4f46e5", "#9b1c1c")
+            .replace("#1452e6", "#9b1c1c")
         )
         target = self.dir / "brand-red.html"
         self.cli("reskin.py", "--skin", "zhongguohong", p, "-o", target, ok=False)

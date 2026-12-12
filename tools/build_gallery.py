@@ -6,7 +6,7 @@
 随后重跑 tools/build_skill.py。--check 只比较不写入（CI 用）。
 技能内的画廊不内嵌字体；Pages 站点构建时再用 embed_fonts.py 内嵌。
 
-- 内置类型按 catalog.json 分组排列；变体 / 导入 / 终端归「变体」组，分步动效（*-animated）归「动效」组。
+- 内置类型按 catalog.json 分组排列；变体 / 导入 / 终端归“变体”组，分步动效（*-animated）归“动效”组。
 - 卡片名取示例 eyebrow，副文字取 h1，悬停提示取 svg desc——全部从文件实时提取，零手维护。
 - 三档（标准 / 深色 / 全档）与终端变体按文件存在性点亮。
 - 高度按 viewBox 与容器几何估算（frame 内容宽 ≈ 1152px），白底页面余量无碍。

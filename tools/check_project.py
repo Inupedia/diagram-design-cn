@@ -25,7 +25,7 @@ spec.loader.exec_module(build_gallery)
 def check_document_links(public):
     """检查仓库文档与构建产物里的相对链接。
 
-    overlay/ 里的链接按「构建后技能目录」书写（例如 SKILL.md → styles/default.json），
+    overlay/ 里的链接按“构建后技能目录”书写（例如 SKILL.md → styles/default.json），
     在 overlay 树内本身对不齐，故跳过；上游镜像也不查。
     """
     listing = subprocess.run(
@@ -62,7 +62,7 @@ def check_readme_metadata(public: Path, expected_version: str, type_count: int) 
         errors.append("README 类型计数与资源清单不同步")
 
     expected_text = {
-        "hero.svg": {"type-count": f"{type_count} types", "release-version": expected_version},
+        "hero.svg": {"type-count": f"{type_count} 种图表", "release-version": expected_version},
         "section-gallery.svg": {
             "desc": f"{type_count} 种图表类型的成品示例，可进入在线画廊切换浅色、深色与讲解档。",
             "gallery-heading": f"成品画廊 · {type_count} 种类型",
@@ -77,7 +77,7 @@ def check_readme_metadata(public: Path, expected_version: str, type_count: int) 
             continue
         for label, expected in labels.items():
             if svg.findtext(f".//*[@id='{label}']") != expected:
-                errors.append(f"README 插图 {filename}（{label}）应显示「{expected}」")
+                errors.append(f"README 插图 {filename}（{label}）应显示“{expected}”")
     return errors
 
 

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>draw.io 导入 · 订单平台</title>
+  <title>draw.io 导入 · 订单请求经网关鉴权、路由与落库链路</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --color-paper:   #0c0e14;
-      --color-ink:     #eceef4;
-      --color-muted:   #9ca3b5;
-      --color-accent:  #818cf8;
+      --color-paper:   #141519;
+      --color-ink:     #e9ebf0;
+      --color-muted:   #a9aeb8;
+      --color-accent:  #5b95ff;
       --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -65,115 +65,115 @@
 <body>
   <div class="frame">
     <p class="eyebrow">架构图 · draw.io 导入</p>
-    <h1>订单平台 · 请求链路</h1>
+    <h1>订单请求经网关鉴权、路由与落库链路</h1>
 
     <p class="scroll-hint">左右滑动可看全图</p>
     <div class="diagram-container">
     <svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-import-drawio-dark-title example-import-drawio-dark-desc">
-      <title id="example-import-drawio-dark-title">订单平台请求链路架构图</title>
-      <desc id="example-import-drawio-dark-desc">从 draw.io 重绘的架构图：Web 应用与移动 App 两路客户端经 API 网关（焦点强调）进入，分别到达认证服务与订单服务，订单写入 Postgres 与对象存储，认证走 Redis 缓存会话。</desc>
+      <title id="example-import-drawio-dark-title">订单平台请求路由与落库架构</title>
+      <desc id="example-import-drawio-dark-desc">从 draw.io 源图重绘的架构图：Web 应用与移动 App 两路请求经 API 网关（焦点）统一接入，先调用认证服务完成令牌校验并读写 Redis 会话缓存，再路由至订单服务写入 MySQL 主库并异步归档至对象存储。</desc>
       <defs>
-        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#9ca3b5"/></marker>
-        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#818cf8"/></marker>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a9aeb8"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b95ff"/></marker>
       </defs>
 
-      <rect width="100%" height="100%" fill="#0c0e14"/>
+      <rect width="100%" height="100%" fill="#141519"/>
 
       <!-- 分区（源里的泳道容器变分区，不是盒子） -->
-      <rect x="0" y="0" width="200" height="224" rx="8" fill="none" stroke="rgba(236,238,244,0.10)" stroke-width="1"/>
-      <text x="16" y="24" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">接入端</text>
+      <rect id="z-edge" x="0" y="0" width="200" height="224" rx="8" fill="none" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+      <text x="16" y="24" fill="#a9aeb8" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">接入端</text>
 
-      <rect x="320" y="0" width="640" height="224" rx="8" fill="none" stroke="rgba(236,238,244,0.10)" stroke-width="1"/>
-      <text x="336" y="24" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心服务</text>
+      <rect id="z-core" x="320" y="0" width="640" height="224" rx="8" fill="none" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+      <text x="336" y="24" fill="#a9aeb8" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心服务</text>
 
-      <rect x="320" y="272" width="640" height="116" rx="8" fill="none" stroke="rgba(236,238,244,0.10)" stroke-width="1"/>
-      <text x="336" y="296" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">数据</text>
+      <rect id="z-data" x="320" y="272" width="640" height="116" rx="8" fill="none" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+      <text x="336" y="296" fill="#a9aeb8" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">数据存储</text>
 
       <!-- 连接线（先画；Q 肘线） -->
-      <path d="M 180,68 H 360" fill="none" stroke="#818cf8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-      <path d="M 180,156 H 336 Q 344,156 344,148 V 96 Q 344,88 352,88 H 360" fill="none" stroke="#818cf8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-      <path d="M 560,60 H 720" fill="none" stroke="#9ca3b5" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <path d="M 560,88 H 688 Q 696,88 696,96 V 156 Q 696,164 704,164 H 720" fill="none" stroke="#9ca3b5" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <path d="M 760,192 V 224 Q 760,232 752,232 H 432 Q 424,232 424,240 V 312" fill="none" stroke="#9ca3b5" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <path d="M 832,192 V 240 Q 832,248 824,248 H 648 Q 640,248 640,256 V 312" fill="none" stroke="#9ca3b5" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
-      <path d="M 920,60 H 936 Q 944,60 944,68 V 280 Q 944,288 936,288 H 864 Q 856,288 856,296 V 312" fill="none" stroke="#9ca3b5" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <path id="e-web-gw" data-source="n-web" data-target="n-gw" d="M 180,68 H 360" fill="none" stroke="#5b95ff" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <path id="e-mobile-gw" data-source="n-mobile" data-target="n-gw" d="M 180,156 H 336 Q 344,156 344,148 V 96 Q 344,88 352,88 H 360" fill="none" stroke="#5b95ff" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <path id="e-gw-auth" data-source="n-gw" data-target="n-auth" d="M 560,60 H 720" fill="none" stroke="#a9aeb8" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path id="e-gw-orders" data-source="n-gw" data-target="n-orders" d="M 560,88 H 688 Q 696,88 696,96 V 156 Q 696,164 704,164 H 720" fill="none" stroke="#a9aeb8" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path id="e-orders-mysql" data-source="n-orders" data-target="n-mysql" d="M 760,192 V 224 Q 760,232 752,232 H 432 Q 424,232 424,240 V 312" fill="none" stroke="#a9aeb8" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path id="e-orders-s3" data-source="n-orders" data-target="n-s3" d="M 832,192 V 240 Q 832,248 824,248 H 648 Q 640,248 640,256 V 312" fill="none" stroke="#a9aeb8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <path id="e-auth-redis" data-source="n-auth" data-target="n-redis" d="M 920,60 H 936 Q 944,60 944,68 V 280 Q 944,288 936,288 H 864 Q 856,288 856,296 V 312" fill="none" stroke="#a9aeb8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
 
-      <!-- 连接线标签：统一中文 sans 10px · 500 · 0.12em，白底遮罩骑线 -->
-      <rect x="230" y="60" width="44" height="16" rx="2" fill="#0c0e14"/>
-      <text x="252" y="72" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">请求</text>
+      <!-- 连接线标签：中文无衬线 10px · 500，纸色遮罩留出净空 -->
+      <rect x="230" y="60" width="44" height="16" rx="2" fill="#141519"/>
+      <text id="l-web-gw" x="252" y="72" fill="#a9aeb8" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">请求</text>
 
-      <rect x="230" y="148" width="44" height="16" rx="2" fill="#0c0e14"/>
-      <text x="252" y="160" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">请求</text>
+      <rect x="230" y="148" width="44" height="16" rx="2" fill="#141519"/>
+      <text id="l-mobile-gw" x="252" y="160" fill="#a9aeb8" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">请求</text>
 
-      <rect x="620" y="52" width="44" height="16" rx="2" fill="#0c0e14"/>
-      <text x="642" y="64" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">校验</text>
+      <rect x="620" y="52" width="44" height="16" rx="2" fill="#141519"/>
+      <text id="l-gw-auth" x="642" y="64" fill="#a9aeb8" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">校验</text>
 
-      <rect x="676" y="116" width="44" height="16" rx="2" fill="#0c0e14"/>
-      <text x="698" y="128" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">路由</text>
+      <rect x="676" y="116" width="44" height="16" rx="2" fill="#141519"/>
+      <text id="l-gw-orders" x="698" y="128" fill="#a9aeb8" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">路由</text>
 
-      <rect x="570" y="224" width="44" height="16" rx="2" fill="#0c0e14"/>
-      <text x="592" y="236" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">写入</text>
+      <rect x="570" y="224" width="44" height="16" rx="2" fill="#141519"/>
+      <text id="l-orders-mysql" x="592" y="236" fill="#a9aeb8" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">写入</text>
 
-      <rect x="714" y="240" width="44" height="16" rx="2" fill="#0c0e14"/>
-      <text x="736" y="252" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">归档</text>
+      <rect x="714" y="240" width="44" height="16" rx="2" fill="#141519"/>
+      <text id="l-orders-s3" x="736" y="252" fill="#a9aeb8" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">归档</text>
 
-      <rect x="922" y="146" width="36" height="16" rx="2" fill="#0c0e14"/>
-      <text x="944" y="158" fill="#9ca3b5" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">缓存</text>
+      <rect x="922" y="146" width="36" height="16" rx="2" fill="#141519"/>
+      <text id="l-auth-redis" x="944" y="158" fill="#a9aeb8" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">缓存</text>
 
       <!-- 节点：接入端（input：muted@0.08 填充 + soft 描边） -->
-      <rect x="20" y="40" width="160" height="56" rx="8" fill="rgba(156,163,181,0.08)" stroke="#7c8499" stroke-width="1"/>
-      <text x="100" y="73" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Web 应用</text>
+      <rect id="n-web" x="20" y="40" width="160" height="56" rx="8" fill="rgba(169,174,184,0.08)" stroke="#858b97" stroke-width="1"/>
+      <text x="100" y="73" fill="#e9ebf0" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Web 应用</text>
 
-      <rect x="20" y="128" width="160" height="56" rx="8" fill="rgba(156,163,181,0.08)" stroke="#7c8499" stroke-width="1"/>
-      <text x="100" y="161" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">移动 App</text>
+      <rect id="n-mobile" x="20" y="128" width="160" height="56" rx="8" fill="rgba(169,174,184,0.08)" stroke="#858b97" stroke-width="1"/>
+      <text x="100" y="161" fill="#e9ebf0" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">移动 App</text>
 
       <!-- 节点：核心服务（网关 = 焦点） -->
-      <rect x="360" y="40" width="200" height="64" rx="8" fill="rgba(129,140,248,0.10)" stroke="#818cf8" stroke-width="1"/>
-      <text x="460" y="68" fill="#818cf8" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">API 网关</text>
-      <text x="460" y="86" fill="#9ca3b5" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">唯一入口</text>
+      <rect id="n-gw" x="360" y="40" width="200" height="64" rx="8" fill="rgba(91,149,255,0.10)" stroke="#5b95ff" stroke-width="1"/>
+      <text x="460" y="68" fill="#5b95ff" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">API 网关</text>
+      <text x="460" y="86" fill="#a9aeb8" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">唯一入口</text>
 
-      <rect x="720" y="32" width="200" height="56" rx="8" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
-      <text x="820" y="57" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">认证服务</text>
-      <text x="820" y="75" fill="#9ca3b5" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">令牌校验</text>
+      <rect id="n-auth" x="720" y="32" width="200" height="56" rx="8" fill="#141519" stroke="rgba(233,235,240,0.30)" stroke-width="1"/>
+      <text x="820" y="57" fill="#e9ebf0" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">认证服务</text>
+      <text x="820" y="75" fill="#a9aeb8" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">令牌校验</text>
 
-      <rect x="720" y="136" width="200" height="56" rx="8" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
-      <text x="820" y="161" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">订单服务</text>
-      <text x="820" y="179" fill="#9ca3b5" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">订单写入</text>
+      <rect id="n-orders" x="720" y="136" width="200" height="56" rx="8" fill="#141519" stroke="rgba(233,235,240,0.30)" stroke-width="1"/>
+      <text x="820" y="161" fill="#e9ebf0" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">订单服务</text>
+      <text x="820" y="179" fill="#a9aeb8" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">订单写入</text>
 
       <!-- 节点：数据（store：ink@0.05 填充 + muted@0.60 描边） -->
-      <rect x="344" y="312" width="160" height="64" rx="8" fill="rgba(236,238,244,0.05)" stroke="rgba(156,163,181,0.60)" stroke-width="1"/>
-      <text x="424" y="340" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Postgres</text>
-      <text x="424" y="358" fill="#9ca3b5" font-size="9" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">orders</text>
+      <rect id="n-mysql" x="344" y="312" width="160" height="64" rx="8" fill="rgba(233,235,240,0.05)" stroke="rgba(169,174,184,0.60)" stroke-width="1"/>
+      <text x="424" y="340" fill="#e9ebf0" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">MySQL 主库</text>
+      <text x="424" y="358" fill="#a9aeb8" font-size="9" text-anchor="middle" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">orders</text>
 
-      <rect x="560" y="312" width="160" height="64" rx="8" fill="rgba(236,238,244,0.05)" stroke="rgba(156,163,181,0.60)" stroke-width="1"/>
-      <text x="640" y="340" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">对象存储</text>
-      <text x="640" y="358" fill="#9ca3b5" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">归档冷数据</text>
+      <rect id="n-s3" x="560" y="312" width="160" height="64" rx="8" fill="rgba(233,235,240,0.05)" stroke="rgba(169,174,184,0.60)" stroke-width="1"/>
+      <text x="640" y="340" fill="#e9ebf0" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">对象存储</text>
+      <text x="640" y="358" fill="#a9aeb8" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">归档冷数据</text>
 
-      <rect x="776" y="312" width="160" height="64" rx="8" fill="rgba(236,238,244,0.05)" stroke="rgba(156,163,181,0.60)" stroke-width="1"/>
-      <text x="856" y="340" fill="#eceef4" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Redis</text>
-      <text x="856" y="358" fill="#9ca3b5" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">会话缓存</text>
+      <rect id="n-redis" x="776" y="312" width="160" height="64" rx="8" fill="rgba(233,235,240,0.05)" stroke="rgba(169,174,184,0.60)" stroke-width="1"/>
+      <text x="856" y="340" fill="#e9ebf0" font-size="12" font-weight="600" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Redis</text>
+      <text x="856" y="358" fill="#a9aeb8" font-size="10" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">会话缓存</text>
 
       <!-- 图例横条 -->
-      <line x1="0" y1="444" x2="1000" y2="444" stroke="rgba(236,238,244,0.10)" stroke-width="0.8"/>
-      <text x="0" y="462" fill="#9ca3b5" font-size="10" letter-spacing="0.1em" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace">图例</text>
+      <line x1="0" y1="444" x2="1000" y2="444" stroke="rgba(233,235,240,0.10)" stroke-width="0.8"/>
+      <text x="0" y="462" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">图例</text>
 
-      <rect x="72" y="452" width="16" height="12" rx="2" fill="rgba(129,140,248,0.10)" stroke="#818cf8" stroke-width="1"/>
-      <text x="96" y="462" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">焦点</text>
+      <rect x="72" y="452" width="16" height="12" rx="2" fill="rgba(91,149,255,0.10)" stroke="#5b95ff" stroke-width="1"/>
+      <text x="96" y="462" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心网关</text>
 
-      <rect x="152" y="452" width="16" height="12" rx="2" fill="#0c0e14" stroke="rgba(236,238,244,0.30)" stroke-width="1"/>
-      <text x="176" y="462" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">服务</text>
+      <rect x="152" y="452" width="16" height="12" rx="2" fill="#141519" stroke="rgba(233,235,240,0.30)" stroke-width="1"/>
+      <text x="176" y="462" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">业务服务</text>
 
-      <rect x="232" y="452" width="16" height="12" rx="2" fill="rgba(236,238,244,0.05)" stroke="rgba(156,163,181,0.60)" stroke-width="1"/>
-      <text x="256" y="462" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">存储</text>
+      <rect x="232" y="452" width="16" height="12" rx="2" fill="rgba(233,235,240,0.05)" stroke="rgba(169,174,184,0.60)" stroke-width="1"/>
+      <text x="256" y="462" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">数据存储</text>
 
-      <rect x="312" y="452" width="16" height="12" rx="2" fill="rgba(156,163,181,0.08)" stroke="#7c8499" stroke-width="1"/>
-      <text x="336" y="462" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">客户端</text>
+      <rect x="312" y="452" width="16" height="12" rx="2" fill="rgba(169,174,184,0.08)" stroke="#858b97" stroke-width="1"/>
+      <text x="336" y="462" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">客户端</text>
 
-      <line x1="408" y1="458" x2="436" y2="458" stroke="#818cf8" stroke-width="1.2"/>
-      <text x="444" y="462" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">HTTP 调用</text>
+      <line x1="408" y1="458" x2="436" y2="458" stroke="#5b95ff" stroke-width="1.2"/>
+      <text x="444" y="462" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">HTTPS 接入</text>
 
-      <line x1="536" y1="458" x2="564" y2="458" stroke="#9ca3b5" stroke-width="1.2" stroke-dasharray="4,3"/>
-      <text x="572" y="462" fill="#9ca3b5" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">异步</text>
+      <line x1="536" y1="458" x2="564" y2="458" stroke="#a9aeb8" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <text x="572" y="462" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">缓存与异步归档</text>
     </svg>
     </div>
   </div>

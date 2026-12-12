@@ -36,15 +36,15 @@ nodes:                              # 显式逐格；空格不渲染任何东西
       chips: {in: null, out: "LS"} }              # 首步无入芯片
   - { lane: "ENG", step: 1, title: "任务分配", sub: "样本 → 外勤任务",  tool: "调度平台",
       chips: {in: "LS", out: "LS"} }
-  - { lane: "FLD", step: 2, title: "数据采集", sub: "→ 10464 户",       tool: "平板 · App",
+  - { lane: "FLD", step: 2, title: "数据采集", sub: "→ 10,464 户",      tool: "平板 · App",
       chips: {in: "LS", out: "DB"}, focal: true } # 焦点节点
   - { lane: "QC",  step: 3, title: "总部审核", sub: "提交 → 审核通过",  tool: "质控系统",
       chips: {in: "DB", out: "DB"} }
-  - { lane: "ENG", step: 4, title: "错误校验", sub: "通过 → 清洁数据",  tool: "SAS · 脚本",
+  - { lane: "ENG", step: 4, title: "错误校验", sub: "通过 → 清洁数据",  tool: "Python 脚本",
       chips: {in: "DB", out: "DB"} }
-  - { lane: "QC",  step: 5, title: "报表制作", sub: "清洁 → 汇总报表",  tool: "Excel · SAS",
+  - { lane: "QC",  step: 5, title: "报表制作", sub: "清洁 → 汇总报表",  tool: "Excel · SQL",
       chips: {in: "DB", out: "FL"} }
-  - { lane: "COM", step: 6, title: "对外发布", sub: "报表 → 公开发布",  tool: "发布会",
+  - { lane: "COM", step: 6, title: "对外发布", sub: "报表 → 公开发布",  tool: "官网 · 公众号",
       chips: {in: "FL", out: "WB"} }               # 末步无出芯片也可（对外即终点）
 
 arrows:                             # 显式边；样式绑定拓扑（见 §3）
@@ -61,7 +61,7 @@ dark: false
 
 **保留字段语义：**
 - `lanes[k].key`——3 字母角色徽标，显示在该道每个节点内。
-- `lanes[k].name`——1–2 行道标签；中文走 eyebrow-text（sans 11–12px · 500 · 自然字距）。
+- `lanes[k].name`——1～2 行道标签；中文走 eyebrow-text（sans 11～12px · 500 · 自然字距）。
 - `steps[j].focal: true`——恰好**一个**步骤可声明。头芯片 accent。
 - `nodes[i].focal: true`——恰好**一个**节点可声明。accent 描边（§5）。
 - `nodes[i].chips`——`{in: "<CODE>", out: "<CODE>"}`，任一侧 `null` 省略。编码见 §8。首步节点**省入芯片**，末步节点**省出芯片**。
@@ -80,7 +80,7 @@ n_steps          = len(steps)                         # ≤7（画布定宽约�
 n_lanes          = len(lanes)
 
 # 画布
-viewBox_w        = 1000                               # 定死；标题对齐见 style-guide「容器对齐与画布基线」
+viewBox_w        = 1000                               # 定死；标题对齐见 style-guide“容器对齐与画布基线”
 header_h         = 32                                 # 芯片 0..16、步骤名基线 28
 lane_h           = 96
 lane_y_top(k)    = header_h + k * lane_h              # 32, 128, 224, 320, 416
@@ -106,7 +106,7 @@ node_y(k)        = lane_y_top(k) + 8
 content_bottom   = header_h + n_lanes * lane_h        # 512（末道分隔线）
 legend_line_y    = content_bottom + 56                # 568；贯通 0→1000
 legend_row_y(i)  = legend_line_y + 18 + i * 30        # 文字基线 586, 616, 646（+配色行顺延）
-legend_label_x   = 0                                  # 行类目标签（mono 10px · 0.1em）
+legend_label_x   = 0                                  # 行类目标签（中文 sans 10px · 自然字距）
 legend_first_x   = 76
 viewBox_h        = ceil40(末行基线 + 10)              # 3 行 → 680
 ```
@@ -125,7 +125,7 @@ viewBox_h        = ceil40(末行基线 + 10)              # 3 行 → 680
 
 ### 2.3 道标签
 
-单行中文 eyebrow-text（sans 11–12px · 500 · 自然字距）fill muted，居中 `(40, lane_y_mid(k) + 4)`。逐道 `color` 覆盖时 fill 换 `C`、道染色换 `C@0.03`。
+单行中文 eyebrow-text（sans 11～12px · 500 · 自然字距）fill muted，居中 `(40, lane_y_mid(k) + 4)`。逐道 `color` 覆盖时 fill 换 `C`、道染色换 `C@0.03`。
 
 ### 2.4 节点内容（124×80 内）
 
@@ -153,12 +153,9 @@ viewBox_h        = ceil40(末行基线 + 10)              # 3 行 → 680
 
 ```svg
 <defs>
-  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-    <circle cx="11" cy="11" r="0.8" fill="rgba(20,23,31,0.10)"/>
-  </pattern>
-  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#525866"/></marker>
-  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/></marker>
-  <marker id="arrow-sm"     markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#525866"/></marker>
+  <marker id="arrow"        markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4e5969"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3"   orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1452e6"/></marker>
+  <marker id="arrow-sm"     markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#4e5969"/></marker>
 </defs>
 ```
 
@@ -253,7 +250,7 @@ viewBox_h        = ceil40(末行基线 + 10)              # 3 行 → 680
 
 ## 9. 图例（3 或 4 行横条）
 
-与数据流 §9 同构：行 1 **步骤**（复刻表头芯片 20×16、数字基线 −1、步骤名距芯片 28）、行 2 **数据类型**（实际用到的芯片 + `左入 · 右出` 提示）、行 3 **关注点**（仅有配色时）、行 4 **流向**（实际用到的箭头样式各一段，线样 28 长、基线−4）。行类目标签 `legend-label` 角色（mono 10px · 0.1em）`x=0`、行内首元素一律 `x=76`、行距 30（§2 `legend_row_y`），行内横排不竖叠。
+与数据流 §9 同构：行 1 **步骤**（复刻表头芯片 20×16、数字基线 −1、步骤名距芯片 28）、行 2 **数据类型**（实际用到的芯片 + `左入 · 右出` 提示）、行 3 **关注点**（仅有配色时）、行 4 **流向**（实际用到的箭头样式各一段，线样 28 长、基线−4）。行类目标签 `legend-label` 角色（中文 sans 10px · 自然字距）`x=0`、行内首元素一律 `x=76`、行距 30（§2 `legend_row_y`），行内横排不竖叠。
 
 ---
 
@@ -312,7 +309,7 @@ viewBox_h        = ceil40(末行基线 + 10)              # 3 行 → 680
 - **颜色**：至多 3 个节点 `color: "#hex"`（§4 上限）。无品牌要求时用推荐色板。
 - **箭头**：每条边显式声明 `style: normal | focal-in | focal-out | trigger`；路由规则（§3.1）补几何。
 
-其余——viewBox、芯片位置、图例、深色 token 交换——均可推导。YAML 是**真相来源**；SVG 是同一输入的多种渲染（浅 / 深 / full 仅换样式 token）。中文重标定网格（§文首）在相同步数下会改变绝对像素，但相对拓扑与芯片语义不变。
+其余——viewBox、芯片位置、图例、深色 token 交换——均可推导。YAML 是**唯一数据源**；SVG 是同一输入的多种渲染（浅 / 深 / full 仅换样式 token）。中文重标定网格（§文首）在相同步数下会改变绝对像素，但相对拓扑与芯片语义不变。
 
 ## 12. 示例
 

@@ -1,6 +1,6 @@
 # 爆炸轴测图（Exploded axonometric）
 
-**最适合**：一个物体或系统用平行投影画出、部件沿一根轴拉开并逐件标注。设备拆解（手机里有什么）、开箱（盒盖、产品、内衬、盒体）、装配顺序，或者读者应当把一叠层看成「一件东西的物理零件」时用。
+**最适合**：一个物体或系统用平行投影画出、部件沿一根轴拉开并逐件标注。设备拆解（手机里有什么）、开箱（盒盖、产品、内衬、盒体）、装配顺序，或者读者应当把一叠层看成“一件东西的物理零件”时用。
 
 **不是这个类型：**
 
@@ -29,7 +29,7 @@ def iso(x, y, z, ox, oy):
 
 ## 布局约定
 
-- **部件**：2–5 件，自下而上列出。每件是一个圆角棱柱（`rect`，厚度 `t`），顶面上至多两级细节，因为顶面是读者看到的那一面。
+- **部件**：2～5 件，自下而上列出。每件是一个圆角棱柱（`rect`，厚度 `t`），顶面上至多两级细节，因为顶面是读者看到的那一面。
 - **爆炸轴**：默认竖直。部件笔直上移，不旋转，最底部件留在 `z = 0`。
 - **层**：组装态中并排的部件共享一层、一起抬升。手机的主板和电池在外壳里并排，所以它们作为一层抬起，而不是隔两个间隙叠放。
 - **间隙**：每两层之间一个间隙，`gap = max(k × 顶面高, 3 × 最厚实体部件的厚度)`，向上取整到 4 的倍数。`k = 0.5` 是下限；高部件会挡住下方焦点件时提到 `0.75`。顶面高 = 最大占地轮廓的 `(w + d) / 2`。容器（外壳、盒子）不计入厚度。
@@ -48,7 +48,7 @@ def iso(x, y, z, ox, oy):
 | 焦点件 顶 / 左 / 右 | 基上 `accent` 0.10 / 0.20 / 0.30 | 顶面 `accent` 0.18，侧面中性 |
 | 轮廓 | `ink`，1.2（`stroke-strong`） | `ink`，1.2 |
 | 内棱（顶前缘、前角） | `ink` 0.50，0.8（`stroke-thin`） | `ink` 0.45，0.8 |
-| 面上细节线 | `ink` 0.50，0.6–0.8 | 同左 |
+| 面上细节线 | `ink` 0.50，0.6～0.8 | 同左 |
 | 腔内壁（外壳 / 盒的内腔壁面） | 基 + `ink @ 0.10` | 同左 |
 | 腔内底 | 基 + `ink @ 0.05` | 同左 |
 | 内衬切口（模塑件开孔） | 基 + `ink @ 0.15` | 同左 |
@@ -60,7 +60,7 @@ def iso(x, y, z, ox, oy):
 
 ### 标签
 
-- 每件一个标签，在物体右侧排成一列。标签 = 件名（`node-name` 角色，600，16px，一两个词）在上，技术副标签（`sublabel` 角色，10px，`muted`，字距 0.08em）在下。
+- 每件一个标签，在物体右侧排成一列。标签 = 件名（`node-name` 角色，600，16px，一两个词）在上，技术副标签（`sublabel` 角色，10px，`muted`；纯拉丁串字距 0.08em，中文自然字距）在下。
 - 水平引线（0.8px，`ink` 0.40）从部件右极点、厚度中点处 2px 圆点右侧 6px 起，到标签列左侧 12px 止。引线不折弯、不穿过部件、互不交叉；不同高度的水平引线天然不会相交，上文的间隙规则保证它们避开部件。
 - 焦点件的圆点、引线、副标签取 accent，件名保持 `ink`。
 - 不用编号注记，不用图例。标签就贴在它命名的部件旁。
@@ -71,7 +71,7 @@ def iso(x, y, z, ox, oy):
 
 ### 焦点件
 
-按 SKILL.md「1–2 个焦点元素」的规则，至多一件使用 accent。其余部件保持中性；不要用透明度把它们调淡，因为半透明的部件会透出后面的边。
+按 SKILL.md“1～2 个焦点元素”的规则，至多一件使用 accent。其余部件保持中性；不要用透明度把它们调淡，因为半透明的部件会透出后面的边。
 
 ## 可选动效
 
@@ -106,24 +106,24 @@ def iso(x, y, z, ox, oy):
 - 编号注记加底部图例。
 - 一件以上使用 accent，或把其他部件调淡来突出重点。
 - 模糊的接触阴影、实面渐变或发光。
-- 对没有「物理零件感」的东西做爆炸图。层只是一串清单时，用层级堆叠。
+- 对没有“物理零件感”的东西做爆炸图。层只是一串清单时，用层级堆叠。
 
 ## 示例
 
 - [`assets/example-exploded.html`](../assets/example-exploded.html)：应用三层拆解，标准浅色
 - [`assets/example-exploded-dark.html`](../assets/example-exploded-dark.html)：应用三层拆解，深色版
 - [`assets/example-exploded-full.html`](../assets/example-exploded-full.html)：应用三层拆解，讲解版
-- [`assets/example-exploded-phone.html`](../assets/example-exploded-phone.html)、[`-dark`](../assets/example-exploded-phone-dark.html)、[`-full`](../assets/example-exploded-phone-full.html)：手机拆解，有外壳、主板与电池共享的一层、屏幕
-- [`assets/example-exploded-unboxing.html`](../assets/example-exploded-unboxing.html)、[`-dark`](../assets/example-exploded-unboxing-dark.html)、[`-full`](../assets/example-exploded-unboxing-full.html)：包装开箱，有天地盖、同层的产品与线材、内衬和盒体
+- [`assets/example-exploded-phone.html`](../assets/example-exploded-phone.html)、[`-dark`](../assets/example-exploded-phone-dark.html)、[`-full`](../assets/example-exploded-phone-full.html)：智能手机整机拆解，有一体化中框、主板与锂电池共享的一层、OLED 屏幕总成
+- [`assets/example-exploded-unboxing.html`](../assets/example-exploded-unboxing.html)、[`-dark`](../assets/example-exploded-unboxing-dark.html)、[`-full`](../assets/example-exploded-unboxing-full.html)：智能音箱包装拆解，有外层天地盖、同层的音箱主机与电源线、纸浆模塑托盘和加厚底盒
 - [`assets/example-exploded-ai-stack.html`](../assets/example-exploded-ai-stack.html)、[`-dark`](../assets/example-exploded-ai-stack-dark.html)、[`-full`](../assets/example-exploded-ai-stack-full.html)：AI 智能体栈，有密钥保险库、工具、作为小卡片同处一层的技能、包住模型的智能体运行框架，以及交互界面
 - [`assets/example-exploded-keyboard.html`](../assets/example-exploded-keyboard.html)、[`-dark`](../assets/example-exploded-keyboard-dark.html)、[`-full`](../assets/example-exploded-keyboard-full.html)：机械键盘，有外壳托盘、PCB、定位板、轴体网格和键帽网格
-- [`assets/example-exploded-phone-animated.html`](../assets/example-exploded-phone-animated.html)：手机从组装态爆炸一次
-- [`assets/example-exploded-unboxing-animated.html`](../assets/example-exploded-unboxing-animated.html)：盒子从闭合态拆开一次
+- [`assets/example-exploded-phone-animated.html`](../assets/example-exploded-phone-animated.html)：智能手机整机从组装态爆炸一次
+- [`assets/example-exploded-unboxing-animated.html`](../assets/example-exploded-unboxing-animated.html)：智能音箱包装盒从闭合态按开箱顺序拆开一次
 - [`assets/example-exploded-ai-stack-animated.html`](../assets/example-exploded-ai-stack-animated.html)、[`assets/example-exploded-keyboard-animated.html`](../assets/example-exploded-keyboard-animated.html)：智能体栈与键盘从组装态爆炸一次
 
 ## 中文补充
 
-- **标签字号**：件名 sans 600 16px（一两个词，如「主板」「电池」）；副标签含汉字时 ≥10px，用 sans；纯拉丁技术串（`LPDDR5 · 8 GB`）才用 mono 10px、0.08em。标签列宽 240px，先用 `cjk_metrics.py` 量最长的件名与副标签。
+- **标签字号**：件名 sans 600 16px（一两个词，如“主板”“电池”）；副标签含汉字时 ≥10px，用 sans；纯拉丁技术串（`LPDDR5 · 8 GB`）才用 mono 10px、0.08em。标签列宽 240px，先用 `cjk_metrics.py` 量最长的件名与副标签。
 - **透明度特例声明**：文件名不以 `example-exploded` 开头时，SVG 根上写 `data-diagram-type="exploded"`，`check.py` 才会放行左面的 `ink @ 0.07` 与焦点件细节描边的 `accent @ 0.72`。
 - **诚实数据**：部件的占地轮廓、厚度、层号与间隙由同一套声明推算再投影复核；手摆坐标、用 transform 顶替几何、或部件声明与绘制不一致，都是这一类型的谎话。
 - **开箱变体**：自上而下即开箱顺序（盒盖 → 产品与线材 → 内衬 → 盒体）；内衬切口的形状应与产品外形一一对应。

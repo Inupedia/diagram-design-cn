@@ -8,7 +8,7 @@ flowchart LR
     gateway("API 网关")
     decision{"令牌有效？"}
     orders["订单服务"]
-    store[("Postgres")]
+    store[("MySQL 主库")]
   end
 
   web -->|HTTPS| gateway

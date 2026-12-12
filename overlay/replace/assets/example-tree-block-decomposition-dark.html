@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>支付网关块分解 · 语义模式</title>
+  <title>支付网关块分解 · 可追溯块分解</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --color-paper:   #0c0e14;
-      --color-ink:     #eceef4;
-      --color-muted:   #9ca3b5;
-      --color-accent:  #818cf8;
+      --color-paper:   #141519;
+      --color-ink:     #e9ebf0;
+      --color-muted:   #a9aeb8;
+      --color-accent:  #5b95ff;
       --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
       --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
       --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -49,75 +49,75 @@
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">语义模式 · 块分解树</p>
-    <h1>支付网关块分解</h1>
+    <p class="eyebrow">支付中台 · 可追溯块分解</p>
+    <h1>支付网关拆成三块，每块编号稳定可追溯</h1>
 
     <div class="diagram-container">
 <svg viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-tree-block-decomposition-dark-title example-tree-block-decomposition-dark-desc">
-      <title id="example-tree-block-decomposition-dark-title">支付网关块分解</title>
-      <desc id="example-tree-block-decomposition-dark-desc">支付网关分解为卡授权、风控筛查与结算台账三块；每块带稳定 ID、输入、输出、约束与实现路径，分解全程可追溯。</desc>
+      <title id="example-tree-block-decomposition-dark-title">支付网关拆成三块，每块编号稳定可追溯</title>
+      <desc id="example-tree-block-decomposition-dark-desc">支付网关分解为收单路由、风控筛查与结算台账三块：订单先路由到微信支付或支付宝生成渠道单，再经风控打分，放行后记入台账；每块带稳定编号、输入、输出、约束与实现路径，分解全程可追溯。</desc>
 
 <defs>
         <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="0.9" fill="rgba(236,238,244,0.10)"/>
+          <circle cx="1" cy="1" r="0.9" fill="rgba(233,235,240,0.10)"/>
         </pattern>
       </defs>
 
-      <rect width="100%" height="100%" fill="#0c0e14"/>
+      <rect width="100%" height="100%" fill="#141519"/>
       <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
 
-      <!-- Tier tags (left margin) -->
-      <text x="40" y="70" fill="#9ca3b5" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.18em">TIER 0 · ROOT</text>
-      <text x="40" y="210" fill="#9ca3b5" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.18em">TIER 1</text>
+      <!-- 层级标签（左缘） -->
+      <text x="40" y="70" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">第 0 层 · 根块</text>
+      <text x="40" y="210" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">第 1 层 · 子块</text>
 
       <!-- Connectors first (§5 paint order), orthogonal elbow, 1px muted stroke -->
-      <path d="M 500 92 V 130 H 280 V 180" fill="none" stroke="#9ca3b5" stroke-width="1"/>
-      <path d="M 500 92 V 180" fill="none" stroke="#9ca3b5" stroke-width="1"/>
-      <path d="M 500 92 V 130 H 720 V 180" fill="none" stroke="#9ca3b5" stroke-width="1"/>
+      <path d="M 500 92 V 130 H 280 V 180" fill="none" stroke="#a9aeb8" stroke-width="1"/>
+      <path d="M 500 92 V 180" fill="none" stroke="#a9aeb8" stroke-width="1"/>
+      <path d="M 500 92 V 130 H 720 V 180" fill="none" stroke="#a9aeb8" stroke-width="1"/>
 
-      <!-- Root: PAY-001 支付网关 (coral focal) -->
-      <rect x="420" y="40" width="160" height="52" rx="8" fill="#0c0e14"/>
-      <rect x="420" y="40" width="160" height="52" rx="8" fill="rgba(129,140,248,0.08)" stroke="#818cf8" stroke-width="1"/>
-      <rect x="428" y="46" width="46" height="12" rx="2" fill="transparent" stroke="rgba(129,140,248,0.50)" stroke-width="0.8"/>
-      <text x="451" y="55" fill="#818cf8" font-size="7" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
+      <!-- 根块：PAY-001 支付网关（焦点） -->
+      <rect x="420" y="40" width="160" height="52" rx="8" fill="#141519"/>
+      <rect x="420" y="40" width="160" height="52" rx="8" fill="rgba(91,149,255,0.08)" stroke="#5b95ff" stroke-width="1"/>
+      <rect x="428" y="46" width="46" height="12" rx="2" fill="transparent" stroke="rgba(91,149,255,0.50)" stroke-width="0.8"/>
+      <text x="451" y="55" fill="#5b95ff" font-size="7" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
             text-anchor="middle" letter-spacing="0.08em">PAY-001</text>
-      <text x="500" y="70" fill="#eceef4" font-size="12" font-weight="600"
+      <text x="500" y="70" fill="#e9ebf0" font-size="12" font-weight="600"
             font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">支付网关</text>
-      <text x="500" y="86" fill="#9ca3b5" font-size="10"
-            font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">请求 → 结算</text>
+      <text x="500" y="86" fill="#a9aeb8" font-size="10"
+            font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">请求 → 结算</text>
 
-      <!-- Child: PAY-001-01 卡授权 -->
-      <rect x="200" y="180" width="160" height="52" rx="8" fill="#0c0e14"/>
-      <rect x="200" y="180" width="160" height="52" rx="8" fill="#0c0e14" stroke="#eceef4" stroke-width="1"/>
-      <rect x="208" y="186" width="62" height="12" rx="2" fill="transparent" stroke="rgba(236,238,244,0.30)" stroke-width="0.8"/>
-      <text x="239" y="195" fill="#eceef4" font-size="7" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
+      <!-- Child: PAY-001-01 收单路由 -->
+      <rect x="200" y="180" width="160" height="52" rx="8" fill="#141519"/>
+      <rect x="200" y="180" width="160" height="52" rx="8" fill="#141519" stroke="#e9ebf0" stroke-width="1"/>
+      <rect x="208" y="186" width="62" height="12" rx="2" fill="transparent" stroke="rgba(233,235,240,0.30)" stroke-width="0.8"/>
+      <text x="239" y="195" fill="#e9ebf0" font-size="7" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
             text-anchor="middle" letter-spacing="0.08em">PAY-001-01</text>
-      <text x="280" y="210" fill="#eceef4" font-size="12" font-weight="600"
-            font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">卡授权</text>
-      <text x="280" y="226" fill="#9ca3b5" font-size="10"
-            font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">卡号 → 令牌</text>
+      <text x="280" y="210" fill="#e9ebf0" font-size="12" font-weight="600"
+            font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">收单路由</text>
+      <text x="280" y="226" fill="#a9aeb8" font-size="10"
+            font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">订单 → 渠道单</text>
 
       <!-- Child: PAY-001-02 风控筛查 -->
-      <rect x="420" y="180" width="160" height="52" rx="8" fill="#0c0e14"/>
-      <rect x="420" y="180" width="160" height="52" rx="8" fill="#0c0e14" stroke="#eceef4" stroke-width="1"/>
-      <rect x="428" y="186" width="62" height="12" rx="2" fill="transparent" stroke="rgba(236,238,244,0.30)" stroke-width="0.8"/>
-      <text x="459" y="195" fill="#eceef4" font-size="7" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
+      <rect x="420" y="180" width="160" height="52" rx="8" fill="#141519"/>
+      <rect x="420" y="180" width="160" height="52" rx="8" fill="#141519" stroke="#e9ebf0" stroke-width="1"/>
+      <rect x="428" y="186" width="62" height="12" rx="2" fill="transparent" stroke="rgba(233,235,240,0.30)" stroke-width="0.8"/>
+      <text x="459" y="195" fill="#e9ebf0" font-size="7" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
             text-anchor="middle" letter-spacing="0.08em">PAY-001-02</text>
-      <text x="500" y="210" fill="#eceef4" font-size="12" font-weight="600"
+      <text x="500" y="210" fill="#e9ebf0" font-size="12" font-weight="600"
             font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">风控筛查</text>
-      <text x="500" y="226" fill="#9ca3b5" font-size="10"
-            font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">令牌 → 风险分</text>
+      <text x="500" y="226" fill="#a9aeb8" font-size="10"
+            font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">渠道单 → 风险分</text>
 
       <!-- Child: PAY-001-03 结算台账 -->
-      <rect x="640" y="180" width="160" height="52" rx="8" fill="#0c0e14"/>
-      <rect x="640" y="180" width="160" height="52" rx="8" fill="#0c0e14" stroke="#eceef4" stroke-width="1"/>
-      <rect x="648" y="186" width="62" height="12" rx="2" fill="transparent" stroke="rgba(236,238,244,0.30)" stroke-width="0.8"/>
-      <text x="679" y="195" fill="#eceef4" font-size="7" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
+      <rect x="640" y="180" width="160" height="52" rx="8" fill="#141519"/>
+      <rect x="640" y="180" width="160" height="52" rx="8" fill="#141519" stroke="#e9ebf0" stroke-width="1"/>
+      <rect x="648" y="186" width="62" height="12" rx="2" fill="transparent" stroke="rgba(233,235,240,0.30)" stroke-width="0.8"/>
+      <text x="679" y="195" fill="#e9ebf0" font-size="7" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace"
             text-anchor="middle" letter-spacing="0.08em">PAY-001-03</text>
-      <text x="720" y="210" fill="#eceef4" font-size="12" font-weight="600"
+      <text x="720" y="210" fill="#e9ebf0" font-size="12" font-weight="600"
             font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">结算台账</text>
-      <text x="720" y="226" fill="#9ca3b5" font-size="10"
-            font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">放行 → 台账</text>
+      <text x="720" y="226" fill="#a9aeb8" font-size="10"
+            font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">放行 → 台账</text>
 
     </svg>
     </div>

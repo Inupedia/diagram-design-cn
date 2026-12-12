@@ -2,7 +2,7 @@
 """将 overlay 内所有非皮肤/非终端示例页批量升级到现代中文设计壳层：
 
 1. 页面 H1 统一为无衬线 600（自然字距），移除旧版 .frame padding-left: 4% 偏移；
-2. 中文 .eyebrow 与 SVG 内含汉字的 <text> 回归自然字距（移除 ≥0.10em 的标语式拉宽，保留「图例」）；
+2. 中文 .eyebrow 与 SVG 内含汉字的 <text> 回归自然字距（移除 ≥0.10em 的标语式拉宽，保留“图例”）；
 3. 为缺少 .diagram-container 的示例补齐局部横向滚动包装与窄屏/打印适配规则。
 
 不改动任何主题皮肤（xinzhongshi / zhongguohong）或终端皮肤（terminal），也不破坏 SVG 几何坐标与动效契约。

@@ -21,7 +21,7 @@ EMBED_MARK = "/*fonts:begin"
 
 
 def zh_problems(path: Path) -> list[str]:
-    """中文规则的错误与警告，警告前缀为「提示」，供 MCP check 一并返回。"""
+    """中文规则的错误与警告，警告前缀为“提示”，供 MCP check 一并返回。"""
     import zh_check
 
     errors, warnings = zh_check.verify(Path(path))

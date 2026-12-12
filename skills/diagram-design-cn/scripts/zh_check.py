@@ -561,8 +561,8 @@ def check_svg_self_containment(source: str, stem: str, errors: list[str]) -> Non
 def check_gallery_counts(source: str, errors: list[str]) -> None:
     """画廊层（仅画廊目录页）：每个分组标题的 <span data-n="N">N</span> 必须
     等于该组卡数——插卡漏同步计数是实发事故（连漏四张一案）。data-n 属性
-    与文本内容也须一致（两份计数漂移同样误导）。副题的「N 个内置类型与
-    变体」只随类型走、变体不计数，口径不同，不在此核。"""
+    与文本内容也须一致（两份计数漂移同样误导）。副题的“N 个内置类型与
+    变体”只随类型走、变体不计数，口径不同，不在此核。"""
     for segment in re.split(r"<h2\b", source)[1:]:
         cards = len(re.findall(r"<li\b", segment))
         declared = re.search(r'<span data-n="(\d+)">(\d+)</span>', segment)
@@ -769,7 +769,7 @@ def verify(
         except ValueError:
             continue
         if px < 10:
-            errors.append(f"含汉字文本字号 {px}px < 10px：「{text.strip()[:20]}」")
+            errors.append(f"含汉字文本字号 {px}px < 10px：“{text.strip()[:20]}”")
 
     # CSS 里 <10px 的声明（选择器是否含中文脚本判不了，警告级）
     for m in CSS_FONT_SIZE_RE.finditer(css):
@@ -819,7 +819,41 @@ def verify(
             snippet = node[max(0, m.start() - 4) : m.end() + 4].strip()
             if snippet not in seen:
                 seen.add(snippet)
-                warnings.append(f"中英混排疑似缺空格：「…{snippet}…」")
+                warnings.append(f"中英混排疑似缺空格：“…{snippet}…”")
+
+    # 本土书写（警告级，chinese-visual-design.md §4）：大陆引号、数值范围号、
+    # 中文轴题不旋转、数值不走等宽。正则里的直角引号写成转义，免被规范器改写。
+    if mode == "diagram":
+        visible = "".join(parser.text_nodes)
+        corner = re.findall("[\u300c\u300d\u300e\u300f]", visible)
+        if corner:
+            warnings.append(
+                f"出现港台 / 日文直角引号 {len(corner)} 处——大陆国标引号用 “ ”，嵌套用 ‘ ’"
+            )
+        dashes = sorted(
+            {
+                m.group(0)
+                for node in parser.text_nodes
+                for m in re.finditer(r"\d+\s?\u2013\s?\d+", node)
+            }
+        )
+        if dashes:
+            warnings.append(
+                f"数值范围用了英文连接号：{dashes[:3]}——范围写“～”（18～21 点），年份起止写“—”"
+            )
+        for m in re.finditer(r"<text\b([^>]*)>([^<]*)<", source):
+            attrs, body = m.group(1), m.group(2)
+            if re.search(r"rotate\(\s*-?90\b", attrs) and CJK_RE.search(body):
+                warnings.append(
+                    f"中文轴题被旋转 90°：“{body.strip()[:12]}”——国内图表把单位横排放在轴顶左侧"
+                )
+            elif (
+                re.search(r'font-family="[^"]*mono', attrs, re.IGNORECASE)
+                and re.fullmatch(r"\s*[+\-\u2212]?[\d.,%:/\s]*\d[\d.,%:/\s]*", body)
+            ):
+                warnings.append(
+                    f"数值“{body.strip()[:12]}”用了等宽字体——柱值、刻度、日期用黑体（style-guide 承重规则）"
+                )
 
     # 4px 网格（仅结构级 rect：节点/分区/hub/格子；遮罩与小型色板骑线属正常设计，
     # path 的 3 位小数交点是 loop 类型的合法精度）
@@ -890,8 +924,8 @@ def verify(
                 break
 
     # 图例基线一致性（警告级）：图例横线（最底部贯通全宽的发丝横线）下方 30px 内的
-    # 全部文字（「图例」标签、图例项、口径注）应共用同一条基线——分用「样本中心 /
-    # 文字基线」两套参照会肉眼可见地错落（实测 agent 漂移 4px）。
+    # 全部文字（“图例”标签、图例项、口径注）应共用同一条基线——分用“样本中心 /
+    # 文字基线”两套参照会肉眼可见地错落（实测 agent 漂移 4px）。
     legend_line_y: float | None = None
     through_lines: list[float] = []
     for m in re.finditer(r"<line\s+[^>]*>", source):
@@ -932,10 +966,10 @@ def verify(
                 f"图例行文字基线不一致：{detail}——同行图例文字应共用一条基线"
             )
 
-    # 焦点信号簇计数（警告级）：accent 系的「面与线」语义簇 ≤2——焦点盒
+    # 焦点信号簇计数（警告级）：accent 系的“面与线”语义簇 ≤2——焦点盒
     # （rect ≥40×20、fill 为 accent 且 α≥0.08）+ 焦点线（line stroke accent、
     # 长 ≥20px）分簇累计；焦点淡染面积（α<0.08）、文字、圆点、图例样本不占预算。
-    # 「都重要 = 都不重要」——状态条 / 分组标题再拿 accent 就是第三簇。
+    # “都重要 = 都不重要”——状态条 / 分组标题再拿 accent 就是第三簇。
     ACCENT_RE = accent_pattern(style_guide)
     focal_boxes = 0
     for m in re.finditer(r"<rect\s+[^>]*>", source):
@@ -973,13 +1007,13 @@ def verify(
             continue
         focal_lines_count += 1
     # 焦点盒 >2 必警；无焦点盒的纯线焦点图（折线 / 雷达），焦点线 >2 警。
-    # 焦点盒的关联线不计数——「任一端是焦点的连线默认 accent」是正当模式。
+    # 焦点盒的关联线不计数——“任一端是焦点的连线默认 accent”是正当模式。
     if "data-step=" in source:
         pass  # 分步动效图豁免：accent 按步骤轮换是叙事强调，预算归 animation.md 管
     elif focal_boxes > 2 or (focal_boxes == 0 and focal_lines_count > 2):
         warnings.append(
             f"焦点信号簇过多（焦点盒 {focal_boxes} + 焦点线 {focal_lines_count}）"
-            "——accent 至多落在 1–2 处，再多「都重要 = 都不重要」"
+            "——accent 至多落在 1–2 处，再多“都重要 = 都不重要”"
         )
 
     # 连线端点贴边（警告级）：line/path 端点落进节点盒或菱形内部（距各边 >2px）

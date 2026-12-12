@@ -39,8 +39,12 @@ PROMPT_CONFLICT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("禁止强推左上角微框或 32px 数字水印", re.compile(r"左上角标签\s*→|链路编号水印.*?32px")),
     ("禁止在中文规范中要求 0.3em 标语式大字距", re.compile(r"(?:中文|汉字|眉题|泳道|分区)[^。\n]{0,24}(?:0\.3em|letter-spacing\s*0\.3em)")),
     ("禁止在中文箭头标签要求 0.12em 拉宽字距", re.compile(r"中文[^。\n]{0,20}(?:letter-spacing\s*0\.12em|·\s*0\.12em)")),
-    ("禁止与 primitives-core 净空规则冲突的「遮罩骑线」写法", re.compile(r"遮罩骑线|骑在线上")),
+    ("禁止与 primitives-core 净空规则冲突的“遮罩骑线”写法", re.compile(r"遮罩骑线|骑在线上")),
     ("禁止把默认中文标题写成 Noto Serif SC", re.compile(r"默认（标题\s*Noto Serif SC")),
+    ("禁止把默认焦点色写成靛蓝 / 靛紫 / #4f46e5", re.compile(r"#4f46e5|#818cf8|靛蓝焦点|现代靛蓝|以靛蓝")),
+    ("禁止要求中文纵轴标题 rotate(-90) 竖排", re.compile(r"竖排轴题|竖排轴标题")),
+    ("禁止默认要求宋体/衬线写旁注", re.compile(r"旁注\s*Noto Serif SC|宋体正体文本")),
+    ("禁止要求用等宽字体排图表数值", re.compile(r"mono 用于端口、命令、URL、数值")),
 ]
 
 
@@ -76,6 +80,7 @@ def craft_checks(html: str) -> tuple[list[str], list[str]]:
     notes: list[str] = []
 
     stretched = []
+    rotated_cjk = []
     for attrs, body in TEXT_TAG_RE.findall(html):
         plain = TAG_RE.sub("", body).strip()
         if not plain or plain == "图例" or not CJK_RE.search(plain):
@@ -83,8 +88,17 @@ def craft_checks(html: str) -> tuple[list[str], list[str]]:
         m = TRACKING_RE.search(attrs)
         if m and float(m.group(1)) >= 0.10:
             stretched.append(f"{plain} ({m.group(1)}em)")
+        if re.search(r"rotate\(\s*-?90\b", attrs):
+            rotated_cjk.append(plain[:16])
     if stretched:
         errors.append(f"中文大字距（违背自然字距规范）：{', '.join(stretched[:4])}")
+    if rotated_cjk:
+        errors.append(f"中文轴题被旋转 90°（国内图表单位应横排置于轴顶）：{', '.join(rotated_cjk[:4])}")
+
+    visible_html = SCRIPT_STYLE_RE.sub(" ", html)
+    visible_html = re.sub(r"<!--.*?-->", " ", visible_html, flags=re.S)
+    if re.search("[\u300c\u300d\u300e\u300f]", TAG_RE.sub(" ", visible_html)):
+        errors.append("可见文本出现港台 / 日文直角引号（大陆国标引号应使用 “ ”）")
 
     if CSS_SERIF_H1_RE.search(html):
         notes.append("页面 H1 仍使用 --font-serif，新图默认应使用无衬线 600")
@@ -153,8 +167,8 @@ def audit_prompts(root: Path = ROOT) -> list[str]:
             continue
         rel = path.relative_to(root).as_posix()
         for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            # 跳过反模式/对比说明行（明确写「不要」「禁止」「违背」「廉价」）
-            if any(k in line for k in ("不要", "禁止", "不再", "杜绝", "反模式", "廉价", "标语风", "骑线标签塞进")):
+            # 跳过反模式/对比说明行（明确写“不要”“禁止”“违背”“廉价”）
+            if any(k in line for k in ("不要", "禁止", "不再", "杜绝", "反模式", "廉价", "标语风", "骑线标签塞进", "换回")):
                 continue
             for label, pat in PROMPT_CONFLICT_PATTERNS:
                 if pat.search(line):

@@ -37,11 +37,11 @@
 | 关联 | 实线 | 普通开箭头，**两端**都标多重性 |
 | 依赖（uses） | 虚线 `4,3` | 普通开箭头 |
 
-多重性（`1`、`0..*`、`1..*`）走 `arrow-label` 角色 8px，离盒边 10–12px，垫不透明遮罩压在线上——与 ER 基数标签同一惯例。
+多重性（`1`、`0..*`、`1..*`）走 `arrow-label` 角色 8px，离盒边 10～12px，垫不透明遮罩压在线上——与 ER 基数标签同一惯例。
 
 ## 连线规则
 
-SKILL.md §6 的六条连线规则全量适用——正交圆角肘（`r=8`）、无斜线、不可避免的交叉走跳线、多条关系共用一条边时附着点扇开 ≥ 12px、遮罩标签留 6–10px 净空、连线先于盒子绘制。布局优先让关系落成直线或单弯；每条边都在跳线的类图已超预算——按包拆。
+SKILL.md §6 的六条连线规则全量适用——正交圆角肘（`r=8`）、无斜线、不可避免的交叉走跳线、多条关系共用一条边时附着点扇开 ≥ 12px、遮罩标签留 6～10px 净空、连线先于盒子绘制。布局优先让关系落成直线或单弯；每条边都在跳线的类图已超预算——按包拆。
 
 ## 复杂度预算
 
@@ -54,7 +54,7 @@ SKILL.md §6 的六条连线规则全量适用——正交圆角肘（`r=8`）�
 
 超预算 → 按包拆。
 
-7 是上限不是目标。每盒三格让类图密度涨得很快，4–5 个类才是常态；示例用满 7 个，只是因为它同时充当完整关系词汇的图例。
+7 是上限不是目标。每盒三格让类图密度涨得很快，4～5 个类才是常态；示例用满 7 个，只是因为它同时充当完整关系词汇的图例。
 
 ## 反模式
 
@@ -68,6 +68,6 @@ SKILL.md §6 的六条连线规则全量适用——正交圆角肘（`r=8`）�
 
 ## 示例
 
-- [`assets/example-uml-class.html`](../assets/example-uml-class.html) — 标准版：支付域，Card / BankTransfer 实现 PaymentMethod 接口（焦点类），PaymentService 依赖之，Order 组合 OrderLine、关联 Customer。
+- [`assets/example-uml-class.html`](../assets/example-uml-class.html) — 标准版：支付收单域，WechatPay / Alipay 实现 PaymentMethod 接口（焦点类），PaymentService 依赖之，Order 组合 OrderLine、关联 Customer。
 - [`assets/example-uml-class-dark.html`](../assets/example-uml-class-dark.html) — 深色版，同一份数据。
 - [`assets/example-uml-class-full.html`](../assets/example-uml-class-full.html) — 讲解版：容器框架 + 3 张宽度错落的说明卡 + 页脚。
