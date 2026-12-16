@@ -26,7 +26,7 @@
 - 字段内先画矩形，再绘制 `text[data-packet-label="name"]` 与 `text[data-packet-label="range"]`。
 - 可见的 `text[data-packet-source-label="true"]`，格式为 `<来源> · <总位数> bits`。
 
-在仓库根目录运行 `python3 upstream/scripts/verify-packet-structure.py --all` 可验证上游三版示例及数据一致性。这个校验器绑定上游静态模板、字体与色板，中文版示例走 `scripts/check.py` 和浏览器渲染检查。字段偏移与位宽还应对照输入规范核对。模板限定 SVG 元素，并排除 transform、动效、SVG 内联样式和未经约定的页面样式。
+在**仓库 checkout** 中运行 `python3 <repo-root>/upstream/scripts/verify-packet-structure.py --all`（仅随仓库维护，不随已安装技能分发）可验证上游三版示例及数据一致性。这个校验器绑定上游静态模板、字体与色板，安装版与中文示例走 `python3 <技能目录>/scripts/check.py` 和浏览器渲染检查。字段偏移与位宽还应对照输入规范核对。模板限定 SVG 元素，并排除 transform、动效、SVG 内联样式和未经约定的页面样式。
 
 ## 复杂度预算
 

@@ -58,7 +58,7 @@
       <circle cx="138" cy="373" r="2.2" fill="#64748b"/>
       <text x="152" y="378">浅色 / 深色 / 讲解版</text>
       <circle cx="304" cy="373" r="2.2" fill="#64748b"/>
-      <text id="release-version" x="318" y="378" font-family="'Geist Mono', Consolas, ui-monospace, monospace">2.6.235-cn.2</text>
+      <text id="release-version" x="318" y="378" font-family="'Geist Mono', Consolas, ui-monospace, monospace">2.6.262-cn.1</text>
       <circle cx="446" cy="373" r="2.2" fill="#64748b"/>
       <text x="460" y="378" font-family="'Geist Mono', Consolas, ui-monospace, monospace">MIT</text>
     </g>

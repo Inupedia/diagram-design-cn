@@ -95,16 +95,16 @@ Exit: 0 clean, 1 findings, 2 usage.
 
 from __future__ import annotations
 
-from css_property_scan import escaped_property_findings
+from css_property_scan import CSS_STRING_RE, blank_css_strings, escaped_property_findings
 
 import argparse
-import html
 import math
 import re
 import sys
 import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
+from css_quoted_values import mask_quoted_values
 from html_comments import TokenizerComments
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -189,57 +189,6 @@ ROLES = ("label", "caption", "key")
 
 
 # === PARSING =================================================================
-
-
-# Quoted CSS data is not a declaration: `--note: "a;transform:b"` moves nothing (#431).
-# A quote opens a string only where the browser tokenizes one, so a comment, an
-# unquoted url() (escapes included, so `url(a\)"b)` is one token; not a `url(` right
-# after a name character, `#`, `@` or a NUL (read as U+FFFD), as in `myurl(`, `#url(` or
-# `@url(`) and an escaped character are consumed first and kept as written. A string
-# that never closes on its line is kept as well - a line feed, carriage return or form
-# feed ends it - so the checker still fails closed on it, though its `/*` and `*/`
-# become spaces: they open and close no comment. Every other character of a string becomes a space and its newlines
-# stay, so each offset and line number still points into the CSS as written.
-# Only a string in a declaration is blanked. One the next `{` follows before any `;` or `}`
-# sits in a selector or an at-rule prelude, as does one in a statement that starts with
-# `@`; it is kept exactly as written, because selectors are matched against it. Inside
-# a url() every character but a name character becomes `_`. Comments are removed with
-# blank_comments_outside_strings, never a bare `/* ... */` regex, so a `/*` or `*/` in a
-# kept string opens and closes no comment.
-# CSS the browser may read differently comes back unblanked: a character reference
-# (decoded before CSS sees it inside <svg> and in every attribute value) or an escape
-# left outside a string (`u\72 l(` is `url(`). Its `/*` and `*/` become spaces, since
-# a string may hold them, so no comment remover can hide a declaration in it.
-CSS_STRING_RE = re.compile(
-    r"""/\*.*?(?:\*/|\Z)|(?<![-#@\w\x00\x80-\U0010ffff])url\((?![ \t\n\r\f]*["'])(?:\\[\s\S]|[^)\\])*\)|\\[\s\S]"""
-    r"""|(?P<string>"(?:\\[\s\S]|[^"\\\n\r\f])*"|'(?:\\[\s\S]|[^'\\\n\r\f])*')"""
-    r"""|(?P<bad>"(?:\\[\s\S]|[^"\\\n\r\f])*|'(?:\\[\s\S]|[^'\\\n\r\f])*)""",
-    re.DOTALL | re.IGNORECASE,
-)
-
-
-def blank_css_strings(css: str) -> str:
-    """CSS with the contents of every quoted string in a declaration blanked, same length and lines."""
-    masked = CSS_STRING_RE.sub(lambda found: " " * len(found.group()), css)
-
-    def blank(found):
-        text = found.group()
-        if text[0] in "/\\":
-            return text  # a comment or an escape
-        if found.group("bad") is not None:
-            return text.replace("/*", "  ").replace("*/", "  ")
-        if text[0] not in "\"'":
-            return text[:4] + re.sub(r"[^\w\n-]", "_", text[4:-1]) + ")"  # url()
-        after = re.compile(r"[{;}]").search(masked, found.end())
-        start = max(masked.rfind(mark, 0, found.start()) for mark in "{;}") + 1
-        if (after and after.group() == "{") or masked[start:found.start()].lstrip().startswith("@"):
-            return text
-        return re.sub(r"[^\n]", " ", text)
-
-    blanked = CSS_STRING_RE.sub(blank, css)
-    if "\\" in blanked or html.unescape(css) != css:
-        return css.replace("/*", "  ").replace("*/", "  ")
-    return blanked
 
 
 def blank_comments_outside_strings(css: str) -> str:
@@ -491,49 +440,8 @@ def mask_css_strings(css: str, keep_line_breaks: bool = False) -> str:
     return CSS_STRING_RE.sub(mask, css)
 
 
-# html.unescape's own reference pattern, so each piece decodes as it does there.
-HTML_REFERENCE_RE = re.compile(r"(&(?:#[0-9]+;?|#[xX][0-9a-fA-F]+;?|[^\t\n\f <&#;]{1,32};?))")
-
-
 def mask_quoted_declarations(raw: str, css: str) -> str:
-    """`css` with the text a declaration quotes in every reading of `raw` turned to `_`.
-
-    blank_css_strings keeps a stylesheet with a character reference as written, since
-    inside <svg> the browser decodes it and may pair quotes differently (`&quot;`), so
-    a quoted `width:` in a custom property is searched as a declaration. Text that
-    blank_css_strings blanks both in the CSS as written and in the CSS with its
-    references decoded is a quoted value in either reading, so it is masked here.
-    `_` can be part of no declaration match, so a search finds nothing new in the
-    copy. Markup (`<` as written), a backslash in either reading, or a reference that
-    html.unescape drops (`&#1;`: the browser keeps that character) masks nothing.
-    `raw` is the stylesheet as written and `css` the same-length copy searched.
-    """
-    unescaped = html.unescape(raw)
-    if "<" in raw or "\\" in unescaped or unescaped == raw:
-        return css
-    decoded, spans = "", []  # spans[i]: where the text raw[i] decodes to sits in `decoded`
-    for index, piece in enumerate(HTML_REFERENCE_RE.split(raw)):
-        if index % 2:
-            text = html.unescape(piece)
-            spans += [(len(decoded), len(decoded) + len(text))] * len(piece)
-        else:
-            text = piece
-            spans += [(len(decoded) + offset, len(decoded) + offset + 1) for offset in range(len(piece))]
-        decoded += text
-    if decoded != unescaped or any(first == last for first, last in spans):
-        return css
-
-    def quoted(text):
-        # A bare `&` is a delimiter to CSS; `$` reads the same and keeps
-        # blank_css_strings off its character-reference fallback.
-        text = text.replace("&", "$")
-        return [kept != written for kept, written in zip(blank_css_strings(text), text)]
-
-    as_written, after_decoding = quoted(raw), quoted(decoded)
-    return "".join(
-        "_" if char != "\n" and as_written[at] and all(after_decoding[first:last]) else char
-        for at, (char, (first, last)) in enumerate(zip(css, spans))
-    )
+    return mask_quoted_values(raw, css, blank_css_strings)
 
 
 def selector_reaches_segment(selector: str, segments: list) -> bool:

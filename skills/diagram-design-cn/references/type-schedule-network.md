@@ -16,7 +16,7 @@
 
 其中 ES = 最早开始（earliest start）、EF = 最早完成（earliest finish）、LS = 最晚开始（latest start）、LF = 最晚完成（latest finish）、TF = 总时差（total float）。
 
-`scripts/verify-schedule-network.py` 用精确十进制算术重算这些值。它检查的是所给图的自洽性，而不是工期是否可信、依赖是否齐全或真实项目是否可行。
+仓库校验器 `<repo-root>/upstream/scripts/verify-schedule-network.py`（仅仓库 checkout，不随已安装技能分发）用精确十进制算术重算这些值。它检查的是所给图的自洽性，而不是工期是否可信、依赖是否齐全或真实项目是否可行。
 
 ## 布局语法
 
@@ -69,7 +69,7 @@
 
 ## 验证边界
 
-运行 `python3 scripts/verify-schedule-network.py --all` 和 `python3 scripts/test-verify-schedule-network.py`。通用的皮肤、无障碍、渲染和几何门仍然适用。新检查器只认领进度网络图文件；同类的其他视觉类型保留各自的检查。
+在**仓库 checkout** 中运行 `python3 <repo-root>/upstream/scripts/verify-schedule-network.py --all` 和 `python3 <repo-root>/upstream/scripts/test-verify-schedule-network.py`（两者位于仓库脚本目录，不随已安装技能分发）。通用的皮肤、无障碍、渲染和几何门仍然适用。新检查器只认领进度网络图文件；同类的其他视觉类型保留各自的检查。
 
 任务边框描边必须保持可见，包括其实际的描边不透明度。进度网络图子集里没有独立的 `<line>` 标记；每条依赖只用两条显式类型的箭头路径。不能用额外的线去覆盖摘要或任务。
 

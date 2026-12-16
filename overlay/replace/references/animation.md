@@ -115,11 +115,13 @@
 
 PNG 与 SVG 导出默认是静态最终态，除非用户点名要某一步。截取前打开 `?motion=static`，等 `document.fonts.ready`，确认 `data-frame="static"`。SVG 抽取省略 HTML 控件与脚本；源可见的语义标记保证结果完整。
 
-运行技能自带的客观门（动效专项脚本与统一质量门均可；本仓库用 `check.py` 作统一入口）：
+安装版运行随技能分发的统一质量门：
 
 ```bash
-python3 skills/diagram-design-cn/scripts/check.py path/to/animated-diagram.html
+python3 <技能目录>/scripts/check.py path/to/animated-diagram.html
 ```
+
+上游动效专项校验器（`python3 <repo-root>/upstream/scripts/verify-motion.py`、`test-verify-motion.py`、`lint-skin.py`）仅存在于**仓库 checkout** 的脚本目录中，不随已安装技能分发。
 
 它检查：模式/状态声明、连续步号、动效预算、完整 SVG 命名、无 JS 源可见性、装饰可访问性、全套控件、实时播报、减弱动效/打印 CSS、键盘处理、页面隐藏暂停、有界静态/测试覆盖、终步立即停止、与规范控制器逐字节一致。根 SVG 图标标记 `aria-hidden="true"` 的可豁免图示命名检查，但文档仍须包含可访问 SVG（权限策略对比示例为恰好一个）。其对抗性测试会变异规范模板以证明每条违规都会被拒绝。
 

@@ -87,7 +87,7 @@ svg { width: 100%; min-width: 1000px; display: block; }
 }
 ```
 
-窄屏实测用 `reading_check.py`：它在目标窗口（默认 360×800）里量 SVG 汉字的实际显示字号与页面溢出，并能输出保持尺度的滚动版本，见 [quality-workflow.md](quality-workflow.md)。
+窄屏实测用随技能分发的 `python3 <技能目录>/scripts/reading_check.py`：它在目标窗口（默认 360×800）里量 SVG 汉字的实际显示字号与页面溢出，并能输出保持尺度的滚动版本，见 [quality-workflow.md](quality-workflow.md)。在仓库 checkout 中，上游另有 390px 渲染门（`python3 <repo-root>/upstream/scripts/lint-render.py --all`，仅随仓库维护，不随已安装技能分发），检查整页溢出、不可达裁切、缺少局部滚动容器或 `min-width` 与 `viewBox` 不一致。
 
 ### `fit` 的推导
 

@@ -21,10 +21,10 @@
 
 保留下面的通用块字段。每个块另写一个 `procedure` 对象，原样收录该块的 `data-proc-*`，JSON 键去掉 `data-proc-` 前缀。顶层另写 `connectors`，按文档顺序记录同列流转、单据交接和信息转录。每条连线输出 `id`（`data-proc-connector-id`）、`kind`（`data-proc-connector`）、`from`、`to`，以及存在时的 `artifact`（`data-proc-artifact`）。示意办理事件不写入注册表。
 
-有仓库 checkout 时，可在仓库根目录用上游校验器生成这类注册表。它会先校验 SVG，再输出 `source`、`blocks`、`connectors`。用新的输出路径，或在临时文件校验成功后替换已有文件：
+在**仓库 checkout** 中（该脚本位于仓库的 `upstream/scripts/`，不随已安装技能分发），可无需浏览器直接做确定性的校验与导出，输出 `source`、`blocks`、`connectors`。用新的输出路径，或在临时文件校验成功后替换已有文件：
 
 ```sh
-python3 upstream/scripts/verify-procedure-chart.py --registry chart.html > chart.registry.json
+python3 <repo-root>/upstream/scripts/verify-procedure-chart.py --registry path/to/chart.html > path/to/chart.registry.json
 ```
 
 只安装技能包时，按上述字段规则从 HTML 提取。

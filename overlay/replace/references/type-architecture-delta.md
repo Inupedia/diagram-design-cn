@@ -120,7 +120,7 @@
 
 ## 校验及其边界
 
-在上游仓库中运行 `python3 scripts/verify-architecture-delta.py --all`（或传入明确的 HTML 路径）和 `python3 scripts/test-verify-architecture-delta.py`。不带参数时也会检查随附示例。它用标准库 HTML 解析器读取真实属性（包括无引号的值和实体），忽略注释，拒绝格式错误的 SVG 嵌套。合成用例独立于随附示例的坐标，分别证明合法情形和对抗性改动；浅色、深色、讲解版都会检查。这两个脚本是上游维护者工具，不随本技能分发；安装版用 `scripts/check.py` 跑通用质量门，元数据契约按上文逐条核对。
+在**仓库 checkout** 中运行 `python3 <repo-root>/upstream/scripts/verify-architecture-delta.py --all`（或传入明确的 HTML 路径）和 `python3 <repo-root>/upstream/scripts/test-verify-architecture-delta.py`——两者均位于仓库脚本目录，不随已安装技能分发。不带参数时也会检查随附示例。它用标准库 HTML 解析器读取真实属性（包括无引号的值和实体），忽略注释，拒绝格式错误的 SVG 嵌套。合成用例独立于随附示例的坐标，分别证明合法情形和对抗性改动；浅色、深色、讲解版都会检查。安装版用 `python3 <技能目录>/scripts/check.py <图.html>` 跑通用质量门，元数据契约按上文逐条核对。
 
 校验器强制检查：声明的结构、差分语义、网格 / 边界几何、画出的关系端点、预算，以及台账的精确覆盖。它拒绝 CSS transform / 定位覆盖、可能改变边界的 CSS 尺寸、转义的 CSS 声明、显式隐藏的对象 / 台账，以及常见的 CSS 隐藏规则。外层 SVG 的普通响应式尺寸仍然合法。
 

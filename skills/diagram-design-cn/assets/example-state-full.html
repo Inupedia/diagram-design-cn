@@ -33,7 +33,7 @@
       padding: 3rem 2rem;
     }
 
-    .frame { max-width: 1200px; width: 100%; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-sans);
@@ -89,7 +89,11 @@
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
     }
 
-    svg { width: 100%; min-width: 900px; display: block; overflow: visible; }
+    svg { width: 100%; min-width: 1000px; display: block; overflow: visible; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   
   
   </style>
@@ -112,65 +116,65 @@
 
               <!-- 转移线（先画） -->
               <!-- 起点 → 草稿 -->
-              <line x1="12" y1="112" x2="160" y2="112" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow)"/>
+              <line x1="16" y1="112" x2="160" y2="112" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow)"/>
               <!-- 草稿 → 审核中 -->
               <line x1="320" y1="112" x2="480" y2="112" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow)"/>
               <!-- 审核中 → 已发布（焦点 · 正向主路径） -->
               <line x1="640" y1="112" x2="800" y2="112" stroke="#1452e6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
               <!-- 已发布 → 已归档（向下） -->
-              <line x1="880" y1="152" x2="880" y2="212" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow)"/>
+              <line x1="880" y1="152" x2="880" y2="208" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow)"/>
               <!-- 已归档 → 终点（向下） -->
-              <line x1="880" y1="312" x2="880" y2="344" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow)"/>
+              <line x1="880" y1="300" x2="880" y2="340" stroke="#4e5969" stroke-width="1.2" marker-end="url(#arrow)"/>
               <!-- 审核中 → 草稿（驳回回退，虚线弧） -->
-              <path d="M 560 68 C 560 4, 240 4, 240 68" fill="none" stroke="#4e5969" stroke-width="1.2" stroke-dasharray="4,3" stroke-dashoffset="6.01" marker-end="url(#arrow)"/>
+              <path d="M 560 68 C 560 8, 240 8, 240 68" fill="none" stroke="#4e5969" stroke-width="1.2" stroke-dasharray="4,3" stroke-dashoffset="6.01" marker-end="url(#arrow)"/>
 
-              <!-- 转移标签：中文事件词 sans 10px · 自然字距 -->
-              <rect x="66" y="92" width="40" height="16" rx="2" fill="#ffffff"/>
-              <text x="86" y="104" fill="#4e5969" font-size="10" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">创建</text>
+              <!-- 转移标签：中文事件词 sans 11px · 自然字距 -->
+              <rect x="66" y="88" width="44" height="18" rx="2" fill="#ffffff"/>
+              <text x="88" y="101" fill="#4e5969" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">创建</text>
 
-              <rect x="384" y="92" width="40" height="16" rx="2" fill="#ffffff"/>
-              <text x="404" y="104" fill="#4e5969" font-size="10" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">提交</text>
+              <rect x="378" y="88" width="44" height="18" rx="2" fill="#ffffff"/>
+              <text x="400" y="101" fill="#4e5969" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">提交</text>
 
-              <rect x="698" y="92" width="44" height="16" rx="2" fill="#ffffff"/>
-              <text x="720" y="104" fill="#1452e6" font-size="10" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">通过</text>
+              <rect x="698" y="88" width="44" height="18" rx="2" fill="#ffffff"/>
+              <text x="720" y="101" fill="#1452e6" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">通过</text>
 
-              <rect x="888" y="172" width="36" height="16" rx="2" fill="#ffffff"/>
-              <text x="906" y="184" fill="#4e5969" font-size="10" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">过期</text>
+              <rect x="890" y="170" width="40" height="18" rx="2" fill="#ffffff"/>
+              <text x="910" y="183" fill="#4e5969" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">过期</text>
 
-              <rect x="888" y="318" width="36" height="16" rx="2" fill="#ffffff"/>
-              <text x="906" y="330" fill="#4e5969" font-size="10" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">清理</text>
+              <rect x="890" y="310" width="40" height="18" rx="2" fill="#ffffff"/>
+              <text x="910" y="323" fill="#4e5969" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">清理</text>
 
               <!-- 驳回 · 修改（回退弧上的标签） -->
-              <rect x="360" y="8" width="80" height="16" rx="2" fill="#ffffff"/>
-              <text x="400" y="20" fill="#4e5969" font-size="10" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">驳回 · 修改</text>
+              <rect x="358" y="10" width="84" height="18" rx="2" fill="#ffffff"/>
+              <text x="400" y="23" fill="#4e5969" font-size="11" font-weight="500" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">驳回 · 修改</text>
 
               <!-- 起点实心圆 -->
-              <circle cx="4" cy="112" r="6" fill="#1d2129"/>
+              <circle cx="8" cy="112" r="6" fill="#1d2129"/>
 
               <!-- 状态：草稿 -->
               <rect x="160" y="72" width="160" height="80" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
-              <text x="240" y="120" fill="#1d2129" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">草稿</text>
-              <text x="240" y="138" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">未发布 · 可编辑</text>
+              <text x="240" y="108" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">草稿</text>
+              <text x="240" y="128" fill="#4e5969" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">未发布 · 可编辑</text>
 
               <!-- 状态：审核中 -->
               <rect x="480" y="72" width="160" height="80" rx="8" fill="#ffffff" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
-              <text x="560" y="120" fill="#1d2129" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">审核中</text>
-              <text x="560" y="138" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">等待编辑审批</text>
+              <text x="560" y="108" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">审核中</text>
+              <text x="560" y="128" fill="#4e5969" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">等待编辑审批</text>
 
               <!-- 状态：已发布（焦点） -->
               <rect x="800" y="72" width="160" height="80" rx="8" fill="rgba(20,82,230,0.08)" stroke="#1452e6" stroke-width="1.4"/>
-              <text x="880" y="120" fill="#1d2129" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">已发布</text>
-              <text x="880" y="138" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">对外可见 · 收录生效</text>
+              <text x="880" y="108" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">已发布</text>
+              <text x="880" y="128" fill="#4e5969" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">对外可见 · 收录生效</text>
 
               <!-- 状态：已归档 -->
-              <rect x="800" y="212" width="160" height="100" rx="8" fill="rgba(29,33,41,0.05)" stroke="rgba(78,89,105,0.60)" stroke-width="1"/>
-              <text x="880" y="260" fill="#1d2129" font-size="12" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">已归档</text>
-              <text x="880" y="278" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">停止收录 · 列表隐藏</text>
-              <text x="880" y="296" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">旧链接跳转保留</text>
+              <rect x="800" y="208" width="160" height="92" rx="8" fill="rgba(29,33,41,0.05)" stroke="rgba(78,89,105,0.60)" stroke-width="1"/>
+              <text x="880" y="238" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">已归档</text>
+              <text x="880" y="260" fill="#4e5969" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">停止收录 · 列表隐藏</text>
+              <text x="880" y="278" fill="#4e5969" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">旧链接跳转保留</text>
 
               <!-- 终点双环圆 -->
-              <circle cx="880" cy="352" r="8" fill="none" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
-              <circle cx="880" cy="352" r="5" fill="#1d2129"/>
+              <circle cx="880" cy="348" r="8" fill="none" stroke="rgba(29,33,41,0.30)" stroke-width="1"/>
+              <circle cx="880" cy="348" r="5" fill="#1d2129"/>
             </svg>
     </div>
     <div class="cards">
@@ -184,7 +188,7 @@
         <div class="card-header"><span class="card-dot ink"></span><h3>实心圆起 · 双环圆终</h3></div>
         <ul>
           <li>实线 = 正向转移，虚线 = 回退转移</li>
-          <li>转移标签为中文事件词，骑线白底遮罩</li>
+          <li>转移标签为中文事件词，带白底遮罩并与连线保持净空</li>
         </ul>
       </div>
       <div class="card">

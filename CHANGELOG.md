@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2.6.262-cn.1 — 2026-12-16
+
+- **同步上游 [2.6.262](https://github.com/cathrynlavery/diagram-design/commit/f2013f5efdaedc65706aaf4fecedce7687c1223e)**（`2.6.235 → 2.6.262`）：
+  - **独立 SVG 导出补齐固有尺寸**：`export_svg.py` 校验根 `viewBox` 后，对同时缺少 `width`/`height` 的独立 `<svg>` 自动写入对应固有宽高（如 `width="1000" height="360"`），便于 Gapplin 等桌面 SVG 查看器按真实比例缩放；继续保持中文离线 `@font-face` 内嵌、零 Google Fonts `@import`。
+  - **自由标签与遮罩标签碰撞检测**：`self_check.py` 新增 `check_free_text_collisions`，除盒内文字溢出外，同步拦截撞进相邻节点盒或与同行兄弟标签重叠的自由/纸色遮罩标签；`verify_geometry.py` 增强内联 CSS 与 `<g>` 组继承 `marker-start`/`marker-end` 识别；`plantuml_extract.py` 修复并行无向边误判环与 `isdecimal()` 处理。
+  - **区分随技能包分发脚本与仓库维护脚本**：在 `SKILL.md` 新增“两类脚本位置”说明（按中文安装版真实脚本清单列出，不含已剔除的 `report_issue.py`），并统一更新 `animation.md`、`export.md`、`export-registry.md`、`output-spec.md`、`style-guide.md` 与 4 份类型参考文档中的脚本路径。
+- **重绘并刷新状态机三档示例（`example-state*`）与公开缩略图**：修复 `svg min-width`（`900px → 1000px`）使 360px 窄屏最小汉字达 11px，修正起点/终点圆边界余量、提升节点名与转移标签至 14px/11px 并垂直居中，三档几何完全同构并同步更新 `screenshots/state.png`。
+
 ## 2.6.235-cn.2 — 2026-12-12
 
 - **全面升级至国内主流产品设计语言**：默认色板由欧美 SaaS 靛紫（`#4f46e5`）迁移至国内一线设计体系（飞书、钉钉、阿里云、Arco / TDesign / AntV）同色域的**科技蓝焦点色**（浅色 `#1452e6` / 深色 `#5b95ff`）+ 冷灰中性墨（`#1d2129` / `#4e5969` / `#646e7d`）+ 浅灰表面（`#f7f8fa`）+ 高辨识度五色系列色板（绿 / 橙 / 红 / 青 / 紫），浅深两档全部文字角色均满足 WCAG AA ≥ 4.5:1，插件清单 `brandColor` 同步更新。

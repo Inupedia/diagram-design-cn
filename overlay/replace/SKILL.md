@@ -12,6 +12,8 @@ metadata:
 
 五十六种视觉类型（上游 54 种 + 思维导图、哑铃图）。语义模式描述行为，类型参考描述布局。
 
+**两类脚本位置。** 随技能包分发的助手都在 `<技能目录>/scripts/` 下，包括中文入口（`check.py`、`embed_fonts.py`、`export.py`、`cjk_metrics.py`、`reading_check.py`、`content_check.py`、`catalog.py`、`profiles.py`、`reskin.py`、`zh_check.py`）与底层工具（`self_check.py`、`verify_geometry.py`、`verify_problem_investigation.py`、`export_svg.py`、`export_png.py`、`export_pdf.py`、`*_extract.py`、`mcp_server.py`）。参考文档提到的仓库维护脚本（`verify-*`、`test-verify-*`、`lint-*`、`build-*`）仅存在于仓库 checkout，切勿在已安装技能目录直接执行裸路径。
+
 ---
 
 ## 0. 四层渐进式加载与样式选择
