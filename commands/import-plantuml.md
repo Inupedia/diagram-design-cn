@@ -26,7 +26,7 @@ allowed-tools:
 
 - `--format` — `html`（默认）、`svg`、`png` 或 `html+png`（非 HTML 格式经 `scripts/export.py` 导出）。
 - `--size` — `output-spec.md` 中的任一尺寸预设。
-- `--detail` — `faithful`（≤24 节点，分区）、`balanced`（≤12）、`simplified`（≤7）。
+- `--detail` — `faithful`（≤24 节点，分区）、`balanced`（≤9）、`simplified`（≤7）。
 - `--audience` — `engineer`、`mixed`、`executive`（决定措辞，不决定节点数）。
 - `--type` — 强制指定图表类型。
 - `--diagram` — 图块索引或 `all`（每块各出一个文件）。指定单个索引时仅该块解析失败才报错，其余无法解析的块在头部列为 `unparsed`；传 `all` 时任一块失败即报错。

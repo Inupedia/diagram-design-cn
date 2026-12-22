@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2.6.275-cn.1 — 2026-12-22
+
+- **同步上游 [2.6.275](https://github.com/cathrynlavery/diagram-design/commit/95425ddeaa260935288e498ac36f1a8a7cbd90e6)**（`2.6.262 → 2.6.275`）：
+  - **导入默认 `balanced` 细节预算对齐标准复杂度上限（#673）**：统一将 `SKILL.md`、`references/output-spec.md`、4 份导入命令（`commands/import-{drawio,excalidraw,mermaid,plantuml}.md`）及 `references/import-{drawio,mermaid}.md` 与 `example-import-drawio-full.html` 讲解卡中的 `balanced` 预算收口为 `≤ 9` 节点、`≤ 12` 连线，消除此前 `≤ 12` / `≤ 16` 与标准预算之间的口径不一致。
+  - **手动品牌接入与品牌交接走完整角色校验流程（#672）**：更新 `references/onboarding.md` 与 `references/style-guide.md`，要求手动输入令牌与品牌交接（Brand handoff）将颜色和字体映射到生效语义角色与排版角色、执行第 3 步对比度与约束检查并预览第 4 步“旧值 → 新值”提案（未获批准的角色保持原值），再写入本张成品或 JSON 品牌档案，不新增未解析的自定义区块，也不改写技能安装目录。
+  - **`default` 品牌档案始终同步最新出厂默认（#669）**：更新 `references/profiles.md`，明确中文版 `load default`、`reset` 与 `.diagram-design` 的 `profile: default` 每次均直接读取并校验当前技能包最新 `styles/default.json`（技能更新后自动同步，不因旧版冻结快照滞后，且绝不将自定义配置误标为 `default`）。
+
 ## 2.6.262-cn.1 — 2026-12-16
 
 - **同步上游 [2.6.262](https://github.com/cathrynlavery/diagram-design/commit/f2013f5efdaedc65706aaf4fecedce7687c1223e)**（`2.6.235 → 2.6.262`）：

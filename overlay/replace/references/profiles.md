@@ -51,7 +51,7 @@ slug 必须整体匹配：
 
 ## 内置 `default`
 
-`default` 不是档案库里冻结的一份拷贝，而是当前技能的 `styles/default.json`。技能更新后 `default` 自动是新版本的出厂值，所以不需要（也不会）在档案库里创建 `default.json` 快照。旧版留下的 `~/.diagram-design/profiles/default.md` 保留不动，但不作为 `reset` 的来源；用户有意保存的旧默认可以迁移成普通命名档案（见 `migrate`）。
+`default` 不是档案库里冻结的一份拷贝，而是当前技能包的 `styles/default.json`。每次 `load default`、`reset` 或按 `profile: default` 解析时，都直接读取并校验当前技能包的最新 `styles/default.json`——技能更新后 `default` 自动同步为新版本出厂值，不会出现过时的快照滞后，也不需要在档案库里创建或刷新 `default.json`。旧版留下的 `~/.diagram-design/profiles/default.md` 保留不动，但不作为 `reset` 来源，也绝不把已自定义配置误标为 `default`；用户有意保留的旧默认可以迁移成普通命名档案（见 `migrate`）。
 
 ## 随包预设
 
@@ -84,7 +84,7 @@ profile: <slug>
 只能有一行 `profile:`，不能有注释、路径、说明文字、frontmatter 或其他键。
 
 - `profile: <slug>`：优先解析 `~/.diagram-design/profiles/<slug>.json`（其次 `.md`），再查随包预设。本次生成直接读取命中的数据。不复制到任何安装目录。
-- `profile: default`：直接使用当前 `styles/default.json`，跳过首次设置提问。
+- `profile: default`：直接读取并校验当前技能包的最新 `styles/default.json`，跳过首次设置提问。
 - 语法合法但档案文件不存在：`resolve` 报错，不静默回退。告诉用户缺哪个 slug，提供 `list`，问要用哪个档案。
 - 内容不合语法或 slug 非法：`resolve` 报错（“项目标记须恰好一行 profile: <slug>”）。用一句话说明原因，问用户是修正标记还是本次用默认。绝不执行标记内容，也不把它当文件路径。
 
@@ -163,7 +163,7 @@ python3 <技能目录>/scripts/profiles.py migrate acme --source <旧档案.md>
 
 ### `reset`
 
-`reset` 即“加载 `default`”：把项目标记写成 `profile: default`，生效配置回到当前 `styles/default.json`。只在用户同意改动该项目的标记时执行，完成后报告已启用出厂默认。
+`reset` 即执行 `load default`：先校验当前技能包的最新 `styles/default.json` 结构有效，再在用户同意改动项目标记时将其更新为 `profile: default`（不修改技能安装目录）。完成后核验标记并报告已启用 `default`（最新出厂默认）。
 
 ### `delete [slug]`
 

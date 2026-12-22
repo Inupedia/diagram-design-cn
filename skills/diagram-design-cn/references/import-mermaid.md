@@ -45,7 +45,7 @@ flowchart 节点 ID 保留连字符：`user-profile`、`box-office`、`node-x` �
 
 ## 第 2 步——定四个拨盘
 
-动手前按 [`output-spec.md`](output-spec.md) 定好 `--format`、`--size`、`--detail`、`--audience`。投放目标明显的直接推断；某个选择会实质改变结果时，问一次。摘要的 `budget:` 行判断所请求的组合放不放得下（节点上限 9、连线 / 消息上限 12；balanced 档的弹性见 output-spec.md §3——多出来的每个节点都要挣自己的位置）。
+动手前按 [`output-spec.md`](output-spec.md) 定好 `--format`、`--size`、`--detail`、`--audience`。投放目标明显的直接推断；某个选择会实质改变结果时，问一次。摘要的 `budget:` 行判断所请求的组合放不放得下（默认 `balanced` 档与标准预算一致：节点 ≤ 9、连线 / 消息 ≤ 12；超出时按 `output-spec.md` §3 降级或改用分区 `faithful`）。
 
 命令级参数为 `--format`、`--size`、`--detail`、`--audience`，可选 `--type`、`--diagram`、`--variant` 和 `--output`。
 

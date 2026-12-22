@@ -26,7 +26,7 @@ allowed-tools:
 
 - `--format` — `html`（默认）、`svg`、`png` 或 `html+png`（非 HTML 格式经 `scripts/export.py` 导出）。
 - `--size` — `output-spec.md` 中的任一尺寸预设。
-- `--detail` — `faithful`（≤24 节点，分区）、`balanced`（≤12）、`simplified`（≤7）。
+- `--detail` — `faithful`（≤24 节点，分区）、`balanced`（≤9）、`simplified`（≤7）。
 - `--audience` — `engineer`、`mixed`、`executive`（决定措辞，不决定节点数）。
 - `--type` — 强制指定图表类型。
 - `--variant` — `light`、`dark` 或 `full`（讲解版）。

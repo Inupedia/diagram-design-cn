@@ -28,7 +28,7 @@ allowed-tools:
 
 - `--format` — `html`（默认）、`svg`、`png` 或 `html+png`。非 HTML 格式均先生成 HTML，再经 `scripts/export.py`（见 `references/export.md`）导出，禁止手写导出文件。
 - `--size` — `output-spec.md` 中的任一尺寸预设：`doc-inline`、`doc-wide`、`slide-16x9`、`slide-4x3`、`social-og`、`social-square`、`print-a4-landscape`、`print-a3-landscape`、`print-letter-landscape`、`fit`。
-- `--detail` — `faithful`（≤24 节点，分区）、`balanced`（≤12）、`simplified`（≤7）。
+- `--detail` — `faithful`（≤24 节点，分区）、`balanced`（≤9）、`simplified`（≤7）。
 - `--audience` — `engineer`、`mixed`、`executive`（决定措辞，不决定节点数）。
 - `--type` — 强制指定图表类型，跳过自动推断。
 - `--page` — 页索引、页名称或 `all`（每页各出一个文件）。

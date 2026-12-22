@@ -40,7 +40,7 @@
 
 只经过首次设置提问、不走来源提取的两个选项，用同样的收尾：
 
-- **(d) 手动：** 接受用户给的令牌，写成一份 JSON 配置（只含与默认不同的角色），再提议保存为命名档案。
+- **(d) 手动：** 将粘贴的颜色映射到语义角色、提供的字体映射到排版角色，运行第 3 步约束检查并展示第 4 步“旧值 → 新值”提案（未获批准变更的角色保持原值）；在第 5 步将批准后的值应用到本张成品或 JSON 品牌档案（只含与默认不同的生效角色，不新增未解析的自定义区块、不改写安装目录里的默认样式），再提议保存为命名档案。
 - **(e) 默认：** 用随包皮肤继续。要为这个项目固定这个选择，提议写一个内容恰好为 `profile: default` 的 `.diagram-design` 标记；只在用户明确同意后写。
 
 ---
@@ -152,7 +152,7 @@ agent-browser navigate https://example.com --screenshot out.png --html out.html
 
 ## 第 4 步——预览提案
 
-给用户看将要改变的内容——只列被覆盖的角色，其余保持当前默认：
+向用户展示语义角色与排版角色的拟议变更——只列待覆盖的角色，用户未批准变更的角色保持当前值：
 
 ```diff
  {
@@ -184,7 +184,7 @@ agent-browser navigate https://example.com --screenshot out.png --html out.html
 ## 第 5 步——应用
 
 - **只改这一张：** 直接改产出 HTML 的 `:root` 令牌与 SVG 内对应色值 / 字面字体栈，换了字体就跑 `embed_fonts.py`。
-- **复用：** 把配置写成 JSON（只含与默认不同的项），按 [`profiles.md`](profiles.md) 用 `profiles.py save <slug> --source 配置.json` 存入档案库。不需要、也不允许改写技能安装目录里的默认样式。
+- **复用：** 把批准后的语义角色与排版角色覆盖项写成 JSON（只含与默认不同的项），按 [`profiles.md`](profiles.md) 用 `profiles.py save <slug> --source 配置.json` 存入档案库。不需要、也不允许改写技能安装目录里的默认样式；`default` 始终读取当前包的 `styles/default.json`，绝不会把自定义配置误存为 `default`。
 
 然后用新配置重建一张示例，确认新皮肤读起来干净：
 

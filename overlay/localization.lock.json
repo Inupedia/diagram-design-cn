@@ -1,7 +1,7 @@
 {
   "SKILL.md": {
-    "upstream_sha256": "a1452a9787ee4e0eb90ab4969a4a71bfc5c2f9076432f4537e0ff4e5f4aeeab1",
-    "upstream_version": "2.6.262"
+    "upstream_sha256": "e5e7b211b195414f07b844d00b540ab50b2d759b4dbae50d1c71efe9005cd0d8",
+    "upstream_version": "2.6.275"
   },
   "assets/example-arc-diagram-dark.html": {
     "upstream_sha256": "acd6b0c9d174b7d915d1e4e1a98a6019c30b02b8e5264f53f4ef2657dcbde77e",
@@ -1052,12 +1052,12 @@
     "upstream_version": "2.6.192"
   },
   "references/onboarding.md": {
-    "upstream_sha256": "a94be549785f93b6368d2067539d60aee4f95281bec8fc0c0963c5bf9e67d3c6",
-    "upstream_version": "2.6.210"
+    "upstream_sha256": "35e3706d4b47674f3aab79921692ea851827dfe9090dd6c3e7afddee47357252",
+    "upstream_version": "2.6.275"
   },
   "references/output-spec.md": {
-    "upstream_sha256": "c3e04b81a635286e9307b3666eb7a5b8e6f4a3f0c79f4557ee534f3ee9854934",
-    "upstream_version": "2.6.262"
+    "upstream_sha256": "7a573bfcf548a403a6bde26930c4958ed194e48a87489d5a88ad8e0d127ac758",
+    "upstream_version": "2.6.275"
   },
   "references/presets/blueprint.md": {
     "upstream_sha256": "390b00eba5161327572beb384c24050944de47fb0d1d570a924bcc59e9f1badb",
@@ -1092,16 +1092,16 @@
     "upstream_version": "2.6.185"
   },
   "references/profiles.md": {
-    "upstream_sha256": "2b2741a8c01ca4fcc4515dc58f9d1b4d74a9f60eca6022ad19724ac24b3e4db0",
-    "upstream_version": "2.6.210"
+    "upstream_sha256": "c196d19063e4f6a9334fad3a5c7df385cc5a364b4cbea03047bf8d36bf127461",
+    "upstream_version": "2.6.275"
   },
   "references/semantic-patterns.md": {
     "upstream_sha256": "7fc5e1e4197f70767807060748f25442f98fdb4fb1d6dea682740ad601e30744",
     "upstream_version": "2.6.235"
   },
   "references/style-guide.md": {
-    "upstream_sha256": "ca064930e6681f304ee2845a055d660969712439154ff71e28b77cc9bc4eeb8a",
-    "upstream_version": "2.6.262"
+    "upstream_sha256": "eade783c09ced94b2bd7c5260ab406098143b25f137b3e9d97dfc301e4e9049b",
+    "upstream_version": "2.6.275"
   },
   "references/type-architecture-delta.md": {
     "upstream_sha256": "657bd9d75b9ce77f665f52f35c7cb7cdbff48dd03523a88a9f2f7d0cdad88e37",

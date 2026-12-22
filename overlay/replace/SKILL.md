@@ -364,7 +364,7 @@ UML、时序、状态机、泳道、轴测、桑基、Wardley 等有明确词汇
 |---|---|---|
 | **格式** | `html` · `svg` · `png` · `pdf` · `html+png` | `html` |
 | **尺寸** | `doc-inline` · `doc-wide` · `slide-16x9` · `slide-4x3` · `social-og` · `social-square` · `print-a4-landscape` · `print-a3-landscape` · `print-letter-landscape` · `fit` | `doc-inline` |
-| **细节** | `faithful`（≤24 节点，分区）· `balanced`（≤12）· `simplified`（≤7） | `balanced` |
+| **细节** | `faithful`（≤24 节点，分区）· `balanced`（≤9）· `simplified`（≤7） | `balanced` |
 | **受众** | `engineer` · `mixed` · `executive`——决定措辞，不决定数量 | `mixed` |
 
 尺寸预设同时决定 `viewBox` **和** 字阶；`faithful` 是唯一可超出 §8 预算的级别——超过 9 个节点要分区，超过 24 个要拆图。§7 连线硬规则永不放宽。

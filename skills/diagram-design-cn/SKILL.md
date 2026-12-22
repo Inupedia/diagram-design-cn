@@ -3,7 +3,7 @@ name: diagram-design-cn
 description: 生成、重绘或修改中文图表，默认输出内联 SVG 的独立 HTML，可导出 SVG/PNG/PDF。覆盖 56 种类型：架构（含交互拓扑、包含作用域、变更对比）、IT 现状、流程图、时序、状态机（含生命周期）、ER、数据库 schema、UML 类图、事件建模、服务蓝图、需求追溯、步骤、时间线、Git 分支图、泳道、象限、雷达、极坐标、飞轮、嵌套、树（含块分解）、思维导图、组织架构、分层、爆炸轴测、轴测平面、维恩、金字塔/漏斗、矩形树图/马赛克、单元格图、热力图、柱状、哑铃、瀑布、折线（斜率/山脊/流图/凹凸）、甘特、进度网络、散点（气泡/蜂群/箱线）、数据栈全景、流程、奖章架构、数据流、数据平台集成与安全矩阵、桑基、鱼骨、Wardley、看板、用户旅程、部署、依赖（弧线图、问题调查）、故事地图、SBGN、数据包结构图、办事流程图；支持 Mermaid/draw.io/Excalidraw/PlantUML 重绘、中文字体内嵌、品牌样式与可选动效。不用于一般网页或应用界面开发。
 license: MIT
 metadata:
-  version: "2.6.262-cn.1"
+  version: "2.6.275-cn.1"
 ---
 
 # 图表设计（中文版）
@@ -364,7 +364,7 @@ UML、时序、状态机、泳道、轴测、桑基、Wardley 等有明确词汇
 |---|---|---|
 | **格式** | `html` · `svg` · `png` · `pdf` · `html+png` | `html` |
 | **尺寸** | `doc-inline` · `doc-wide` · `slide-16x9` · `slide-4x3` · `social-og` · `social-square` · `print-a4-landscape` · `print-a3-landscape` · `print-letter-landscape` · `fit` | `doc-inline` |
-| **细节** | `faithful`（≤24 节点，分区）· `balanced`（≤12）· `simplified`（≤7） | `balanced` |
+| **细节** | `faithful`（≤24 节点，分区）· `balanced`（≤9）· `simplified`（≤7） | `balanced` |
 | **受众** | `engineer` · `mixed` · `executive`——决定措辞，不决定数量 | `mixed` |
 
 尺寸预设同时决定 `viewBox` **和** 字阶；`faithful` 是唯一可超出 §8 预算的级别——超过 9 个节点要分区，超过 24 个要拆图。§7 连线硬规则永不放宽。
