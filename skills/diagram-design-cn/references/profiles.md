@@ -35,7 +35,6 @@ slug 必须整体匹配：
   "slug": "acme",
   "created": "2026-08-14",
   "updated": "2026-08-14",
-  "source-url": "https://example.com",
   "notes": "主站品牌",
   "colors": {"accent": "#9b1c1c"},
   "fonts": {"sans": "'Brand Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"}

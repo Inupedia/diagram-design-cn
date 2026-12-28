@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2.6.286-cn.2 — 2026-12-28
+
+- **消除第三方内容暴露（Snyk `W011` 间接提示注入告警）并收口纯离线信任边界**：
+  - 明确 `SKILL.md` 默认必经主流程仅基于当前对话需求或当前工作区自有代码与结构化事实离线制图，不发起任何网络请求，也不读取外部网页或第三方文档。
+  - 将 `SKILL.md` §11、`references/import-{drawio,mermaid,excalidraw,plantuml}.md` 及对应命令/提示词收敛为按需启用的“工作区自有本地图表源码离线重绘”可选分支（仅经本地确定性提取器输出结构 IR），清理第三方来源表述。
+  - 将 `references/onboarding.md` 与 `references/style-guide.md` 品牌接入收敛为纯本地离线方式（工作区结构化 CSS/SCSS/JSON 令牌目录、粘贴色值或本地预设档案），移除在线抓取外部网站的 `agent-browser` / `fetch` 流程，并将辅助文档外链改为被动事实说明，新增打包防退化回归测试。
+
 ## 2.6.286-cn.1 — 2026-12-28
 
 - **同步上游 [2.6.286](https://github.com/cathrynlavery/diagram-design/commit/987b52658a9dd4f1677a9fdd44c26c41d259bda4)**（`2.6.275 → 2.6.286`）：

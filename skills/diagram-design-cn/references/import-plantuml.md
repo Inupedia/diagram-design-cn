@@ -1,12 +1,12 @@
-# 从 PlantUML 导入
+# 重绘本地 PlantUML 源码（可选分支）
 
-把 PlantUML 的时序图与类图源码重绘成投放目标所需的格式、尺寸、细节级别的标准图表。
+将当前工作区（项目仓库）内自有的 PlantUML 时序图与类图本地源码重绘成投放目标所需的格式、尺寸、细节级别的标准图表。本流程仅在用户明确指定本仓库既有 PlantUML 文件或代码围栏时按需启用，不属于默认新建图表的必经流程，也不读取外部链接或第三方来源文件。
 
 **这是重绘，不是渲染，也不是格式转换。** PlantUML 提供参与者、消息、类元（classifier）与关系。丢弃 skinparam、主题、sprite、颜色和字体；在本技能的设计系统里重新排版。绝不调用 `plantuml.jar`、Graphviz 或 PlantUML 服务器。
 
 ## 触发
 
-用户要求转换、重绘、简化、美化 `.puml`、`.plantuml`、`.pu`，或 Markdown 里的 `plantuml` / `puml` 代码块，或使用 `/diagram-design:import-plantuml` 时，载入本文件。
+用户明确指定当前工作区内的 `.puml`、`.plantuml`、`.pu`，或本地 Markdown 里的 `plantuml` / `puml` 代码块要求重绘、简化、美化，或使用 `/diagram-design:import-plantuml` 时，按需载入本文件。
 
 ---
 

@@ -9,7 +9,7 @@ allowed-tools:
   - Glob
 ---
 
-使用已安装的 `diagram-design-cn` 重绘 `$1`。以[导入参考](../skills/diagram-design-cn/references/import-mermaid.md)和[输出规格](../skills/diagram-design-cn/references/output-spec.md)为唯一权威依据。
+使用已安装的 `diagram-design-cn` 离线重绘当前工作区自有的本地源码 `$1`（不拉取外部网址或第三方文档）。以[重绘参考](../skills/diagram-design-cn/references/import-mermaid.md)和[输出规格](../skills/diagram-design-cn/references/output-spec.md)为唯一权威依据。
 
 完整参数字符串：`$ARGUMENTS`
 

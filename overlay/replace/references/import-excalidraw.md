@@ -1,12 +1,12 @@
-# 从 Excalidraw 导入
+# 重绘本地 Excalidraw 源码（可选分支）
 
-把 Excalidraw 白板重绘成投放目标所需的格式、尺寸、细节级别的标准图表。
+将当前工作区（项目仓库）内自有的 Excalidraw 本地白板场景文件重绘成投放目标所需的格式、尺寸、细节级别的标准图表。本流程仅在用户明确指定本仓库既有 `.excalidraw` 文件时按需启用，不属于默认新建图表的必经流程，也不读取外部链接或第三方来源文件。
 
 **这是重绘，不是渲染，也不是格式转换。** Excalidraw 场景提供内容——形状、连线、绑定标签、框架（frame）、分组——外加手拖的草图坐标。丢弃草图几何、手绘风的粗糙样式和源色板；在本技能的设计系统里重新排版。保留白板歪扭盒子的“转换器”只是换了字体的 Excalidraw 输出。
 
 ## 触发
 
-用户要求转换、重绘、整理、美化 `.excalidraw` 或 `.excalidraw.json` 文件（从 excalidraw.com、桌面应用或 Obsidian 插件保存的），或使用 `/diagram-design:import-excalidraw` 时，载入本文件。
+用户明确指定当前工作区内的 `.excalidraw` 或 `.excalidraw.json` 本地白板源文件要求重绘、整理、美化，或使用 `/diagram-design:import-excalidraw` 时，按需载入本文件。
 
 ---
 

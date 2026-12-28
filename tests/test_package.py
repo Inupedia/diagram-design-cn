@@ -59,6 +59,26 @@ class PackageTests(unittest.TestCase):
         guide = (self.skill / "SKILL.md").read_text(encoding="utf-8")
         self.assertNotIn("report_issue.py", guide)
 
+    def test_package_avoids_third_party_content_exposure_triggers(self):
+        guide = (self.skill / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("全程离线本地运行", guide)
+        self.assertIn("可选分支：重绘工作区自有图表源码", guide)
+        forbidden = (
+            "agent-browser",
+            "抓取在线网站",
+            "抓取页面",
+            "这是一个外部网址",
+            "excalidraw.com",
+            "源是别家的品牌图",
+            "引用 [README 安装指引](https://",
+        )
+        docs = [self.skill / "SKILL.md", *sorted((self.skill / "references").glob("*.md"))]
+        for path in docs:
+            text = path.read_text(encoding="utf-8")
+            for phrase in forbidden:
+                with self.subTest(document=path.relative_to(self.skill), phrase=phrase):
+                    self.assertNotIn(phrase, text)
+
     def test_detached_user_workflow_keeps_package_unchanged(self):
         before = {
             p.relative_to(self.skill): hashlib.sha256(p.read_bytes()).hexdigest()

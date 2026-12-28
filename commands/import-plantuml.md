@@ -9,7 +9,7 @@ allowed-tools:
   - Glob
 ---
 
-将 `$1` 处的 PlantUML 源文件重绘为本技能设计体系下的中文图表，以 [`skills/diagram-design-cn/references/import-plantuml.md`](../skills/diagram-design-cn/references/import-plantuml.md) 与 [`skills/diagram-design-cn/references/output-spec.md`](../skills/diagram-design-cn/references/output-spec.md) 为唯一权威依据。
+将当前工作区自有的本地 PlantUML 源文件 `$1` 离线重绘为本技能设计体系下的中文图表（不拉取外部网址或第三方文档），以 [`skills/diagram-design-cn/references/import-plantuml.md`](../skills/diagram-design-cn/references/import-plantuml.md) 与 [`skills/diagram-design-cn/references/output-spec.md`](../skills/diagram-design-cn/references/output-spec.md) 为唯一权威依据。
 
 完整参数字符串：`$ARGUMENTS`
 

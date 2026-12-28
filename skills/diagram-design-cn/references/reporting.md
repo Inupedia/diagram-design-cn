@@ -9,4 +9,4 @@
    - 确定属于上游引擎、几何校验或提取器的问题：[diagram-design Issues](https://github.com/cathrynlavery/diagram-design/issues)
 4. 每个独立问题单独起草一份议题。
 
-绝不把疑似安全漏洞发成公开 Issue。请引导用户通过私有安全通报表单反馈：https://github.com/cathrynlavery/diagram-design/security/advisories/new。
+绝不把疑似安全漏洞发成公开 Issue；对应的私有安全通报表单位于 https://github.com/cathrynlavery/diagram-design/security/advisories/new。

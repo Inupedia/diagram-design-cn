@@ -43,7 +43,7 @@
 
 按表中顺序匹配，Cowork 优先于 Claude Code。证据不足时标为 `unknown`，提示可指定宿主。安装渠道按优先级判定：宿主插件目录（如 `.claude/plugins`、`.codex/plugins`、`.cursor/plugins` 或 `plugin-cache`）为 `marketplace`。其后依次为符合中文版维护者标记的 `maintainer-checkout`、有 `.git` 元数据的 `git`、其他带 `plugins` / `marketplace` / `marketplaces` 路径段的 `marketplace`、普通目录 `copied`。路径中的市场标记优先于其中的仓库文件。
 
-报告宿主、渠道与证据，并引用 [README 安装指引](https://github.com/Inupedia/diagram-design-cn#简介与用法) 说明修复路径。Claude Code 市场安装核对插件面板后可执行 `/reload-plugins`。Codex 市场安装升级当前中文插件来源后开新会话。Pi Git 安装用 `pi update --extensions`，再 `/reload`。其他 Git 安装在原检出更新，复制安装替换技能目录。维护者检出按本仓库同步流程验收。Playwright 缺失时定位到实际导出解释器。Cowork 的沙箱依赖由会话环境提供，Cursor 用代理终端的解释器，市场安装在依赖就绪后重开会话。
+报告宿主、渠道与证据及本地修复路径（安装说明位于仓库 `README.md`“简介与用法”一节）。Claude Code 市场安装核对插件面板后可执行 `/reload-plugins`。Codex 市场安装升级当前中文插件来源后开新会话。Pi Git 安装用 `pi update --extensions`，再 `/reload`。其他 Git 安装在原检出更新，复制安装替换技能目录。维护者检出按本仓库同步流程验收。Playwright 缺失时定位到实际导出解释器。Cowork 的沙箱依赖由会话环境提供，Cursor 用代理终端的解释器，市场安装在依赖就绪后重开会话。
 
 市场安装额外比较根目录可读的 `.claude-plugin/plugin.json` 或 `.codex-plugin/plugin.json` 与 `SKILL.md` 的 `metadata.version`。只比较主、次版本，完整版本另与宿主显示值核对。元数据缺失或主、次版本不一致标 `warn`，缺清单则注明无法核验。非市场渠道记不适用。
 
