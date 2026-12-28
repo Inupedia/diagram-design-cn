@@ -220,9 +220,12 @@
         "泳道图（Swimlane）",
         "swimlane",
         "跨部门流程",
-        "审批流"
+        "审批流",
+        "长泳道"
       ],
-      "variants": []
+      "variants": [
+        "swimlane-long"
+      ]
     },
     {
       "id": "service-blueprint",
@@ -397,9 +400,14 @@
       "example": "assets/example-timeline.html",
       "aliases": [
         "时间线（Timeline）",
-        "timeline"
+        "timeline",
+        "线路条带图（Route Strip）",
+        "route-strip",
+        "里程桩"
       ],
-      "variants": []
+      "variants": [
+        "timeline-route-strip"
+      ]
     },
     {
       "id": "steps",

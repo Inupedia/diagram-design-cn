@@ -21,11 +21,11 @@ metadata:
 为避免无关规则稀释上下文，按四层按需加载（每条规则只在唯一权威文档定义，不重复抄写）：
 
 - **L0 · 核心入口（本文件）**：判断需求、选定构图与图表类型、确认硬边界与验收命令。
-- **L1 · 通用设计决策（必读）**：读 [中文图表视觉设计契约](references/chinese-visual-design.md) 决定构图模式与现代审美，其中 §4“本土语境”规定国内读者的标点、数字、日期、轴题、涨跌色、场景与措辞；颜色与字阶数据以 [default.json](styles/default.json) 为唯一数值源，需要查阅完整令牌/对比度规则时读 [style-guide.md](references/style-guide.md)。用户没要求品牌定制时直接制图，不用首次品牌问答阻塞。
-- **L2 · 当前类型专业知识（按选型读 1 份）**：选定类型后只读对应的 `type-*.md`；行为承载含义时先读 [semantic-patterns.md](references/semantic-patterns.md)。
-- **L3 · 按需参考与专项工具**：参考对应 `assets/example-*.html` 的语法基准；需要精确 SVG 标记/连线边界读 [primitives-core.md](references/primitives-core.md)，复杂多模块容量规划读 [layout-budget.md](references/layout-budget.md)，固定画幅读 [output-spec.md](references/output-spec.md)，品牌定制读 [onboarding.md](references/onboarding.md) / [profiles.md](references/profiles.md)，排障读 [doctor.md](references/doctor.md)。
-- 品牌解析：用 `python3 <技能目录>/scripts/profiles.py resolve --project <项目根>` 解析项目的 `.diagram-design` 标记；命名档案只覆盖数据，未覆盖项从默认合并，缺失或无效明确报错。无人值守且没有项目档案时，使用随包默认并在交付摘要说明，细则见 [onboarding.md](references/onboarding.md#无人值守运行)。
-- 规则优先级：用户明确的内容/投放要求 → 类型、模式、尺寸的条件规则 → 中文设计契约与默认基线。事实保真、无障碍、单文件契约与连线硬规则始终成立。
+- **L1 · 通用设计决策（必读）**：读 [中文图表视觉设计契约](references/chinese-visual-design.md) 决定构图与审美（§4“本土语境”规定标点、数字、轴题、涨跌色与措辞）；色值与字阶以 [default.json](styles/default.json) 为唯一数值源，完整令牌与对比度规则读 [style-guide.md](references/style-guide.md)。未要求品牌定制时直接制图。
+- **L2 · 类型与模式（按选型读）**：选定类型后读对应 `type-*.md`；行为或度量承载含义时先读 [semantic-patterns.md](references/semantic-patterns.md)。
+- **L3 · 按需参考**：参考 `assets/example-*.html`；精确 SVG 与连线边界读 [primitives-core.md](references/primitives-core.md)，容量规划读 [layout-budget.md](references/layout-budget.md)，固定画幅读 [output-spec.md](references/output-spec.md)，品牌定制读 [onboarding.md](references/onboarding.md) / [profiles.md](references/profiles.md)，排障读 [doctor.md](references/doctor.md)。
+- 品牌解析：`python3 <技能目录>/scripts/profiles.py resolve --project <项目根>` 解析 `.diagram-design`；未覆盖项从默认合并，缺失报错。无人值守且无项目档案时用随包默认并在摘要说明（见 [onboarding.md](references/onboarding.md#无人值守运行)）。
+- 规则优先级：用户明确要求 → 类型/模式/尺寸条件规则 → 中文设计契约与默认基线。事实保真、无障碍、单文件契约与连线硬规则始终成立。
 
 ---
 
@@ -61,7 +61,7 @@ metadata:
 
 ## 3. 选型：先语义模式，再视觉类型
 
-排队容量、策略判定、信任边界、风险补偿、结构化产物或生命周期推进等**行为**承载含义时，先读 [semantic-patterns.md](references/semantic-patterns.md) 选一个主模式，再选最接近的布局类型；没有匹配模式就直接选类型。
+排队容量、策略判定、信任边界、风险补偿、结构化产物、生命周期推进或沿线距离等**行为或度量**承载含义时，先读 [semantic-patterns.md](references/semantic-patterns.md) 选一个主模式，再选最接近的布局类型；没有匹配模式就直接选类型。
 
 | 行为特征 | 语义模式 → 最接近的类型 |
 |---|---|
@@ -75,71 +75,11 @@ metadata:
 | 带 ID 的层级分解，每块需要输入/输出、约束和代码链接 | **可追溯块分解** → 树形图 |
 | 多项调查结果汇合，决定下一步验证什么 | **问题调查分解** → 依赖图 |
 | 一个主体经历阶段、等待、重试、取消与终态 | **生命周期相位图** → 状态机 |
+| 线性资产沿线站点按比例排布、跨度长度、显式轴折断 | **线路条带图（Route strip）** → 时间线 |
 
 模式负责语义基元和更紧的预算，类型负责布局语法。只有用户要求或动效能实质澄清有序变化时才读 [animation.md](references/animation.md)；静态是默认。
 
-### 类型路由（56）
-
-类型或变体名不在下表时，用 `python3 <技能目录>/scripts/catalog.py <名称>` 查询 [资源清单](references/catalog.json)，只载入匹配的参考。
-
-| 要画的是…… | 类型 | 参考 |
-|---|---|---|
-| 系统的组件与连接；管理域与流量域的嵌套作用域 | **架构图**（含包含作用域变体） | [type-architecture.md](references/type-architecture.md) |
-| 同步的改造前 / 改造后拓扑对照，附变更台账 | **架构变更对比** | [type-architecture-delta.md](references/type-architecture-delta.md) |
-| 现代化之前按阶段或部门的存量 IT 版图 | **IT 现状图** | [type-it-state.md](references/type-it-state.md) |
-| 带分支的决策逻辑（审批 / 判定） | **流程图** | [type-flowchart.md](references/type-flowchart.md) |
-| 参与者之间按时间的消息（调用链 / 请求响应） | **时序图** | [type-sequence.md](references/type-sequence.md) |
-| 状态 + 转移 + 守卫（订单状态 / 生命周期） | **状态机** | [type-state.md](references/type-state.md) |
-| 实体 + 字段 + 关系 | **ER / 数据模型** | [type-er.md](references/type-er.md) |
-| 编号的简短方法步骤，配图标与一句说明 | **步骤图** | [type-steps.md](references/type-steps.md) |
-| 时间轴上的事件（里程碑 / 路线图） | **时间线** | [type-timeline.md](references/type-timeline.md) |
-| 分支模型、发版与热修、回移、rebase 与 merge | **Git 分支图** | [type-git-graph.md](references/type-git-graph.md) |
-| 跨职能流程与交接 | **泳道图** | [type-swimlane.md](references/type-swimlane.md) |
-| 双轴定位 / 优先级（2×2） | **象限图** | [type-quadrant.md](references/type-quadrant.md) |
-| 多实体 × 3～5 项量化评分 | **雷达图** | [type-radar.md](references/type-radar.md) |
-| 单序列环形类目（时辰 / 星期 / 月份） | **极坐标图** | [type-polar.md](references/type-polar.md) |
-| 增强回路：末步喂首步，中心累积状态 | **飞轮** | [type-loop.md](references/type-loop.md) |
-| 以包含关系表达层级 / 作用域 | **嵌套图** | [type-nested.md](references/type-nested.md) |
-| 父子关系（分类树 / 文件树 / 块分解） | **树形图** | [type-tree.md](references/type-tree.md) |
-| 发散整理（脑图 / 头脑风暴 / 知识框架） | **思维导图** | [type-mindmap.md](references/type-mindmap.md) |
-| 人、智能体、团队的归属、汇报、路由与升级 | **组织架构图** | [type-org-chart.md](references/type-org-chart.md) |
-| 抽象层级堆叠（技术栈 / OSI） | **分层堆叠** | [type-layers.md](references/type-layers.md) |
-| 一个物体沿一个轴拆开：拆解、开箱、装配顺序 | **爆炸轴测图** | [type-exploded.md](references/type-exploded.md) |
-| 一层楼或一个场地斜俯视：房间家具、分期楼栋 | **轴测平面图** | [type-axonometric-plan.md](references/type-axonometric-plan.md) |
-| 集合交集 | **维恩图** | [type-venn.md](references/type-venn.md) |
-| 等级层次或转化流失 | **金字塔 / 漏斗** | [type-pyramid.md](references/type-pyramid.md) |
-| 跨类目的数量比较 | **柱状图** | [type-bar.md](references/type-bar.md) |
-| 同一指标按类目比较两个值及其变化（改版前后 / 目标与实际） | **哑铃图** | [type-dumbbell.md](references/type-dumbbell.md) |
-| 期初总量经带符号的分项走到期末（预算桥 / 人数增减） | **瀑布图** | [type-waterfall.md](references/type-waterfall.md) |
-| 部分与整体，面积即故事；双向份额用马赛克变体 | **矩形树图** | [type-treemap.md](references/type-treemap.md) |
-| 一个有界整体按 100 个等大单元计数 | **单元格图** | [type-unit-grid.md](references/type-unit-grid.md) |
-| 交叉分类矩阵，格子填色编码数值 | **热力图** | [type-heatmap.md](references/type-heatmap.md) |
-| 随时间的连续趋势；两态变化（斜率图）、每系列分布（山脊图）、多次排名变化（凹凸图） | **折线图** | [type-line.md](references/type-line.md) |
-| 任务与阶段排在时间上 | **甘特图** | [type-gantt.md](references/type-gantt.md) |
-| 由工期推出的任务先后、关键路径与总时差 | **进度网络图** | [type-schedule-network.md](references/type-schedule-network.md) |
-| 两变量的相关或分布；气泡（三变量）、蜂群（一变量逐点）、箱线（每组五数概括） | **散点图** | [type-scatter.md](references/type-scatter.md) |
-| 容器集群上的端到端数据栈 | **数据栈全景图** | [type-high-level.md](references/type-high-level.md) |
-| 多角色串行流程与数据交接 | **流程** | [type-process.md](references/type-process.md) |
-| 同一数据的多质量层级与访问策略 | **奖章架构** | [type-medallion.md](references/type-medallion.md) |
-| 按角色划分的数据流：每步谁做什么 | **数据流** | [type-data-flow.md](references/type-data-flow.md) |
-| 数据平台的接入拓扑：源 → 核心 → 消费 | **数据平台集成图** | [type-dp-integration.md](references/type-dp-integration.md) |
-| 角色 / 组件的访问权限矩阵 | **数据平台安全矩阵** | [type-dp-security-matrix.md](references/type-dp-security-matrix.md) |
-| 数量跨阶段分流与汇合，带宽即数量 | **桑基图** | [type-sankey.md](references/type-sankey.md) |
-| 一个结果的多类原因（根因分析 / 复盘） | **鱼骨图** | [type-fishbone.md](references/type-fishbone.md) |
-| 价值链 × 演进：自建、外购与正在移动的部分 | **Wardley 地图** | [type-wardley.md](references/type-wardley.md) |
-| 按状态的在制工作，含 WIP 限与阻塞项 | **看板** | [type-kanban.md](references/type-kanban.md) |
-| 一个人跨阶段的行为与感受 | **用户旅程** | [type-journey.md](references/type-journey.md) |
-| 顾客所做 vs 服务隐藏的部分，跨阶段，带可见线 | **服务蓝图** | [type-service-blueprint.md](references/type-service-blueprint.md) |
-| 软件实际落位：分区、主机、制品、副本、端口 | **部署图** | [type-deployment.md](references/type-deployment.md) |
-| 树表达不了的扇入与环；弧线图变体（节点排一行，弧高即跨度） | **依赖图** | [type-dependency.md](references/type-dependency.md) |
-| 类、操作、继承与组合 | **UML 类图** | [type-uml-class.md](references/type-uml-class.md) |
-| 叙事主干按发布切片，带切线 | **用户故事地图** | [type-story-map.md](references/type-story-map.md) |
-| 物理表：SQL 类型、约束、索引、列到列外键 | **数据库 schema** | [type-db-schema.md](references/type-db-schema.md) |
-| 生物过程的物种/过程二部图 | **SBGN 生物过程图** | [type-sbgn.md](references/type-sbgn.md) |
-| 需求、设计元素与测试以稳定 ID 相连，缺口显式标出 | **需求追溯** | [type-requirement-traceability.md](references/type-requirement-traceability.md) |
-| 跨有序阶段的命令、产生的事件与读模型 | **事件建模** | [type-event-modeling.md](references/type-event-modeling.md) |
-| 按绝对位偏移和位宽画固定宽度的报文或数据帧 | **数据包结构图** | [type-packet-structure.md](references/type-packet-structure.md) |
-| 追踪行政或业务手续中的人员动作、单据交接、等待、核验和归档 | **办事流程图** | [type-procedure-chart.md](references/type-procedure-chart.md) |
+加载 [视觉类型路由表（56 种）](references/visual-type-guide.md) 选择布局类型；也可运行 `python3 <技能目录>/scripts/catalog.py <名称>` 查询 [资源清单](references/catalog.json)，只载入匹配的 `type-*.md`。
 
 经验法则：
 
@@ -157,31 +97,7 @@ metadata:
 
 ## 4. 通用反模式
 
-| 反模式 | 为什么失败 |
-|---|---|
-| 深色 + 青紫辉光 / 无意义渐变 | 看似“科技感”，实则稀释信息层级 |
-| 把默认焦点换成靓紫 / 紫罗兰 | 欧美 SaaS / “AI 紫”气质；国内默认用科技蓝焦点，品牌色走 onboarding |
-| 等宽字体排柱值、刻度、日期；竖排旋转的中文轴题 | “代码编辑器”观感、逼读者歪头；数值用黑体，单位横排在轴顶 |
-| `「」` 引号、`18–21` 英文连接号、K / M、$、欧美占位场景与人名 | 一眼看出是翻译稿；按 [本土语境](references/chinese-visual-design.md) 写 “”、`18～21`、万 / 亿、¥ 与国内场景 |
-| 政企 PPT 深色大箭头阶段条 / 老式 Visio 机械方框堆叠 | 陈旧呆板；用清爽编号眉题、轻表面分区与现代排版替代 |
-| 每个节点左上角都硬贴 `API`/`EXT`/`STORE` 微型方框标签 | 制造视觉噪点；仅在异构角色易混淆时按需加极简角标或图标 |
-| 拉宽汉字字距（`0.12em`–`0.3em` 标语风） | 破坏中文词组凝聚力；中文始终用自然字距（`0`–`0.04em`） |
-| 用 mono 排普通中文正文或节点名 | mono 只给端口、命令、URL、字段等技术串 |
-| 所有节点同一种盒子 | 抹掉层次 |
-| 图例浮在图区中间，或自明图表硬塞冗余图例 | 占空间且分散注意力；仅在编码有歧义时放精简底部图例 |
-| 箭头标签没有遮罩 | 线从字里穿过 |
-| 竖排 `writing-mode` 文字放在箭头上 | 难读 |
-| 默认三张等宽总结卡片 | 千篇一律，宽度要有变化 |
-| 任何元素加阴影；`rounded-2xl` 大圆角 | 用表面层级与克制描边不用阴影；圆角 6～10px 或无 |
-| accent 用在每个“重要”节点 | 焦点是 1～2 处编辑判断，不是信号系统 |
-| 默认隐藏的信息（hover、`:target` 面板） | 无交互的默认画面必须承载全部事实；PNG、打印、嵌入只拿到这一帧 |
-| 复刻 Mermaid 渲染器的布局 | 带进自动间距和走线，而不是编辑过的版式 |
-| 只有颜色或动画承载状态与关系 | 必须有文字、符号或线型兜底 |
-| 缩汉字、裁文字硬塞容器 | 加宽容器或换行，不缩字 |
-| 为避线或凑预算改动源数据、先后关系、标识符 | 事实保真优先 |
-| 违反 §7 任一条连线硬规则 | 直接不合格 |
-
-各类型自己的反模式在对应类型参考里。
+动笔前先读 [制图与自检清单](references/drawing-checklist.md)：通用反模式、核心 SVG 基元与 §10 品味门均收录于此。
 
 ---
 
@@ -215,32 +131,19 @@ metadata:
 
 ## 6. 中文排版与字体
 
-排版角色、三栈、字号与混排以 [style-guide.md](references/style-guide.md) 为准，这里只列硬规则。
+排版角色、三栈、字号与混排以 [style-guide.md](references/style-guide.md) 为准，硬规则如下：
 
-- **三栈**：无衬线 `Noto Sans SC` 优先（标题、节点名、正文、**数值**、旁注），衬线 `Noto Serif SC` 优先（仅新中式皮肤或用户点名的标题风格），等宽 `Geist Mono` 优先、汉字回落 `Noto Sans SC`（只给端口、命令、URL、字段类型等纯拉丁技术串）。HTML 用三栈变量；SVG `font-family` 写对应角色的完整字面栈，单独导出 SVG 仍可读。
-- **内嵌**：成稿后运行 `python3 <技能目录>/scripts/embed_fonts.py 图.html [--font 字体文件]`，按实际用字子集化思源黑体/宋体与 Geist Mono 并写入 `@font-face`。文案或字体变化后重跑；只改颜色不必重跑。不能安装依赖时明确说明降级（系统字体回退）。
-- **字号**：含汉字的文字最低 10px，节点名与正文用角色表默认字号；纯拉丁技术串可用 mono 小字。
-- **字宽预算**：汉字约 1em 宽，比拉丁宽得多。定节点宽度前用 `python3 <技能目录>/scripts/cjk_metrics.py "标签文字" --size 14 --weight 600 --box 160 --padding 16` 测量，它按随包字体的真实字宽计算并给出 4px 网格上的建议宽度。常规节点文字两端至少留 16px；放不下就加宽或换行，不缩字号、不裁字。
-- **字距与大写**：中文页眉使用自然字距，图内短角标按类型角色处理。纯拉丁角标需要识别时可用大写与字距。
-- **混排**：汉字与拉丁字母、数字之间留空格；中文语境标点全角，引号用 “”，范围用 `～`，技术串内半角（细则见 [本土语境](references/chinese-visual-design.md)）。
-- 内嵌保证已覆盖字形随文件分发；系统首选字体、集外字与渲染器差异不保证逐像素一致，固定观感交 PNG/PDF。
+- **三栈**：无衬线 `Noto Sans SC` 优先（标题、节点名、正文、**数值**、旁注），衬线 `Noto Serif SC` 优先（仅新中式皮肤或用户点名的标题风格），等宽 `Geist Mono` 优先、汉字回落 `Noto Sans SC`（仅纯拉丁端口、命令、URL、字段类型）。HTML 用三栈变量；SVG `font-family` 写完整字面栈，确保单独导出 SVG 仍可读。
+- **内嵌**：成稿运行 `python3 <技能目录>/scripts/embed_fonts.py 图.html [--font 字体文件]`，按实际用字子集化内嵌 `@font-face`。文案或字体变化后重跑；只改颜色不必重跑。缺依赖时说明回退。
+- **字号与字宽**：含汉字文本 ≥ 10px（节点名与正文取角色表默认字号）。定框前用 `python3 <技能目录>/scripts/cjk_metrics.py "标签文字" --size 14 --weight 600 --box 160 --padding 16` 按真实字宽预算并对齐 4px 网格；常规节点两侧至少留 16px，放不下就加宽或换行，绝不缩字裁字。
+- **字距与混排**：中文页眉与标签用自然字距，大写与宽字距仅限纯拉丁技术短码；中英数之间留空格，中文标点全角、引号用 “”、范围用 `～`（见 [本土语境](references/chinese-visual-design.md)）。
+- 内嵌保证已覆盖字形随文件分发；固定跨端逐像素观感交 PNG/PDF。
 
 ---
 
 ## 7. 核心 SVG 基元与连线硬规则
 
-通用积木。类型专属基元（生命线、激活条、区域）在对应类型参考里。可选基元：
-
-- 编辑旁注 → [primitive-annotation.md](references/primitive-annotation.md)
-- 手绘变体 → [primitive-sketchy.md](references/primitive-sketchy.md)
-- 图标库（服务器、数据库、K8s、云厂商、国内品牌等）→ [primitive-icons.md](references/primitive-icons.md)，按名字搜索片段，不通读全库；图库预览 [assets/icons.html](assets/icons.html)
-- 终端窗口变体 → [primitive-terminal.md](references/primitive-terminal.md)
-- 可选讲解动效 → [animation.md](references/animation.md)
-
-背景、点阵纸、箭头 marker、节点盒、箭头标签、图例的确切标记，以及每条连线规则的完整说明见 [primitives-core.md](references/primitives-core.md)。静态模板（`template.html`、`template-dark.html`、`template-full.html`）已定义背景与 `arrow`、`arrow-accent`、`arrow-link` 三种 marker；`template-motion.html` 只定义自己带前缀的 marker。
-
-- **箭头**：默认 `muted`，主路径 `accent`，HTTP/API 与外部调用 `link`；可选、被动、返回、异步用虚线 `5,4`。先画线再画盒，线压在节点之下。
-- **节点盒**：先画不透明 paper 遮罩矩形，再画 `rx=6`–`8` 的样式盒、无衬线 600 节点名与副标签（中文用 sans 11～12px，纯技术串用 mono）；类型短角标**按需添加**，不强求每个节点都带角落小方框。
+确切标记与可选基元（编辑旁注、手绘、图标库、终端窗口、讲解动效）见 [primitives-core.md](references/primitives-core.md) 与 [制图与自检清单](references/drawing-checklist.md)。
 
 ### 连线硬规则（不可协商，§10 逐条检查）
 
@@ -274,7 +177,7 @@ UML、时序、状态机、泳道、轴测、桑基、Wardley 等有明确词汇
 
 ### 总结卡片
 
-不用三张一样的通用卡片。变化处理：列宽如 `1.1fr 1fr 0.9fr`，白底、1px 细线边框、6px 圆角，无 `box-shadow`。标记与圆点变体见 [layout-budget.md“总结卡片”](references/layout-budget.md)。
+按 [layout-budget.md“讲解卡片写法”](references/layout-budget.md) 组织（不等宽网格、1px 细框、无阴影）。
 
 ---
 
@@ -293,55 +196,26 @@ UML、时序、状态机、泳道、轴测、桑基、Wardley 等有明确词汇
 
 **终端变体**（替换以上任一种）：从 `assets/template-terminal.html` 开始，按 [primitive-terminal.md](references/primitive-terminal.md)；示例名 `example-<类型>-terminal.html`。
 
-**交互拓扑**（仅按需）：架构图或数据流图需要探索连接时，复制[订单履约模板](assets/template-explore.html)，原样保留控制器、主题切换、筛选、状态、重置与常显服务说明。一个 `data-explore-root` 只放一张图。服务组用唯一 `data-node`，箭头与标签同组，`data-from`、`data-to` 对应节点，`data-kind` 对应有名称且同色同线型的筛选项。按职责选图标，按最长名称、图标和内边距定宽，圆角框标示键盘焦点。只画源码和文档能证实的连接与边界，跳过环境文件和密钥。用读者语言写说明，实测窄屏、悬停、键盘聚焦、固定、切换相邻节点、清除与筛选。禁用脚本和打印时须能读全图与说明。
+**交互拓扑**（按需）：架构或数据流图需探索连接时，复制[订单履约模板](assets/template-explore.html)，原样保留控制器、主题切换、筛选、状态、重置与常显说明（单 `data-explore-root` 单图，配齐 `data-node`/`data-from`/`data-to`/`data-kind`）。只画源码和文档可证实的连接（跳过环境与密钥），确保窄屏、键盘操作、禁脚本与打印均完整可读。
 
-**动效**（可选展示层）：见 [animation.md](references/animation.md)。模式有 `none`（默认）、`reveal`、`step`、`loop`；动效不改变静态含义，也不提高复杂度预算。控制器从 `assets/template-motion.html` 原样复制，自动播放须用户要求。
+**动效**（可选）：见 [animation.md](references/animation.md)（`none`/`reveal`/`step`/`loop`，不改静态含义与预算；原样复制 `assets/template-motion.html` 控制器，自动播放须用户要求）。
 
 ### 新建一张图
 
-1. 复制最接近的变体（简洁用 `template.html`，卡片用 `template-full.html`，只有要求动效时才用 `template-motion.html`），或从对应类型示例取结构。
+1. 复制最接近的模板（`template.html`、`template-full.html`，需动效用 `template-motion.html`）或类型示例。
 2. 行为承载含义时先选语义模式，再读类型参考。
-3. 写标题与 SVG 正文。有独立的时间、范围或环境才加眉题或副题。把 `[diagram-slug]` 换成文件 slug，填写 `<title>` / `<desc>`。
+3. 写标题与 SVG 正文（仅在有独立时间/范围/环境时加眉题或副题），将 `<title>`/`<desc>` 的 ID 设为 `<文件slug>-title` / `<文件slug>-desc`。
 4. 用 `cjk_metrics.py` 预算中文标签宽度，再定节点尺寸。
-5. **检查并按提示修。** 运行 `python3 <技能目录>/scripts/check.py 图.html`。它一次跑完上游结构检查（无障碍、单文件、内容在 viewBox 内、动效基础）、上游几何检查（连线硬规则与盒子重叠）和中文规则（字号下限、字体栈、内嵌、色值来源）。几何提示会点名部件、给出重叠或距离的像素值并说明移到哪里，例如 `'API' (line 41) and 'Cache' overlap by 12x64px - move 'Cache' right 36px (to x=284)`。照做（盒子的文字和连线一起移动），反复运行直到没有错误。这一步不需要看图。
+5. **自动检查**：运行 `python3 <技能目录>/scripts/check.py 图.html`（一次覆盖结构无障碍、几何连线重叠与中文字号/字体栈/色板），按像素级提示联动调整盒、字与连线，直至零错误。
 6. **内嵌字体**：`python3 <技能目录>/scripts/embed_fonts.py 图.html`。
-7. **渲染并目视。** 预览到临时目录：`python3 <技能目录>/scripts/export.py 图.html --format png -o <临时目录>/preview.png --scale 1`（这不是导出，不放在交付物旁边）。打开 PNG 找这些缺陷：文字裁切或重叠；标签离开自己的连线；连线穿过不相干的盒子或停在空处；连线叠压或汇聚；同级间距不均；一侧拥挤一侧空；内容在 viewBox 边缘被切；100% 下字太小。至少点名一个缺陷，或逐项说明为什么不适用。先重构（换流向、重分组、缩短标签、合并平行边）再微调坐标；修后最多再渲染两次。图像对几何有歧义时以 `check.py` 为准。缺 Playwright 或浏览器时跳过这一步，并在报告里写“自动检查通过；未目视审查”。
+7. **渲染目视**：预览至临时目录 `python3 <技能目录>/scripts/export.py 图.html --format png -o <临时目录>/preview.png --scale 1`（勿放交付目录）。打开 PNG 排查文字裁切重叠、标签脱线、穿盒悬空、连线汇聚、疏密失衡、边缘裁切与字小问题；先重构再微调，修后最多重渲两次（几何歧义以 `check.py` 为准；缺浏览器时注明“自动检查通过；未目视审查”）。
 8. 跑 §10 品味门。
 
 ---
 
 ## 10. 交付前自检（品味门）
 
-**类型匹配：**
-
-- [ ] 行为承载含义时，是否先选了语义模式并读了 `semantic-patterns.md`？
-- [ ] 视觉类型适合这个布局？画前说明了类型、模式、尺寸与删减，并得到确认或注明了假设？
-- [ ] 表格或一段文字能不能做同样的事？（能就不画）
-- [ ] 读了对应的类型参考？
-- [ ] 若是导入：格式、尺寸、细节级别、受众已定？viewBox 与字阶匹配尺寸预设？保真台账准备好了？
-
-**删除测试：** 能删掉某个节点、合并两个节点、删掉某条箭头或某个标签而读者依然理解吗？
-
-**信号：**
-
-- [ ] accent ≤2 处？图例覆盖每种用到的样式，且不多余？在类型的复杂度预算内？
-
-**技术：**
-
-- [ ] `python3 <技能目录>/scripts/check.py 图.html` 0 错误；使用命名档案时加 `--style-guide <生效配置.json>`。警告按实际内容处理。
-- [ ] 先画线后画盒；每个箭头标签在不透明 `fill="{paper}"` 遮罩上；图例是底部横条并为其多留约 60px viewBox；没有竖排文字。
-- [ ] `min-width` 等于 viewBox 宽度，SVG 包在局部 `overflow-x: auto` 容器里（否则手机上整页横滚，或被 `overflow: hidden` 的祖先裁掉且没有滚动条）。
-- [ ] 节点原点、尺寸、间距、内边距在 4px 网格上；字号在角色字阶上。
-- [ ] 有动效时：无 JS 的完整静态帧可用，减弱动效下隐藏或禁用播放，控制器与 `template-motion.html` 一致。
-
-**中文与字体：**
-
-- [ ] 内容、数值、身份与关系正确；中文用词自然，不是逐字直译。
-- [ ] 本土语境：引号、范围号、日期、万 / 亿 / ¥ 写法正确；中文轴题横排；涨跌 / 状态色按语境只用一套；用户未指定对象时占位场景是国内读者熟悉的。
-- [ ] 标题说清读图目的，焦点与阅读起点在首屏可识别，眉题和标签各有独立信息。
-- [ ] 默认标题、节点名与数值用无衬线，端口、命令、URL 用 mono；字体与颜色来自生效样式。
-- [ ] 已运行 `embed_fonts.py`，SVG 字面栈与 HTML 栈一致；渲染后标题、节点、技术标签、中文回退都正常。
-- [ ] 数据图与导入重绘按 [quality-workflow.md](references/quality-workflow.md) 核对源值与 ID 映射（`content_check.py`）；新成品按目标窗口用 `reading_check.py` 验证实际阅读字号与滚动策略。可读性按文字的实际背景判断，不能由令牌表推断整图 WCAG 合规。
+交付前逐条核对 [制图与自检清单](references/drawing-checklist.md) 中的交付前自检（品味门）。
 
 ---
 
@@ -383,28 +257,17 @@ UML、时序、状态机、泳道、轴测、桑基、Wardley 等有明确词汇
 
 ### 无障碍 SVG 契约
 
-详见 [primitives-core.md“无障碍 SVG 契约”](references/primitives-core.md)：
-
-1. `<svg>` 带 `role="img"`，`aria-labelledby` 依次引用 `<title>` 与 `<desc>`。
-2. `<title>` 是 `<svg>` 的第一个子元素，位于 `<defs>` 之前。
-3. ID 为 `<slug>-title` / `<slug>-desc`，slug 与文件名一致（`loop`、`loop-dark`、`loop-full`），不用裸 `title` / `desc`；重命名时同步。
-4. `<title>` 是主题的简短名称，约等于页面 `<h1>`，不超过 60 个字符。
-5. `<desc>` 用一句话描述内容，而不是几何。
-6. 纯装饰 SVG（如 `assets/icons.html` 里的图标）改用 `aria-hidden="true"`。
+详见 [primitives-core.md“无障碍 SVG 契约”](references/primitives-core.md)：`<svg role="img" aria-labelledby="<slug>-title <slug>-desc">`，`<title>` 为首子元素（`≤60` 字，贴合 `<h1>`），`<desc>` 用一句话概括内容而非几何，ID 前缀与文件名 slug 严格一致（禁用裸 `title`/`desc`）；纯装饰 SVG 用 `aria-hidden="true"`。
 
 ### 导出 SVG / PNG / PDF
 
-用户要求导出、保存、栅格化或转换为 `.svg`、`.png`、`.pdf` 时，读 [export.md](references/export.md) 并按其中步骤执行。统一入口：
+用户要求导出 `.svg`、`.png` 或 `.pdf` 时，读 [export.md](references/export.md) 并统一调用：
 
 ```bash
 python3 <技能目录>/scripts/export.py 图.html --format svg|png|pdf -o 输出路径 [--scale 2]
 ```
 
-它先过 `check.py` 质量门，再在临时副本里补齐字体内嵌后调用上游导出器，所以导出的 SVG 自带 `@font-face`、PNG/PDF 用真实中文字体渲染。三种格式默认只导图本身（`<svg>` 节点）；讲解卡片、页眉等包装只在 PDF 加 `--full-page` 时保留。导出是**手动**的——没被要求就不生成导出文件；§9 的目视预览不算导出，留在临时目录。不要把用户的图片请求改成只交 HTML。
-
-导入图的像素尺寸由 `viewBox` × 缩放决定，尺寸属于 §11 的决定；需要精确画幅（OG 卡片、幻灯片图）时见 [export.md“导出尺寸”](references/export.md)。
-
-支持直接导出纯中文文件名的 HTML。保留用户的原始文件名；复制示例并另存时，同步更新 `<title>`、`<desc>` 的 ID 与 `aria-labelledby`。
+它先过 `check.py` 质量门，再在临时副本补齐字体子集内嵌后导出（默认只导 `<svg>` 节点；讲解卡片包装仅在 PDF `--full-page` 保留）。未要求导出时不生成导出文件，也不把图片请求改成只交 HTML；精确画幅与中文文件名处理见 [export.md](references/export.md)。
 
 ### MCP
 
@@ -414,8 +277,4 @@ python3 <技能目录>/scripts/export.py 图.html --format svg|png|pdf -o 输出
 
 ## 13. 反馈技能问题
 
-用户请求反馈时，在当前对话里提供一份草稿。缺陷草稿包含版本、最小复现步骤、预期和实际结果。功能建议说明使用场景与预期能力。只使用已经核实且适合公开的信息，以合成样例复现问题。原始日志、本地文件、环境变量和凭证均不得进入草稿。
-
-请用户核对草稿，再由用户在相应仓库手动查重和提交。中文示例、排版与覆盖层问题见 [diagram-design-cn Issues](https://github.com/Inupedia/diagram-design-cn/issues)。确定是上游问题时见 [diagram-design Issues](https://github.com/cathrynlavery/diagram-design/issues)。反馈流程限本地起草，禁止读取公开议题内容或调用外部接口提交。
-
-疑似上游安全问题通过 [GitHub 私有安全通报表单](https://github.com/cathrynlavery/diagram-design/security/advisories/new)反馈。
+用户请求反馈或技能自身报错时，按 [问题反馈说明](references/reporting.md) 在当前对话里起草脱敏的本地草稿（禁止联网读取议题或自动提交），请用户核对后手动提交；疑似安全问题走 [GitHub 私有安全通报表单](https://github.com/cathrynlavery/diagram-design/security/advisories/new)。

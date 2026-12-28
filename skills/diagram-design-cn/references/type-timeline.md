@@ -1,6 +1,6 @@
 # 时间线（Timeline）
 
-**最适合**：发布历史、项目里程碑、事故时间线、路线图、changelog 可视化。
+**最适合**：发布历史、项目里程碑、事故时间线、路线图、changelog 可视化。按比例展示线性资产沿线站点、跨度与显式轴折断时，使用[线路条带图（Route strip）](semantic-patterns.md#11-线路条带图route-strip)。
 
 ## 布局惯例
 
@@ -17,6 +17,14 @@
 - **上下两侧标签都不溢出画布**：上方事件从 y=12 起排，杆线从标签底连到轴；下方事件同理收在画布内。
 - 图例横条：图例线右缘贯通；锚 = 最下内容元素底 + 56（示例里最下内容是下侧事件名基线 y=200，图例线落在 y=256）；口径注右锚 x=1000（`text-anchor="end"`）。
 
+## 时间或距离的度量轴
+
+- **单位**——在坐标轴或根 `<svg>` 上声明一次 `data-unit`，在轴末端印出一次单位（如 `m`），刻度数字本身只印裸数（中文版用无衬线黑体数字，不用等宽字体）。
+- **跨度长度**——当区间跨度本身承载信息时，用高 16px、宽 `Δvalue × scale` 的实心条带替代单根发丝线（交替段填充取 `style-guide.md` α 梯子标准档，如 `ink @ 0.15` 与 `ink @ 0.30`）。
+- **4px 网格舍入契约**——先从统一起点计算真实比例位置，再贴到 4px 网格；任意两个贴格点之间的像素距离与理论缩放距离偏差不超过 1 个网格步长（4px），并在根上声明 `data-grid-tolerance="4"`。
+- **轴折断画法**——先扣除被省略的区间再按比例缩放；在条带与坐标轴上叠加 8px 宽的纸色缺口与两条斜杠，并用醒目的 `accent`（焦点蓝）印出被省略的单一数值。在线路条带图中声明 `data-axis-break`、`data-from-m`、`data-to-m` 与 `data-cx`，所有站点与事件均须避开省略区间与斜杠。
+- **复杂度预算**——遵循 [layout-budget.md](layout-budget.md) 中的时间线行（≤9 事件/站点、≤8 跨度、≤6 引出点/子事件、≤2 折断、≤1 焦点）；标记类型超过两种时附底部图例，超预算时拆分为总览条带与分段详图。
+
 ## 反模式
 
 - 时间上不等距的事件画成等距。
@@ -30,6 +38,9 @@
 - [`assets/example-timeline.html`](../assets/example-timeline.html) — 标准版：App 2.0 从立项到全量发布历时 13 个月，跨年刻度 + 焦点色重大节点全套 + 间距等比
 - [`assets/example-timeline-dark.html`](../assets/example-timeline-dark.html) — 深色版（对称换基，α 不动）
 - [`assets/example-timeline-full.html`](../assets/example-timeline-full.html) — 讲解版（副题 + 三张说明卡 + 页脚）
+- [`assets/example-timeline-route-strip.html`](../assets/example-timeline-route-strip.html) — 线路条带图（标准浅色）：园区北环主干光缆 2,989 米按比例排布 7 站点、6 跨度与 1,587 米轴折断
+- [`assets/example-timeline-route-strip-dark.html`](../assets/example-timeline-route-strip-dark.html) — 线路条带图（深色版）
+- [`assets/example-timeline-route-strip-full.html`](../assets/example-timeline-route-strip-full.html) — 线路条带图（讲解版）
 
 ## 验收与质量门
 

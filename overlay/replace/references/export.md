@@ -81,7 +81,7 @@ python3 <技能目录>/scripts/export_pdf.py 图.html [输出.pdf] [--page-size 
 
 **优先用随包脚本**：`export.py --format svg`（或底层 `export_svg.py`）。
 
-`--system-fonts` 跳过随内嵌块带来的 `@font-face` 声明（第 5 步），SVG 只靠字面字体栈回退到系统字体；图表 CSS 照常带过去。中文版的 SVG **从不注入远程字体 `@import`**——上游会注入 Google Fonts 导入，本项目已给 `export_svg.py` 打补丁去掉这一步，字体只以内嵌 `@font-face` 的形式随文件走。
+`--system-fonts` 跳过随内嵌块带来的 `@font-face` 声明（第 5 步），SVG 只靠字面字体栈回退到系统字体；图表 CSS 照常带过去。中文版的 SVG **从不注入远程字体 `@import`**——上游 `export_svg.py` 仅在源 HTML 含有活的 `fonts.googleapis.com` `<link rel="stylesheet">` 且未开 `--system-fonts` 时才注入 Google Fonts 导入，而本项目既不外链字体，也已给 `export_svg.py` 打补丁彻底去掉 `@import` 注入，字体只以内嵌 `@font-face` 的形式随文件走。命令行直接运行时，导出器还会将 stdout/stderr 配置为 UTF-8，避免 Windows 传统代码页打印中文路径时报错。
 
 源文件读取或输出写入失败时退出码 2 并给出诊断。viewBox 必须是四个有限数且宽高为正；空的或无效的 viewBox 会被拒绝。“有 class 无样式”检查只看真实的非空 `class` 属性；注释、可见文字、空 class 值和 `data-class` 元数据不要求样式表。导出选择活的 SVG 并带上活的样式块；HTML 注释与脚本字面量不贡献图或 CSS。所选 SVG 止于它自己的闭合标签，所以嵌套的图标 `<svg>` 留在其中。所选 SVG 内的注释保持原样，但 XML 禁止注释里出现 `--` 以及以 `-` 结尾的注释：每个 `--` 变成 `- -`，结尾的 `-` 后补一个空格。下面的转换（CSS 继承、defs ID 命名空间、rgba 规范化、有 class 无样式检查）以该脚本为准。只在脚本不可用时才重新实现，并保持行为一致。
 
@@ -420,9 +420,9 @@ python3 <技能目录>/scripts/mcp_server.py
 |---|---|---|---|
 | `check` | `path` | 跑上游 `self_check.py`（离线模式）与 `verify_geometry.py`，**并已包含中文规则**（`zh_check.py`，警告以“提示：”开头）；每条问题写明涉及的元素、测得的间距或重叠，以及怎么改 | 只需 Python |
 | `render` | `path`，`scale`（1～4，默认 1） | 栅格化成 PNG 预览并返回图片，只写临时目录；汉字未内嵌时在临时副本里自动内嵌 | Playwright + Chromium |
-| `export` | `path`，`format`（`svg` / `png` / `pdf`） | 在 HTML 旁写 `<名>.svg`、`<名>.png`（2 倍）或 `<名>.pdf`，同名文件会被替换；同样自动内嵌字体 | SVG 只需 Python；PNG / PDF 需 Playwright |
+| `export` | `path`，`format`（`svg` / `png` / `pdf`） | 先跑质量门（上游 `self_check.py --offline`、`verify_geometry.py` 与中文规则硬错误），存在任何错误时拒绝写出；通过后在 HTML 旁写 `<名>.svg`、`<名>.png`（2 倍）或 `<名>.pdf`（同名覆盖），并自动在临时副本内嵌中文字体 | SVG 只需 Python；PNG / PDF 需 Playwright |
 
-工作循环：写完或改完图后调 `check`，按每条提示修改，再调 `check`，直到报告 0 个问题；调 `render` 亲眼看结果；只在用户要求时调 `export`。注意 MCP 的 `export` 不跑质量门，导出前先确认 `check` 已清零。
+工作循环：写完或改完图后调 `check`，按每条提示修改，再调 `check`，直到报告 0 个问题；调 `render` 亲眼看结果；只在用户要求时调 `export`（`export` 也会前置核验质量门，未清零前不会写出缺陷文件）。
 
 ## 边界情况
 

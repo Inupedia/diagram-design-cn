@@ -103,7 +103,7 @@ agent-browser navigate https://example.com --screenshot out.png --html out.html
 
 读取以下元素渲染后的 `font-family` 栈：
 
-- `<h1>` → `title` 角色的字体栈（默认 `sans`）
+- `<h1>` → `title` 角色的字体栈（默认 `sans`；当用户明确要求匹配全无衬线品牌时，`title` 与 `callout` 两个角色均使用识别到的品牌标题无衬线字体栈首，见 [`style-guide.md`“约束”](style-guide.md)）
 - `<body>` → `sans` 栈（`node-name` 角色）
 - `<code>`、`<pre>` 或任何等宽样式的元素 → `mono` 栈（`sublabel-tech` 角色）
 

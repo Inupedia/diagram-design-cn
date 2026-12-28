@@ -1,6 +1,6 @@
 # 核心 SVG 基元
 
-由 SKILL.md §6 路由到这里。SKILL.md 只保留六条连线规则（各一行）、箭头角色和一行节点盒摘要；本文给出标记代码与每条规则的完整版。复制来的模板已经带了背景 rect、注释掉的点阵纸纹理和全部三个箭头 marker，所以只在需要精确标记或某条规则的边界情况时加载本文。
+由 SKILL.md §7 路由到这里。SKILL.md 保留六条连线硬规则（各一行），[制图与自检清单](drawing-checklist.md) 保留箭头角色与节点盒摘要；本文给出完整标记代码与每条规则的边界情况。复制来的模板已经带了背景 rect、注释掉的点阵纸纹理和全部三个箭头 marker，所以只在需要精确标记或某条规则的边界情况时加载本文。
 
 类型专用基元（生命线、激活条、区域）放在 SKILL.md §3 链接的对应类型文档里。
 
@@ -126,7 +126,7 @@
 - 竖直段把标签放在侧面（不压线），保持同样的 6～10px 水平间隙。
 - 标签色：拉丁标签可用 `soft`（8px 装饰性大写）；承载信息的中文标签优先用 `muted`（与 `soft` 拉开主次层级，两者在默认色板下对纸面均满足 ≥ 4.5:1，见 style-guide 的对比度契约）。
 
-**字体替换与宽度。** 不要凭感觉估每字宽度——用 `style-guide.md` 的逐字预算，或直接量：`python3 scripts/cjk_metrics.py "写入" --size 12 --weight 500 --tracking 0`。一次实际产出把 mono 标签按约 0.47em/字定宽，结果被裁了两次；随包的 Geist Mono 与常见的替代等宽字体（Menlo、Courier New、Monaco）都约 0.60em。中文版不加载远程字体，`rsvg` / `inkscape` 预览与浏览器一样只用本机或内嵌字体，所以用 `python3 scripts/check.py <文件>` 检查：其中 `verify_geometry.py` 核对遮罩与之后绘制的节点（不查文字是否放得下），`self_check.py` 核对文字是否超出所在的可见盒子，但不查箭头标签遮罩——遮罩上的宽度预算由你自己把关。
+**字体替换与宽度。** 不要凭感觉估每字宽度——用 `style-guide.md` 的逐字预算，或直接量：`python3 scripts/cjk_metrics.py "写入" --size 12 --weight 500 --tracking 0`。一次实际产出把 mono 标签按约 0.47em/字定宽，结果被裁了两次；随包的 Geist Mono 与常见的替代等宽字体（Menlo、Courier New、Monaco）都约 0.60em。中文版不加载远程字体，`rsvg` / `inkscape` 预览与浏览器一样只用本机或内嵌字体，所以用 `python3 <技能目录>/scripts/check.py <文件>` 检查：其中 `verify_geometry.py` 核对遮罩与之后绘制的节点，`self_check.py` 核对可见盒内文字溢出以及自由/纸色遮罩标签与节点盒、同行兄弟标签的碰撞，遮罩自身的内边距与取整仍由你自己把关。
 
 ## 图例——底部横条（按需添加）
 

@@ -98,12 +98,18 @@ def structural_checks():
     ids = [x["id"] for x in catalog["types"]]
     if len(ids) != len(set(ids)):
         errors.append("类型清单 ID 重复")
-    entry = (ROOT / "SKILL.md").read_text()
-    routed = set(re.findall(r"references/type-([\w-]+)\.md", entry))
+    entry = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    body_parts = entry.replace("\r\n", "\n").split("---\n", 2)
+    body = body_parts[2] if entry.startswith("---\n") and len(body_parts) == 3 else entry
+    if len(body.encode("utf-8")) > 24000:
+        errors.append(f"SKILL.md 正文超出 24,000 字节上限：{len(body.encode('utf-8'))}")
+    guide_path = ROOT / "references/visual-type-guide.md"
+    route_source = guide_path.read_text(encoding="utf-8") if guide_path.is_file() else entry
+    routed = set(re.findall(r"(?:references/)?type-([\w-]+)\.md", route_source))
     if routed != set(ids):
         errors.append(f"入口与资源清单类型不符：{sorted(routed ^ set(ids))}")
     errors.extend(check_readme_metadata(PUBLIC, version(), len(ids)))
-    heading = re.search(r"类型路由（(\d+)）", entry)
+    heading = re.search(r"类型路由（(\d+)）", route_source)
     if not heading or int(heading[1]) != len(ids):
         errors.append("入口类型计数与资源清单不同步")
     for item in catalog["types"]:

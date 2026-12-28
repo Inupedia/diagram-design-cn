@@ -19,6 +19,7 @@
 | 纵深防御如何逐层削减风险、剩多少 | **补偿式安全分层** | layers（威胁自上而下） |
 | 多项调查结果汇合，决定下一步验证什么 | **问题调查分解** | 依赖图 |
 | 单一主体走过命名相位，等待/重试/取消/终态与主路径同重 | **生命周期相位图** | 状态机 |
+| 站点与引出点在一条线性资产上的位置，以及每段跨度有多长 | **线路条带图（Route strip）** | 时间线 |
 
 ## 1. 汇聚排队 / 瓶颈
 
@@ -140,6 +141,25 @@
 - 每个问题组用稳定的 `data-problem-question="SP1"` 等编号，填写 `data-problem-known`、`data-problem-unknown`。普通问题用 `data-problem-kind="question"`，唯一汇总问题用 `integration` 和 `data-problem-focal="true"`，仅它用焦点色。
 - 线段或路径以 `data-problem-from` 和 `data-problem-to` 绑定编号，两端接框，仅终点带箭头。明示箭头指向需要该结果的问题。至少一处汇合两项以上发现，所有调查最终到达汇总问题，汇总问题没有出边。
 - 在 `data-problem-annotations="true"` 区域用两个文本分别绑定 `data-problem-information="known"` 和 `"unknown"`。静态导出须保留问题、依赖、箭头含义、已知与待查内容。参照[工单调查](../assets/example-problem-investigation.html)，运行 `scripts/check.py` 自动调用 `verify_problem_investigation.py`。
+
+## 11. 线路条带图（Route strip）
+
+**何时选**：读者需要在一条线性资产（光缆干线、管廊、供电走廊、铁路区间等）上按比例定位站点与中间引出点、比较各段跨度长度，或看清轴折断（break）究竟省略了多少距离。
+
+**必备基元**：使用唯一一个 `data-grammar="route-strip"` 根元素，携带非空名称 `data-route-strip`、正数总长 `data-total-m`、正数比例尺 `data-scale-px-per-m`、唯一的 `data-unit="m"` 与网格容差 `data-grid-tolerance="4"`。
+
+- 给每个站点唯一 `id`。每段跨度画成一个 16px 高的 `<rect>`，从 `data-a` 的中心连到 `data-z` 的中心（均为站点 ID）。即使跨越轴折断，也在属性中完整记录真实跨度 `data-length-m`、敷设方式 `data-install` 与测量依据 `data-basis`，并在条带下方用 `<text data-span="A Z">`（两个站点 ID，空格分隔）居中印出该跨度长度。敷设方式取 `buried`（直埋）、`duct`（管道）、`aerial`（架空）、`surface`（地表）、`indoor`（室内）、`subsea`（海底）之一。
+- 在站点、引出点（drop）和刻度线上同时记录累计距离 `data-pos-m` 与贴 4px 网格后的横坐标 `data-cx`。标记还须携带 `data-kind` 与 `data-basis`；依据取 `measured`（实测）、`surveyed`（勘测）或 `estimated`（预估），预估标记画成空心（填纸色 + 描边）。
+- 每个端点标记居中落在 `data-cx` 的 16×16 方框内。六种站点类型固定对应几何形状：`terminal`（终端：16×16 正方形）、`station`（站点：`r=8` 圆）、`junction`（分歧/接头井：16×16 菱形）、`enclosure`（交接箱：高 16、宽小于 16 的竖矩形）、`chamber`（人井/室：16×16 六边形）、`support`（杆塔/支座：16×16 三角形）。唯一的附加类型是 `drop`（引出点：`r=4` 小圆，配一条连接到条带的竖直发丝引线）。刻度线不带 `data-kind`。所有跨度条带与站点标记保持在同一水平行；条带根内仅使用 `g`、`rect`、`circle`、`polygon`、`line`、`text`、`title`、`desc` 及纯坐标与着色属性（禁用 `dx`、`transform`、`style`、`tspan`）。跨度标签与折断省略值均设 `text-anchor="middle"`；在刻度行画出水平距离轴，仅在轴折断下方断开。所有标记、引出点和刻度均须带 `data-pos-m`，页面 CSS 不得对条带内部元素施加位移、缩放或隐藏。
+- 轴折断组用 `data-axis-break` 声明省略米数、`data-from-m` 与 `data-to-m` 声明起止位置、`data-cx` 声明贴格中心；缩放坐标前先减去已省略的米数。折断组在源码顺序上必须位于所有跨度条带之后：组内印出省略米数，并在条带与距离轴上各盖一块 8px 宽的纸色遮罩矩形配两条斜杠。折断必须严格位于线路内部且互不重叠，距站点至少 16px、距引出点至少 8px、距刻度至少 4px。
+
+**复杂度预算**：至多 9 个站点、8 段跨度、6 个引出点、2 处轴折断与 1 处 `accent` 焦点。标记类型超过两种时提供底部图例。超出预算时拆成全线总览与单段详图。
+
+**反模式**：距离不等却画成等距；悄悄压缩长跨度而不标折断；把站点或引出点落在折断区间内；把预估点画成实心实测点；使用中文 α 梯子闭集之外的随意透明度。
+
+**静态回退**：站点代号、各段跨度长度、省略距离与空心预估图例在打印和静态导出中均清晰可见。在仓库 checkout 中运行 `python3 <repo-root>/upstream/scripts/verify-route-strip.py` 可核验完整几何契约；安装版运行 `python3 <技能目录>/scripts/check.py`。
+
+**最近类型**：[时间线（Timeline）](type-timeline.md)。示例：[`assets/example-timeline-route-strip.html`](../assets/example-timeline-route-strip.html)（含 `-dark` / `-full` 三档）。
 
 ## 组合规则
 

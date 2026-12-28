@@ -19,6 +19,7 @@ SKILL = PUBLIC / "skills/diagram-design-cn"
 SHOWCASES = [
     ("explore", "assets/template-explore.html"),
     ("problem-investigation", "assets/example-problem-investigation.html"),
+    ("timeline-route-strip", "assets/example-timeline-route-strip.html"),
     ("architecture-modular", "assets/example-architecture-modular.html"),
     ("architecture-spatial", "assets/example-architecture-spatial.html"),
     ("infographic-retro", "assets/example-infographic-retro.html"),

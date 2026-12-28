@@ -36,6 +36,7 @@ ALLOW = [
     "verify-packet-structure.py",
     "verify-procedure-chart.py",
     "verify-git-graph.py",
+    "verify-route-strip.py",
     "verify-event-modeling.py",
     "verify-steps.py",
     "verify-unit-grid.py" if (UP_SCRIPTS / "verify-unit-grid.py").exists() else "",

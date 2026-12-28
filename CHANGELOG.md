@@ -1,5 +1,14 @@
 # 变更记录
 
+## 2.6.286-cn.1 — 2026-12-28
+
+- **同步上游 [2.6.286](https://github.com/cathrynlavery/diagram-design/commit/987b52658a9dd4f1677a9fdd44c26c41d259bda4)**（`2.6.275 → 2.6.286`）：
+  - **新增第 11 个语义模式“线路条带图（Route strip）”及三档本土化示例（#252）**：在时间线（Timeline）上按比例排布线性资产沿线站点、跨度长度、实测/预估引出点与双斜杠轴折断；本土化重绘“园区北环主干光缆（2,989 米）”标准、深色、讲解三档示例（`assets/example-timeline-route-strip*.html`），接入 `catalog.json`、公开缩略图 `screenshots/timeline-route-strip.png` 及上游几何校验器 `verify-route-strip.py`。
+  - **长泳道重复背景道名与本土化示例**：在 `references/type-swimlane.md` 新增超过 500 单位长泳道每隔 400/600 单位重复浅灰背景道名（`aria-hidden="true"`）规范，适配为中文无衬线 16px 自然字距（拒绝拉丁 `0.18em` 大字距），并新增“跨部门研发采购立项至三单匹配打款”纵向长泳道示例（`assets/example-swimlane-long.html`）。
+  - **真实代码库架构图的证据台账规范**：在 `references/type-architecture.md` 与 `type-data-flow.md` 新增“绘制真实代码库的架构图”（核心铁律“无证据，不画线”、九条规则、证据查找顺序、对话交付证据台账 Claims ledger 及既有架构图四步审计法）。
+  - **`SKILL.md` 正文 24,000 字节上限渐进式拆分（#589）**：跟随上游 ADR 0004 将 56 类视觉路由表、通用反模式/核心基元/品味门、问题反馈拆分为 `references/visual-type-guide.md`、`references/drawing-checklist.md` 与 `references/reporting.md`（反馈继续保持本地脱敏草稿，不内置 `report_issue.py`），避免宿主环境在 24KB 处截断入口提示词，并在 `tools/check_project.py` 固化 24,000 字节硬门禁。
+  - **导出、MCP 质量门与 draw.io 提取升级**：`mcp_server.py` 的 `export` 动作在写出前强制执行质量门（含离线 `self_check`、几何检查与中文规则硬错误）；`export_svg.py` 增加 CLI UTF-8 输出流兼容并更新 `export_svg.patch` 继续保持零远程 `@import`；`drawio_extract.py` 支持块级 HTML 标签断行与同首行端点消歧；同步全无衬线品牌匹配时 `title` 与 `callout` 共用品牌标题字族的规则。
+
 ## 2.6.275-cn.1 — 2026-12-22
 
 - **同步上游 [2.6.275](https://github.com/cathrynlavery/diagram-design/commit/95425ddeaa260935288e498ac36f1a8a7cbd90e6)**（`2.6.262 → 2.6.275`）：

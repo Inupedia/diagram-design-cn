@@ -20,6 +20,14 @@ CJK_RE = re.compile(r"[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]")
 EMBED_MARK = "/*fonts:begin"
 
 
+def zh_errors(path: Path) -> list[str]:
+    """中文规则硬错误（不含未内嵌字体等提示警告），供 MCP export 质量门拦截。"""
+    import zh_check
+
+    errors, _warnings = zh_check.verify(Path(path))
+    return errors
+
+
 def zh_problems(path: Path) -> list[str]:
     """中文规则的错误与警告，警告前缀为“提示”，供 MCP check 一并返回。"""
     import zh_check
