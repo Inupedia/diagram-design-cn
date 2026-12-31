@@ -8,7 +8,7 @@
 
 ## 简介与用法
 
-用中文描述想表达的系统、流程或数据，编码智能体即可生成一份**可离线打开的单文件 HTML 图表**（内置矢量 SVG 与中文字体），并支持导出为 SVG、PNG 与 PDF。
+用中文描述想表达的系统、流程或数据，编码智能体即可生成一份**纯离线、可独立打开的单文件 HTML 图表**（内置矢量 SVG 与按字子集化的中文字体），并支持导出为 SVG、PNG 与矢量 PDF。
 
 在终端运行以下命令安装技能：
 
@@ -20,12 +20,22 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
 
 > 用 diagram-design-cn 画一张订单服务的生产架构图，标出 API 网关、订单服务、消息队列和数据库，以及它们之间的调用关系。
 
+### 常用工作流与工具入口
+
+| 能力 | 用法 / 入口 | 说明 |
+|---|---|---|
+| **离线重绘本地源码** | `/import-drawio` · `/import-mermaid` · `/import-excalidraw` · `/import-plantuml` | 从当前工作区自有图表源码提取确定性结构 IR，丢弃旧样式并用中文设计体系重绘 |
+| **多格式导出** | `/export-diagram` / `scripts/export.py` | 前置质量门校验 + 自动临时内嵌中文字体，支持 SVG / PNG / 矢量 PDF（PNG/PDF 内置 Chromium 沙箱、请求白名单与 `--channel msedge\|chrome`） |
+| **皮肤与品牌档案** | `/profile` / `scripts/reskin.py` | 内置蓝图、灰阶印刷、石墨 3 套预设及新中式、中国红、终端皮肤；可从本地 CSS / SCSS / JSON 设计令牌离线生成品牌档案 |
+| **环境自检与 MCP** | `/doctor` / `scripts/mcp_server.py` | 只读检测 Python、字体子集依赖与浏览器渠道；内置 stdio MCP 服务提供 `check`、`render`、`export` 三个工具 |
+
 ## 核心特点
 
 - **国内产品设计语言**：对标飞书、钉钉、阿里云与 Arco / TDesign / AntV 设计体系，采用科技蓝焦点色、冷灰中性墨与无衬线黑体数字；遵循大陆国标标点（GB/T 15834）、横排坐标轴单位与“红涨绿跌”财务语义，告别欧美 SaaS“AI 紫”、等宽数字与政企 PPT / Visio 机械感。
 - **本土技术与业务语境**：生成规范与全画廊示例原生覆盖国内主流技术栈与业务场景（通义千问 / DeepSeek、MySQL / StarRocks、RocketMQ、小程序、企微 / 飞书协同、微信支付 / 支付宝、ODS–ADS 数仓分层、《个保法》与等保 2.0 合规等），拒绝生硬翻译腔。
-- **多样化构图与离线单文件交付**：覆盖模块化架构、立体拆解、空间平面、流向关系与数据信息图等 56 种类型；中文字体子集内嵌于单个 HTML 文件中，离线跨设备打开保持一致排版，出图前自动检测文字遮挡、溢出与连线交叉。
-- **持续同步上游**：长期跟进原版 [diagram-design](https://github.com/cathrynlavery/diagram-design) 的新增图表类型与导入导出能力，通过双层主权架构与自动化门禁长期保护中文视觉与本土书写规范。
+- **56 种布局 + 12 种语义模式，真实代码库“无证据不画线”**：除常规架构、流程、立体拆解与数据信息图外，内置队列瓶颈、生命周期相位、安全黄金路径、问题调查、线路条带与 DDD 上下文映射等 12 种行为语义模式；绘制真实仓库架构时要求附带源码行号级证据台账（Claims ledger），杜绝臆造调用关系。
+- **纯离线零外联与自动质量门**：默认主流程不联网、不外链 Google Fonts、不抓取外部网页；中文字体按用字子集化内嵌单文件 HTML，出图前自动校验无障碍、正交连线净空、文字溢出与 360px 窄屏可读性。
+- **持续同步上游**：长期跟进原版 [diagram-design](https://github.com/cathrynlavery/diagram-design) 的新图表类型、校验器与导出安全加固，通过双层主权架构与自动化门禁长期保护中文视觉与本土书写规范。
 
 ## 成品画廊
 
@@ -39,13 +49,28 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
   </a>
 </p>
 
-画廊收录 56 种图表类型，并内置 10 组可交互分步动效示例。点击 **[在线画廊 ↗](https://inupedia.github.io/diagram-design-cn/)** 或下方任意缩略图即可进入精览，支持切换浅色、深色与讲解模式。
+画廊收录 56 种图表类型（287 份浅色、深色、讲解及变体示例，含 10 组可交互分步动效）。点击 **[在线画廊 ↗](https://inupedia.github.io/diagram-design-cn/)** 或下方任意缩略图即可进入精览，支持切换浅色、深色与讲解模式。
 
-### 从订单链路到工单调查
+### 交互拓扑与问题调查
 
 | [交互拓扑 · 点击服务追踪下单与仓配履约，按协议筛选连接](https://inupedia.github.io/diagram-design-cn/#explore) | [问题调查 · 汇合工单重开记录与客户留言，排查重复进线根因](https://inupedia.github.io/diagram-design-cn/#problem-investigation) |
 | --- | --- |
 | [![下单请求如何落库并异步触发仓配履约？](screenshots/explore.png)](https://inupedia.github.io/diagram-design-cn/#explore) | [![工单结案后，客户为什么又来咨询？](screenshots/problem-investigation.png)](https://inupedia.github.io/diagram-design-cn/#problem-investigation) |
+
+### 新增语义模式与变体
+
+<table>
+  <tr>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#architecture-context-map"><img src="screenshots/architecture-context-map.png" alt="在线商城的六个限界上下文如何划分上下游与防腐层？" width="100%"></a></td>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#punch-card"><img src="screenshots/punch-card.png" alt="生产发布集中在工作日午后，周四 15～18 点达 24 次峰值" width="100%"></a></td>
+    <td width="33%" align="center" valign="middle"><a href="https://inupedia.github.io/diagram-design-cn/#timeline-route-strip"><img src="screenshots/timeline-route-strip.png" alt="北环主干光缆按比例跨越哪些站点与折断区间？" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#architecture-context-map"><strong>DDD 上下文映射图 ↗</strong></a></td>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#punch-card"><strong>打孔卡矩阵 ↗</strong></a></td>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#timeline-route-strip"><strong>线路条带图 ↗</strong></a></td>
+  </tr>
+</table>
 
 ### 分步动效演示
 
@@ -83,17 +108,17 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
   <tr>
     <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#sankey"><strong>桑基图 ↗</strong></a></td>
     <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#loop"><strong>飞轮图 ↗</strong></a></td>
-    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#unit-grid"><strong>单元网格图 ↗</strong></a></td>
+    <td align="center"><a href="https://inupedia.github.io/diagram-design-cn/#unit-grid"><strong>单元格图 ↗</strong></a></td>
   </tr>
 </table>
 
-### 皮肤预设与导入示例
+### 皮肤预设与本地源码重绘
 
 | 蓝图 | 灰阶印刷 | 石墨 |
 |---|---|---|
 | [![蓝图预设 · 线上告警分流](screenshots/preset-blueprint.png)](https://inupedia.github.io/diagram-design-cn/#preset-blueprint) | [![灰阶印刷预设 · 线上告警分流](screenshots/preset-mono-print.png)](https://inupedia.github.io/diagram-design-cn/#preset-mono-print) | [![石墨预设 · 线上告警分流](screenshots/preset-graphite.png)](https://inupedia.github.io/diagram-design-cn/#preset-graphite) |
 
-| draw.io | Excalidraw | PlantUML |
+| draw.io | Excalidraw | PlantUML（另支持 Mermaid 重绘） |
 |---|---|---|
 | [![订单请求经网关鉴权、路由与落库链路](screenshots/import-drawio.png)](https://inupedia.github.io/diagram-design-cn/#import-drawio) | [![无效线索怎么退回修正？](screenshots/import-excalidraw.png)](https://inupedia.github.io/diagram-design-cn/#import-excalidraw) | [![访问令牌过期后如何无感刷新并重试？](screenshots/import-plantuml.png)](https://inupedia.github.io/diagram-design-cn/#import-plantuml) |
 
@@ -189,6 +214,7 @@ npx skills add https://github.com/Inupedia/diagram-design-cn --skill diagram-des
   <tr>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#dp-security-matrix"><img src="screenshots/dp-security-matrix.png" alt="业务消费方只能通过指标目录只读取数" width="100%"></a></td>
     <td width="33%" align="center"><a href="https://inupedia.github.io/diagram-design-cn/#procedure-chart"><img src="screenshots/procedure-chart.png" alt="一张报销单等了一天才审核" width="100%"></a></td>
+    <td width="33%"></td>
   </tr>
 </table>
 
