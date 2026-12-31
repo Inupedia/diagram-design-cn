@@ -104,6 +104,17 @@
 
 `scripts/verify-architecture-containment.py` 检查：ID 唯一、最内层父级可解析、几何包含、`<rect>` 边界、管理横带与流量盒子的形状差异（按渲染结果解析 `stroke-dasharray`，`none` 或全零的虚线视为实线）、PaaS 摆放、端点目标、兄弟轴向、声明的对等互联，以及上面的“几何不得移动”规则。没有 `data-grammar="architecture-containment"` 的文件会被跳过。该脚本属于上游仓库的维护者工具（`<repo-root>/upstream/scripts/verify-architecture-containment.py`），不随本技能分发；安装版用 `python3 <技能目录>/scripts/check.py` 跑通用质量门，嵌套契约按本节逐条人工核对。
 
+## 上下文映射图（Context map）
+
+当盒子代表**限界上下文**、连线代表模型与团队协作关系（而非运行时服务调用）时使用本节。选型、符号体系、预算与反模式见 [semantic-patterns.md § 12. 上下文映射图](semantic-patterns.md#12-上下文映射图context-map)；本节只规定它们如何落在架构图几何上。它是架构图的变体，不是新类型。
+
+- **盒子**：每个上下文一个 `rx=6` 矩形（示例为 200×72），左上角印出子域层级（`CORE`、`SUPPORTING`、`GENERIC` 或 `BIG BALL OF MUD`），居中写中文上下文名，下方写负责团队。仅核心域使用 `accent`；通用子域垫轻墨底，大泥球（`mud`）用虚线描边，确保灰度打印仍可区分层级。
+- **连线**：1px `muted` 正交实线，**不画箭头**（由端部芯片标示方向）。上游上下文始终排在对应下游的上方或左侧。
+- **芯片**：8px mono 字母放在 12px 高、纸色底的 `rx=2` 胶囊内，贴 4px 网格（宽取 8 的倍数以保持居中时边缘落整像素），绘制顺序在上下文盒子之后避免被遮挡。有向关系在两端各放一个芯片（距盒边 4px、居中于连线）；对称关系在线段中点放一个居中芯片。
+- **图例与图注**：横线下方给出图例解释图中用到的每个芯片缩写（`U`/`D`/`OHS`/`PL`/`CF`/`ACL`/`SUPPLIER`/`CUSTOMER`/`PARTNERSHIP`/`SHARED KERNEL`）。Separate Ways 仅以图注文字说明，绝不连线。
+
+上游仓库的 `scripts/verify-context-map.py`（维护者工具）校验 `data-cm-*` 契约、CML 规则 1～7（规则 7 为警告）、芯片落位与宽度适配、单条开放正交实线、零重叠与 viewBox 边界、图例覆盖、显式层级和唯一核心域 accent（自动读取页面 `--color-accent`）。所有图元均用 SVG 属性着色，拒绝用 class、样式表着色/几何规则、`<use>` 或 `<foreignObject>`。安装版用 `python3 <技能目录>/scripts/check.py` 跑通用质量门，本节契约逐条人工核对。
+
 ## 绘制真实代码库的架构图
 
 当架构图、数据流图或其他框线图描述的是**你能够直接读取的真实代码库**（或受托审计一张既有架构图）时，按本节执行。几何质量门只能检查走线合不合规，无法判断一条箭头是不是事实——本流程负责事实核验。
@@ -178,6 +189,9 @@
 - [`assets/example-architecture-containment.html`](../assets/example-architecture-containment.html) — 管理 / 流量范围嵌套（云账号 → 地域 → VPC → 交换机与私网终端节点），浅色
 - [`assets/example-architecture-containment-dark.html`](../assets/example-architecture-containment-dark.html) — 管理 / 流量范围嵌套，深色版
 - [`assets/example-architecture-containment-full.html`](../assets/example-architecture-containment-full.html) — 管理 / 流量范围嵌套，讲解版
+- [`assets/example-architecture-context-map.html`](../assets/example-architecture-context-map.html) — DDD 上下文映射图，浅色版
+- [`assets/example-architecture-context-map-dark.html`](../assets/example-architecture-context-map-dark.html) — DDD 上下文映射图，深色版
+- [`assets/example-architecture-context-map-full.html`](../assets/example-architecture-context-map-full.html) — DDD 上下文映射图，讲解版
 
 ## 中文补充
 

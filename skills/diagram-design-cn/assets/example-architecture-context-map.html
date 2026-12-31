@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线商城的六个限界上下文如何划分上下游与防腐层？ · 上下文映射</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #ffffff;
+      --color-ink:     #1d2129;
+      --color-muted:   #4e5969;
+      --color-accent:  #1452e6;
+      --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1.25;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1080px; display: block; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">零售交易域 · DDD 上下文映射</p>
+    <h1>在线商城的六个限界上下文如何划分上下游与防腐层？</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1080 544" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-architecture-context-map-title example-architecture-context-map-desc" data-diagram-type="context-map">
+        <title id="example-architecture-context-map-title">在线商城的六个限界上下文如何划分上下游与防腐层？</title>
+        <desc id="example-architecture-context-map-desc">在线商城六个限界上下文以订单交易为核心域：订单交易遵奉用户认证的开放主机服务与发布语言，作为客户向商品目录提需求，与履约配送建立合作关系，并与财务结算共用共享内核；财务结算通过防腐层隔离存量 ERP。</desc>
+        <rect width="100%" height="100%" fill="#ffffff"/>
+        <text x="40" y="72" fill="#4e5969" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">上游上下文</text>
+        <text x="40" y="296" fill="#4e5969" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">下游上下文</text>
+        <!-- 先画关系连线，后画上下文盒子。不画箭头：由端部 U / D 芯片标明方向。 -->
+        <g data-cm-rel="upstream-downstream" data-cm-id="R1" data-upstream="IDENTITY" data-downstream="ORDERING" data-upstream-roles="OHS PL" data-downstream-roles="CF"><path d="M 240,104 V 172 Q 240,180 248,180 H 512 Q 520,180 520,188 V 256" fill="none" stroke="#4e5969" stroke-width="1"/></g>
+        <g data-cm-rel="customer-supplier" data-cm-id="R2" data-upstream="CATALOG" data-downstream="ORDERING" data-upstream-roles="" data-downstream-roles=""><line x1="600" y1="104" x2="600" y2="256" stroke="#4e5969" stroke-width="1"/></g>
+        <g data-cm-rel="upstream-downstream" data-cm-id="R3" data-upstream="ERP" data-downstream="BILLING" data-upstream-roles="" data-downstream-roles="ACL"><line x1="880" y1="104" x2="880" y2="256" stroke="#4e5969" stroke-width="1"/></g>
+        <g data-cm-rel="partnership" data-cm-id="R4" data-cm-a="SHIPPING" data-cm-b="ORDERING"><line x1="340" y1="292" x2="460" y2="292" stroke="#4e5969" stroke-width="1"/></g>
+        <g data-cm-rel="shared-kernel" data-cm-id="R5" data-cm-a="ORDERING" data-cm-b="BILLING"><line x1="660" y1="292" x2="780" y2="292" stroke="#4e5969" stroke-width="1"/></g>
+        <g data-context-id="IDENTITY" data-subdomain="generic"><rect x="140" y="32" width="200" height="72" rx="6" fill="#ffffff"/><rect x="140" y="32" width="200" height="72" rx="6" fill="rgba(29,33,41,0.03)" stroke="rgba(29,33,41,0.30)" stroke-width="1"/><text x="152" y="48" fill="#646e7d" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" letter-spacing="0.18em">GENERIC</text><text x="240" y="74" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">用户认证</text><text x="240" y="92" fill="#4e5969" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">平台研发组</text></g>
+        <g data-context-id="CATALOG" data-subdomain="supporting"><rect x="460" y="32" width="200" height="72" rx="6" fill="#ffffff" stroke="#1d2129" stroke-width="1"/><text x="472" y="48" fill="#646e7d" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" letter-spacing="0.18em">SUPPORTING</text><text x="560" y="74" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">商品目录</text><text x="560" y="92" fill="#4e5969" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">商品运营组</text></g>
+        <g data-context-id="ERP" data-subdomain="mud"><rect x="780" y="32" width="200" height="72" rx="6" fill="#ffffff"/><rect x="780" y="32" width="200" height="72" rx="6" fill="rgba(29,33,41,0.05)" stroke="#4e5969" stroke-width="1" stroke-dasharray="4,3"/><text x="792" y="48" fill="#646e7d" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" letter-spacing="0.18em">BIG BALL OF MUD</text><text x="880" y="74" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">存量 ERP</text><text x="880" y="92" fill="#4e5969" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">外包维护团队</text></g>
+        <g data-context-id="SHIPPING" data-subdomain="supporting"><rect x="140" y="256" width="200" height="72" rx="6" fill="#ffffff" stroke="#1d2129" stroke-width="1"/><text x="152" y="272" fill="#646e7d" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" letter-spacing="0.18em">SUPPORTING</text><text x="240" y="298" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">履约配送</text><text x="240" y="316" fill="#4e5969" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">仓储物流组</text></g>
+        <g data-context-id="ORDERING" data-subdomain="core"><rect x="460" y="256" width="200" height="72" rx="6" fill="#ffffff"/><rect x="460" y="256" width="200" height="72" rx="6" fill="rgba(20,82,230,0.08)" stroke="#1452e6" stroke-width="1.2"/><text x="472" y="272" fill="#1452e6" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" letter-spacing="0.18em">CORE</text><text x="560" y="298" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">订单交易</text><text x="560" y="316" fill="#4e5969" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">交易核心组</text></g>
+        <g data-context-id="BILLING" data-subdomain="supporting"><rect x="780" y="256" width="200" height="72" rx="6" fill="#ffffff" stroke="#1d2129" stroke-width="1"/><text x="792" y="272" fill="#646e7d" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" letter-spacing="0.18em">SUPPORTING</text><text x="880" y="298" fill="#1d2129" font-size="14" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">财务结算</text><text x="880" y="316" fill="#4e5969" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">业财结算组</text></g>
+        <!-- 角色芯片画在上下文之后，避免被盒子覆盖 -->
+        <g data-cm-chip="R1" data-cm-end="upstream"><rect x="200" y="108" width="80" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="240" y="117" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">U · OHS · PL</text></g>
+        <g data-cm-chip="R1" data-cm-end="downstream"><rect x="496" y="240" width="48" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="520" y="249" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">D · CF</text></g>
+        <g data-cm-chip="R2" data-cm-end="upstream"><rect x="560" y="108" width="80" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="600" y="117" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">U · SUPPLIER</text></g>
+        <g data-cm-chip="R2" data-cm-end="downstream"><rect x="560" y="240" width="80" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="600" y="249" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">D · CUSTOMER</text></g>
+        <g data-cm-chip="R3" data-cm-end="upstream"><rect x="872" y="108" width="16" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="880" y="117" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">U</text></g>
+        <g data-cm-chip="R3" data-cm-end="downstream"><rect x="856" y="240" width="48" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="880" y="249" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">D · ACL</text></g>
+        <g data-cm-chip="R4" data-cm-end="both"><rect x="364" y="286" width="72" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="400" y="295" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PARTNERSHIP</text></g>
+        <g data-cm-chip="R5" data-cm-end="both"><rect x="676" y="286" width="88" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="720" y="295" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SHARED KERNEL</text></g>
+        <line x1="40" y1="376" x2="1040" y2="376" stroke="rgba(29,33,41,0.10)" stroke-width="1"/>
+        <text x="40" y="402" fill="#4e5969" font-size="10" font-weight="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">图例说明（CML 记号）</text>
+        <rect x="40" y="420" width="40" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="60" y="429" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">U · D</text>
+        <text x="92" y="430" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">上下游两端，模型影响力由上游 U 流向下游 D</text>
+        <rect x="40" y="440" width="56" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="68" y="449" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">OHS · PL</text>
+        <text x="108" y="450" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">上游角色：开放主机服务（OHS）与发布语言（PL）</text>
+        <rect x="40" y="460" width="56" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="68" y="469" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CF · ACL</text>
+        <text x="108" y="470" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">下游角色：遵奉者（CF）或防腐层（ACL），互斥</text>
+        <rect x="540" y="420" width="120" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="600" y="429" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SUPPLIER · CUSTOMER</text>
+        <text x="672" y="430" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">客户—供应商：下游需求直接参与排期规划</text>
+        <rect x="540" y="440" width="72" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="576" y="449" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PARTNERSHIP</text>
+        <text x="624" y="450" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">对称合作关系：两团队联合演进、共担成败</text>
+        <rect x="540" y="460" width="88" height="12" rx="2" fill="#ffffff" stroke="rgba(29,33,41,0.40)" stroke-width="0.8"/><text x="584" y="469" fill="#1d2129" font-size="8" font-family="'Geist Mono', 'Noto Sans SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SHARED KERNEL</text>
+        <text x="640" y="470" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">对称共享内核：少量共用模型仅协商共改</text>
+        <text x="40" y="512" fill="#4e5969" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">示意映射 · 各行其道（Separate Ways）：履约配送与用户认证无模型依赖，故不连线</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -20,6 +20,8 @@ SHOWCASES = [
     ("explore", "assets/template-explore.html"),
     ("problem-investigation", "assets/example-problem-investigation.html"),
     ("timeline-route-strip", "assets/example-timeline-route-strip.html"),
+    ("architecture-context-map", "assets/example-architecture-context-map.html"),
+    ("punch-card", "assets/example-punch-card.html"),
     ("architecture-modular", "assets/example-architecture-modular.html"),
     ("architecture-spatial", "assets/example-architecture-spatial.html"),
     ("infographic-retro", "assets/example-infographic-retro.html"),

@@ -20,6 +20,7 @@
 | 多项调查结果汇合，决定下一步验证什么 | **问题调查分解** | 依赖图 |
 | 单一主体走过命名相位，等待/重试/取消/终态与主路径同重 | **生命周期相位图** | 状态机 |
 | 站点与引出点在一条线性资产上的位置，以及每段跨度有多长 | **线路条带图（Route strip）** | 时间线 |
+| 限界上下文之间的上下游模型与团队协作关系（OHS/PL/CF/ACL、合作、共享内核） | **上下文映射图（Context map）** | 架构图 |
 
 ## 1. 汇聚排队 / 瓶颈
 
@@ -160,6 +161,22 @@
 **静态回退**：站点代号、各段跨度长度、省略距离与空心预估图例在打印和静态导出中均清晰可见。在仓库 checkout 中运行 `python3 <repo-root>/upstream/scripts/verify-route-strip.py` 可核验完整几何契约；安装版运行 `python3 <技能目录>/scripts/check.py`。
 
 **最近类型**：[时间线（Timeline）](type-timeline.md)。示例：[`assets/example-timeline-route-strip.html`](../assets/example-timeline-route-strip.html)（含 `-dark` / `-full` 三档）。
+
+## 12. 上下文映射图（Context map）
+
+**何时选**：领域驱动设计（DDD）上下文映射——展示系统的限界上下文（Bounded Context）以及各模型与团队之间的关系。读者需要一眼看清每条关系中谁是上游、谁是下游，各方如何应对依赖（上游提供开放主机服务 OHS 与发布语言 PL，下游采取遵奉者 CF 或防腐层 ACL），以及哪些是对称关系（合作关系 Partnership、共享内核 Shared Kernel）。本模式表达**模型与团队关系**，不用于表达部署组件之间的运行时调用（改用普通**架构图**）或源码模块导入（改用**依赖图**）。
+
+**必备基元**：每个限界上下文画一个 `rx=6` 矩形，包含上下文名称、负责团队和明确印出的子域层级标签：`CORE`、`SUPPORTING`、`GENERIC` 或 `BIG BALL OF MUD`（配合中文名称与团队名）。只有核心域（`CORE`）使用 `accent` 焦点色；层级文字始终显式印出，绝不单靠颜色编码。关系连线采用正交实线且**不画箭头**——方向由端部的角色芯片承载。有向关系（上下游 `upstream-downstream` 或客户-供应商 `customer-supplier`）在两端各贴一个芯片，印出方向与角色：`U · OHS · PL`、`D · ACL`、`U · SUPPLIER`、`D · CUSTOMER`；对称关系（`partnership` / `shared-kernel`）在线段中点放一个居中芯片且不写 `U`/`D`。上游上下文位于对应下游的上方或左侧。各行其道（Separate Ways）只在图注中声明，绝不画成连线。底部图例须解释图中用到的每一个芯片缩写。缩写遵循 Context Mapper（CML）规范并强制执行 CML 语义规则：OHS 与 PL 只能在上游、CF 与 ACL 只能在下游且不可同时出现、对称关系不带 U/D 或角色、客户-供应商关系中不出现 CF 与 OHS（客户-供应商下游放 ACL 为警告）。
+
+**机读契约**：根 `<svg>` 标 `data-diagram-type="context-map"`。每个上下文 `<g>` 标 `data-context-id` 与 `data-subdomain`（`core`、`supporting`、`generic` 或 `mud`）。每条关系 `<g>` 标 `data-cm-id` 与 `data-cm-rel`（`upstream-downstream`、`customer-supplier`、`partnership` 或 `shared-kernel`）；有向关系加 `data-upstream`、`data-downstream`、`data-upstream-roles`、`data-downstream-roles`，对称关系加 `data-cm-a`、`data-cm-b`。每个芯片 `<g>` 标 `data-cm-chip`（对应关系的 `data-cm-id`）与 `data-cm-end`（`upstream`、`downstream` 或 `both`），且芯片文字与声明的方向和角色完全一致。非上下文映射图中禁止出现任何 `data-cm-*` 属性。
+
+**复杂度预算**：≤8 个上下文、≤10 条关系、关系每端 ≤3 个角色、仅 1 个核心域使用 `accent`。遵循 DDD Crew 建议，每张小图聚焦回答一个领域问题：大版图拆成多张图，绝不缩字硬塞。
+
+**反模式**：画多余或矛盾的箭头；把 ACL 画在上游端（误导读者认为上游团队承担转译）；在下游画 OHS/PL；同一端混写 CF 与 ACL；在 Partnership 或 Shared Kernel 上加 U/D 或角色；给 Separate Ways 画线；只用颜色区分层级；多处使用 accent；把运行时调用或部署拓扑画成上下文映射；在一张图里画下整个企业。
+
+**静态回退**：本模式始终静态。所有上下文及其层级与负责团队、每条关系与芯片、完整图例和 Separate Ways 图注在单帧渲染中均须完整可读。仓库内可用 `python3 <repo-root>/upstream/scripts/verify-context-map.py` 校验全部 CML 与几何契约；安装版运行 `python3 <技能目录>/scripts/check.py`。
+
+**最近类型**：[架构图（Architecture）](type-architecture.md)（负责盒子、正交连线与间距；本模式为连线两端定型）。要分析源码依赖、扇入与环路时用**依赖图**；要叠加演进阶段时配合 **Wardley 地图**。示例：[`assets/example-architecture-context-map.html`](../assets/example-architecture-context-map.html)（含 `-dark` / `-full` 三档）。
 
 ## 组合规则
 

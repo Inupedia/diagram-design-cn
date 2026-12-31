@@ -83,7 +83,7 @@ python3 <技能目录>/scripts/export_pdf.py 图.html [输出.pdf] [--page-size 
 
 `--system-fonts` 跳过随内嵌块带来的 `@font-face` 声明（第 5 步），SVG 只靠字面字体栈回退到系统字体；图表 CSS 照常带过去。中文版的 SVG **从不注入远程字体 `@import`**——上游 `export_svg.py` 仅在源 HTML 含有活的 `fonts.googleapis.com` `<link rel="stylesheet">` 且未开 `--system-fonts` 时才注入 Google Fonts 导入，而本项目既不外链字体，也已给 `export_svg.py` 打补丁彻底去掉 `@import` 注入，字体只以内嵌 `@font-face` 的形式随文件走。命令行直接运行时，导出器还会将 stdout/stderr 配置为 UTF-8，避免 Windows 传统代码页打印中文路径时报错。
 
-源文件读取或输出写入失败时退出码 2 并给出诊断。viewBox 必须是四个有限数且宽高为正；空的或无效的 viewBox 会被拒绝。“有 class 无样式”检查只看真实的非空 `class` 属性；注释、可见文字、空 class 值和 `data-class` 元数据不要求样式表。导出选择活的 SVG 并带上活的样式块；HTML 注释与脚本字面量不贡献图或 CSS。所选 SVG 止于它自己的闭合标签，所以嵌套的图标 `<svg>` 留在其中。所选 SVG 内的注释保持原样，但 XML 禁止注释里出现 `--` 以及以 `-` 结尾的注释：每个 `--` 变成 `- -`，结尾的 `-` 后补一个空格。下面的转换（CSS 继承、defs ID 命名空间、rgba 规范化、有 class 无样式检查）以该脚本为准。只在脚本不可用时才重新实现，并保持行为一致。
+源文件读取或输出写入失败时退出码 2 并给出诊断；同样直接退出码 2 拒绝的情况包括：源文件超过 16 MiB、输出路径是符号链接、输出路径与源文件相同（例如对 `.svg` 未另指定输出路径）、SVG 内含活动元素或可执行属性（含带命名空间前缀的写法），以及源文件内存在超过 100 个未闭合的标签、注释、`url(` 引用或 `<style>` / `<script>` / `<defs>` 块。viewBox 必须是四个有限数且宽高为正；空的或无效的 viewBox 会被拒绝。“有 class 无样式”检查只看真实的非空 `class` 属性；注释、可见文字、空 class 值和 `data-class` 元数据不要求样式表。导出选择活的 SVG 并带上活的样式块；HTML 注释与脚本字面量不贡献图或 CSS。所选 SVG 止于它自己的闭合标签，所以嵌套的图标 `<svg>` 留在其中。所选 SVG 内的注释保持原样，但 XML 禁止注释里出现 `--` 以及以 `-` 结尾的注释：每个 `--` 变成 `- -`，结尾的 `-` 后补一个空格。下面的转换（CSS 继承、defs ID 命名空间、rgba 规范化、有 class 无样式检查）以该脚本为准。只在脚本不可用时才重新实现，并保持行为一致。
 
 文字与属性里的数字字符引用按 HTML 规则解码，包括不带分号的十进制 / 十六进制形式，以及 `&#128;` → `€` 的映射。已转义的引用只解码一次；注释、CDATA 以及原始 style / script 内容不参与这一规范化。XML 无法表示的字符会让导出失败，而不是被悄悄删掉。
 
@@ -353,9 +353,13 @@ python3 -c "import playwright"
 
 ### 栅格化
 
-工作目录保持为用户的项目目录，让相对的输入、输出路径仍在那里解析。用通过检测的解释器，按解析出的技能目录绝对路径调用：`python3 <技能目录>/scripts/export.py <源.html> --format png [--scale N] [-o 输出.png]`，或底层 `python3 <技能目录>/scripts/export_png.py <源.html> <输出.png> [倍率]`。
+工作目录保持为用户的项目目录，让相对的输入、输出路径仍在那里解析。用通过检测的解释器，按解析出的技能目录绝对路径调用：`python3 <技能目录>/scripts/export.py <源.html> --format png [--scale N] [-o 输出.png]`，或底层 `python3 <技能目录>/scripts/export_png.py <源.html> <输出.png> [倍率] [--channel msedge|chrome]`。
+
+若内置 Chromium 可执行文件不可用，底层 `export_png.py` 可显式通过 `--channel msedge` 或 `--channel chrome` 选用本机已安装的兼容 Chromium 浏览器（使用前先确认该浏览器已安装；省略 `--channel` 时保持内置 Chromium 默认，所选渠道缺失或不兼容时直接失败，既不自动安装也不静默切换，并在交付报告中记明所用浏览器）。
 
 `networkidle` 等待超时（代理后面卡住的样式表等）时，脚本用 `window.stop()` 取消未完成的加载，用回退字体截图，并在 stderr 打印警告——把这条警告转告用户。中文版不加载远程字体，正常情况下不会碰到这条路径；出现时多半是图里残留了外链，先跑 `check.py`。其他错误照常抛出，导出失败。脚本请求完整的静态动效帧，等待字体就绪，并拒绝没有到达 `data-frame="static"` 的动效根节点；不含脚本的普通图不需要动效根节点。
+
+**浏览器沙箱与请求白名单（PNG 与 PDF 同规则）**：Chromium 优先启用沙箱启动，阻断除白名单外的全部主机域名解析，并拒绝下载、权限申请、Service Worker、CSP 绕过与 TLS 错误。页面只允许加载自身文档、内嵌 `data:`/`blob:` URI（中文版内嵌的 woff2 子集走 `data:font/woff2`，完全本地生效）。其他一切请求——包括本地兄弟样式表、外链图片、frame、脚本、fetch、WebSocket 或任意外部字体——都会被拦截，并在 stderr 打印 `warning: blocked` 警告（须原样转告用户；若资源属于图表本身，改用 `data:` URI 内嵌）。若宿主无法启动 Chromium 沙箱（例如受限用户命名空间的 Linux 或容器），导出器会保持域名阻断、锁定上下文与请求白名单不变，仅无沙箱重试一次并在 stderr 打印警告（须转告用户）；其他启动失败不触发重试。
 
 默认 `device_scale_factor=2`，输出清晰。紧凑素材可用 `1`，打印 / 高清头图可用 `3`。也接受 `1.25` 这类小数倍率（1～4 范围内），用于精确像素尺寸。
 
@@ -419,8 +423,8 @@ python3 <技能目录>/scripts/mcp_server.py
 | 动作 | 参数 | 作用 | 依赖 |
 |---|---|---|---|
 | `check` | `path` | 跑上游 `self_check.py`（离线模式）与 `verify_geometry.py`，**并已包含中文规则**（`zh_check.py`，警告以“提示：”开头）；每条问题写明涉及的元素、测得的间距或重叠，以及怎么改 | 只需 Python |
-| `render` | `path`，`scale`（1～4，默认 1） | 栅格化成 PNG 预览并返回图片，只写临时目录；汉字未内嵌时在临时副本里自动内嵌 | Playwright + Chromium |
-| `export` | `path`，`format`（`svg` / `png` / `pdf`） | 先跑质量门（上游 `self_check.py --offline`、`verify_geometry.py` 与中文规则硬错误），存在任何错误时拒绝写出；通过后在 HTML 旁写 `<名>.svg`、`<名>.png`（2 倍）或 `<名>.pdf`（同名覆盖），并自动在临时副本内嵌中文字体 | SVG 只需 Python；PNG / PDF 需 Playwright |
+| `render` | `path`，`scale`（1～4，默认 1） | 栅格化成 PNG 预览并返回图片（连同浏览器 stderr 警告一并回传），只写临时目录；汉字未内嵌时在临时副本里自动内嵌 | Playwright + Chromium |
+| `export` | `path`，`format`（`svg` / `png` / `pdf`） | 先跑质量门（上游 `self_check.py --offline`、`verify_geometry.py` 与中文规则硬错误），存在任何错误时拒绝写出；通过后在 HTML 旁写 `<名>.svg`、`<名>.png`（2 倍）或 `<名>.pdf`（同名覆盖，连同 stderr 警告一并回传），并自动在临时副本内嵌中文字体 | SVG 只需 Python；PNG / PDF 需 Playwright |
 
 工作循环：写完或改完图后调 `check`，按每条提示修改，再调 `check`，直到报告 0 个问题；调 `render` 亲眼看结果；只在用户要求时调 `export`（`export` 也会前置核验质量门，未清零前不会写出缺陷文件）。
 

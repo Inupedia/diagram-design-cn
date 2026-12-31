@@ -1,6 +1,6 @@
 ---
 description: 运行 diagram-design-cn 环境一次性诊断
-argument-hint: "[--strict] [--json] [--host claude-code|cowork|codex|cursor|pi|auto]"
+argument-hint: "[--strict] [--json] [--host claude-code|cowork|codex|cursor|pi|auto] [--channel msedge|chrome]"
 allowed-tools:
   - Read
   - Bash

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生产发布集中在工作日午后，周四 15～18 点达 24 次峰值 · 打孔卡</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #141519;
+      --color-panel:   #141519;
+      --color-ink:     #e9ebf0;
+      --color-muted:   #a9aeb8;
+      --color-soft:    #858b97;
+      --color-rule:    rgba(233,235,240,0.10);
+      --color-accent:  #5b95ff;
+      --ink:           #e9ebf0;
+      --muted:         #a9aeb8;
+      --accent:        #5b95ff;
+      --font-sans:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:    'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans SC', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1.25;
+      color: var(--color-ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--color-muted);
+      max-width: 60ch;
+      margin-bottom: 2rem;
+    }
+
+    .diagram-container { width: 100%; overflow-x: auto; padding: 2px 0; }
+    .chart { padding: 20px; border: 1px solid var(--color-rule); border-radius: 8px; background: var(--color-panel); }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media screen and (max-width: 600px) {
+      body { padding: 1.5rem 1rem; align-items: flex-start; }
+    }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">持续交付周报 · 打孔卡矩阵</p>
+    <h1>生产发布集中在工作日午后，周四 15～18 点达 24 次峰值</h1>
+    <p class="subtitle">近 4 周共执行 320 次线上生产发布，覆盖 7 天 × 8 个三小时窗口。圆点面积按比例编码发布次数，科技蓝高亮周四午后的最高峰。</p>
+
+    <div class="diagram-container chart">
+      <svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="example-punch-card-dark-title example-punch-card-dark-desc" data-unit-grid="true" data-unit-variant="punch-card" data-unit-rows="7" data-unit-columns="8" data-unit-max="24">
+        <title id="example-punch-card-dark-title">生产发布集中在工作日午后，周四 15～18 点达 24 次峰值</title>
+        <desc id="example-punch-card-dark-desc">七行八列打孔卡矩阵，展示一周 7 天与 8 个三小时窗口共 320 次生产发布，圆面积按比例编码次数，周四 15 至 18 点达最高峰 24 次。</desc>
+        <rect width="100%" height="100%" fill="#141519"/>
+        <text x="40" y="44" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">周发布节奏 · 生产变更日志</text>
+        <text x="40" y="88" fill="#e9ebf0" font-size="32" font-weight="600" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">24 次峰值</text>
+        <text x="40" y="112" fill="#a9aeb8" font-size="12" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">累计 320 次 · 周四 15～18 点</text>
+        <text x="40" y="148" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">工作日 09～18 点占全周发布 78%，</text>
+        <text x="40" y="166" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">周五晚间与周末仅保留应急变更，</text>
+        <text x="40" y="184" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">空心小点表示该窗口零发布。</text>
+
+        <line x1="404" y1="108" x2="912" y2="108" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-row-label="0" x="388" y="112" fill="#e9ebf0" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">周一</text>
+        <line x1="404" y1="144" x2="912" y2="144" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-row-label="1" x="388" y="148" fill="#e9ebf0" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">周二</text>
+        <line x1="404" y1="180" x2="912" y2="180" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-row-label="2" x="388" y="184" fill="#e9ebf0" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">周三</text>
+        <line x1="404" y1="216" x2="912" y2="216" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-row-label="3" x="388" y="220" fill="#e9ebf0" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">周四</text>
+        <line x1="404" y1="252" x2="912" y2="252" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-row-label="4" x="388" y="256" fill="#e9ebf0" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">周五</text>
+        <line x1="404" y1="288" x2="912" y2="288" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-row-label="5" x="388" y="292" fill="#e9ebf0" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">周六</text>
+        <line x1="404" y1="324" x2="912" y2="324" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-row-label="6" x="388" y="328" fill="#e9ebf0" font-size="11" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">周日</text>
+
+        <line x1="420" y1="92" x2="420" y2="340" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-col-label="0" x="420" y="80" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">00～03</text>
+        <line x1="488" y1="92" x2="488" y2="340" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-col-label="1" x="488" y="80" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">03～06</text>
+        <line x1="556" y1="92" x2="556" y2="340" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-col-label="2" x="556" y="80" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">06～09</text>
+        <line x1="624" y1="92" x2="624" y2="340" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-col-label="3" x="624" y="80" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">09～12</text>
+        <line x1="692" y1="92" x2="692" y2="340" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-col-label="4" x="692" y="80" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">12～15</text>
+        <line x1="760" y1="92" x2="760" y2="340" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-col-label="5" x="760" y="80" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">15～18</text>
+        <line x1="828" y1="92" x2="828" y2="340" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-col-label="6" x="828" y="80" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">18～21</text>
+        <line x1="896" y1="92" x2="896" y2="340" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <text data-unit-col-label="7" x="896" y="80" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">21～24</text>
+
+        <circle data-unit-cell="empty" data-unit-row="0" data-unit-col="0" data-unit-value="0" cx="420" cy="108" r="1.5" fill="#141519" stroke="rgba(133,139,151,0.40)" stroke-width="1"/>
+        <circle data-unit-cell="filled" data-unit-row="0" data-unit-col="1" data-unit-value="1" cx="488" cy="108" r="2.65" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="0" data-unit-col="2" data-unit-value="4" cx="556" cy="108" r="5.31" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="0" data-unit-col="3" data-unit-value="11" cx="624" cy="108" r="8.80" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="0" data-unit-col="4" data-unit-value="14" cx="692" cy="108" r="9.93" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="0" data-unit-col="5" data-unit-value="12" cx="760" cy="108" r="9.19" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="0" data-unit-col="6" data-unit-value="5" cx="828" cy="108" r="5.93" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="0" data-unit-col="7" data-unit-value="1" cx="896" cy="108" r="2.65" fill="#e9ebf0"/>
+
+        <circle data-unit-cell="filled" data-unit-row="1" data-unit-col="0" data-unit-value="1" cx="420" cy="144" r="2.65" fill="#e9ebf0"/>
+        <circle data-unit-cell="empty" data-unit-row="1" data-unit-col="1" data-unit-value="0" cx="488" cy="144" r="1.5" fill="#141519" stroke="rgba(133,139,151,0.40)" stroke-width="1"/>
+        <circle data-unit-cell="filled" data-unit-row="1" data-unit-col="2" data-unit-value="5" cx="556" cy="144" r="5.93" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="1" data-unit-col="3" data-unit-value="14" cx="624" cy="144" r="9.93" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="1" data-unit-col="4" data-unit-value="18" cx="692" cy="144" r="11.26" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="1" data-unit-col="5" data-unit-value="16" cx="760" cy="144" r="10.61" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="1" data-unit-col="6" data-unit-value="6" cx="828" cy="144" r="6.50" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="1" data-unit-col="7" data-unit-value="2" cx="896" cy="144" r="3.75" fill="#e9ebf0"/>
+
+        <circle data-unit-cell="empty" data-unit-row="2" data-unit-col="0" data-unit-value="0" cx="420" cy="180" r="1.5" fill="#141519" stroke="rgba(133,139,151,0.40)" stroke-width="1"/>
+        <circle data-unit-cell="filled" data-unit-row="2" data-unit-col="1" data-unit-value="2" cx="488" cy="180" r="3.75" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="2" data-unit-col="2" data-unit-value="6" cx="556" cy="180" r="6.50" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="2" data-unit-col="3" data-unit-value="15" cx="624" cy="180" r="10.28" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="2" data-unit-col="4" data-unit-value="19" cx="692" cy="180" r="11.57" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="2" data-unit-col="5" data-unit-value="17" cx="760" cy="180" r="10.94" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="2" data-unit-col="6" data-unit-value="7" cx="828" cy="180" r="7.02" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="2" data-unit-col="7" data-unit-value="2" cx="896" cy="180" r="3.75" fill="#e9ebf0"/>
+
+        <circle data-unit-cell="filled" data-unit-row="3" data-unit-col="0" data-unit-value="1" cx="420" cy="216" r="2.65" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="3" data-unit-col="1" data-unit-value="1" cx="488" cy="216" r="2.65" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="3" data-unit-col="2" data-unit-value="6" cx="556" cy="216" r="6.50" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="3" data-unit-col="3" data-unit-value="16" cx="624" cy="216" r="10.61" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="3" data-unit-col="4" data-unit-value="21" cx="692" cy="216" r="12.16" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="3" data-unit-col="5" data-unit-value="24" cx="760" cy="216" r="13.00" fill="#5b95ff"/>
+        <circle data-unit-cell="filled" data-unit-row="3" data-unit-col="6" data-unit-value="8" cx="828" cy="216" r="7.51" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="3" data-unit-col="7" data-unit-value="3" cx="896" cy="216" r="4.60" fill="#e9ebf0"/>
+
+        <circle data-unit-cell="empty" data-unit-row="4" data-unit-col="0" data-unit-value="0" cx="420" cy="252" r="1.5" fill="#141519" stroke="rgba(133,139,151,0.40)" stroke-width="1"/>
+        <circle data-unit-cell="filled" data-unit-row="4" data-unit-col="1" data-unit-value="1" cx="488" cy="252" r="2.65" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="4" data-unit-col="2" data-unit-value="4" cx="556" cy="252" r="5.31" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="4" data-unit-col="3" data-unit-value="12" cx="624" cy="252" r="9.19" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="4" data-unit-col="4" data-unit-value="14" cx="692" cy="252" r="9.93" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="4" data-unit-col="5" data-unit-value="9" cx="760" cy="252" r="7.96" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="4" data-unit-col="6" data-unit-value="3" cx="828" cy="252" r="4.60" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="4" data-unit-col="7" data-unit-value="1" cx="896" cy="252" r="2.65" fill="#e9ebf0"/>
+
+        <circle data-unit-cell="empty" data-unit-row="5" data-unit-col="0" data-unit-value="0" cx="420" cy="288" r="1.5" fill="#141519" stroke="rgba(133,139,151,0.40)" stroke-width="1"/>
+        <circle data-unit-cell="empty" data-unit-row="5" data-unit-col="1" data-unit-value="0" cx="488" cy="288" r="1.5" fill="#141519" stroke="rgba(133,139,151,0.40)" stroke-width="1"/>
+        <circle data-unit-cell="filled" data-unit-row="5" data-unit-col="2" data-unit-value="1" cx="556" cy="288" r="2.65" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="5" data-unit-col="3" data-unit-value="2" cx="624" cy="288" r="3.75" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="5" data-unit-col="4" data-unit-value="3" cx="692" cy="288" r="4.60" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="5" data-unit-col="5" data-unit-value="2" cx="760" cy="288" r="3.75" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="5" data-unit-col="6" data-unit-value="1" cx="828" cy="288" r="2.65" fill="#e9ebf0"/>
+        <circle data-unit-cell="empty" data-unit-row="5" data-unit-col="7" data-unit-value="0" cx="896" cy="288" r="1.5" fill="#141519" stroke="rgba(133,139,151,0.40)" stroke-width="1"/>
+
+        <circle data-unit-cell="empty" data-unit-row="6" data-unit-col="0" data-unit-value="0" cx="420" cy="324" r="1.5" fill="#141519" stroke="rgba(133,139,151,0.40)" stroke-width="1"/>
+        <circle data-unit-cell="empty" data-unit-row="6" data-unit-col="1" data-unit-value="0" cx="488" cy="324" r="1.5" fill="#141519" stroke="rgba(133,139,151,0.40)" stroke-width="1"/>
+        <circle data-unit-cell="empty" data-unit-row="6" data-unit-col="2" data-unit-value="0" cx="556" cy="324" r="1.5" fill="#141519" stroke="rgba(133,139,151,0.40)" stroke-width="1"/>
+        <circle data-unit-cell="filled" data-unit-row="6" data-unit-col="3" data-unit-value="2" cx="624" cy="324" r="3.75" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="6" data-unit-col="4" data-unit-value="2" cx="692" cy="324" r="3.75" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="6" data-unit-col="5" data-unit-value="3" cx="760" cy="324" r="4.60" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="6" data-unit-col="6" data-unit-value="1" cx="828" cy="324" r="2.65" fill="#e9ebf0"/>
+        <circle data-unit-cell="filled" data-unit-row="6" data-unit-col="7" data-unit-value="1" cx="896" cy="324" r="2.65" fill="#e9ebf0"/>
+
+        <line x1="40" y1="364" x2="960" y2="364" stroke="rgba(233,235,240,0.10)" stroke-width="1"/>
+        <circle data-unit-legend-value="4" cx="48" cy="388" r="5.31" fill="#e9ebf0"/>
+        <text data-unit-legend-label="4" x="62" y="392" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="start">4</text>
+        <circle data-unit-legend-value="12" cx="96" cy="388" r="9.19" fill="#e9ebf0"/>
+        <text data-unit-legend-label="12" x="114" y="392" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="start">12</text>
+        <circle data-unit-legend-value="24" cx="152" cy="388" r="13.00" fill="#e9ebf0"/>
+        <text data-unit-legend-label="24" x="174" y="392" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="start">24</text>
+        <circle cx="220" cy="388" r="5" fill="#5b95ff"/>
+        <text x="234" y="392" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">峰值窗口（周四 15～18 点）</text>
+        <text x="960" y="392" fill="#a9aeb8" font-size="10" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">圆面积按比例编码发布次数 · 北京时间</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

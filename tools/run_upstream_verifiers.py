@@ -32,6 +32,7 @@ ALLOW = [
     "verify-axonometric-plan.py",
     "verify-architecture-containment.py",
     "verify-architecture-delta.py",
+    "verify-context-map.py",
     "verify-arc-diagram.py",
     "verify-packet-structure.py",
     "verify-procedure-chart.py",
@@ -83,6 +84,18 @@ def run_one(work: Path, name: str) -> tuple[int, str]:
         verifier = SKILL / "scripts/verify_problem_investigation.py"
         examples = sorted((SKILL / "assets").glob("example-problem-investigation*.html"))
         proc = subprocess.run([sys.executable, str(verifier), *map(str, examples)],
+                              cwd=work, capture_output=True, text=True, env=env)
+        return proc.returncode, (proc.stdout + proc.stderr).strip()
+    if name == "verify-context-map.py":
+        # 上游脚本用 __file__.resolve() 定位 ASSETS，显式传入中文三档以真实校验中文示例。
+        examples = sorted((SKILL / "assets").glob("example-architecture-context-map*.html"))
+        proc = subprocess.run([sys.executable, str(UP_SCRIPTS / name), *map(str, examples)],
+                              cwd=work, capture_output=True, text=True, env=env)
+        return proc.returncode, (proc.stdout + proc.stderr).strip()
+    if name == "verify-unit-grid.py":
+        # 华夫格校验写死了英文计数句式，打孔卡三档不含英文字面量约束，显式真检中文打孔卡。
+        examples = sorted((SKILL / "assets").glob("example-punch-card*.html"))
+        proc = subprocess.run([sys.executable, str(UP_SCRIPTS / name), *map(str, examples)],
                               cwd=work, capture_output=True, text=True, env=env)
         return proc.returncode, (proc.stdout + proc.stderr).strip()
     cmd = [sys.executable, str(script)]

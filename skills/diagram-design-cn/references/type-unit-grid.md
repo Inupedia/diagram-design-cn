@@ -2,7 +2,7 @@
 
 **最适合**：用等大、离散的单元表达一个有界整体：完成度、容量、问卷回答、库存或清单。读者需要看清“100 个里有几个”的精确计数时，用标准的华夫格（waffle）形式。
 
-不适合：逐类比较（用**柱状图（Bar / Column）**）、各部分大小不等的部分与整体（用**矩形树图（Treemap）**）、连续变化（用**折线图（Line）**），或行列位置本身有含义的矩阵（以后的打孔卡（punch-card）变体）。
+不适合：逐类比较（用**柱状图（Bar / Column）**）、各部分大小不等的部分与整体（用**矩形树图（Treemap）**）、连续变化（用**折线图（Line）**），或行列位置本身有含义的矩阵（改用下文**打孔卡（Punch card）**变体）。
 
 ## 输入契约
 
@@ -52,7 +52,7 @@ source_note: "口径：2026 Q2 微信小程序新增注册 10,000 人抽样折�
 - 部分填充、合并、放大或形状不同的格子。
 - 彩虹状态色，或多个 accent 格。
 - 分母不是 100 却没有明确的未来变体。
-- 把行与列当作类别。那是以后的打孔卡变体，不是这里的标准华夫格形式。
+- 在标准 10 × 10 华夫格形式中把行与列当作类别（需要行列语义时改用下文**打孔卡**变体）。
 - 渐变、热力色阶、3D 效果或阴影。
 - 不按阅读顺序填格却不说明顺序。
 
@@ -61,6 +61,44 @@ source_note: "口径：2026 Q2 微信小程序新增注册 10,000 人抽样折�
 - [`assets/example-unit-grid.html`](../assets/example-unit-grid.html) — 标准版：每 100 名新注册用户中 38 名来自微信好友分享。
 - [`assets/example-unit-grid-dark.html`](../assets/example-unit-grid-dark.html) — 深色版：同一数据、同一几何。
 - [`assets/example-unit-grid-full.html`](../assets/example-unit-grid-full.html) — 讲解版：网格几何不变，下方附说明卡片与页脚。
+
+## 打孔卡变体（Punch card）
+
+**最适合**：两个离散分类维度交叉下的频次或规模分布（如“星期 × 时段”“服务 × 告警级别”），通过圆点之间的留白保留清晰分类边界，并用圆面积编码数量或强度。
+
+### 输入契约
+
+```yaml
+title: "研发团队一周各时段线上发布频次分布"
+rows: ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+columns: ["00～03", "03～06", "06～09", "09～12", "12～15", "15～18", "18～21", "21～24"]
+max_value: 24
+focal_cell: [3, 5]   # 周四 · 15～18（24 次发布）
+unit_label: "次发布"
+source_note: "统计口径：近 4 周线上生产环境发布窗口汇总"
+```
+
+校验规则：
+
+1. 行（2～10 项）与列（2～16 项）均为离散有序分类。
+2. 每个交叉格 `(row, col)` 都有有限的非负数值；`max_value` 为正且不小于最大格值。
+3. **面积按比例缩放**：每个非零圆点均按 `r = K * sqrt(value)` 计算半径，矩阵与图例共用同一个比例系数 `K`，且 `r_max <= min(dx, dy) * 0.42` 保证相邻圆点永不接触。
+4. 零值格渲染为安静的 `1.5px` 小圆点（`data-unit-cell="empty"`），其填充与可选描边均与 `--ink` 和 `--accent` 明显拉开。
+5. 至多一个非零格用焦点色（`--accent`）；其余非零格统一使用 `--ink`。
+
+### 布局约定
+
+- 根 `<svg>` 携带 `data-unit-grid="true"`、`data-unit-variant="punch-card"`、`data-unit-rows`、`data-unit-columns` 与 `data-unit-max`。
+- 每个交叉格是一个 `<circle>`，带 `data-unit-cell="filled"`（`value > 0`）或 `"empty"`（`value == 0`）、`data-unit-row`、`data-unit-col`、`data-unit-value`，并落在等距 `(cx, cy)` 网格上。
+- 行标题标 `data-unit-row-label="<i>"` 并与对应行 `cy` 对齐；列标题标 `data-unit-col-label="<j>"` 并与对应列 `cx` 对齐。
+- 在矩阵包围盒之外放一组 3 圆点大小图例（使用同一 `K`），圆点与标签并排不重叠；每个图例圆点标 `data-unit-legend-value`，右侧紧跟对应 `<text data-unit-legend-label>` 印出数值。
+- 标准华夫格形式的静态呈现、禁止 `transform` / 内联 `style`、禁止标注遮挡等规则同样适用于打孔卡变体（仓库内由 `upstream/scripts/verify-unit-grid.py` 自动核验）。
+
+### 打孔卡示例
+
+- [`assets/example-punch-card.html`](../assets/example-punch-card.html) — 标准浅色版。
+- [`assets/example-punch-card-dark.html`](../assets/example-punch-card-dark.html) — 深色版（同数据、同几何）。
+- [`assets/example-punch-card-full.html`](../assets/example-punch-card-full.html) — 讲解版（网格几何不变，附说明卡片与页脚）。
 
 ## 中文补充
 

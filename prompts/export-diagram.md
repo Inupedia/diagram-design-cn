@@ -27,4 +27,4 @@ argument-hint: "<html-file> [--svg-only|--png-only|--pdf-only] [--pdf] [--page-s
 4. `--scale` 非有限数字或不在 `1`～`4`（含），或 `--svg-only` / `--png-only` / `--pdf-only` 同时传了多个 → 拒绝。
 5. 带 `--registry` 但源文件无 `data-block-id` → 拒绝，不写空文件。
 
-导出完成后汇报输出路径与文件大小。
+导出完成后汇报输出路径、文件大小以及 stderr 上打印的任何警告。

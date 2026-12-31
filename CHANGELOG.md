@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2.6.306-cn.1 — 2026-12-31
+
+- **同步上游 [2.6.306](https://github.com/cathrynlavery/diagram-design/commit/faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f)**（`2.6.286 → 2.6.306`）：
+  - **新增第 12 个语义模式“上下文映射图（Context map）”及三档本土化示例**：在架构图（Architecture）上通过 `data-diagram-type="context-map"` 与 `data-cm-*` 契约表达 DDD 限界上下文与团队/模型协作关系（`OHS`/`PL`/`CF`/`ACL`/`SUPPLIER`/`CUSTOMER`/`PARTNERSHIP`/`SHARED KERNEL` 与 `Separate Ways` 图注）；本土化重绘“在线商城六个限界上下文（核心域订单交易）”浅色、深色、讲解三档示例（`assets/example-architecture-context-map*.html`），接入 `catalog.json`、公开缩略图 `screenshots/architecture-context-map.png` 与上游校验器 `verify-context-map.py`。
+  - **单元格图新增“打孔卡（Punch card）”二维矩阵变体及三档本土化示例**：在 `references/type-unit-grid.md` 与 `visual-type-guide.md` 补充 `data-unit-variant="punch-card"` 面积比例圆点矩阵与 3 圆点大小图例规范；本土化重绘“一周各时段生产发布频次（周四 15～18 点达 24 次峰值）”三档示例（`assets/example-punch-card*.html`），接入 `catalog.json`、公开缩略图 `screenshots/punch-card.png` 与升级后的 `verify-unit-grid.py`。
+  - **导出沙箱、浏览器渠道探测与安全加固**：同步 `doctor.md`、`commands/doctor.md`、`prompts/doctor.md` 与 `references/export.md`、`commands/export-diagram.md`、`prompts/export-diagram.md`——新增 `--channel msedge|chrome` 本机已装 Chromium 渠道探测与显式导出支持、导出过程 stderr 警告透传、Chromium 沙箱优先启动与 DNS/请求白名单策略，以及 `export_svg.py` 16 MiB 上限/符号链接与未闭合标记防御。
+  - **补丁与类型参考同步**：更新 `export_svg.patch`、`mcp_server.patch`、`self_check.patch`（继续保持中文离线 `@font-face` 子集内嵌、零远程 Google Fonts `@import`，同时保留上游 `extra_imports`、stderr 警告透传与 ReDoS 防护）；同步 `import-plantuml.md`（>20 层嵌套标记上限）、`type-git-graph.md`（空列最大列号独立上限）、`type-loop.md`、`type-scatter.md`（箱线图无条件 CSS 淡出拦截）与 `type-schedule-network.md`（viewBox 高度下限 692px）。
+
 ## 2.6.286-cn.2 — 2026-12-28
 
 - **消除第三方内容暴露（Snyk `W011` 间接提示注入告警）并收口纯离线信任边界**：

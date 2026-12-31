@@ -4,7 +4,7 @@
 
 | 要画的是…… | 类型 | 参考 |
 |---|---|---|
-| 系统的组件与连接；管理域与流量域的嵌套作用域 | **架构图**（含包含作用域变体） | [type-architecture.md](type-architecture.md) |
+| 系统的组件与连接；管理域与流量域的嵌套作用域；DDD 限界上下文映射 | **架构图**（含包含作用域与上下文映射变体） | [type-architecture.md](type-architecture.md) |
 | 同步的改造前 / 改造后拓扑对照，附变更台账 | **架构变更对比** | [type-architecture-delta.md](type-architecture-delta.md) |
 | 现代化之前按阶段或部门的存量 IT 版图 | **IT 现状图** | [type-it-state.md](type-it-state.md) |
 | 带分支的决策逻辑（审批 / 判定） | **流程图** | [type-flowchart.md](type-flowchart.md) |
@@ -32,7 +32,7 @@
 | 同一指标按类目比较两个值及其变化（改版前后 / 目标与实际） | **哑铃图** | [type-dumbbell.md](type-dumbbell.md) |
 | 期初总量经带符号的分项走到期末（预算桥 / 人数增减） | **瀑布图** | [type-waterfall.md](type-waterfall.md) |
 | 部分与整体，面积即故事；双向份额用马赛克变体 | **矩形树图** | [type-treemap.md](type-treemap.md) |
-| 一个有界整体按 100 个等大单元计数 | **单元格图** | [type-unit-grid.md](type-unit-grid.md) |
+| 一个有界整体按 100 个等大单元计数；二维分类矩阵用圆面积编码频次（打孔卡变体） | **单元格图** | [type-unit-grid.md](type-unit-grid.md) |
 | 交叉分类矩阵，格子填色编码数值 | **热力图** | [type-heatmap.md](type-heatmap.md) |
 | 随时间的连续趋势；两态变化（斜率图）、每系列分布（山脊图）、多次排名变化（凹凸图） | **折线图** | [type-line.md](type-line.md) |
 | 任务与阶段排在时间上 | **甘特图** | [type-gantt.md](type-gantt.md) |

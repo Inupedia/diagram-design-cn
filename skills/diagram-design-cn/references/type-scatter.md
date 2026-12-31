@@ -251,7 +251,7 @@
 | 组及其类目标签上的 `data-name` | 两行之间互换标签会给两个序列改名，而每个数字单看都对。 |
 | 刻度上的 `data-tick` / `data-value` | 印出的轴可以被整体改标——每个箱都诚实地放在一条撒谎的轴上。 |
 
-上游 `scripts/verify-box-plot.py` 从概括值本身推出值比例，要求五数有序，把每个箱、中位数、须线与离群点对着该比例核对，拒绝落在须线内的离群点，accent 至多一个序列（会穿过 `var()`、`hsl()` 与类、id 或属性选择器去读取），拒绝被 `display`、`visibility` 或 `opacity` 隐藏的绑定标记，也拒绝自身绘制为空的绑定标记（`none`，或为零的 `stroke-width`、`stroke-opacity`、`fill-opacity`），并把每个绑定刻度对着它描述的标记核对；`scripts/test-verify-box-plot.py` 对每项检查做正反两向验证，并双向锁定与兄弟校验门的作用域约定。
+上游 `scripts/verify-box-plot.py` 从概括值本身推出值比例，要求五数有序，把每个箱、中位数、须线与离群点对着该比例核对，拒绝落在须线内的离群点，accent 至多一个序列（会穿过 `var()`、`hsl()` 与类、id 或属性选择器去读取），拒绝被 `display`、`visibility` 或 `opacity` 隐藏的绑定标记、拒绝被纯无条件 CSS 淡出停在 `opacity: 0` 的绑定标记（仅在无其他动画或脚本的文件内），也拒绝自身绘制为空的绑定标记（`none`，或为零的 `stroke-width`、`stroke-opacity`、`fill-opacity`），并把每个绑定刻度对着它描述的标记核对；`scripts/test-verify-box-plot.py` 对每项检查做正反两向验证，并双向锁定与兄弟校验门的作用域约定。
 
 **除了标记自己的属性，什么都不许定位它。** 校验器读原始的 `x` / `width` / `x1` / `cx` 与 `y` / `cy`，事后施加的任何东西都会让已通过的检查失效。所有载体一律拒绝——`transform` 属性、内联 `style="…"`、`<style>` 块里的规则——无论在序列组、箱、绑定的标签或刻度上，还是在祖先 `<g>` / `<svg>` 上。把偏移烘进坐标。
 

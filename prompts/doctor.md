@@ -1,6 +1,6 @@
 ---
 description: 运行 diagram-design-cn 环境诊断
-argument-hint: "[--strict] [--json] [--host claude-code|cowork|codex|cursor|pi|auto]"
+argument-hint: "[--strict] [--json] [--host claude-code|cowork|codex|cursor|pi|auto] [--channel msedge|chrome]"
 ---
 
 定位已安装的 `diagram-design-cn` 技能，读取其 `references/doctor.md`，按其中契约运行一次性环境诊断。以该参考为唯一权威依据。

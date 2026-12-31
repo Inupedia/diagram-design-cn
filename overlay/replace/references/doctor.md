@@ -25,6 +25,7 @@
 
 - `--strict`——在最终汇总里把警告当失败。
 - `--host claude-code|cowork|codex|cursor|pi|auto`——指定诊断宿主，默认自动识别。
+- `--channel <name>`——探测指定的本机已装 Chromium 渠道（如 `msedge` 或 `chrome`）用于 PNG 导出，与 `export_png.py --channel` 一致；省略时先探测内置 Chromium，再按序回退到支持的已装渠道（`msedge`、`chrome`）。
 - `--json`——除了给人看的汇总，再输出一份机器可读的 JSON 报告。
 
 不带参数时按标准模式运行。
@@ -74,8 +75,11 @@ Cowork 检查组织镜像。技能路径无法解析时标 `fail`，建议在 **
 
 4. PNG / PDF 导出所需的 Playwright
 - 检查当前 Python 解释器里能否导入 Playwright（`import playwright`）；不要求包有可选的版本属性。
-- 确认该解释器能启动默认的无头 Chromium，探测完关闭。支持只装了 headless-shell 的情况；默认 PNG 导出不要求完整 Chromium 可执行文件路径。浏览器启动限时 5 秒，子进程探测限时 10 秒，超时则终止自己拉起的探测进程树。Windows 进程树清理和父进程回收各再给 2 秒；清理失败按警告报告。
-- 缺失时标 `warn`，说明 PNG / PDF 导出、MCP `render` 与 `reading_check.py` 需要宿主环境提供已批准的 Playwright 安装和兼容浏览器（如 `python3 -m pip install playwright` 后 `python3 -m playwright install chromium`）。SVG 导出与质量门不受影响。
+- 省略 `--channel <name>` 时，先验证默认无头 Chromium 能否启动（`p.chromium.launch(timeout=5000)`）并在探测后关闭（支持仅安装 headless-shell，不要求完整 Chromium 可执行路径）。
+- 若内置 Chromium 启动失败，则按序探测导出器支持的本机已装浏览器渠道（`msedge`、`chrome`）并在探测后关闭。任一受支持渠道可启动即标 `pass`，报告就绪渠道与版本（提示可用 `export_png.py --channel <name>`），同时保留并展示先前失败探测的诊断信息，不掩盖问题。
+- 显式传入 `--channel <name>` 时，只探测该渠道，不静默回退到内置 Chromium 或其他渠道，与 `export_png.py --channel` 保持一致。
+- 每个候选浏览器均在独立受限子进程中探测：浏览器启动限时 5 秒，子进程探测限时 10 秒，超时则终止自身拉起的探测进程树再尝试后续候选。Windows 进程树清理与父进程回收各再给 2 秒；清理失败按警告报告（即使后续回退渠道启动成功仍保持 `warn`）。
+- 若 Playwright 或所有被探测浏览器均失败，标 `warn`，保留可操作的失败诊断，并说明 PNG / PDF 导出、MCP `render` 与 `reading_check.py` 需要宿主环境提供已批准的 Playwright 安装和兼容浏览器（或 `msedge`/`chrome` 等受支持渠道）。SVG 导出与质量门不受影响。
 - 绝不自动安装依赖。
 
 5. 宿主与渠道检查

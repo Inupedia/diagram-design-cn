@@ -1,12 +1,12 @@
 diff --git a/scripts/export_svg.py b/scripts/export_svg.py
-index 90a61b7..05e9a98 100755
+index a811931..b9d20a1 100755
 --- a/scripts/export_svg.py
 +++ b/scripts/export_svg.py
-@@ -1188,7 +1188,7 @@ def merge_style_into_defs(svg: str, style_css: str, webfonts: bool = False) -> s
+@@ -1275,7 +1275,7 @@ def merge_style_into_defs(
      SVG makes no network request and its font stacks fall through to installed
      faces.
      """
--    parts = [GOOGLE_FONTS_IMPORT] if webfonts else []
+-    parts = [GOOGLE_FONTS_IMPORT, *extra_imports] if webfonts else []
 +    parts = []  # diagram-design-cn: fonts travel as embedded @font-face, never a remote @import
      if style_css.strip():
          parts.append(style_css.strip())

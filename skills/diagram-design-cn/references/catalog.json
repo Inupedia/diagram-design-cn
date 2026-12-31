@@ -17,10 +17,13 @@
         "架构图",
         "architecture",
         "包含作用域（Containment）",
+        "上下文映射（Context map）",
+        "context-map",
         "拓扑图"
       ],
       "variants": [
-        "architecture-containment"
+        "architecture-containment",
+        "architecture-context-map"
       ]
     },
     {
@@ -670,9 +673,13 @@
         "象形统计",
         "百格图",
         "waffle",
-        "华夫图"
+        "华夫图",
+        "打孔卡（Punch card）",
+        "punch-card"
       ],
-      "variants": []
+      "variants": [
+        "punch-card"
+      ]
     },
     {
       "id": "heatmap",

@@ -123,7 +123,7 @@ skinparam、本地 `!theme`、颜色、sprite，以及备注里的 Creole / HTML
 | `include not inlined` | 停止。绝不抓取、预处理或编造缺失内容。 |
 | `malformed statement at line N` / `malformed edge at line N` | 报行号并停止。不要为了继续而丢掉那条语句。 |
 | `unsupported relationship arrow` / `unsupported sequence construct: boundary message` | 该箭头是合法 PlantUML，但 IR 不建模（`x--`、`}--`、`[->`、`->]`）。原样转述；不要把这条线重绘成别的关系。 |
-| 超出节点 / 边 / 源码 / 语句上限 | 请用户缩小源；绝不绕过上限。 |
+| 超出节点 / 边 / 源码 / 语句上限，或标签标记嵌套超过 20 层 | 请用户缩小源；绝不绕过上限。 |
 | 备注里的 HTML / Creole / `javascript:` | 用摘要里归一化后的纯文本标签；它是惰性的。 |
 | 中文 / 非拉丁标签 | 按 [style-guide.md](style-guide.md) 的中文排版与 `output-spec.md` 的字体回退处理，中英混排加空格。绝不罗马化。 |
 

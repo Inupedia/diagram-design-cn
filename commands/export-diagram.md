@@ -42,4 +42,4 @@ allowed-tools:
 7. **带 `--registry` 但源文件无 `data-block-id`** → 拒绝，不写空或残缺 registry（见 `export-registry.md`）。
 8. **仅传 `--registry`（无任何图像/PDF 标志）** → 只写 registry JSON，不生成 SVG/PNG/PDF，也不检查 Playwright。
 
-完成后向用户报告输出路径与文件大小。
+完成后向用户报告输出路径、文件大小以及 stderr 上打印的任何警告。
