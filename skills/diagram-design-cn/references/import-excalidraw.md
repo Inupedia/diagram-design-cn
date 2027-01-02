@@ -57,7 +57,7 @@ python3 <技能目录>/scripts/excalidraw_extract.py <文件> [--json] [--max-ro
 | 服务 / 存储拓扑、无判断 | 架构图 | [type-architecture.md](type-architecture.md) |
 | 主要是 `ellipse`、自环、`has_cycle: True` | 状态机 | [type-state.md](type-state.md) |
 | 框架或分组、跨组边少 | 嵌套图 | [type-nested.md](type-nested.md) |
-| 单一入口、无环、纯扇出 | 树或组织架构图 | [type-tree.md](type-tree.md)，[type-org-chart.md](type-org-chart.md) |
+| 单一入口、无环、纯扇出（无分支再汇合） | 树或组织架构图 | [type-tree.md](type-tree.md)，[type-org-chart.md](type-org-chart.md) |
 | 盒子堆叠、只在相邻层间有边 | 层级堆叠 | [type-layers.md](type-layers.md) |
 | 单轴上的日期标签 | 时间线 | [type-timeline.md](type-timeline.md) |
 | 其余一切有边的 | 架构图 | [type-architecture.md](type-architecture.md) |

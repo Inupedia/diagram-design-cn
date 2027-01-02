@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2.6.308-cn.1 — 2027-01-02
+
+- **同步上游 [2.6.308](https://github.com/cathrynlavery/diagram-design/commit/d11bed3ec1e1da14d7c35999b493090a4f28f69a)**（`2.6.306 → 2.6.308`）：
+  - **Excalidraw 导入树形候选判定收敛**：`excalidraw_extract.py` 在推断 `type_candidates` 时新增父节点入度检查（每个节点至多一个父节点，双向/无向边双端计入），排除单入口分叉后再汇合至共享子节点的有向无环图误判为 `tree`，同时保留同一父子间并行箭头与悬空箭头对 `tree` 的兼容；同步在 `references/import-excalidraw.md` 明确“无分支再汇合”选型条件并接入上游新增 `check_tree_candidates` 校验。
+  - **脚本位置边界与 Windows `python` 解释器指引**：同步 `SKILL.md`“两类脚本位置”分段说明（随技能包分发脚本从已安装技能目录调用，按类型 `verify-*`、`test-verify-*`、`lint-*`、`build-*` 仅在仓库检出目录运行；继续保持剔除 `report_issue.py` 的本地草稿反馈策略），并补充 Windows 上 `python3` 唤起 Microsoft Store 或错选解释器时改用当前激活环境 `python`（3.10+）的跨平台指引。
+
 ## 2.6.306-cn.1 — 2026-12-31
 
 - **同步上游 [2.6.306](https://github.com/cathrynlavery/diagram-design/commit/faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f)**（`2.6.286 → 2.6.306`）：

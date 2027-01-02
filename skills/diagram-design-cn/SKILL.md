@@ -3,7 +3,7 @@ name: diagram-design-cn
 description: 生成、重绘或修改中文图表，默认输出内联 SVG 的独立 HTML，可导出 SVG/PNG/PDF。覆盖 56 种类型：架构（含交互拓扑、包含作用域、上下文映射、变更对比）、IT 现状、流程图、时序、状态机（含生命周期）、ER、数据库 schema、UML 类图、事件建模、服务蓝图、需求追溯、步骤、时间线、Git 分支图、泳道、象限、雷达、极坐标、飞轮、嵌套、树（含块分解）、思维导图、组织架构、分层、爆炸轴测、轴测平面、维恩、金字塔/漏斗、矩形树图/马赛克、单元格图（含打孔卡）、热力图、柱状、哑铃、瀑布、折线（斜率/山脊/流图/凹凸）、甘特、进度网络、散点（气泡/蜂群/箱线）、数据栈全景、流程、奖章架构、数据流、数据平台集成与安全矩阵、桑基、鱼骨、Wardley、看板、用户旅程、部署、依赖（弧线图、问题调查）、故事地图、SBGN、数据包结构图、办事流程图；可选将当前工作区自有的 Mermaid/draw.io/Excalidraw/PlantUML 源码离线重绘为标准图表，支持中文字体内嵌、本地品牌样式与可选动效。不用于一般网页或应用界面开发。
 license: MIT
 metadata:
-  version: "2.6.306-cn.1"
+  version: "2.6.308-cn.1"
 ---
 
 # 图表设计（中文版）
@@ -12,7 +12,11 @@ metadata:
 
 五十六种视觉类型（上游 54 种 + 思维导图、哑铃图）。语义模式描述行为，类型参考描述布局。
 
-**两类脚本位置。** 随技能包分发的助手都在 `<技能目录>/scripts/` 下，包括中文入口（`check.py`、`embed_fonts.py`、`export.py`、`cjk_metrics.py`、`reading_check.py`、`content_check.py`、`catalog.py`、`profiles.py`、`reskin.py`、`zh_check.py`）与底层工具（`self_check.py`、`verify_geometry.py`、`verify_problem_investigation.py`、`export_svg.py`、`export_png.py`、`export_pdf.py`、`*_extract.py`、`mcp_server.py`）。参考文档提到的仓库维护脚本（`verify-*`、`test-verify-*`、`lint-*`、`build-*`）仅存在于仓库 checkout，切勿在已安装技能目录直接执行裸路径。
+**两类脚本位置。** 已安装技能包 `<技能目录>/scripts/` 下的助手包括中文入口（`check.py`、`embed_fonts.py`、`export.py`、`cjk_metrics.py`、`reading_check.py`、`content_check.py`、`catalog.py`、`profiles.py`、`reskin.py`、`zh_check.py`）与底层工具（`self_check.py`、`verify_geometry.py`、`verify_problem_investigation.py`、`export_svg.py`、`export_png.py`、`export_pdf.py`、`drawio_extract.py`、`mermaid_extract.py`、`excalidraw_extract.py`、`plantuml_extract.py`、`mcp_server.py`），请从已安装的技能目录调用。
+
+各类型的 `verify-*` 校验器、`test-verify-*` 测试套件以及 `lint-*`、`build-*` 命令仅在**仓库检出目录（repository checkout）**中运行。
+
+在 Windows 上，若 `python3` 唤起 Microsoft Store 或选错解释器，请改用当前激活环境中的 `python`（3.10+）执行上述命令。
 
 ---
 

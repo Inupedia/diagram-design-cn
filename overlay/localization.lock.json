@@ -1,7 +1,7 @@
 {
   "SKILL.md": {
-    "upstream_sha256": "b42a932bf69e629e763dfa15a62b5f44d006aed96ec6fff994c21f5e14827c55",
-    "upstream_version": "2.6.306"
+    "upstream_sha256": "caa1ef06a03aa082fc91a0ec1ab76f28969d6d26bba5aaa53cef54fa7ce80f89",
+    "upstream_version": "2.6.308"
   },
   "assets/example-arc-diagram-dark.html": {
     "upstream_sha256": "acd6b0c9d174b7d915d1e4e1a98a6019c30b02b8e5264f53f4ef2657dcbde77e",
